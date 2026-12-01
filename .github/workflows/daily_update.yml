@@ -2,7 +2,7 @@ name: Daily TWSE Financial Stocks Update
 
 on:
   schedule:
-    - cron: '40 7 * * 1-5'
+    - cron: '30 12 * * 1-5'
   workflow_dispatch:
 
 permissions:
