@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01 15:04:18 CST",
+  "updatedAt": "2026-12-01 17:12:51 CST",
   "tradeDate": "2026-12-01",
   "totalCount": 40,
   "stocks": {
@@ -17,6 +17,12 @@
       "peRatio": 14.83,
       "dividendYield": 4.07,
       "pbRatio": 1.35,
+      "institutional": {
+        "foreign": 357,
+        "trust": -1646,
+        "dealer": 23,
+        "total": -1266
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 41.01,
@@ -41,6 +47,12 @@
       "peRatio": 10.84,
       "dividendYield": 6.6,
       "pbRatio": 1.08,
+      "institutional": {
+        "foreign": -5236,
+        "trust": 180,
+        "dealer": -51,
+        "total": -5107
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 15.31,
@@ -65,6 +77,12 @@
       "peRatio": 3.07,
       "dividendYield": 4.04,
       "pbRatio": 0.82,
+      "institutional": {
+        "foreign": -123,
+        "trust": 0,
+        "dealer": 2,
+        "total": -121
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 11.56,
@@ -89,6 +107,12 @@
       "peRatio": 8.88,
       "dividendYield": 5.7,
       "pbRatio": 0.78,
+      "institutional": {
+        "foreign": -608,
+        "trust": 0,
+        "dealer": -4,
+        "total": -612
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 2.56,
@@ -113,6 +137,12 @@
       "peRatio": 8.85,
       "dividendYield": 6.8,
       "pbRatio": 1.05,
+      "institutional": {
+        "foreign": -59,
+        "trust": -4,
+        "dealer": 0,
+        "total": -63
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 9.07,
@@ -137,6 +167,12 @@
       "peRatio": 12.28,
       "dividendYield": 6.08,
       "pbRatio": 1.08,
+      "institutional": {
+        "foreign": -6717,
+        "trust": -30,
+        "dealer": -188,
+        "total": -6935
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 29.27,
@@ -161,6 +197,12 @@
       "peRatio": 14.49,
       "dividendYield": 3.93,
       "pbRatio": 0.77,
+      "institutional": {
+        "foreign": -310,
+        "trust": 0,
+        "dealer": -26,
+        "total": -336
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 4.15,
@@ -185,6 +227,12 @@
       "peRatio": 13.55,
       "dividendYield": 5.55,
       "pbRatio": 1.04,
+      "institutional": {
+        "foreign": -911,
+        "trust": 0,
+        "dealer": -9,
+        "total": -920
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 18.69,
@@ -209,6 +257,12 @@
       "peRatio": 11.98,
       "dividendYield": 5.21,
       "pbRatio": 0.82,
+      "institutional": {
+        "foreign": -3780,
+        "trust": -18,
+        "dealer": -25,
+        "total": -3823
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 11.55,
@@ -233,6 +287,12 @@
       "peRatio": 15.72,
       "dividendYield": 3.34,
       "pbRatio": 0.83,
+      "institutional": {
+        "foreign": -46,
+        "trust": 0,
+        "dealer": 0,
+        "total": -46
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 5.04,
@@ -257,6 +317,12 @@
       "peRatio": 7.2,
       "dividendYield": 4.63,
       "pbRatio": 1.99,
+      "institutional": {
+        "foreign": 7,
+        "trust": 0,
+        "dealer": 0,
+        "total": 7
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 24.25,
@@ -281,6 +347,12 @@
       "peRatio": 4.01,
       "dividendYield": 5.26,
       "pbRatio": 1.25,
+      "institutional": {
+        "foreign": 548,
+        "trust": 99,
+        "dealer": -39,
+        "total": 608
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 11.7,
@@ -305,6 +377,12 @@
       "peRatio": 6.8,
       "dividendYield": 5.91,
       "pbRatio": 0.86,
+      "institutional": {
+        "foreign": -148,
+        "trust": 0,
+        "dealer": 0,
+        "total": -148
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 7.95,
@@ -329,6 +407,12 @@
       "peRatio": 4.95,
       "dividendYield": 4.51,
       "pbRatio": 1.49,
+      "institutional": {
+        "foreign": 97,
+        "trust": 22,
+        "dealer": 0,
+        "total": 119
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 16.52,
@@ -353,6 +437,12 @@
       "peRatio": 19.36,
       "dividendYield": 3.2,
       "pbRatio": 2.53,
+      "institutional": {
+        "foreign": -2535,
+        "trust": -13074,
+        "dealer": 231,
+        "total": -15378
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 63.14,
@@ -377,6 +467,12 @@
       "peRatio": 13.99,
       "dividendYield": 3.01,
       "pbRatio": 1.64,
+      "institutional": {
+        "foreign": 6773,
+        "trust": -6035,
+        "dealer": 264,
+        "total": 1002
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 123.51,
@@ -401,6 +497,12 @@
       "peRatio": 12.27,
       "dividendYield": 3.35,
       "pbRatio": 1.49,
+      "institutional": {
+        "foreign": 11871,
+        "trust": -15900,
+        "dealer": 304,
+        "total": -3725
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 229.3,
@@ -425,6 +527,12 @@
       "peRatio": 11.39,
       "dividendYield": 3.26,
       "pbRatio": 1.13,
+      "institutional": {
+        "foreign": 1542,
+        "trust": -2816,
+        "dealer": 99,
+        "total": -1175
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 54.45,
@@ -449,6 +557,12 @@
       "peRatio": 17.2,
       "dividendYield": 3.54,
       "pbRatio": 2.01,
+      "institutional": {
+        "foreign": -8265,
+        "trust": -1506,
+        "dealer": 250,
+        "total": -9521
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 68.47,
@@ -473,6 +587,12 @@
       "peRatio": 13.75,
       "dividendYield": 3.43,
       "pbRatio": 2.18,
+      "institutional": {
+        "foreign": -4238,
+        "trust": 3086,
+        "dealer": -53,
+        "total": -1205
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 128.8,
@@ -497,6 +617,12 @@
       "peRatio": 17.94,
       "dividendYield": 3.65,
       "pbRatio": 1.74,
+      "institutional": {
+        "foreign": -41057,
+        "trust": 43312,
+        "dealer": -922,
+        "total": 1333
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 61.47,
@@ -521,6 +647,12 @@
       "peRatio": 11.72,
       "dividendYield": 3.16,
       "pbRatio": 1.29,
+      "institutional": {
+        "foreign": -3012,
+        "trust": -16241,
+        "dealer": 2146,
+        "total": -17107
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 150.84,
@@ -545,6 +677,12 @@
       "peRatio": 12.44,
       "dividendYield": 4.05,
       "pbRatio": 1.15,
+      "institutional": {
+        "foreign": -3899,
+        "trust": 489,
+        "dealer": -10,
+        "total": -3420
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 7.9,
@@ -569,6 +707,12 @@
       "peRatio": 12.14,
       "dividendYield": 3.69,
       "pbRatio": 1.86,
+      "institutional": {
+        "foreign": -41533,
+        "trust": 53748,
+        "dealer": -733,
+        "total": 11482
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 73.85,
@@ -593,6 +737,12 @@
       "peRatio": 16.7,
       "dividendYield": 3.63,
       "pbRatio": 1.9,
+      "institutional": {
+        "foreign": 5362,
+        "trust": -15491,
+        "dealer": 920,
+        "total": -9209
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 176.33,
@@ -617,6 +767,12 @@
       "peRatio": 16.32,
       "dividendYield": 3.64,
       "pbRatio": 1.66,
+      "institutional": {
+        "foreign": -44859,
+        "trust": 53801,
+        "dealer": -288,
+        "total": 8654
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 62.48,
@@ -641,6 +797,12 @@
       "peRatio": 11.74,
       "dividendYield": 5.15,
       "pbRatio": 0.69,
+      "institutional": {
+        "foreign": -1766,
+        "trust": -7,
+        "dealer": -11,
+        "total": -1784
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 8.66,
@@ -665,6 +827,12 @@
       "peRatio": 9.04,
       "dividendYield": 6.09,
       "pbRatio": 0.97,
+      "institutional": {
+        "foreign": -1125,
+        "trust": -12171,
+        "dealer": -19,
+        "total": -13315
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 83.86,
@@ -689,6 +857,12 @@
       "peRatio": 14.75,
       "dividendYield": 3.39,
       "pbRatio": 1.21,
+      "institutional": {
+        "foreign": 3227,
+        "trust": -5680,
+        "dealer": 185,
+        "total": -2268
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 44.0,
@@ -713,6 +887,12 @@
       "peRatio": 17.47,
       "dividendYield": 3.9,
       "pbRatio": 1.47,
+      "institutional": {
+        "foreign": -2394,
+        "trust": -37,
+        "dealer": -370,
+        "total": -2801
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 52.93,
@@ -737,6 +917,12 @@
       "peRatio": 5.16,
       "dividendYield": 7.08,
       "pbRatio": 1.08,
+      "institutional": {
+        "foreign": -1387,
+        "trust": 351,
+        "dealer": 0,
+        "total": -1036
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 15.86,
@@ -761,6 +947,12 @@
       "peRatio": 7.63,
       "dividendYield": 6.34,
       "pbRatio": 1.29,
+      "institutional": {
+        "foreign": -92,
+        "trust": 0,
+        "dealer": 0,
+        "total": -92
+      },
       "revenue": {
         "ym": "11510",
         "monthlyBillion": 2.97,
@@ -775,183 +967,210 @@
       "code": "5864",
       "name": "致和證",
       "market": "TPEx",
-      "open": 23.95,
-      "high": 24.65,
-      "low": 23.9,
-      "close": 24.35,
-      "change": 1.1,
-      "changePct": 4.73,
-      "volumeLots": 2322
+      "open": 24.5,
+      "high": 25.0,
+      "low": 24.45,
+      "close": 24.7,
+      "change": 0.35,
+      "changePct": 1.44,
+      "volumeLots": 1912
     },
     "5878": {
       "code": "5878",
       "name": "台名",
       "market": "TPEx",
-      "open": 32.0,
-      "high": 32.05,
+      "open": 32.15,
+      "high": 32.15,
       "low": 32.0,
       "close": 32.05,
-      "change": -0.3,
-      "changePct": -0.93,
-      "volumeLots": 6
+      "change": 0.0,
+      "changePct": 0.0,
+      "volumeLots": 12
     },
     "6015": {
       "code": "6015",
       "name": "宏遠證",
       "market": "TPEx",
-      "open": 14.1,
-      "high": 14.3,
-      "low": 14.05,
-      "close": 14.2,
-      "change": 0.35,
-      "changePct": 2.53,
-      "volumeLots": 881
+      "open": 14.25,
+      "high": 14.5,
+      "low": 14.2,
+      "close": 14.3,
+      "change": 0.1,
+      "changePct": 0.7,
+      "volumeLots": 625
     },
     "6016": {
       "code": "6016",
       "name": "康和證",
       "market": "TPEx",
-      "open": 17.1,
-      "high": 17.7,
-      "low": 17.1,
-      "close": 17.65,
-      "change": 0.9,
-      "changePct": 5.37,
-      "volumeLots": 1675
+      "open": 17.65,
+      "high": 18.0,
+      "low": 17.5,
+      "close": 17.7,
+      "change": 0.05,
+      "changePct": 0.28,
+      "volumeLots": 1594
     },
     "6020": {
       "code": "6020",
       "name": "大展證",
       "market": "TPEx",
-      "open": 18.4,
-      "high": 18.8,
-      "low": 18.4,
-      "close": 18.8,
-      "change": 0.6,
-      "changePct": 3.3,
-      "volumeLots": 4
+      "open": 18.5,
+      "high": 18.5,
+      "low": 18.3,
+      "close": 18.35,
+      "change": -0.45,
+      "changePct": -2.39,
+      "volumeLots": 8
     },
     "6021": {
       "code": "6021",
       "name": "美好證",
       "market": "TPEx",
-      "open": 39.8,
-      "high": 43.0,
-      "low": 39.8,
-      "close": 42.2,
-      "change": 2.0,
-      "changePct": 4.98,
-      "volumeLots": 89
+      "open": 42.25,
+      "high": 44.05,
+      "low": 42.25,
+      "close": 42.85,
+      "change": 0.65,
+      "changePct": 1.54,
+      "volumeLots": 154
     },
     "6023": {
       "code": "6023",
       "name": "元大期",
       "market": "TPEx",
-      "open": 80.2,
-      "high": 83.2,
-      "low": 80.2,
-      "close": 83.2,
-      "change": 3.4,
-      "changePct": 4.26,
-      "volumeLots": 1397
+      "open": 82.2,
+      "high": 82.7,
+      "low": 81.4,
+      "close": 81.7,
+      "change": -1.5,
+      "changePct": -1.8,
+      "volumeLots": 504
     },
     "6026": {
       "code": "6026",
       "name": "福邦證",
       "market": "TPEx",
-      "open": 14.3,
-      "high": 14.45,
-      "low": 14.3,
-      "close": 14.4,
-      "change": 0.2,
-      "changePct": 1.41,
-      "volumeLots": 580
+      "open": 14.45,
+      "high": 14.65,
+      "low": 14.35,
+      "close": 14.5,
+      "change": 0.1,
+      "changePct": 0.69,
+      "volumeLots": 492
     }
   },
   "news": [
     {
-      "title": "永豐投顧估台股2027區間37000-53000點，掌握AI升級與價值重估",
-      "link": "https://tw.stock.yahoo.com/news/%E6%B0%B8%E8%B1%90%E6%8A%95%E9%A1%A7%E4%BC%B0%E5%8F%B0%E8%82%A12027%E5%8D%80%E9%96%9337000-53000%E9%BB%9E-%E6%8E%8C%E6%8F%A1ai%E5%8D%87%E7%B4%9A%E8%88%87%E5%83%B9%E5%80%BC%E9%87%8D%E4%BC%B0-064352725.html",
-      "published": "Tue, 01 Dec 2026 06:43:52 GMT",
+      "title": "【權證抗震手冊】台股「千點震盪」成常態，權證投資如何穩住心態？",
+      "link": "https://tw.stock.yahoo.com/news/%E3%80%90%E6%AC%8A%E8%AD%89%E6%8A%97%E9%9C%87%E6%89%8B%E5%86%8A%E3%80%91%E5%8F%B0%E8%82%A1%E3%80%8C%E5%8D%83%E9%BB%9E%E9%9C%87%E7%9B%AA%E3%80%8D%E6%88%90%E5%B8%B8%E6%85%8B%EF%BC%8C%E6%AC%8A%E8%AD%89%E6%8A%95%E8%B3%87%E5%A6%82%E4%BD%95%E7%A9%A9%E4%BD%8F%E5%BF%83%E6%85%8B%EF%BC%9F-085155890.html",
+      "published": "Tue, 01 Dec 2026 08:51:55 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "台股ETF受益人次突破2,100萬！0050周增8萬人  十大人氣、績效一次看",
-      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1etf%E5%8F%97%E7%9B%8A%E4%BA%BA%E6%AC%A1%E7%AA%81%E7%A0%B42-100%E8%90%AC-0050%E5%91%A8%E5%A2%9E8%E8%90%AC%E4%BA%BA-%E5%8D%81%E5%A4%A7%E4%BA%BA%E6%B0%A3-%E7%B8%BE%E6%95%88-062552463.html",
-      "published": "Tue, 01 Dec 2026 06:25:52 GMT",
+      "title": "無懼台股11月重挫、ETF持續吸金！0050 狂吸近3,000億 「正二」也創高",
+      "link": "https://tw.news.yahoo.com/%E7%84%A1%E6%87%BC%E5%8F%B0%E8%82%A111%E6%9C%88%E9%87%8D%E6%8C%AB-etf%E6%8C%81%E7%BA%8C%E5%90%B8%E9%87%91-0050-%E7%8B%82%E5%90%B8%E8%BF%913-000%E5%84%84-084840273.html",
+      "published": "Tue, 01 Dec 2026 08:48:40 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "台股2天狂飆2000點、盤中閃現42K！葉育碩揭「驚人數據」　外資11萬口空單還沒退",
-      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A12%E5%A4%A9%E7%8B%82%E9%A3%862000%E9%BB%9E-%E7%9B%A4%E4%B8%AD%E9%96%83%E7%8F%BE42k-%E8%91%89%E8%82%B2%E7%A2%A9%E6%8F%AD-%E9%A9%9A%E4%BA%BA%E6%95%B8%E6%93%9A-%E5%A4%96%E8%B3%8711%E8%90%AC%E5%8F%A3%E7%A9%BA%E5%96%AE%E9%82%84%E6%B2%92%E9%80%80-062500712.html",
-      "published": "Tue, 01 Dec 2026 06:25:00 GMT",
+      "title": "台股兩天噴近2800點竟是陷阱？分析師曝連日大漲敗象",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E5%85%A9%E5%A4%A9%E5%99%B4%E8%BF%912800%E9%BB%9E%E7%AB%9F%E6%98%AF%E9%99%B7%E9%98%B1-%E5%88%86%E6%9E%90%E5%B8%AB%E6%9B%9D%E9%80%A3%E6%97%A5%E5%A4%A7%E6%BC%B2%E6%95%97%E8%B1%A1-084024910.html",
+      "published": "Tue, 01 Dec 2026 08:40:24 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "研調估2027半導體產值破2兆美元　台積電市占衝71.3%",
-      "link": "https://tw.news.yahoo.com/%E7%A0%94%E8%AA%BF%E4%BC%B02027%E5%8D%8A%E5%B0%8E%E9%AB%94%E7%94%A2%E5%80%BC%E7%A0%B42%E5%85%86%E7%BE%8E%E5%85%83-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B8%82%E5%8D%A0%E8%A1%9D71-3-062127879.html",
-      "published": "Tue, 01 Dec 2026 06:21:27 GMT",
+      "title": "外資小幅加碼17億元連2買　敲進熱門主動式台股ETF",
+      "link": "https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E5%B0%8F%E5%B9%85%E5%8A%A0%E7%A2%BC17%E5%84%84%E5%85%83%E9%80%A32%E8%B2%B7-%E6%95%B2%E9%80%B2%E7%86%B1%E9%96%80%E4%B8%BB%E5%8B%95%E5%BC%8F%E5%8F%B0%E8%82%A1etf-082919328.html",
+      "published": "Tue, 01 Dec 2026 08:29:19 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "【台股盤後】上漲420點連4紅　PCB、光通訊等族群跌深反彈",
-      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E4%B8%8A%E6%BC%B2420%E9%BB%9E%E9%80%A34%E7%B4%85-pcb-%E5%85%89%E9%80%9A%E8%A8%8A%E7%AD%89%E6%97%8F%E7%BE%A4%E8%B7%8C%E6%B7%B1%E5%8F%8D%E5%BD%88-061348556.html",
-      "published": "Tue, 01 Dec 2026 06:13:48 GMT",
+      "title": "外資小幅加碼16.9億連2買　敲進熱門主動式台股ETF",
+      "link": "https://tw.news.yahoo.com/%E5%A4%96%E8%B3%87%E5%B0%8F%E5%B9%85%E5%8A%A0%E7%A2%BC16-9%E5%84%84%E9%80%A32%E8%B2%B7-%E6%95%B2%E9%80%B2%E7%86%B1%E9%96%80%E4%B8%BB%E5%8B%95%E5%BC%8F%E5%8F%B0%E8%82%A1etf-082840807.html",
+      "published": "Tue, 01 Dec 2026 08:28:40 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "台股上漲420點連4紅　PCB、光通訊等族群跌深反彈",
-      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%BC%B2420%E9%BB%9E%E9%80%A34%E7%B4%85-pcb-%E5%85%89%E9%80%9A%E8%A8%8A%E7%AD%89%E6%97%8F%E7%BE%A4%E8%B7%8C%E6%B7%B1%E5%8F%8D%E5%BD%88-061315259.html",
-      "published": "Tue, 01 Dec 2026 06:13:15 GMT",
+      "title": "日勝生法說》砸逾88億元布局台積電生活圈 水資源事業前三季賺逾8億元",
+      "link": "https://tw.stock.yahoo.com/news/%E6%97%A5%E5%8B%9D%E7%94%9F%E6%B3%95%E8%AA%AA%E3%80%8B%E7%A0%B8%E9%80%BE88%E5%84%84%E5%85%83%E5%B8%83%E5%B1%80%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%94%9F%E6%B4%BB%E5%9C%88-%E6%B0%B4%E8%B3%87%E6%BA%90%E4%BA%8B%E6%A5%AD%E5%89%8D%E4%B8%89%E5%AD%A3%E8%B3%BA%E9%80%BE8%E5%84%84%E5%85%83-081802142.html",
+      "published": "Tue, 01 Dec 2026 08:18:02 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "12月台股勝率高達80％！兩大集團作帳行情要發動了 可關注誰??",
-      "link": "https://tw.stock.yahoo.com/news/12%E6%9C%88%E5%8F%B0%E8%82%A1%E5%8B%9D%E7%8E%87%E9%AB%98%E9%81%9480-%E5%85%A9%E5%A4%A7%E9%9B%86%E5%9C%98%E4%BD%9C%E5%B8%B3%E8%A1%8C%E6%83%85%E8%A6%81%E7%99%BC%E5%8B%95%E4%BA%86-%E5%8F%AF%E9%97%9C%E6%B3%A8%E8%AA%B0-061037190.html",
-      "published": "Tue, 01 Dec 2026 06:10:37 GMT",
+      "title": "台股收漲420點！三大法人買超257億 網驚：散戶又衝了",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%94%B6%E6%BC%B2420%E9%BB%9E-%E4%B8%89%E5%A4%A7%E6%B3%95%E4%BA%BA%E8%B2%B7%E8%B6%85257%E5%84%84-%E7%B6%B2%E9%A9%9A-%E6%95%A3%E6%88%B6%E5%8F%88%E8%A1%9D%E4%BA%86-081800843.html",
+      "published": "Tue, 01 Dec 2026 08:18:00 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "12月台股期指漲292點",
-      "link": "https://tw.news.yahoo.com/12%E6%9C%88%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87%E6%BC%B2292%E9%BB%9E-060606130.html",
-      "published": "Tue, 01 Dec 2026 06:06:06 GMT",
+      "title": "AI交易情緒回穩、台股續彈，新台幣週二小升0.3分，以32.943元作收",
+      "link": "https://tw.stock.yahoo.com/news/ai%E4%BA%A4%E6%98%93%E6%83%85%E7%B7%92%E5%9B%9E%E7%A9%A9-%E5%8F%B0%E8%82%A1%E7%BA%8C%E5%BD%88-%E6%96%B0%E5%8F%B0%E5%B9%A3%E9%80%B1%E4%BA%8C%E5%B0%8F%E5%8D%870-3%E5%88%86-%E4%BB%A532-080955782.html",
+      "published": "Tue, 01 Dec 2026 08:09:55 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "【台股期指】12月台股期指漲292點",
-      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87-12%E6%9C%88%E5%8F%B0%E8%82%A1%E6%9C%9F%E6%8C%87%E6%BC%B2292%E9%BB%9E-060531737.html",
-      "published": "Tue, 01 Dec 2026 06:05:31 GMT",
+      "title": "台股重大變革！零股族交易新制「這天」上路　配套一次看",
+      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E9%87%8D%E5%A4%A7%E8%AE%8A%E9%9D%A9-%E9%9B%B6%E8%82%A1%E6%97%8F%E4%BA%A4%E6%98%93%E6%96%B0%E5%88%B6-%E9%80%99%E5%A4%A9-%E4%B8%8A%E8%B7%AF-%E9%85%8D%E5%A5%97-080500221.html",
+      "published": "Tue, 01 Dec 2026 08:05:00 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "台積電尾盤遭偷襲！台股漲420點　「9檔PCB」收漲停",
-      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B0%BE%E7%9B%A4%E9%81%AD%E5%81%B7%E8%A5%B2-%E5%8F%B0%E8%82%A1%E6%BC%B2420%E9%BB%9E-9%E6%AA%94pcb-%E6%94%B6%E6%BC%B2%E5%81%9C-060500178.html",
-      "published": "Tue, 01 Dec 2026 06:05:00 GMT",
+      "title": "台股反攻ETF買哪檔？ 專家點名「這2支」：大漲不怕有遺憾",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E5%8F%8D%E6%94%BBetf%E8%B2%B7%E5%93%AA%E6%AA%94-%E5%B0%88%E5%AE%B6%E9%BB%9E%E5%90%8D-%E9%80%992%E6%94%AF-%E5%A4%A7%E6%BC%B2%E4%B8%8D%E6%80%95%E6%9C%89%E9%81%BA%E6%86%BE-080000595.html",
+      "published": "Tue, 01 Dec 2026 08:00:00 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "台股11月狂瀉4092點！0050逆勢吸金近3000億元 奪買氣最旺ETF",
-      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A111%E6%9C%88%E7%8B%82%E7%80%894092%E9%BB%9E%EF%BC%810050%E9%80%86%E5%8B%A2%E5%90%B8%E9%87%91%E8%BF%913000%E5%84%84%E5%85%83-%E5%A5%AA%E8%B2%B7%E6%B0%A3%E6%9C%80%E6%97%BAetf-060410835.html",
-      "published": "Tue, 01 Dec 2026 06:04:10 GMT",
+      "title": "鴻海EV事業面臨考驗 關潤表態不放棄進軍日本乘用車",
+      "link": "https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7ev%E4%BA%8B%E6%A5%AD%E9%9D%A2%E8%87%A8%E8%80%83%E9%A9%97-%E9%97%9C%E6%BD%A4%E8%A1%A8%E6%85%8B%E4%B8%8D%E6%94%BE%E6%A3%84%E9%80%B2%E8%BB%8D%E6%97%A5%E6%9C%AC%E4%B9%98%E7%94%A8%E8%BB%8A-075454881.html",
+      "published": "Tue, 01 Dec 2026 07:54:54 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
     },
     {
-      "title": "2027晶圓代工產值成長近3成　台積電市佔將攀至73.3%",
-      "link": "https://tw.news.yahoo.com/2027%E6%99%B6%E5%9C%93%E4%BB%A3%E5%B7%A5%E7%94%A2%E5%80%BC%E6%88%90%E9%95%B7%E8%BF%913%E6%88%90-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B8%82%E4%BD%94%E5%B0%87%E6%94%80%E8%87%B373-3-060209103.html",
-      "published": "Tue, 01 Dec 2026 06:02:09 GMT",
+      "title": "《台股盤後》收漲420點、日K連四紅，42K得而復失",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E5%BE%8C-%E6%94%B6%E6%BC%B2420%E9%BB%9E-%E6%97%A5k%E9%80%A3%E5%9B%9B%E7%B4%85-42k%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-074700000.html",
+      "published": "Tue, 01 Dec 2026 07:47:00 GMT",
       "relatedCodes": [],
       "tag": "台股快訊"
+    },
+    {
+      "title": "大盤還有1萬點上漲空間！永豐金黃蔭基喊「不要跑」　看明年台股高點53000",
+      "link": "https://tw.stock.yahoo.com/news/%E5%A4%A7%E7%9B%A4%E9%82%84%E6%9C%891%E8%90%AC%E9%BB%9E%E4%B8%8A%E6%BC%B2%E7%A9%BA%E9%96%93-%E6%B0%B8%E8%B1%90%E9%87%91%E9%BB%83%E8%94%AD%E5%9F%BA%E5%96%8A-%E4%B8%8D%E8%A6%81%E8%B7%91-%E7%9C%8B%E6%98%8E%E5%B9%B4%E5%8F%B0%E8%82%A1%E9%AB%98%E9%BB%9E53000-074000199.html",
+      "published": "Tue, 01 Dec 2026 07:40:00 GMT",
+      "relatedCodes": [
+        "2890"
+      ],
+      "tag": "金融焦點"
+    },
+    {
+      "title": "〈永豐金投資展望〉台股2027化身「活潑山羊」上看53,000 黃蔭基：買黃金不如買台積電",
+      "link": "https://tw.stock.yahoo.com/news/%E6%B0%B8%E8%B1%90%E9%87%91%E6%8A%95%E8%B3%87%E5%B1%95%E6%9C%9B-%E5%8F%B0%E8%82%A12027%E5%8C%96%E8%BA%AB-%E6%B4%BB%E6%BD%91%E5%B1%B1%E7%BE%8A-%E4%B8%8A%E7%9C%8B53-000-071333702.html",
+      "published": "Tue, 01 Dec 2026 07:13:33 GMT",
+      "relatedCodes": [
+        "2890"
+      ],
+      "tag": "金融焦點"
+    },
+    {
+      "title": "AI資本支出挑戰兆美元！永豐金估台股2027EPS上看2,650元",
+      "link": "https://tw.news.yahoo.com/ai%E8%B3%87%E6%9C%AC%E6%94%AF%E5%87%BA%E6%8C%91%E6%88%B0%E5%85%86%E7%BE%8E%E5%85%83-%E6%B0%B8%E8%B1%90%E9%87%91%E4%BC%B0%E5%8F%B0%E8%82%A12027eps%E4%B8%8A%E7%9C%8B2-650%E5%85%83-070645221.html",
+      "published": "Tue, 01 Dec 2026 07:06:45 GMT",
+      "relatedCodes": [
+        "2890"
+      ],
+      "tag": "金融焦點"
     }
   ]
 }
