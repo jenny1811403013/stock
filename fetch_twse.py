@@ -1,253 +1,222 @@
 import json
 import os
-import time
-from datetime import datetime, timedelta, timezone
-import feedparser
-import requests
-import urllib3
+import re
+from datetime import datetime, timezone, timedelta
+import urllib.request
+import xml.etree.ElementTree as ET
 
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+TW_TZ = timezone(timedelta(hours=8))
+NOW_TW = datetime.now(TW_TZ)
 
-# 完整 42 檔上市櫃金融股清單
-TARGET_STOCKS = {
-    "2880": "華南金", "2881": "富邦金", "2882": "國泰金", "2883": "凱基金",
-    "2884": "玉山金", "2885": "元大金", "2886": "兆豐金", "2887": "台新新光金",
-    "2889": "國票金", "2890": "永豐金", "2891": "中信金", "2892": "第一金",
-    "5880": "合庫金", "2801": "彰銀", "2809": "京城銀", "2812": "台中銀",
-    "2834": "臺企銀", "2836": "高雄銀", "2838": "聯邦銀", "2845": "遠東銀",
-    "2849": "安泰銀", "2897": "王道銀行", "5876": "上海商銀", "2816": "旺旺保",
-    "2832": "台產", "2850": "新產", "2851": "中再保", "2852": "第一保",
-    "2867": "三商壽", "5878": "台名", "2820": "華票", "2855": "統一證",
-    "5864": "致和證", "6005": "群益證", "6015": "宏遠證", "6016": "康和證",
-    "6020": "大展證", "6021": "美好證", "6023": "元大期", "6024": "群益期",
-    "6026": "福邦證", "5871": "中租-KY"
-}
+TARGET_CODES = [
+    # 13 檔金控
+    "2880", "2881", "2882", "2883", "2884", "2885", "2886", "2887", "2889", "2890", "2891", "2892", "5880",
+    # 10 檔銀行
+    "2801", "2809", "2812", "2834", "2836", "2838", "2845", "2849", "2897", "5876",
+    # 7 檔保險/保經
+    "2816", "2832", "2850", "2851", "2852", "2867", "5878",
+    # 12 檔證券期貨/租賃
+    "2820", "2855", "5864", "6005", "6015", "6016", "6020", "6021", "6023", "6024", "6026", "5871"
+]
 
-HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-}
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        return json.loads(resp.read().decode("utf-8-sig"))
 
 def safe_float(val, default=0.0):
     if val is None:
         return default
     s = str(val).replace(",", "").replace("+", "").strip()
-    if s in ("", "-", "--", "N/A", "除息", "除權", "不適用"):
+    if s in ("", "-", "--", "X", "除權", "除息", "除權息"):
         return default
     try:
         return float(s)
     except ValueError:
         return default
 
-def safe_int(val, default=0):
-    return int(round(safe_float(val, default)))
+def parse_roc_date(roc_str):
+    # 將 "1151201" 或 "115/12/01" 轉為 "2026-12-01"
+    digits = re.sub(r"\D", "", str(roc_str or ""))
+    if len(digits) == 7:
+        yyyy = int(digits[:3]) + 1911
+        return f"{yyyy}-{digits[3:5]}-{digits[5:7]}"
+    return NOW_TW.strftime("%Y-%m-%d")
 
-def fetch_twse_daily():
-    """1. 抓取上市（TWSE）每日收盤行情與估值指標"""
-    data = {}
-    url_price = "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL"
-    res = requests.get(url_price, headers=HEADERS, verify=False, timeout=20)
-    if res.status_code == 200:
-        for row in res.json():
-            code = row.get("Code", "").strip()
-            if code in TARGET_STOCKS:
-                close_p = safe_float(row.get("ClosingPrice"))
-                change_p = safe_float(row.get("Change"))
-                prev_close = close_p - change_p
-                pct = round((change_p / prev_close * 100), 2) if prev_close > 0 else 0.0
-                data[code] = {
-                    "code": code,
-                    "name": TARGET_STOCKS[code],
-                    "market": "TWSE",
-                    "open": safe_float(row.get("OpeningPrice")),
-                    "high": safe_float(row.get("HighestPrice")),
-                    "low": safe_float(row.get("LowestPrice")),
-                    "close": close_p,
-                    "change": round(change_p, 2),
-                    "changePct": pct,
-                    "volumeLots": round(safe_int(row.get("TradeVolume")) / 1000),
+def main():
+    os.makedirs("data", exist_ok=True)
+    stocks_map = {}
+    trade_date_str = NOW_TW.strftime("%Y-%m-%d")
+
+    # 1. 抓取上市（TWSE）每日收盤行情
+    try:
+        twse_quotes = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL")
+        for row in twse_quotes:
+            code = str(row.get("Code", "")).strip()
+            if code not in TARGET_CODES:
+                continue
+            close_p = safe_float(row.get("ClosingPrice"))
+            if close_p <= 0:
+                continue
+            chg = safe_float(row.get("Change"))
+            prev_close = close_p - chg
+            chg_pct = round((chg / prev_close) * 100, 2) if prev_close > 0 else 0.0
+            if row.get("Date"):
+                trade_date_str = parse_roc_date(row.get("Date"))
+
+            stocks_map[code] = {
+                "close": close_p,
+                "open": safe_float(row.get("OpeningPrice"), close_p),
+                "high": safe_float(row.get("HighestPrice"), close_p),
+                "low": safe_float(row.get("LowestPrice"), close_p),
+                "volume": int(safe_float(row.get("TradeVolume")) // 1000),
+                "change": round(chg, 2),
+                "changePct": chg_pct
+            }
+    except Exception as e:
+        print("TWSE quotes error:", e)
+
+    # 2. 抓取上櫃（TPEx）每日收盤行情（補齊 5878、5864、6015、6016、6020、6021、6023、6024、6026）
+    try:
+        tpex_quotes = fetch_json("https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes")
+        for row in tpex_quotes:
+            code = str(row.get("SecuritiesCompanyCode", "")).strip()
+            if code not in TARGET_CODES:
+                continue
+            close_p = safe_float(row.get("Close"))
+            if close_p <= 0:
+                continue
+            chg = safe_float(row.get("Change"))
+            prev_close = close_p - chg
+            chg_pct = round((chg / prev_close) * 100, 2) if prev_close > 0 else 0.0
+            if row.get("Date"):
+                trade_date_str = parse_roc_date(row.get("Date"))
+
+            stocks_map[code] = {
+                "close": close_p,
+                "open": safe_float(row.get("Open"), close_p),
+                "high": safe_float(row.get("High"), close_p),
+                "low": safe_float(row.get("Low"), close_p),
+                "volume": int(safe_float(row.get("TradingShares")) // 1000),
+                "change": round(chg, 2),
+                "changePct": chg_pct
+            }
+    except Exception as e:
+        print("TPEx quotes error:", e)
+
+    # 3. 抓取上市估值（本益比、殖利率、股價淨值比）
+    try:
+        bwibbu = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL")
+        for row in bwibbu:
+            code = str(row.get("Code", "")).strip()
+            if code in stocks_map:
+                yld = safe_float(row.get("DividendYield"))
+                pe = safe_float(row.get("PEratio"))
+                pb = safe_float(row.get("PBratio"))
+                if yld > 0:
+                    stocks_map[code]["dividendYield"] = yld
+                if pe > 0:
+                    stocks_map[code]["peRatio"] = pe
+                if pb > 0:
+                    stocks_map[code]["pbRatio"] = pb
+    except Exception as e:
+        print("BWIBBU error:", e)
+
+    # 4. 抓取上市三大法人買賣超（T86）
+    try:
+        t86 = fetch_json("https://openapi.twse.com.tw/v1/fund/T86_ALL")
+        for row in t86:
+            code = str(row.get("Code", "")).strip()
+            if code in stocks_map:
+                foreign = int(safe_float(row.get("ForeignInvestorsNetBuySell")) // 1000)
+                trust = int(safe_float(row.get("InvestmentTrustNetBuySell")) // 1000)
+                dealer = int(safe_float(row.get("DealerNetBuySell")) // 1000)
+                stocks_map[code]["institutional"] = {
+                    "foreign": foreign,
+                    "trust": trust,
+                    "dealer": dealer,
+                    "total": foreign + trust + dealer
                 }
+    except Exception as e:
+        print("T86 error:", e)
 
-    url_val = "https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL"
-    res_val = requests.get(url_val, headers=HEADERS, verify=False, timeout=20)
-    if res_val.status_code == 200:
-        for row in res_val.json():
-            code = row.get("Code", "").strip()
-            if code in data:
-                data[code]["peRatio"] = safe_float(row.get("PEratio"))
-                data[code]["dividendYield"] = safe_float(row.get("DividendYield"))
-                data[code]["pbRatio"] = safe_float(row.get("PBratio"))
-    return data
-
-def fetch_tpex_daily():
-    """2. 抓取上櫃（TPEx）每日收盤行情"""
-    data = {}
-    url = "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes"
-    res = requests.get(url, headers=HEADERS, verify=False, timeout=20)
-    if res.status_code == 200:
-        for row in res.json():
-            code = row.get("SecuritiesCompanyCode", "").strip()
-            if code in TARGET_STOCKS:
-                close_p = safe_float(row.get("Close"))
-                change_p = safe_float(row.get("Change"))
-                prev_close = close_p - change_p
-                pct = round((change_p / prev_close * 100), 2) if prev_close > 0 else 0.0
-                data[code] = {
-                    "code": code,
-                    "name": TARGET_STOCKS[code],
-                    "market": "TPEx",
-                    "open": safe_float(row.get("Open")),
-                    "high": safe_float(row.get("High")),
-                    "low": safe_float(row.get("Low")),
-                    "close": close_p,
-                    "change": round(change_p, 2),
-                    "changePct": pct,
-                    "volumeLots": round(safe_int(row.get("TradingShares")) / 1000),
-                }
-    return data
-
-def fetch_twse_institutional(data, trade_date_str):
-    """3. 抓取上市三大法人買賣超 (單位: 張)"""
-    url = f"https://www.twse.com.tw/rwd/zh/fund/T86?date={trade_date_str}&selectType=ALLBUT0999&response=json"
-    res = requests.get(url, headers=HEADERS, verify=False, timeout=20)
-    if res.status_code == 200:
-        payload = res.json()
-        if payload.get("stat") == "OK":
-            for row in payload.get("data", []):
-                code = row[0].strip()
-                if code in data:
-                    foreign_net = round(safe_int(row[4]) / 1000)
-                    trust_net = round(safe_int(row[10]) / 1000)
-                    dealer_net = round(safe_int(row[11]) / 1000)
-                    data[code]["institutional"] = {
-                        "foreign": foreign_net,
-                        "trust": trust_net,
-                        "dealer": dealer_net,
-                        "total": foreign_net + trust_net + dealer_net
+    # 5. 抓取上市月營收（t187ap05_L）
+    try:
+        rev_list = fetch_json("https://openapi.twse.com.tw/v1/opendata/t187ap05_L")
+        for row in rev_list:
+            code = str(row.get("公司代號", "")).strip()
+            if code in stocks_map:
+                rev_k = safe_float(row.get("營業收入-當月營收"))
+                yoy = safe_float(row.get("營業收入-去年同月增減(%)"))
+                if rev_k > 0:
+                    stocks_map[code]["revenue"] = {
+                        "monthlyBillion": round(rev_k / 100000, 2),
+                        "yoyPct": round(yoy, 2)
                     }
+    except Exception as e:
+        print("Revenue error:", e)
 
-def fetch_monthly_revenue(data):
-    """4. 抓取公開資訊觀測站（MOPS）上市公司每月營業收入彙總表"""
-    url = "https://openapi.twse.com.tw/v1/opendata/t187ap05_L"
-    res = requests.get(url, headers=HEADERS, verify=False, timeout=25)
-    if res.status_code == 200:
-        for row in res.json():
-            code = row.get("公司代號", "").strip()
-            if code in data:
-                # 單位：千元 -> 換算為億元
-                curr_rev_k = safe_float(row.get("營業收入-當月營收"))
-                cum_rev_k = safe_float(row.get("累計營業收入-當月累計營收"))
-                data[code]["revenue"] = {
-                    "ym": row.get("資料年月", ""),
-                    "monthlyBillion": round(curr_rev_k / 100000, 2),
-                    "momPct": round(safe_float(row.get("營業收入-上月比較增減(%)")), 2),
-                    "yoyPct": round(safe_float(row.get("營業收入-去年同月增減(%)")), 2),
-                    "cumBillion": round(cum_rev_k / 100000, 2),
-                    "cumYoyPct": round(safe_float(row.get("累計營業收入-前期比較增減(%)")), 2),
-                    "note": row.get("備註", "").strip()
-                }
-
-def fetch_financial_news():
-    """5. 抓取即時台股與金融股財經新聞 RSS（Yahoo 奇摩股市 / 鉅亨網）"""
-    rss_urls = [
-        "https://tw.stock.yahoo.com/rss?category=tw-market",
-        "https://news.cnyes.com/api/v3/news/category/tw_stock/rss"
-    ]
-    collected = []
-    keywords = ["金控", "銀行", "金融", "壽險", "產險", "證券", "央行", "降息", "升息", "股利", "殖利率"] + list(TARGET_STOCKS.values())
-    
-    for url in rss_urls:
-        try:
-            feed = feedparser.parse(url)
-            for entry in feed.entries[:30]:
-                title = entry.get("title", "").strip()
-                link = entry.get("link", "")
-                published = entry.get("published", "")
-                # 優先篩選與金融股相關的新聞，若不足則保留大盤焦點
-                matched_stocks = [code for code, name in TARGET_STOCKS.items() if name in title or code in title]
-                is_fin = any(kw in title for kw in keywords)
-                if is_fin or len(collected) < 12:
-                    collected.append({
+    # 6. 抓取 Yahoo 奇摩股市即時金融新聞 RSS
+    news_items = []
+    try:
+        rss_url = "https://tw.stock.yahoo.com/rss?category=tw-market"
+        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            root = ET.fromstring(resp.read())
+            for item in root.findall("./channel/item")[:10]:
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "")[:16]
+                if title and link:
+                    news_items.append({
+                        "tag": "台股焦點",
                         "title": title,
-                        "link": link,
-                        "published": published,
-                        "relatedCodes": matched_stocks,
-                        "tag": "金融焦點" if is_fin else "台股快訊"
+                        "published": pub,
+                        "link": link
                     })
-        except Exception as e:
-            print(f"RSS 抓取略過 ({url}): {e}")
-    return collected[:25]
+    except Exception as e:
+        print("RSS error:", e)
 
-def update_kline_history(stocks_data, trade_date_str):
-    """6. 歷史日 K 線自動累積器（保留最近 240 個交易日）"""
-    history_path = os.path.join("data", "history_kline.json")
-    if os.path.exists(history_path):
-        with open(history_path, "r", encoding="utf-8") as f:
-            history = json.load(f)
-    else:
-        history = {}
+    # 寫入 market_data.json
+    market_payload = {
+        "tradeDate": trade_date_str,
+        "updatedAt": NOW_TW.strftime("%Y-%m-%d %H:%M:%S"),
+        "stocks": stocks_map,
+        "news": news_items
+    }
+    with open("data/market_data.json", "w", encoding="utf-8") as f:
+        json.dump(market_payload, f, ensure_ascii=False, indent=2)
 
-    for code, info in stocks_data.items():
-        if info.get("close", 0) <= 0:
-            continue
-        if code not in history:
-            history[code] = []
-        
-        # 檢查當天日期是否已存在，避免重複寫入
-        records = history[code]
+    # 累積歷史 K 線至 history_kline.json
+    kline_path = "data/history_kline.json"
+    history_kline = {}
+    if os.path.exists(kline_path):
+        try:
+            with open(kline_path, "r", encoding="utf-8") as f:
+                history_kline = json.load(f)
+        except Exception:
+            history_kline = {}
+
+    for code, info in stocks_map.items():
+        bars = history_kline.setdefault(code, [])
         new_bar = {
             "date": trade_date_str,
             "open": info["open"],
             "high": info["high"],
             "low": info["low"],
             "close": info["close"],
-            "volume": info["volumeLots"]
+            "volume": info["volume"]
         }
-        if records and records[-1]["date"] == trade_date_str:
-            records[-1] = new_bar
+        if bars and bars[-1].get("date") == trade_date_str:
+            bars[-1] = new_bar
         else:
-            records.append(new_bar)
-        
-        # 最多保留近 240 根日 K（約一年交易日）
-        history[code] = records[-240:]
+            bars.append(new_bar)
+        history_kline[code] = bars[-60:]
 
-    with open(history_path, "w", encoding="utf-8") as f:
-        json.dump(history, f, ensure_ascii=False)
-    print(f"歷史 K 線資料庫已更新，共 {len(history)} 檔標的。")
+    with open(kline_path, "w", encoding="utf-8") as f:
+        json.dump(history_kline, f, ensure_ascii=False)
 
-def main():
-    tz_tw = timezone(timedelta(hours=8))
-    now_tw = datetime.now(tz_tw)
-    today_compact = now_tw.strftime("%Y%m%d")
-    today_iso = now_tw.strftime("%Y-%m-%d")
-
-    print(f"[{now_tw.strftime('%Y-%m-%d %H:%M:%S')}] 開始執行台股金融股全自動資料管線...")
-    os.makedirs("data", exist_ok=True)
-
-    stocks_data = {}
-    stocks_data.update(fetch_twse_daily())
-    time.sleep(1.5)
-    stocks_data.update(fetch_tpex_daily())
-    time.sleep(1.5)
-    fetch_twse_institutional(stocks_data, today_compact)
-    time.sleep(1.5)
-    fetch_monthly_revenue(stocks_data)
-    
-    news_list = fetch_financial_news()
-    update_kline_history(stocks_data, today_iso)
-
-    output = {
-        "updatedAt": now_tw.strftime("%Y-%m-%d %H:%M:%S CST"),
-        "tradeDate": today_iso,
-        "totalCount": len(stocks_data),
-        "stocks": stocks_data,
-        "news": news_list
-    }
-
-    output_path = os.path.join("data", "market_data.json")
-    with open(output_path, "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=2)
-
-    print(f"全數完成！共更新 {len(stocks_data)} 檔金融股與 {len(news_list)} 則即時新聞。")
+    print(f"Updated {len(stocks_map)} stocks for {trade_date_str}")
 
 if __name__ == "__main__":
     main()
