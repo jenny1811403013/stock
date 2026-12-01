@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FinResearch TW｜台股金融資料庫</title>
+  <title>台股金融資料庫</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root, [data-theme="light"] {
@@ -82,7 +82,6 @@
     .up-text { color: var(--tw-up); }
     .down-text { color: var(--tw-down); }
 
-    /* 自訂捲軸 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
@@ -97,18 +96,16 @@
         金
       </div>
       <div>
-        <h1 class="text-base md:text-lg font-bold tracking-tight">FinResearch TW｜台股金融資料庫</h1>
+        <h1 class="text-base md:text-lg font-bold tracking-tight">台股金融資料庫</h1>
       </div>
     </div>
 
     <div class="flex items-center gap-2.5 flex-wrap">
-      <!-- 資料連線狀態燈 -->
       <div id="syncStatusBadge" class="px-3 py-1.5 rounded-full text-xs font-medium border flex items-center gap-1.5 card-box">
         <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
         <span id="syncText">離線示範資料模式</span>
       </div>
 
-      <!-- 明亮 / 深色主題切換按鈕 -->
       <button id="themeToggleBtn" onclick="toggleTheme()" class="px-3 py-1.5 rounded-lg text-xs font-medium border panel hover:opacity-80 flex items-center gap-1.5 shadow-sm transition">
         <span id="themeIcon">🌙</span>
         <span id="themeLabel">切換深色模式</span>
@@ -127,7 +124,6 @@
           style="background-color: var(--bg-app); border-color: var(--border-color); color: var(--text-primary);"
           oninput="renderStockList()" />
 
-        <!-- 次產業篩選 -->
         <div class="flex gap-1.5 mt-2.5 overflow-x-auto pb-1 text-xs">
           <button onclick="setSectorFilter('ALL')" data-sector="ALL" class="sector-btn px-2.5 py-1 rounded-md font-medium bg-blue-600 text-white shrink-0">全部 (42)</button>
           <button onclick="setSectorFilter('金控')" data-sector="金控" class="sector-btn px-2.5 py-1 rounded-md font-medium card-box border shrink-0">金控 (13)</button>
@@ -137,7 +133,6 @@
         </div>
       </div>
 
-      <!-- 股票列表捲動區 -->
       <div id="stockListContainer" class="flex-1 overflow-y-auto divide-y max-h-64 lg:max-h-none" style="border-color: var(--border-color);"></div>
     </aside>
 
@@ -164,7 +159,6 @@
           </div>
         </div>
 
-        <!-- 關鍵估值與基本面快覽 -->
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3 mt-4 pt-4 border-t" style="border-color: var(--border-color);">
           <div class="card-box border rounded-lg p-2.5">
             <div class="text-xs" style="color: var(--text-muted);">現金殖利率</div>
@@ -216,7 +210,7 @@
             </div>
           </div>
           <div class="w-full rounded-lg border overflow-hidden" style="border-color: var(--border-color); background-color: var(--chart-bg);">
-            <canvas id="klineCanvas" height="320" class="w-full block"></canvas>
+            <canvas id="klineCanvas" height="320" class="w-full block cursor-crosshair"></canvas>
           </div>
         </div>
 
@@ -239,7 +233,6 @@
             </table>
           </div>
 
-          <!-- 存股複利試算器 -->
           <div class="card-box border rounded-xl p-4">
             <h3 class="text-sm font-bold mb-3">存股複利與領息試算器（以該股近 5 年平均殖利率推估）</h3>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
@@ -351,9 +344,7 @@
   </div>
 
 <script>
-// 完整 42 檔台股上市櫃金融股資料庫
 const STOCKS = [
-  // 13 檔金控
   { code: "2880", name: "華南金", sector: "金控", market: "TWSE", price: 26.80, change: 0.15, changePct: 0.56, yield: 4.48, pe: 14.2, pb: 1.55, fillDays: 28, desc: "公股金控代表，銀行獲利穩健，近年現金與股票股利並重。" },
   { code: "2881", name: "富邦金", sector: "金控", market: "TWSE", price: 91.50, change: 1.20, changePct: 1.33, yield: 4.35, pe: 11.8, pb: 1.42, fillDays: 24, desc: "台灣壽險與金控龍頭，具高度資本市場敏感度與穩健配息紀錄。" },
   { code: "2882", name: "國泰金", sector: "金控", market: "TWSE", price: 68.40, change: 0.80, changePct: 1.18, yield: 4.10, pe: 12.1, pb: 1.25, fillDays: 29, desc: "國內最大資產管理與壽險金控，受惠美債殖利率與投資收益回溫。" },
@@ -368,7 +359,6 @@ const STOCKS = [
   { code: "2892", name: "第一金", sector: "金控", market: "TWSE", price: 27.95, change: 0.05, changePct: 0.18, yield: 4.30, pe: 14.8, pb: 1.50, fillDays: 25, desc: "公股大型金控，中小企業放款市占率高，資產品質穩健。" },
   { code: "5880", name: "合庫金", sector: "金控", market: "TWSE", price: 26.10, change: 0.00, changePct: 0.00, yield: 4.25, pe: 15.9, pb: 1.48, fillDays: 31, desc: "全台分行據點最多之公股金控，房貸與土建融業務基礎深厚。" },
 
-  // 10 檔商銀
   { code: "2801", name: "彰銀", sector: "銀行", market: "TWSE", price: 18.45, change: 0.10, changePct: 0.54, yield: 4.15, pe: 14.1, pb: 1.05, fillDays: 30, desc: "百年公股商業銀行，存放款利差穩定，股價淨值比具防禦性。" },
   { code: "2809", name: "京城銀", sector: "銀行", market: "TWSE", price: 54.80, change: 0.60, changePct: 1.11, yield: 5.47, pe: 10.2, pb: 1.18, fillDays: 16, desc: "南台灣績優商銀，債券投資操作靈活，人均獲利能力突出。" },
   { code: "2812", name: "台中銀", sector: "銀行", market: "TWSE", price: 18.90, change: 0.15, changePct: 0.80, yield: 4.75, pe: 12.3, pb: 1.24, fillDays: 23, desc: "深耕中部地區中小企業金融，近年獲利與配息穩步成長。" },
@@ -380,7 +370,6 @@ const STOCKS = [
   { code: "2897", name: "王道銀行", sector: "銀行", market: "TWSE", price: 10.25, change: 0.05, changePct: 0.49, yield: 4.88, pe: 11.4, pb: 0.78, fillDays: 31, desc: "台灣首家原生數位銀行，轉投資租賃與美國華信銀行貢獻穩健。" },
   { code: "5876", name: "上海商銀", sector: "銀行", market: "TWSE", price: 43.80, change: 0.20, changePct: 0.46, yield: 4.11, pe: 14.6, pb: 1.15, fillDays: 36, desc: "兩岸三地布局完整之老牌民營銀行，持有香港上海商業銀行股權。" },
 
-  // 7 檔產壽險與保經
   { code: "2816", name: "旺旺保", sector: "保險", market: "TWSE", price: 36.50, change: 0.40, changePct: 1.11, yield: 5.20, pe: 8.9, pb: 1.12, fillDays: 20, desc: "國內主要產物保險公司，車險與商業火險市占穩固。" },
   { code: "2832", name: "台產", sector: "保險", market: "TWSE", price: 31.80, change: 0.25, changePct: 0.79, yield: 5.35, pe: 9.4, pb: 1.05, fillDays: 19, desc: "核保紀律嚴謹之產險公司，長期核保利潤與投資收益穩健。" },
   { code: "2850", name: "新產", sector: "保險", market: "TWSE", price: 98.50, change: 1.50, changePct: 1.55, yield: 5.60, pe: 8.5, pb: 1.48, fillDays: 14, desc: "產險業獲利績優生，商業險與車險核保綜合率表現優異。" },
@@ -389,7 +378,6 @@ const STOCKS = [
   { code: "2867", name: "三商壽", sector: "保險", market: "TWSE", price: 7.45, change: -0.08, changePct: -1.06, yield: 0.00, pe: 14.5, pb: 0.82, fillDays: 0, desc: "獨立上市壽險公司，持續強化資本適足率以接軌 ICS 新制。" },
   { code: "5878", name: "台名", sector: "保險", market: "TPEx", price: 48.20, change: 0.30, changePct: 0.63, yield: 5.80, pe: 11.2, pb: 2.15, fillDays: 17, desc: "上櫃保險經紀人龍頭，無資產負債表利差損包袱，高配息率。" },
 
-  // 12 檔證券期貨與票券租賃
   { code: "2820", name: "華票", sector: "證券期貨", market: "TWSE", price: 15.70, change: 0.05, changePct: 0.32, yield: 5.10, pe: 14.0, pb: 0.89, fillDays: 28, desc: "台灣票券金融公司，專營短期票券保證與債券自營交易。" },
   { code: "2855", name: "統一證", sector: "證券期貨", market: "TWSE", price: 26.40, change: 0.35, changePct: 1.34, yield: 5.30, pe: 10.8, pb: 1.18, fillDays: 20, desc: "獨立大型綜合券商，自營操作與承銷業務在多頭市場彈性高。" },
   { code: "5864", name: "致和證", sector: "證券期貨", market: "TPEx", price: 16.80, change: 0.20, changePct: 1.20, yield: 4.95, pe: 9.6, pb: 0.92, fillDays: 25, desc: "南部起家之上櫃綜合券商，自營部位獲利波動度較高。" },
@@ -405,11 +393,12 @@ const STOCKS = [
 ];
 
 let currentSector = "ALL";
-let currentStock = STOCKS[1]; // 預設 2881 富邦金
+let currentStock = STOCKS[1];
 let realHistoryKline = {};
 let realNewsList = [];
+let cachedChartBars = [];
+let cachedChartMeta = null;
 
-// 主題切換功能
 function toggleTheme() {
   const html = document.documentElement;
   const isDark = html.getAttribute("data-theme") === "dark";
@@ -432,7 +421,6 @@ function updateThemeButtonUI(theme) {
   }
 }
 
-// 讀取儲存的主題偏好
 (function initTheme() {
   const saved = localStorage.getItem("tw-fin-theme") || "light";
   document.documentElement.setAttribute("data-theme", saved);
@@ -487,6 +475,7 @@ function selectStock(code) {
   const found = STOCKS.find(s => s.code === code);
   if (!found) return;
   currentStock = found;
+  cachedChartBars = [];
   renderStockList();
 
   document.getElementById("detailCode").textContent = found.code;
@@ -508,7 +497,6 @@ function selectStock(code) {
   document.getElementById("statPB").textContent = `${found.pb.toFixed(2)}x`;
   document.getElementById("statFillDays").textContent = found.fillDays > 0 ? `${found.fillDays} 天` : "未配息";
 
-  // 顯示真實月營收（若已連線 JSON）
   if (found.revenue && found.revenue.monthlyBillion) {
     document.getElementById("statRev").textContent = `${found.revenue.monthlyBillion} 億`;
     const yoy = found.revenue.yoyPct;
@@ -521,7 +509,6 @@ function selectStock(code) {
     document.getElementById("statRevYoy").className = "text-base font-bold mt-0.5";
   }
 
-  // 更新三大法人籌碼
   const inst = found.latestInst || { foreign: 0, trust: 0, dealer: 0, total: 0 };
   renderInstValue("instForeign", inst.foreign);
   renderInstValue("instTrust", inst.trust);
@@ -605,12 +592,14 @@ function generateMockBars(basePrice, count = 45) {
   return bars;
 }
 
-function drawKlineChart() {
+function drawKlineChart(hoverIndex = -1) {
   const canvas = document.getElementById("klineCanvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
   const dpr = window.devicePixelRatio || 1;
   const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0) return;
+
   canvas.width = rect.width * dpr;
   canvas.height = 320 * dpr;
   ctx.scale(dpr, dpr);
@@ -625,13 +614,16 @@ function drawKlineChart() {
 
   ctx.clearRect(0, 0, w, h);
 
-  // 若有真實累積 K 線則接在後方，否則使用基準走勢
-  let bars = generateMockBars(currentStock.price, 45);
-  const realBars = realHistoryKline[currentStock.code];
-  if (realBars && realBars.length > 0) {
-    bars = bars.slice(0, Math.max(0, 45 - realBars.length)).concat(realBars.slice(-45));
+  if (hoverIndex === -1 || cachedChartBars.length === 0) {
+    let bars = generateMockBars(currentStock.price, 45);
+    const realBars = realHistoryKline[currentStock.code];
+    if (realBars && realBars.length > 0) {
+      bars = bars.slice(0, Math.max(0, 45 - realBars.length)).concat(realBars.slice(-45));
+    }
+    cachedChartBars = bars;
   }
 
+  const bars = cachedChartBars;
   const padL = 16, padR = 56, padT = 20, padB = 28;
   const plotW = w - padL - padR;
   const plotH = h - padT - padB;
@@ -644,7 +636,6 @@ function drawKlineChart() {
   const range = (maxP - minP) || 1;
   const yOf = p => padT + ((maxP - p) / range) * plotH;
 
-  // 繪製水平網格與價格座標
   ctx.strokeStyle = gridColor;
   ctx.fillStyle = axisColor;
   ctx.font = "11px monospace";
@@ -661,27 +652,25 @@ function drawKlineChart() {
 
   const step = plotW / bars.length;
   const candleW = Math.max(3, step * 0.62);
+  cachedChartMeta = { padL, padR, padT, padB, step, bars, maxP, minP, range, plotH };
 
   bars.forEach((b, idx) => {
     const x = padL + idx * step + step / 2;
     const isUp = b.close >= b.open;
     const color = isUp ? upColor : downColor;
 
-    // 影線
     ctx.strokeStyle = color;
     ctx.beginPath();
     ctx.moveTo(x, yOf(b.high));
     ctx.lineTo(x, yOf(b.low));
     ctx.stroke();
 
-    // 實體
     const top = yOf(Math.max(b.open, b.close));
     const bot = yOf(Math.min(b.open, b.close));
     ctx.fillStyle = color;
     ctx.fillRect(x - candleW / 2, top, candleW, Math.max(1.5, bot - top));
   });
 
-  // 繪製 MA5 與 MA20
   const drawMA = (period, lineColor) => {
     ctx.strokeStyle = lineColor;
     ctx.lineWidth = 1.5;
@@ -701,7 +690,62 @@ function drawKlineChart() {
   };
   drawMA(5, "#f59e0b");
   drawMA(20, "#3b82f6");
+
+  const infoEl = document.getElementById("klineHoverInfo");
+  if (hoverIndex >= 0 && hoverIndex < bars.length) {
+    const b = bars[hoverIndex];
+    const hx = padL + hoverIndex * step + step / 2;
+    const hy = yOf(b.close);
+
+    ctx.save();
+    ctx.strokeStyle = axisColor;
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(hx, padT);
+    ctx.lineTo(hx, h - padB);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(padL, hy);
+    ctx.lineTo(w - padR, hy);
+    ctx.stroke();
+    ctx.restore();
+
+    const isUp = b.close >= b.open;
+    const cls = isUp ? "up-text" : "down-text";
+    infoEl.innerHTML = `
+      <span>日期: <strong>${b.date}</strong></span> ·
+      <span>開: <strong class="${cls}">${b.open.toFixed(2)}</strong></span> ·
+      <span>高: <strong class="${cls}">${b.high.toFixed(2)}</strong></span> ·
+      <span>低: <strong class="${cls}">${b.low.toFixed(2)}</strong></span> ·
+      <span>收: <strong class="${cls}">${b.close.toFixed(2)}</strong></span> ·
+      <span>量: <strong>${(b.volume || 0).toLocaleString()} 張</strong></span>
+    `;
+  } else {
+    infoEl.textContent = "移動滑鼠至 K 線查看開高低收與成交量";
+  }
 }
+
+(function bindKlineHover() {
+  const canvas = document.getElementById("klineCanvas");
+  if (!canvas) return;
+
+  const handleMove = (clientX) => {
+    if (!cachedChartMeta) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const idx = Math.floor((x - cachedChartMeta.padL) / cachedChartMeta.step);
+    if (idx >= 0 && idx < cachedChartMeta.bars.length) {
+      drawKlineChart(idx);
+    }
+  };
+
+  canvas.addEventListener("mousemove", (e) => handleMove(e.clientX));
+  canvas.addEventListener("mouseleave", () => drawKlineChart(-1));
+  canvas.addEventListener("touchmove", (e) => {
+    if (e.touches.length > 0) handleMove(e.touches[0].clientX);
+  }, { passive: true });
+})();
 
 function renderNewsList() {
   const container = document.getElementById("newsContainer");
@@ -726,7 +770,6 @@ function renderNewsList() {
   `).join("");
 }
 
-// 串接 GitHub Actions 每日產出的真實盤後 JSON
 async function syncRealMarketData() {
   try {
     const res = await fetch("./data/market_data.json?t=" + Date.now());
@@ -751,7 +794,6 @@ async function syncRealMarketData() {
       realNewsList = payload.news;
     }
 
-    // 同步讀取歷史 K 線累積檔
     const kRes = await fetch("./data/history_kline.json?t=" + Date.now());
     if (kRes.ok) {
       realHistoryKline = await kRes.json();
@@ -760,6 +802,7 @@ async function syncRealMarketData() {
     document.getElementById("syncDot").className = "w-2 h-2 rounded-full bg-emerald-500";
     document.getElementById("syncText").textContent = `已連線真實盤後 · ${payload.tradeDate}`;
 
+    cachedChartBars = [];
     renderStockList();
     selectStock(currentStock.code);
     renderNewsList();
@@ -768,9 +811,8 @@ async function syncRealMarketData() {
   }
 }
 
-window.addEventListener("resize", drawKlineChart);
+window.addEventListener("resize", () => drawKlineChart(-1));
 
-// 初始化頁面
 renderStockList();
 selectStock("2881");
 renderNewsList();
