@@ -43,7 +43,7 @@ def fetch_json(url):
         headers={
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
             "Accept": "application/json, text/plain, */*",
-            "Referer": "https://www.twse.com.tw/zh/trading/historical/mi-index.html"
+            "Referer": "https://www.twse.com.tw/"
         }
     )
     with urllib.request.urlopen(req, timeout=30, context=CTX) as resp:
@@ -69,7 +69,6 @@ def parse_roc_date(roc_str):
     return NOW_TW.strftime("%Y-%m-%d")
 
 def fetch_twse_mi_index():
-    """直接抓取證交所官網盤後即時收盤總表（每日 14:30 即更新為當日最新收盤價）"""
     url = "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&response=json"
     data = fetch_json(url)
     if data.get("stat") != "OK":
@@ -122,7 +121,7 @@ def main():
     stocks_map = {}
     trade_date_str = NOW_TW.strftime("%Y-%m-%d")
 
-    # 1. 上市（TWSE）盤後即時收盤價（MI_INDEX）
+    # 1. 上市（TWSE）盤後收盤價（MI_INDEX）
     try:
         stocks_map, d_str = fetch_twse_mi_index()
         if d_str:
@@ -178,25 +177,63 @@ def main():
     except Exception as e:
         print("BWIBBU error:", e)
 
-    # 4. 上市三大法人買賣超（T86）
+    # 4. 上市三大法人買賣超（使用證交所官網 T86 JSON，精準解析中文欄位）
     try:
-        t86 = fetch_json("https://openapi.twse.com.tw/v1/fund/T86_ALL")
-        for row in t86:
-            code = str(row.get("Code", "")).strip()
-            if code in stocks_map:
-                foreign = int(safe_float(row.get("ForeignInvestorsNetBuySell")) // 1000)
-                trust = int(safe_float(row.get("InvestmentTrustNetBuySell")) // 1000)
-                dealer = int(safe_float(row.get("DealerNetBuySell")) // 1000)
-                stocks_map[code]["institutional"] = {
-                    "foreign": foreign,
-                    "trust": trust,
-                    "dealer": dealer,
-                    "total": foreign + trust + dealer
-                }
-    except Exception as e:
-        print("T86 error:", e)
+        t86_data = fetch_json("https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&response=json")
+        fields = t86_data.get("fields", [])
+        rows = t86_data.get("data", [])
+        if fields and rows:
+            idx_code = fields.index("證券代號")
+            idx_f = next((i for i, f in enumerate(fields) if "外陸資買賣超股數" in f), -1)
+            idx_f_dealer = next((i for i, f in enumerate(fields) if "外資自營商買賣超股數" in f), -1)
+            idx_t = next((i for i, f in enumerate(fields) if "投信買賣超股數" in f), -1)
+            idx_d = next((i for i, f in enumerate(fields) if f == "自營商買賣超股數"), -1)
+            idx_tot = next((i for i, f in enumerate(fields) if "三大法人買賣超股數" in f), -1)
 
-    # 5. 上市月營收（t187ap05_L）
+            for r in rows:
+                code = str(r[idx_code]).strip()
+                if code in stocks_map:
+                    f_shares = safe_float(r[idx_f]) if idx_f >= 0 else 0.0
+                    if idx_f_dealer >= 0:
+                        f_shares += safe_float(r[idx_f_dealer])
+                    t_shares = safe_float(r[idx_t]) if idx_t >= 0 else 0.0
+                    d_shares = safe_float(r[idx_d]) if idx_d >= 0 else 0.0
+                    tot_shares = safe_float(r[idx_tot]) if idx_tot >= 0 else (f_shares + t_shares + d_shares)
+
+                    stocks_map[code]["institutional"] = {
+                        "foreign": round(f_shares / 1000),
+                        "trust": round(t_shares / 1000),
+                        "dealer": round(d_shares / 1000),
+                        "total": round(tot_shares / 1000)
+                    }
+        print("TWSE T86 institutional fetched.")
+    except Exception as e:
+        print("TWSE T86 error:", e)
+
+    # 5. 上櫃三大法人買賣超（TPEx OpenAPI）
+    try:
+        tpex_inst = fetch_json("https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading")
+        for row in tpex_inst:
+            code = str(row.get("SecuritiesCompanyCode", "")).strip()
+            if code in stocks_map:
+                f_val = safe_float(row.get("ForeignInvestorsIncludeMainlandAreaInvestorsNetBuySellShares"))
+                if f_val == 0:
+                    f_val = safe_float(row.get("ForeignInvestorsNetBuySellShares"))
+                t_val = safe_float(row.get("InvestmentTrustNetBuySellShares"))
+                d_val = safe_float(row.get("DealersNetBuySellShares"))
+                tot_val = safe_float(row.get("TotalNetBuySellShares")) or (f_val + t_val + d_val)
+
+                stocks_map[code]["institutional"] = {
+                    "foreign": round(f_val / 1000),
+                    "trust": round(t_val / 1000),
+                    "dealer": round(d_val / 1000),
+                    "total": round(tot_val / 1000)
+                }
+        print("TPEx institutional fetched.")
+    except Exception as e:
+        print("TPEx institutional error:", e)
+
+    # 6. 上市月營收（t187ap05_L）
     try:
         rev_list = fetch_json("https://openapi.twse.com.tw/v1/opendata/t187ap05_L")
         for row in rev_list:
@@ -212,7 +249,7 @@ def main():
     except Exception as e:
         print("Revenue error:", e)
 
-    # 6. Yahoo 奇摩股市即時新聞 RSS
+    # 7. Yahoo 奇摩股市即時新聞 RSS
     news_items = []
     try:
         rss_url = "https://tw.stock.yahoo.com/rss?category=tw-market"
