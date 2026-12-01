@@ -20,6 +20,19 @@ TARGET_CODES = [
     "2820", "2855", "5864", "6005", "6015", "6016", "6020", "6021", "6023", "6024", "6026", "5871"
 ]
 
+STOCK_NAMES = {
+    "2880": "華南金", "2881": "富邦金", "2882": "國泰金", "2883": "凱基金", "2884": "玉山金",
+    "2885": "元大金", "2886": "兆豐金", "2887": "台新新光金", "2889": "國票金", "2890": "永豐金",
+    "2891": "中信金", "2892": "第一金", "5880": "合庫金",
+    "2801": "彰銀", "2809": "京城銀", "2812": "台中銀", "2834": "臺企銀", "2836": "高雄銀",
+    "2838": "聯邦銀", "2845": "遠東銀", "2849": "安泰銀", "2897": "王道銀行", "5876": "上海商銀",
+    "2816": "旺旺保", "2832": "台產", "2850": "新產", "2851": "中再保", "2852": "第一保",
+    "2867": "三商壽", "5878": "台名",
+    "2820": "華票", "2855": "統一證", "5864": "致和證", "6005": "群益證", "6015": "宏遠證",
+    "6016": "康和證", "6020": "大展證", "6021": "美好證", "6023": "元大期", "6024": "群益期",
+    "6026": "福邦證", "5871": "中租-KY"
+}
+
 CTX = ssl.create_default_context()
 CTX.check_hostname = False
 CTX.verify_mode = ssl.CERT_NONE
@@ -28,8 +41,9 @@ def fetch_json(url):
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-            "Accept": "application/json, text/plain, */*"
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Referer": "https://www.twse.com.tw/zh/trading/historical/mi-index.html"
         }
     )
     with urllib.request.urlopen(req, timeout=30, context=CTX) as resp:
@@ -55,7 +69,7 @@ def parse_roc_date(roc_str):
     return NOW_TW.strftime("%Y-%m-%d")
 
 def fetch_twse_mi_index():
-    """第一順位：證交所 MI_INDEX 每日收盤行情（最穩定）"""
+    """直接抓取證交所官網盤後即時收盤總表（每日 14:30 即更新為當日最新收盤價）"""
     url = "https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?type=ALLBUT0999&response=json"
     data = fetch_json(url)
     if data.get("stat") != "OK":
@@ -90,43 +104,17 @@ def fetch_twse_mi_index():
                 chg_pct = round((chg / prev_close) * 100, 2) if prev_close > 0 else 0.0
 
                 result[code] = {
-                    "close": close_p,
+                    "code": code,
+                    "name": STOCK_NAMES.get(code, code),
+                    "market": "TWSE",
                     "open": safe_float(row[idx_open], close_p) if idx_open >= 0 else close_p,
                     "high": safe_float(row[idx_high], close_p) if idx_high >= 0 else close_p,
                     "low": safe_float(row[idx_low], close_p) if idx_low >= 0 else close_p,
-                    "volume": int(safe_float(row[idx_vol]) // 1000) if idx_vol >= 0 else 0,
+                    "close": close_p,
                     "change": round(chg, 2),
-                    "changePct": chg_pct
+                    "changePct": chg_pct,
+                    "volumeLots": int(safe_float(row[idx_vol]) // 1000) if idx_vol >= 0 else 0
                 }
-    return result, trade_date
-
-def fetch_twse_openapi_fallback():
-    """第二順位備援：證交所 OpenAPI STOCK_DAY_ALL"""
-    rows = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL")
-    result = {}
-    trade_date = None
-    for row in rows:
-        code = str(row.get("Code", "")).strip()
-        if code not in TARGET_CODES:
-            continue
-        close_p = safe_float(row.get("ClosingPrice"))
-        if close_p <= 0:
-            continue
-        chg = safe_float(row.get("Change"))
-        prev_close = close_p - chg
-        chg_pct = round((chg / prev_close) * 100, 2) if prev_close > 0 else 0.0
-        if row.get("Date"):
-            trade_date = parse_roc_date(row.get("Date"))
-
-        result[code] = {
-            "close": close_p,
-            "open": safe_float(row.get("OpeningPrice"), close_p),
-            "high": safe_float(row.get("HighestPrice"), close_p),
-            "low": safe_float(row.get("LowestPrice"), close_p),
-            "volume": int(safe_float(row.get("TradeVolume")) // 1000),
-            "change": round(chg, 2),
-            "changePct": chg_pct
-        }
     return result, trade_date
 
 def main():
@@ -134,24 +122,14 @@ def main():
     stocks_map = {}
     trade_date_str = NOW_TW.strftime("%Y-%m-%d")
 
-    # 1. 上市（TWSE）收盤價（MI_INDEX 優先，失敗則切 OpenAPI）
+    # 1. 上市（TWSE）盤後即時收盤價（MI_INDEX）
     try:
         stocks_map, d_str = fetch_twse_mi_index()
         if d_str:
             trade_date_str = d_str
-        print(f"MI_INDEX fetched: {len(stocks_map)} stocks")
+        print(f"MI_INDEX fetched: {len(stocks_map)} stocks on {trade_date_str}")
     except Exception as e:
         print("MI_INDEX error:", e)
-
-    if len(stocks_map) < 20:
-        try:
-            fb_map, d_str = fetch_twse_openapi_fallback()
-            stocks_map.update(fb_map)
-            if d_str:
-                trade_date_str = d_str
-            print(f"OpenAPI fallback fetched: {len(fb_map)} stocks")
-        except Exception as e:
-            print("OpenAPI fallback error:", e)
 
     # 2. 上櫃（TPEx）每日收盤行情
     try:
@@ -168,13 +146,16 @@ def main():
             chg_pct = round((chg / prev_close) * 100, 2) if prev_close > 0 else 0.0
 
             stocks_map[code] = {
-                "close": close_p,
+                "code": code,
+                "name": STOCK_NAMES.get(code, code),
+                "market": "TPEx",
                 "open": safe_float(row.get("Open"), close_p),
                 "high": safe_float(row.get("High"), close_p),
                 "low": safe_float(row.get("Low"), close_p),
-                "volume": int(safe_float(row.get("TradingShares")) // 1000),
+                "close": close_p,
                 "change": round(chg, 2),
-                "changePct": chg_pct
+                "changePct": chg_pct,
+                "volumeLots": int(safe_float(row.get("TradingShares")) // 1000)
             }
     except Exception as e:
         print("TPEx quotes error:", e)
@@ -238,13 +219,13 @@ def main():
         req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req, timeout=15, context=CTX) as resp:
             root = ET.fromstring(resp.read())
-            for item in root.findall("./channel/item")[:10]:
+            for item in root.findall("./channel/item")[:12]:
                 title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 pub = (item.findtext("pubDate") or "")[:16]
                 if title and link:
                     news_items.append({
-                        "tag": "台股焦點",
+                        "tag": "台股快訊",
                         "title": title,
                         "published": pub,
                         "link": link
@@ -253,8 +234,9 @@ def main():
         print("RSS error:", e)
 
     market_payload = {
+        "updatedAt": NOW_TW.strftime("%Y-%m-%d %H:%M:%S CST"),
         "tradeDate": trade_date_str,
-        "updatedAt": NOW_TW.strftime("%Y-%m-%d %H:%M:%S"),
+        "totalCount": len(stocks_map),
         "stocks": stocks_map,
         "news": news_items
     }
@@ -279,7 +261,7 @@ def main():
             "high": info["high"],
             "low": info["low"],
             "close": info["close"],
-            "volume": info["volume"]
+            "volume": info["volumeLots"]
         }
         if bars and bars[-1].get("date") == trade_date_str:
             bars[-1] = new_bar
