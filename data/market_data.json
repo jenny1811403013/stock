@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01 20:38:24 CST",
+  "updatedAt": "2026-12-02 00:38:23 CST",
   "tradeDate": "2026-12-01",
   "totalCount": 40,
   "stocks": {
@@ -17,6 +17,12 @@
       "dividendYield": 4.07,
       "peRatio": 14.83,
       "pbRatio": 1.35,
+      "institutional": {
+        "foreign": 357,
+        "trust": -1646,
+        "dealer": 23,
+        "total": -1266
+      },
       "revenue": {
         "monthlyBillion": 41.01,
         "yoyPct": 10.26
@@ -36,6 +42,12 @@
       "dividendYield": 6.6,
       "peRatio": 10.84,
       "pbRatio": 1.08,
+      "institutional": {
+        "foreign": -5236,
+        "trust": 180,
+        "dealer": -51,
+        "total": -5107
+      },
       "revenue": {
         "monthlyBillion": 15.31,
         "yoyPct": -15.13
@@ -55,6 +67,12 @@
       "dividendYield": 4.04,
       "peRatio": 3.07,
       "pbRatio": 0.82,
+      "institutional": {
+        "foreign": -123,
+        "trust": 0,
+        "dealer": 2,
+        "total": -121
+      },
       "revenue": {
         "monthlyBillion": 11.56,
         "yoyPct": -10.95
@@ -74,6 +92,12 @@
       "dividendYield": 5.7,
       "peRatio": 8.88,
       "pbRatio": 0.78,
+      "institutional": {
+        "foreign": -608,
+        "trust": 0,
+        "dealer": -4,
+        "total": -612
+      },
       "revenue": {
         "monthlyBillion": 2.56,
         "yoyPct": 8.22
@@ -93,6 +117,12 @@
       "dividendYield": 6.8,
       "peRatio": 8.85,
       "pbRatio": 1.05,
+      "institutional": {
+        "foreign": -59,
+        "trust": -4,
+        "dealer": 0,
+        "total": -63
+      },
       "revenue": {
         "monthlyBillion": 9.07,
         "yoyPct": 5.53
@@ -112,6 +142,12 @@
       "dividendYield": 6.08,
       "peRatio": 12.28,
       "pbRatio": 1.08,
+      "institutional": {
+        "foreign": -6717,
+        "trust": -30,
+        "dealer": -188,
+        "total": -6935
+      },
       "revenue": {
         "monthlyBillion": 29.27,
         "yoyPct": 1.34
@@ -131,6 +167,12 @@
       "dividendYield": 3.93,
       "peRatio": 14.49,
       "pbRatio": 0.77,
+      "institutional": {
+        "foreign": -310,
+        "trust": 0,
+        "dealer": -26,
+        "total": -336
+      },
       "revenue": {
         "monthlyBillion": 4.15,
         "yoyPct": -3.19
@@ -150,6 +192,12 @@
       "dividendYield": 5.55,
       "peRatio": 13.55,
       "pbRatio": 1.04,
+      "institutional": {
+        "foreign": -911,
+        "trust": 0,
+        "dealer": -9,
+        "total": -920
+      },
       "revenue": {
         "monthlyBillion": 18.69,
         "yoyPct": -2.05
@@ -169,6 +217,12 @@
       "dividendYield": 5.21,
       "peRatio": 11.98,
       "pbRatio": 0.82,
+      "institutional": {
+        "foreign": -3780,
+        "trust": -18,
+        "dealer": -25,
+        "total": -3823
+      },
       "revenue": {
         "monthlyBillion": 11.55,
         "yoyPct": 5.62
@@ -188,6 +242,12 @@
       "dividendYield": 3.34,
       "peRatio": 15.72,
       "pbRatio": 0.83,
+      "institutional": {
+        "foreign": -46,
+        "trust": 0,
+        "dealer": 0,
+        "total": -46
+      },
       "revenue": {
         "monthlyBillion": 5.04,
         "yoyPct": 1.94
@@ -207,6 +267,12 @@
       "dividendYield": 4.63,
       "peRatio": 7.2,
       "pbRatio": 1.99,
+      "institutional": {
+        "foreign": 7,
+        "trust": 0,
+        "dealer": 0,
+        "total": 7
+      },
       "revenue": {
         "monthlyBillion": 24.25,
         "yoyPct": 5.14
@@ -226,6 +292,12 @@
       "dividendYield": 5.26,
       "peRatio": 4.01,
       "pbRatio": 1.25,
+      "institutional": {
+        "foreign": 548,
+        "trust": 99,
+        "dealer": -39,
+        "total": 609
+      },
       "revenue": {
         "monthlyBillion": 11.7,
         "yoyPct": -47.89
@@ -245,6 +317,12 @@
       "dividendYield": 5.91,
       "peRatio": 6.8,
       "pbRatio": 0.86,
+      "institutional": {
+        "foreign": -148,
+        "trust": 0,
+        "dealer": 0,
+        "total": -148
+      },
       "revenue": {
         "monthlyBillion": 7.95,
         "yoyPct": -1.39
@@ -264,6 +342,12 @@
       "dividendYield": 4.51,
       "peRatio": 4.95,
       "pbRatio": 1.49,
+      "institutional": {
+        "foreign": 97,
+        "trust": 22,
+        "dealer": 0,
+        "total": 119
+      },
       "revenue": {
         "monthlyBillion": 16.52,
         "yoyPct": -33.33
@@ -283,6 +367,12 @@
       "dividendYield": 3.2,
       "peRatio": 19.36,
       "pbRatio": 2.53,
+      "institutional": {
+        "foreign": -2535,
+        "trust": -13074,
+        "dealer": 231,
+        "total": -15378
+      },
       "revenue": {
         "monthlyBillion": 63.14,
         "yoyPct": 5.0
@@ -302,6 +392,12 @@
       "dividendYield": 3.01,
       "peRatio": 13.99,
       "pbRatio": 1.64,
+      "institutional": {
+        "foreign": 6773,
+        "trust": -6035,
+        "dealer": 264,
+        "total": 1001
+      },
       "revenue": {
         "monthlyBillion": 123.51,
         "yoyPct": -83.38
@@ -321,6 +417,12 @@
       "dividendYield": 3.35,
       "peRatio": 12.27,
       "pbRatio": 1.49,
+      "institutional": {
+        "foreign": 11871,
+        "trust": -15900,
+        "dealer": 304,
+        "total": -3725
+      },
       "revenue": {
         "monthlyBillion": 229.3,
         "yoyPct": -61.4
@@ -340,6 +442,12 @@
       "dividendYield": 3.26,
       "peRatio": 11.39,
       "pbRatio": 1.13,
+      "institutional": {
+        "foreign": 1542,
+        "trust": -2816,
+        "dealer": 99,
+        "total": -1175
+      },
       "revenue": {
         "monthlyBillion": 54.45,
         "yoyPct": -77.49
@@ -359,6 +467,12 @@
       "dividendYield": 3.54,
       "peRatio": 17.2,
       "pbRatio": 2.01,
+      "institutional": {
+        "foreign": -8265,
+        "trust": -1506,
+        "dealer": 250,
+        "total": -9521
+      },
       "revenue": {
         "monthlyBillion": 68.47,
         "yoyPct": -16.03
@@ -378,6 +492,12 @@
       "dividendYield": 3.43,
       "peRatio": 13.75,
       "pbRatio": 2.18,
+      "institutional": {
+        "foreign": -4238,
+        "trust": 3086,
+        "dealer": -53,
+        "total": -1205
+      },
       "revenue": {
         "monthlyBillion": 128.8,
         "yoyPct": 3.03
@@ -397,6 +517,12 @@
       "dividendYield": 3.65,
       "peRatio": 17.94,
       "pbRatio": 1.74,
+      "institutional": {
+        "foreign": -41057,
+        "trust": 43312,
+        "dealer": -922,
+        "total": 1333
+      },
       "revenue": {
         "monthlyBillion": 61.47,
         "yoyPct": -9.56
@@ -416,6 +542,12 @@
       "dividendYield": 3.16,
       "peRatio": 11.72,
       "pbRatio": 1.29,
+      "institutional": {
+        "foreign": -3012,
+        "trust": -16241,
+        "dealer": 2146,
+        "total": -17107
+      },
       "revenue": {
         "monthlyBillion": 150.84,
         "yoyPct": -56.12
@@ -435,6 +567,12 @@
       "dividendYield": 4.05,
       "peRatio": 12.44,
       "pbRatio": 1.15,
+      "institutional": {
+        "foreign": -3899,
+        "trust": 489,
+        "dealer": -10,
+        "total": -3421
+      },
       "revenue": {
         "monthlyBillion": 7.9,
         "yoyPct": -8.59
@@ -454,6 +592,12 @@
       "dividendYield": 3.69,
       "peRatio": 12.14,
       "pbRatio": 1.86,
+      "institutional": {
+        "foreign": -41533,
+        "trust": 53748,
+        "dealer": -733,
+        "total": 11482
+      },
       "revenue": {
         "monthlyBillion": 73.85,
         "yoyPct": 4.02
@@ -473,6 +617,12 @@
       "dividendYield": 3.63,
       "peRatio": 16.7,
       "pbRatio": 1.9,
+      "institutional": {
+        "foreign": 5362,
+        "trust": -15491,
+        "dealer": 920,
+        "total": -9209
+      },
       "revenue": {
         "monthlyBillion": 176.33,
         "yoyPct": -35.41
@@ -492,6 +642,12 @@
       "dividendYield": 3.64,
       "peRatio": 16.32,
       "pbRatio": 1.66,
+      "institutional": {
+        "foreign": -44859,
+        "trust": 53801,
+        "dealer": -288,
+        "total": 8653
+      },
       "revenue": {
         "monthlyBillion": 62.48,
         "yoyPct": 0.39
@@ -511,6 +667,12 @@
       "dividendYield": 5.15,
       "peRatio": 11.74,
       "pbRatio": 0.69,
+      "institutional": {
+        "foreign": -1766,
+        "trust": -7,
+        "dealer": -11,
+        "total": -1784
+      },
       "revenue": {
         "monthlyBillion": 8.66,
         "yoyPct": 22.35
@@ -530,6 +692,12 @@
       "dividendYield": 6.09,
       "peRatio": 9.04,
       "pbRatio": 0.97,
+      "institutional": {
+        "foreign": -1125,
+        "trust": -12171,
+        "dealer": -19,
+        "total": -13315
+      },
       "revenue": {
         "monthlyBillion": 83.86,
         "yoyPct": 3.62
@@ -549,6 +717,12 @@
       "dividendYield": 3.39,
       "peRatio": 14.75,
       "pbRatio": 1.21,
+      "institutional": {
+        "foreign": 3227,
+        "trust": -5680,
+        "dealer": 185,
+        "total": -2268
+      },
       "revenue": {
         "monthlyBillion": 44.0,
         "yoyPct": -7.69
@@ -568,6 +742,12 @@
       "dividendYield": 3.9,
       "peRatio": 17.47,
       "pbRatio": 1.47,
+      "institutional": {
+        "foreign": -2394,
+        "trust": -37,
+        "dealer": -370,
+        "total": -2802
+      },
       "revenue": {
         "monthlyBillion": 52.93,
         "yoyPct": 1.09
@@ -587,6 +767,12 @@
       "dividendYield": 7.08,
       "peRatio": 5.16,
       "pbRatio": 1.08,
+      "institutional": {
+        "foreign": -1387,
+        "trust": 351,
+        "dealer": 0,
+        "total": -1036
+      },
       "revenue": {
         "monthlyBillion": 15.86,
         "yoyPct": -8.81
@@ -606,6 +792,12 @@
       "dividendYield": 6.34,
       "peRatio": 7.63,
       "pbRatio": 1.29,
+      "institutional": {
+        "foreign": -92,
+        "trust": 0,
+        "dealer": 0,
+        "total": -92
+      },
       "revenue": {
         "monthlyBillion": 2.97,
         "yoyPct": 36.13
@@ -621,7 +813,13 @@
       "close": 24.7,
       "change": 0.35,
       "changePct": 1.44,
-      "volumeLots": 1901
+      "volumeLots": 1901,
+      "institutional": {
+        "foreign": 0,
+        "trust": 0,
+        "dealer": 0,
+        "total": 0
+      }
     },
     "5878": {
       "code": "5878",
@@ -645,7 +843,13 @@
       "close": 14.3,
       "change": 0.1,
       "changePct": 0.7,
-      "volumeLots": 623
+      "volumeLots": 623,
+      "institutional": {
+        "foreign": 0,
+        "trust": 0,
+        "dealer": 0,
+        "total": 0
+      }
     },
     "6016": {
       "code": "6016",
@@ -657,7 +861,13 @@
       "close": 17.7,
       "change": 0.05,
       "changePct": 0.28,
-      "volumeLots": 1581
+      "volumeLots": 1581,
+      "institutional": {
+        "foreign": 0,
+        "trust": 0,
+        "dealer": 0,
+        "total": 0
+      }
     },
     "6020": {
       "code": "6020",
@@ -669,7 +879,13 @@
       "close": 18.35,
       "change": -0.45,
       "changePct": -2.39,
-      "volumeLots": 8
+      "volumeLots": 8,
+      "institutional": {
+        "foreign": 0,
+        "trust": 0,
+        "dealer": 0,
+        "total": 0
+      }
     },
     "6021": {
       "code": "6021",
@@ -681,7 +897,13 @@
       "close": 42.85,
       "change": 0.65,
       "changePct": 1.54,
-      "volumeLots": 151
+      "volumeLots": 151,
+      "institutional": {
+        "foreign": 0,
+        "trust": 0,
+        "dealer": 0,
+        "total": 0
+      }
     },
     "6023": {
       "code": "6023",
@@ -693,7 +915,13 @@
       "close": 81.7,
       "change": -1.5,
       "changePct": -1.8,
-      "volumeLots": 497
+      "volumeLots": 497,
+      "institutional": {
+        "foreign": 0,
+        "trust": 0,
+        "dealer": 0,
+        "total": 0
+      }
     },
     "6026": {
       "code": "6026",
@@ -705,10 +933,52 @@
       "close": 14.5,
       "change": 0.1,
       "changePct": 0.69,
-      "volumeLots": 488
+      "volumeLots": 488,
+      "institutional": {
+        "foreign": 0,
+        "trust": 0,
+        "dealer": 0,
+        "total": 0
+      }
     }
   },
   "news": [
+    {
+      "tag": "台股快訊",
+      "title": "黃仁勳赴國會約談！輝達股價仍狂飆4%　美股四大指數走揚、台積電ADR勁揚2.5%",
+      "published": "Tue, 01 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%B5%B4%E5%9C%8B%E6%9C%83%E7%B4%84%E8%AB%87-%E8%BC%9D%E9%81%94%E8%82%A1%E5%83%B9%E4%BB%8D%E7%8B%82%E9%A3%864-%E7%BE%8E%E8%82%A1%E5%9B%9B%E5%A4%A7%E6%8C%87%E6%95%B8%E8%B5%B0%E6%8F%9A-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%8B%81%E6%8F%9A2-5-151000846.html"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "台積電股價還能漲回來嗎？阮慕驊曝歷史數據：跌破200日均線並不總是買點",
+      "published": "Tue, 01 Dec 2026",
+      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%82%A1%E5%83%B9%E9%82%84%E8%83%BD%E6%BC%B2%E5%9B%9E%E4%BE%86%E5%97%8E-%E9%98%AE%E6%85%95%E9%A9%8A%E6%9B%9D%E6%AD%B7%E5%8F%B2%E6%95%B8%E6%93%9A-%E8%B7%8C%E7%A0%B4200%E6%97%A5%E5%9D%87%E7%B7%9A%E4%B8%A6%E4%B8%8D%E7%B8%BD%E6%98%AF%E8%B2%B7%E9%BB%9E-145711246.html"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "教父回歸難擋殺盤？11月台股基金重挫逾22%全球最慘 資金轉進印度、公用事業避險",
+      "published": "Tue, 01 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E6%95%99%E7%88%B6%E5%9B%9E%E6%AD%B8%E9%9B%A3%E6%93%8B%E6%AE%BA%E7%9B%A4-11%E6%9C%88%E5%8F%B0%E8%82%A1%E5%9F%BA%E9%87%91%E9%87%8D%E6%8C%AB%E9%80%BE22-%E5%85%A8%E7%90%83%E6%9C%80%E6%85%98-%E8%B3%87%E9%87%91%E8%BD%89%E9%80%B2%E5%8D%B0%E5%BA%A6-%E5%85%AC%E7%94%A8%E4%BA%8B%E6%A5%AD%E9%81%BF%E9%9A%AA-141828613.html"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "輝達聯手台積電、鴻海！投注5千億美元擴大美國AI製造，創造30萬工作機會",
+      "published": "Tue, 01 Dec 2026",
+      "link": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E8%81%AF%E6%89%8B%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E9%B4%BB%E6%B5%B7-%E6%8A%95%E6%B3%A85%E5%8D%83%E5%84%84%E7%BE%8E%E5%85%83%E6%93%B4%E5%A4%A7%E7%BE%8E%E5%9C%8Bai%E8%A3%BD%E9%80%A0-%E5%89%B5%E9%80%A030%E8%90%AC%E5%B7%A5%E4%BD%9C%E6%A9%9F%E6%9C%83-133000575.html"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "台股站上41000還能進場？杜金龍曝95％持股布局　《鋒燦晶算師》解析12月選股策略",
+      "published": "Tue, 01 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%AB%99%E4%B8%8A41000%E9%82%84%E8%83%BD%E9%80%B2%E5%A0%B4-%E6%9D%9C%E9%87%91%E9%BE%8D%E6%9B%9D95-%E6%8C%81%E8%82%A1%E5%B8%83%E5%B1%80-%E9%8B%92%E7%87%A6%E6%99%B6%E7%AE%97%E5%B8%AB-%E8%A7%A3%E6%9E%9012%E6%9C%88%E9%81%B8%E8%82%A1%E7%AD%96%E7%95%A5-132800386.html"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "鴻海率先於美國量產輝達DSX POD，明年初問世",
+      "published": "Tue, 01 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7%E7%8E%87%E5%85%88%E6%96%BC%E7%BE%8E%E5%9C%8B%E9%87%8F%E7%94%A2%E8%BC%9D%E9%81%94dsx-pod-%E6%98%8E%E5%B9%B4%E5%88%9D%E5%95%8F%E4%B8%96-122200524.html"
+    },
     {
       "tag": "台股快訊",
       "title": "輝達擴大美國製造　鴻海：模組化AI工廠明年初交付",
@@ -720,6 +990,12 @@
       "title": "台股爆量上漲！外資空單回補在即　陳龍逆勢抄底大賺：這幾檔強攻漲停",
       "published": "Tue, 01 Dec 2026",
       "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%88%86%E9%87%8F%E4%B8%8A%E6%BC%B2-%E5%A4%96%E8%B3%87%E7%A9%BA%E5%96%AE%E5%9B%9E%E8%A3%9C%E5%9C%A8%E5%8D%B3-%E9%99%B3%E9%BE%8D%E9%80%86%E5%8B%A2%E6%8A%84%E5%BA%95%E5%A4%A7%E8%B3%BA-%E9%80%99%E5%B9%BE%E6%AA%94%E5%BC%B7%E6%94%BB%E6%BC%B2%E5%81%9C-115500617.html"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "00981A年終除息0.47元！今加碼台股逾80億　增減這些股票",
+      "published": "Tue, 01 Dec 2026",
+      "link": "https://tw.news.yahoo.com/00981a%E5%B9%B4%E7%B5%82%E9%99%A4%E6%81%AF0-47%E5%85%83-%E4%BB%8A%E5%8A%A0%E7%A2%BC%E5%8F%B0%E8%82%A1%E9%80%BE80%E5%84%84-%E5%A2%9E%E6%B8%9B%E9%80%99%E4%BA%9B%E8%82%A1%E7%A5%A8-115439707.html"
     },
     {
       "tag": "台股快訊",
@@ -738,48 +1014,6 @@
       "title": "台股10月重挫 勞動基金單月虧損2297億",
       "published": "Tue, 01 Dec 2026",
       "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A110%E6%9C%88%E9%87%8D%E6%8C%AB-%E5%8B%9E%E5%8B%95%E5%9F%BA%E9%87%91%E5%96%AE%E6%9C%88%E8%99%A7%E6%90%8D2297%E5%84%84-114728554.html"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "永豐金看台股　2027掌握資金輪動與估值修復機會",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E6%B0%B8%E8%B1%90%E9%87%91%E7%9C%8B%E5%8F%B0%E8%82%A1-2027%E6%8E%8C%E6%8F%A1%E8%B3%87%E9%87%91%E8%BC%AA%E5%8B%95%E8%88%87%E4%BC%B0%E5%80%BC%E4%BF%AE%E5%BE%A9%E6%A9%9F%E6%9C%83-114108033.html"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "投信買超台股238億元！盤中突破42K大關　中小型股受買盤青睞",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E6%8A%95%E4%BF%A1%E8%B2%B7%E8%B6%85%E5%8F%B0%E8%82%A1238%E5%84%84%E5%85%83-%E7%9B%A4%E4%B8%AD%E7%AA%81%E7%A0%B442k%E5%A4%A7%E9%97%9C-%E4%B8%AD%E5%B0%8F%E5%9E%8B%E8%82%A1%E5%8F%97%E8%B2%B7%E7%9B%A4%E9%9D%92%E7%9D%9E-113308071.html"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "台股ETF受益人連7周創高 突破2100萬",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1etf%E5%8F%97%E7%9B%8A%E4%BA%BA%E9%80%A37%E5%91%A8%E5%89%B5%E9%AB%98-%E7%AA%81%E7%A0%B42100%E8%90%AC-111649927.html"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "台股連4紅　新台幣微升0.3分收32.943元",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%80%A34%E7%B4%85-%E6%96%B0%E5%8F%B0%E5%B9%A3%E5%BE%AE%E5%8D%870-3%E5%88%86%E6%94%B632-943%E5%85%83-105333904.html"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "鴻海成輝達DSX POD首家製造商 劉揚偉：已做好規模化量產準備",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7%E6%88%90%E8%BC%9D%E9%81%94dsx-pod%E9%A6%96%E5%AE%B6%E8%A3%BD%E9%80%A0%E5%95%86-%E5%8A%89%E6%8F%9A%E5%81%89-%E5%B7%B2%E5%81%9A%E5%A5%BD%E8%A6%8F%E6%A8%A1%E5%8C%96%E9%87%8F%E7%94%A2%E6%BA%96%E5%82%99-104735977.html"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "台股4萬2「得而復失」　台積電收平盤",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A14%E8%90%AC2-%E5%BE%97%E8%80%8C%E5%BE%A9%E5%A4%B1-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%94%B6%E5%B9%B3%E7%9B%A4-104300524.html"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "輝達攜供應鏈擴大美國投資拼30萬人就業！台廠台積電緯創入列",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%94%9C%E4%BE%9B%E6%87%89%E9%8F%88%E6%93%B4%E5%A4%A7%E7%BE%8E%E5%9C%8B%E6%8A%95%E8%B3%87%E6%8B%BC30%E8%90%AC%E4%BA%BA%E5%B0%B1%E6%A5%AD-%E5%8F%B0%E5%BB%A0%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%B7%AF%E5%89%B5%E5%85%A5%E5%88%97-102019522.html"
     }
   ]
 }
