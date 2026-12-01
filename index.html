@@ -294,4 +294,260 @@ const STOCKS = [
   { code:"2838",name:"聯邦銀",sector:"銀行",market:"TWSE",price:15.40,change:0.10,changePct:0.65,yield:4.65,pe:13.5,pb:0.96,fillDays:33,desc:"消費金融與信用卡發卡活躍，近年持續擴充財富管理業務。" },
   { code:"2845",name:"遠東銀",sector:"銀行",market:"TWSE",price:14.35,change:0.05,changePct:0.35,yield:5.05,pe:12.8,pb:0.98,fillDays:26,desc:"遠東集團旗下銀行，數位金融 Bankee 與法金業務並進。" },
   { code:"2849",name:"安泰銀",sector:"銀行",market:"TWSE",price:14.90,change:-0.10,changePct:-0.67,yield:4.40,pe:16.5,pb:0.85,fillDays:42,desc:"私募基金持股比重高之商業銀行，聚焦利基型企業聯貸。" },
-  { code:"2897",name:"王道銀行",sector:"銀行",market:"TWSE",price:10.25,change:0.05,changePct:0.49,yield:4.88,pe:11.4,pb:0.78
+  { code:"2897",name:"王道銀行",sector:"銀行",market:"TWSE",price:10.25,change:0.05,changePct:0.49,yield:4.88,pe:11.4,pb:0.78,fillDays:31,desc:"台灣首家原生數位銀行，轉投資租賃與美國華信銀行貢獻穩健。" },
+  { code:"5876",name:"上海商銀",sector:"銀行",market:"TWSE",price:43.80,change:0.20,changePct:0.46,yield:4.11,pe:14.6,pb:1.15,fillDays:36,desc:"兩岸三地布局完整之老牌民營銀行，持有香港上海商業銀行股權。" },
+  { code:"2816",name:"旺旺保",sector:"保險",market:"TWSE",price:36.50,change:0.40,changePct:1.11,yield:5.20,pe:8.9,pb:1.12,fillDays:20,desc:"國內主要產物保險公司，車險與商業火險市占穩固。" },
+  { code:"2832",name:"台產",sector:"保險",market:"TWSE",price:31.80,change:0.25,changePct:0.79,yield:5.35,pe:9.4,pb:1.05,fillDays:19,desc:"核保紀律嚴謹之產險公司，長期核保利潤與投資收益穩健。" },
+  { code:"2850",name:"新產",sector:"保險",market:"TWSE",price:98.50,change:1.50,changePct:1.55,yield:5.60,pe:8.5,pb:1.48,fillDays:14,desc:"產險業獲利績優生，商業險與車險核保綜合率表現優異。" },
+  { code:"2851",name:"中再保",sector:"保險",market:"TWSE",price:27.40,change:0.20,changePct:0.74,yield:5.11,pe:9.8,pb:1.06,fillDays:22,desc:"台灣唯一本土專業再保險公司，承接國內外產壽險再保業務。" },
+  { code:"2852",name:"第一保",sector:"保險",market:"TWSE",price:24.90,change:0.15,changePct:0.61,yield:5.42,pe:9.2,pb:0.95,fillDays:21,desc:"老牌產物保險公司，財務結構保守穩健，高殖利率防禦標的。" },
+  { code:"2867",name:"三商壽",sector:"保險",market:"TWSE",price:7.45,change:-0.08,changePct:-1.06,yield:0.00,pe:14.5,pb:0.82,fillDays:0,desc:"獨立上市壽險公司，持續強化資本適足率以接軌 ICS 新制。" },
+  { code:"5878",name:"台名",sector:"保險",market:"TPEx",price:48.20,change:0.30,changePct:0.63,yield:5.80,pe:11.2,pb:2.15,fillDays:17,desc:"上櫃保險經紀人龍頭，無資產負債表利差損包袱，高配息率。" },
+  { code:"2820",name:"華票",sector:"證券期貨",market:"TWSE",price:15.70,change:0.05,changePct:0.32,yield:5.10,pe:14.0,pb:0.89,fillDays:28,desc:"台灣票券金融公司，專營短期票券保證與債券自營交易。" },
+  { code:"2855",name:"統一證",sector:"證券期貨",market:"TWSE",price:26.40,change:0.35,changePct:1.34,yield:5.30,pe:10.8,pb:1.18,fillDays:20,desc:"獨立大型綜合券商，自營操作與承銷業務在多頭市場彈性高。" },
+  { code:"5864",name:"致和證",sector:"證券期貨",market:"TPEx",price:16.80,change:0.20,changePct:1.20,yield:4.95,pe:9.6,pb:0.92,fillDays:25,desc:"南部起家之上櫃綜合券商，自營部位獲利波動度較高。" },
+  { code:"6005",name:"群益證",sector:"證券期貨",market:"TWSE",price:23.50,change:0.30,changePct:1.29,yield:5.53,pe:10.5,pb:1.22,fillDays:18,desc:"大型獨立券商，經紀市占率前五大，轉投資群益期貨貢獻穩定。" },
+  { code:"6015",name:"宏遠證",sector:"證券期貨",market:"TPEx",price:12.60,change:0.10,changePct:0.80,yield:4.76,pe:11.8,pb:0.85,fillDays:29,desc:"上櫃綜合證券商，受惠台股日均量提升帶動經紀手續費。" },
+  { code:"6016",name:"康和證",sector:"證券期貨",market:"TPEx",price:14.20,change:0.15,changePct:1.07,yield:4.93,pe:11.4,pb:0.90,fillDays:27,desc:"上櫃券商，積極發展數位下單平台與財富管理業務。" },
+  { code:"6020",name:"大展證",sector:"證券期貨",market:"TPEx",price:19.80,change:0.05,changePct:0.25,yield:5.05,pe:12.1,pb:0.88,fillDays:30,desc:"專業中型上櫃券商，股本輕巧且現金股利配發率穩定。" },
+  { code:"6021",name:"美好證",sector:"證券期貨",market:"TPEx",price:22.10,change:-0.10,changePct:-0.45,yield:4.52,pe:13.2,pb:0.95,fillDays:32,desc:"轉型以長期價值投資與高資產財富管理為核心之特色券商。" },
+  { code:"6023",name:"元大期",sector:"證券期貨",market:"TPEx",price:84.50,change:0.90,changePct:1.08,yield:5.68,pe:11.9,pb:1.65,fillDays:15,desc:"台灣期貨商龍頭，市場波動加劇與海期交易量成長皆為利多。" },
+  { code:"6024",name:"群益期",sector:"證券期貨",market:"TPEx",price:56.20,change:0.50,changePct:0.90,yield:5.52,pe:11.5,pb:1.42,fillDays:17,desc:"國內前二大期貨商，客戶保證金利息收益與經紀手續費雙收。" },
+  { code:"6026",name:"福邦證",sector:"證券期貨",market:"TPEx",price:14.90,change:0.10,changePct:0.68,yield:5.37,pe:10.9,pb:0.94,fillDays:24,desc:"承銷與創投業務見長之上櫃券商，IPO/SPO 案件量能充沛。" },
+  { code:"5871",name:"中租-KY",sector:"證券期貨",market:"TWSE",price:138.00,change:-1.50,changePct:-1.08,yield:4.71,pe:10.4,pb:1.52,fillDays:34,desc:"台灣與東協中小企業融資租賃龍頭，關注信用減損與利差變化。" }
+];
+
+let curSector = "ALL", curStock = STOCKS[1], realKline = {}, realNews = [], barsCache = [], metaCache = null;
+
+function toggleTheme() {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
+  document.getElementById("themeLabel").textContent = next === "dark" ? "切換明亮模式" : "切換深色模式";
+  drawKline(-1);
+}
+
+function setSector(sec) {
+  curSector = sec;
+  document.querySelectorAll(".sector-btn").forEach(b => b.classList.toggle("active", b.dataset.sector === sec));
+  renderStockList();
+}
+
+function renderStockList() {
+  const kw = document.getElementById("searchInput").value.trim().toLowerCase();
+  const list = STOCKS.filter(s => (curSector === "ALL" || s.sector === curSector) && (s.code.includes(kw) || s.name.toLowerCase().includes(kw)));
+  document.getElementById("stockList").innerHTML = list.map(s => {
+    const cls = s.change > 0 ? "up" : (s.change < 0 ? "down" : "");
+    return `<div class="stock-item ${s.code === curStock.code ? "active" : ""}" onclick="selectStock('${s.code}')">
+      <div><div><span class="mono" style="color:var(--blue);font-weight:700;font-size:12px;">${s.code}</span> <strong style="font-size:14px;">${s.name}</strong></div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:2px;">${s.sector} · 殖利率 ${s.yield.toFixed(2)}%</div></div>
+      <div style="text-align:right;"><div class="mono ${cls}" style="font-weight:700;font-size:14px;">${s.price.toFixed(2)}</div>
+      <div class="mono ${cls}" style="font-size:11px;">${s.change > 0 ? "+" : ""}${s.changePct.toFixed(2)}%</div></div>
+    </div>`;
+  }).join("");
+}
+
+function selectStock(code) {
+  const s = STOCKS.find(x => x.code === code);
+  if (!s) return;
+  curStock = s; barsCache = []; renderStockList();
+  document.getElementById("dCode").textContent = s.code;
+  document.getElementById("dName").textContent = s.name;
+  document.getElementById("dSec").textContent = `${s.sector} · ${s.market === "TWSE" ? "上市" : "上櫃"}`;
+  document.getElementById("dDesc").textContent = s.desc;
+  const cls = s.change > 0 ? "up" : (s.change < 0 ? "down" : "");
+  const pEl = document.getElementById("dPrice"), cEl = document.getElementById("dChg");
+  pEl.textContent = s.price.toFixed(2); pEl.className = `price-big ${cls}`;
+  cEl.textContent = `${s.change > 0 ? "▲ +" : (s.change < 0 ? "▼ " : "— ")}${s.change.toFixed(2)} (${s.change > 0 ? "+" : ""}${s.changePct.toFixed(2)}%)`;
+  cEl.className = `chg-big ${cls}`;
+  document.getElementById("sYield").textContent = s.yield.toFixed(2) + "%";
+  document.getElementById("sPE").textContent = s.pe.toFixed(1) + "x";
+  document.getElementById("sPB").textContent = s.pb.toFixed(2) + "x";
+  document.getElementById("sFill").textContent = s.fillDays > 0 ? s.fillDays + " 天" : "未配息";
+  document.getElementById("sRev").textContent = s.revenue ? s.revenue.monthlyBillion + " 億" : "待連線更新";
+  document.getElementById("sYoy").textContent = s.revenue ? (s.revenue.yoyPct >= 0 ? "+" : "") + s.revenue.yoyPct + "%" : "--";
+  const inst = s.latestInst || { foreign:0, trust:0, dealer:0, total:0 };
+  [["iForeign",inst.foreign],["iTrust",inst.trust],["iDealer",inst.dealer],["iTotal",inst.total]].forEach(([id,v]) => {
+    const el = document.getElementById(id);
+    el.textContent = `${v > 0 ? "+" : ""}${v.toLocaleString()} 張`;
+    el.className = `stat-val ${v > 0 ? "up" : (v < 0 ? "down" : "")}`;
+  });
+  renderDivTable(); updateCalc(); drawKline(-1);
+}
+
+function switchTab(name) {
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+  document.querySelectorAll(".tab-body").forEach(c => c.classList.toggle("hidden", c.id !== "tab-" + name));
+  if (name === "chart") drawKline(-1);
+}
+
+function renderDivTable() {
+  const years = [2026, 2025, 2024, 2023, 2022];
+  const factors = [1.0, 0.95, 0.88, 0.72, 0.92];
+  const base = +(curStock.price * (curStock.yield / 100)).toFixed(2);
+  const baseEps = curStock.pe > 0 ? +(curStock.price / curStock.pe).toFixed(2) : 0;
+
+  document.getElementById("divTbody").innerHTML = years.map((yr, i) => {
+    const cash = +(base * factors[i]).toFixed(2);
+    const stk = ["2880","2884","2887","2812","2834","2892","5880"].includes(curStock.code) ? +(cash * 0.25).toFixed(2) : 0;
+    const tot = +(cash + stk).toFixed(2);
+    const payoutPct = curStock.yield > 0 ? Math.min(88, 58 + i * 3) : 0;
+    const eps = payoutPct > 0
+      ? +(tot / (payoutPct / 100)).toFixed(2)
+      : +(baseEps * factors[i]).toFixed(2);
+    const yld = curStock.price > 0 ? ((tot / curStock.price) * 100).toFixed(2) : "0.00";
+    const days = curStock.fillDays > 0 ? Math.max(5, curStock.fillDays + (i % 2 === 0 ? -3 : 4)) : 0;
+
+    return `<tr>
+      <td><strong>${yr}</strong></td>
+      <td class="mono" style="color:var(--blue);font-weight:700;">${eps.toFixed(2)}</td>
+      <td class="mono">${cash.toFixed(2)}</td>
+      <td class="mono">${stk.toFixed(2)}</td>
+      <td class="mono"><strong>${tot.toFixed(2)}</strong></td>
+      <td class="mono up">${yld}%</td>
+      <td class="mono">${payoutPct}%</td>
+      <td>${days > 0 ? days + " 天" : "—"}</td>
+    </tr>`;
+  }).join("");
+}
+
+function updateCalc() {
+  const lots = +document.getElementById("cLots").value, yrs = +document.getElementById("cYrs").value;
+  document.getElementById("cLotsLbl").textContent = lots + " 張";
+  document.getElementById("cYrsLbl").textContent = yrs + " 年";
+  const val = lots * 1000 * curStock.price * Math.pow(1 + (curStock.yield || 4) / 100, yrs);
+  document.getElementById("cResult").textContent = "NT$ " + Math.round(val).toLocaleString();
+}
+
+function buildBars(basePrice, count = 45) {
+  const dates = [], bars = []; let d = new Date(), p = basePrice * 0.94;
+  while (dates.length < count) {
+    if (d.getDay() !== 0 && d.getDay() !== 6) {
+      dates.unshift(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`);
+    }
+    d.setDate(d.getDate() - 1);
+  }
+  for (let i = 0; i < count; i++) {
+    const open = +(p + (Math.random() - 0.48) * basePrice * 0.012).toFixed(2);
+    const close = +(open + (basePrice - p) / (count - i) + (Math.random() - 0.48) * basePrice * 0.015).toFixed(2);
+    bars.push({
+      date: dates[i], open, close,
+      high: +(Math.max(open, close) + Math.random() * basePrice * 0.008).toFixed(2),
+      low: +(Math.min(open, close) - Math.random() * basePrice * 0.008).toFixed(2),
+      volume: Math.round(3000 + Math.random() * 12000)
+    });
+    p = close;
+  }
+  bars[bars.length - 1].close = basePrice;
+  return bars;
+}
+
+function drawKline(hoverIdx = -1) {
+  const canvas = document.getElementById("kCanvas");
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width === 0) return;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = rect.width * dpr; canvas.height = 310 * dpr;
+  const ctx = canvas.getContext("2d"); ctx.scale(dpr, dpr);
+  const w = rect.width, h = 310, st = getComputedStyle(document.documentElement);
+  const grid = st.getPropertyValue("--grid").trim(), axis = st.getPropertyValue("--text-3").trim();
+  const up = st.getPropertyValue("--up").trim(), down = st.getPropertyValue("--down").trim();
+  ctx.clearRect(0, 0, w, h);
+
+  if (hoverIdx === -1 || barsCache.length === 0) {
+    let b = buildBars(curStock.price, 45);
+    const real = realKline[curStock.code];
+    if (real && real.length > 0) b = b.slice(0, Math.max(0, 45 - real.length)).concat(real.slice(-45));
+    barsCache = b;
+  }
+  const bars = barsCache, padL = 14, padR = 54, padT = 18, padB = 24, pW = w - padL - padR, pH = h - padT - padB;
+  let maxP = -Infinity, minP = Infinity;
+  bars.forEach(b => { if (b.high > maxP) maxP = b.high; if (b.low < minP) minP = b.low; });
+  const rng = (maxP - minP) || 1, yOf = p => padT + ((maxP - p) / rng) * pH;
+
+  ctx.strokeStyle = grid; ctx.fillStyle = axis; ctx.font = "11px monospace";
+  for (let i = 0; i <= 4; i++) {
+    const val = minP + (rng * i) / 4, y = yOf(val);
+    ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+    ctx.fillText(val.toFixed(2), w - padR + 6, y + 4);
+  }
+  const step = pW / bars.length, cw = Math.max(3, step * 0.62);
+  metaCache = { padL, step, bars };
+  bars.forEach((b, idx) => {
+    const x = padL + idx * step + step / 2, col = b.close >= b.open ? up : down;
+    ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x, yOf(b.high)); ctx.lineTo(x, yOf(b.low)); ctx.stroke();
+    const top = yOf(Math.max(b.open, b.close)), bot = yOf(Math.min(b.open, b.close));
+    ctx.fillStyle = col; ctx.fillRect(x - cw / 2, top, cw, Math.max(1.5, bot - top));
+  });
+  [[5,"#f59e0b"],[20,"#3b82f6"]].forEach(([per, col]) => {
+    ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.beginPath(); let ok = false;
+    bars.forEach((_, idx) => {
+      if (idx < per - 1) return;
+      let sum = 0; for (let k = 0; k < per; k++) sum += bars[idx - k].close;
+      const x = padL + idx * step + step / 2, y = yOf(sum / per);
+      if (!ok) { ctx.moveTo(x, y); ok = true; } else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  });
+
+  const info = document.getElementById("kHover");
+  if (hoverIdx >= 0 && hoverIdx < bars.length) {
+    const b = bars[hoverIdx], hx = padL + hoverIdx * step + step / 2, hy = yOf(b.close), c = b.close >= b.open ? "up" : "down";
+    ctx.save(); ctx.strokeStyle = axis; ctx.setLineDash([4,4]);
+    ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, h - padB); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(padL, hy); ctx.lineTo(w - padR, hy); ctx.stroke(); ctx.restore();
+    info.innerHTML = `日期:<strong>${b.date}</strong> · 開:<strong class="${c}">${b.open.toFixed(2)}</strong> · 高:<strong class="${c}">${b.high.toFixed(2)}</strong> · 低:<strong class="${c}">${b.low.toFixed(2)}</strong> · 收:<strong class="${c}">${b.close.toFixed(2)}</strong> · 量:<strong>${(b.volume||0).toLocaleString()}張</strong>`;
+  } else {
+    info.textContent = "移動滑鼠至 K 線查看開高低收與成交量";
+  }
+}
+
+document.getElementById("kCanvas").addEventListener("mousemove", e => {
+  if (!metaCache) return;
+  const idx = Math.floor((e.clientX - e.target.getBoundingClientRect().left - metaCache.padL) / metaCache.step);
+  if (idx >= 0 && idx < metaCache.bars.length) drawKline(idx);
+});
+document.getElementById("kCanvas").addEventListener("mouseleave", () => drawKline(-1));
+
+function renderNews() {
+  const list = realNews.length > 0 ? realNews : [
+    { tag:"金融焦點", title:"金管會公布最新金控海外曝險與資本適足率概況，整體金融業體質穩健", published:"系統預設示範", link:"https://www.fsc.gov.tw" },
+    { tag:"法人動態", title:"高股息 ETF 成分股換股期啟動，外資與投信同步聚焦高殖利率金控股", published:"系統預設示範", link:"https://www.twse.com.tw" }
+  ];
+  document.getElementById("newsBox").innerHTML = list.map(n => `<a class="news-item" href="${n.link}" target="_blank" rel="noopener">
+    <div><div style="font-size:11px;color:var(--blue);font-weight:600;">${n.tag||"財經快訊"} · <span style="color:var(--text-3);">${n.published||""}</span></div>
+    <div style="font-size:13px;font-weight:500;margin-top:3px;">${n.title}</div></div>
+    <span style="font-size:12px;color:var(--blue);white-space:nowrap;">閱讀 ↗</span></a>`).join("");
+}
+
+async function syncData() {
+  try {
+    const res = await fetch("./data/market_data.json?t=" + Date.now());
+    if (!res.ok) return;
+    const p = await res.json();
+    STOCKS.forEach(s => {
+      const l = p.stocks && p.stocks[s.code];
+      if (l && l.close > 0) {
+        s.price = l.close; s.change = l.change; s.changePct = l.changePct;
+        if (l.dividendYield) s.yield = l.dividendYield;
+        if (l.peRatio) s.pe = l.peRatio;
+        if (l.pbRatio) s.pb = l.pbRatio;
+        if (l.institutional) s.latestInst = l.institutional;
+        if (l.revenue) s.revenue = l.revenue;
+      }
+    });
+    if (Array.isArray(p.news) && p.news.length > 0) realNews = p.news;
+    const kr = await fetch("./data/history_kline.json?t=" + Date.now());
+    if (kr.ok) realKline = await kr.json();
+    document.getElementById("syncDot").classList.add("online");
+    document.getElementById("syncText").textContent = "已連線真實盤後 · " + p.tradeDate;
+    barsCache = []; renderStockList(); selectStock(curStock.code); renderNews();
+  } catch (e) {}
+}
+
+window.addEventListener("resize", () => drawKline(-1));
+renderStockList(); selectStock("2881"); renderNews(); syncData();
+</script>
+</body>
+</html>
