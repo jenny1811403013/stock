@@ -152,7 +152,14 @@ def fetch_twse_mi_index():
                 }
     return result, trade_date
 
-def fetch_real_eps(stocks_map):
+def fetch_real_eps(stocks_map, old_stocks):
+    """
+    保留既有年度真實 EPS 紀錄，並從證交所與櫃買中心官方綜合損益表 OpenAPI 更新最新財報基本每股盈餘(元)
+    """
+    for code, s in stocks_map.items():
+        if code in old_stocks and isinstance(old_stocks[code].get("annualEps"), dict):
+            s["annualEps"] = dict(old_stocks[code]["annualEps"])
+
     endpoints = [
         "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_fh",
         "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_basi",
@@ -180,59 +187,105 @@ def fetch_real_eps(stocks_map):
                     roc_yr = str(r.get("年度") or "").strip()
                     ad_yr = int(roc_yr) + 1911 if roc_yr.isdigit() else NOW_TW.year
                     qtr = str(r.get("季別") or "").strip()
+                    rounded_eps = round(eps_val, 2)
                     stocks_map[code]["latestEps"] = {
-                        "eps": round(eps_val, 2),
+                        "eps": rounded_eps,
                         "year": ad_yr,
                         "quarter": qtr
                     }
+                    # 若為第4季(全年)財報，寫入該年度已結算真實 EPS
+                    if qtr in ("4", "04", ""):
+                        ann = stocks_map[code].setdefault("annualEps", {})
+                        ann[str(ad_yr)] = rounded_eps
                     count += 1
         except Exception as e:
             print(f"EPS endpoint error ({ep}):", e)
     print(f"Real EPS fetched for {count} stocks")
 
-def fetch_twse_ex_dividend(stocks_map):
+def fetch_twse_ex_dividend_5y(stocks_map, old_stocks):
+    """
+    從證交所除權息計算結果表 (TWT49U) 抓取近 5 年真實「除權息前收盤價」與現金/股票股利
+    """
+    for code, s in stocks_map.items():
+        if code in old_stocks and isinstance(old_stocks[code].get("divHistory"), dict):
+            s["divHistory"] = dict(old_stocks[code]["divHistory"])
+
+    start_date = f"{NOW_TW.year - 4}0101"
+    end_date = NOW_TW.strftime("%Y%m%d")
+    try:
+        url = f"https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={start_date}&endDate={end_date}&response=json"
+        res = fetch_json(url)
+        fields = res.get("fields", [])
+        rows = res.get("data", [])
+        if fields and rows:
+            idx_date = fields.index("資料日期")
+            idx_code = fields.index("股票代號")
+            idx_prev = fields.index("除權息前收盤價")
+            idx_val = fields.index("權值+息值")
+            idx_type = fields.index("權/息")
+
+            for r in rows:
+                code = str(r[idx_code]).strip()
+                if code not in stocks_map:
+                    continue
+                ex_date = parse_roc_date(r[idx_date])
+                yr = ex_date[:4]
+                prev_close = safe_float(r[idx_prev])
+                div_val = safe_float(r[idx_val])
+                div_type = str(r[idx_type]).strip()
+                if prev_close <= 0 or div_val <= 0:
+                    continue
+
+                hist = stocks_map[code].setdefault("divHistory", {})
+                entry = hist.setdefault(yr, {"cash": 0.0, "stock": 0.0, "exPrevClose": round(prev_close, 2)})
+                if "息" in div_type and "權" not in div_type:
+                    entry["cash"] = round(div_val, 2)
+                    entry["exPrevClose"] = round(prev_close, 2)
+                elif "權" in div_type and "息" not in div_type:
+                    # 股票股利權值還原為每股配股元數（每張配股面額10元）
+                    entry["stock"] = round((div_val / prev_close) * 10, 2) if prev_close > 0 else 0.0
+                else:
+                    entry["cash"] = round(div_val, 2)
+                    entry["exPrevClose"] = round(prev_close, 2)
+            print(f"TWT49U 5-year history synced ({start_date} ~ {end_date})")
+            return
+    except Exception as e:
+        print("TWT49U RWD 5y error:", e)
+
+    # 備援：最新年度 OpenAPI TWT49U
     try:
         rows = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/TWT49U")
-        if not isinstance(rows, list):
-            return
-        for r in rows:
-            code = str(r.get("Code") or "").strip()
-            if code not in stocks_map:
-                continue
-            ex_date = parse_roc_date(r.get("Date"))
-            yr = int(ex_date[:4])
-            prev_close = safe_float(r.get("ClosingPriceBeforeExDividend"))
-            cash_div = safe_float(r.get("CashDividend"))
-            stk_div = safe_float(r.get("StockDividend"))
-            if prev_close > 0 and (cash_div > 0 or stk_div > 0):
-                hist = stocks_map[code].setdefault("divHistory", {})
-                hist[str(yr)] = {
-                    "cash": round(cash_div, 2),
-                    "stock": round(stk_div, 2),
-                    "exPrevClose": round(prev_close, 2)
-                }
+        if isinstance(rows, list):
+            for r in rows:
+                code = str(r.get("Code") or "").strip()
+                if code not in stocks_map:
+                    continue
+                ex_date = parse_roc_date(r.get("Date"))
+                yr = ex_date[:4]
+                prev_close = safe_float(r.get("ClosingPriceBeforeExDividend"))
+                cash_div = safe_float(r.get("CashDividend"))
+                stk_div = safe_float(r.get("StockDividend"))
+                if prev_close > 0 and (cash_div > 0 or stk_div > 0):
+                    hist = stocks_map[code].setdefault("divHistory", {})
+                    hist[yr] = {
+                        "cash": round(cash_div, 2),
+                        "stock": round(stk_div, 2),
+                        "exPrevClose": round(prev_close, 2)
+                    }
     except Exception as e:
-        print("TWT49U ex-dividend error:", e)
+        print("TWT49U fallback error:", e)
 
 def fetch_financial_news_7d(existing_news):
-    """
-    彙整近 7 日財經新聞與官方重訊（完全支援雲端執行環境，不依賴 Google News）：
-    1. 證交所 (t187ap04_L) 與櫃買中心 (mopsfin_t187ap04_O) 官方重訊快照
-    2. 鉅亨網 (Anue) 台股公開 JSON API（篩選金融股重訊公告與金融專題）
-    3. Yahoo 奇摩股市「核心金控/產險個股 RSS」＋「大盤快訊 RSS」
-    """
     candidates = []
     stock_name_set = set(STOCK_NAMES.values())
     fin_keywords = ("金控", "金融股", "銀行", "產險", "壽險", "券商", "金管會", "殖利率", "配息", "除息")
     mops_keywords = ("重訊", "重大訊息", "自結", "法說", "董事會", "股利", "盈餘", "EPS", "營收", "增資", "合併", "公開資訊觀測站", "澄清")
 
-    # 保留既有檔案中仍在近 7 日內的新聞
     for item in (existing_news or []):
         dt = parse_iso_datetime(item.get("publishedAt"))
         if dt and dt >= SEVEN_DAYS_AGO:
             candidates.append(item)
 
-    # 來源 A：證交所 (TWSE) 與櫃買中心 (TPEx) 官方重大訊息 API
     mops_endpoints = [
         ("證交所", "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"),
         ("櫃買中心", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O")
@@ -272,7 +325,6 @@ def fetch_financial_news_7d(existing_news):
         except Exception as e:
             print(f"MOPS endpoint error ({mkt_label}):", e)
 
-    # 來源 B：鉅亨網 (Anue) 公開新聞 API（雲端穩定直連，抓近 7 日金融股重訊與專題）
     try:
         start_ts = int(SEVEN_DAYS_AGO.timestamp())
         end_ts = int(NOW_TW.timestamp())
@@ -306,7 +358,6 @@ def fetch_financial_news_7d(existing_news):
     except Exception as e:
         print("Anue (cnyes) API error:", e)
 
-    # 來源 C：Yahoo 奇摩股市「核心金控/產險個股 RSS」（直抓個股重訊與公告）
     core_symbols = ["2881", "2882", "2891", "2886", "2884", "2892", "2880", "5880", "2850", "2832"]
     for sym in core_symbols:
         try:
@@ -329,7 +380,6 @@ def fetch_financial_news_7d(existing_news):
         except Exception as e:
             print(f"Yahoo symbol RSS error ({sym}):", e)
 
-    # 來源 D：Yahoo 奇摩股市大盤快訊 RSS
     try:
         rss_url = "https://tw.stock.yahoo.com/rss?category=tw-market"
         root = fetch_xml(rss_url)
@@ -349,7 +399,6 @@ def fetch_financial_news_7d(existing_news):
     except Exception as e:
         print("Yahoo market RSS error:", e)
 
-    # 依時間由新到舊排序並依標題去重，最多保留近 7 日內 50 則
     candidates.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
     deduped = []
     seen_titles = set()
@@ -421,18 +470,20 @@ def main():
     os.makedirs("data", exist_ok=True)
     market_path = "data/market_data.json"
     existing_news = []
+    old_stocks = {}
     if os.path.exists(market_path):
         try:
             with open(market_path, "r", encoding="utf-8") as f:
                 old_payload = json.load(f)
                 existing_news = old_payload.get("news", [])
+                old_stocks = old_payload.get("stocks", {})
         except Exception:
             existing_news = []
+            old_stocks = {}
 
     stocks_map = {}
     trade_date_str = NOW_TW.strftime("%Y-%m-%d")
 
-    # 1. 上市（TWSE）盤後收盤價（MI_INDEX）
     try:
         stocks_map, d_str = fetch_twse_mi_index()
         if d_str:
@@ -441,7 +492,6 @@ def main():
     except Exception as e:
         print("MI_INDEX error:", e)
 
-    # 2. 上櫃（TPEx）每日收盤行情
     try:
         tpex_quotes = fetch_json("https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes")
         for row in tpex_quotes:
@@ -470,7 +520,6 @@ def main():
     except Exception as e:
         print("TPEx quotes error:", e)
 
-    # 3. 上市估值（本益比、殖利率、股價淨值比）
     try:
         bwibbu = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL")
         for row in bwibbu:
@@ -488,7 +537,6 @@ def main():
     except Exception as e:
         print("BWIBBU error:", e)
 
-    # 4. 上市三大法人買賣超（T86）
     try:
         t86_data = fetch_json("https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&response=json")
         fields = t86_data.get("fields", [])
@@ -520,7 +568,6 @@ def main():
     except Exception as e:
         print("TWSE T86 error:", e)
 
-    # 5. 上櫃三大法人買賣超（TPEx）
     try:
         tpex_inst = fetch_json("https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading")
         for row in tpex_inst:
@@ -542,7 +589,6 @@ def main():
     except Exception as e:
         print("TPEx institutional error:", e)
 
-    # 6. 上市月營收（t187ap05_L）
     try:
         rev_list = fetch_json("https://openapi.twse.com.tw/v1/opendata/t187ap05_L")
         for row in rev_list:
@@ -558,9 +604,9 @@ def main():
     except Exception as e:
         print("Revenue error:", e)
 
-    # 7. 真實財報 EPS 與真實除權息前一日收盤價
-    fetch_real_eps(stocks_map)
-    fetch_twse_ex_dividend(stocks_map)
+    # 7. 真實財報 EPS 與近 5 年真實除權息前一日收盤價
+    fetch_real_eps(stocks_map, old_stocks)
+    fetch_twse_ex_dividend_5y(stocks_map, old_stocks)
 
     # 8. 近 7 日財經新聞與官方重訊
     news_items = fetch_financial_news_7d(existing_news)
@@ -582,7 +628,6 @@ def main():
     with open(market_path, "w", encoding="utf-8") as f:
         json.dump(market_payload, f, ensure_ascii=False, indent=2)
 
-    # 累積歷史 K 線至 history_kline.json
     kline_path = "data/history_kline.json"
     history_kline = {}
     if os.path.exists(kline_path):
