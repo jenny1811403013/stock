@@ -50,6 +50,17 @@ def fetch_json(url):
     with urllib.request.urlopen(req, timeout=30, context=CTX) as resp:
         return json.loads(resp.read().decode("utf-8-sig"))
 
+def fetch_xml(url):
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "Accept": "application/rss+xml, application/xml, text/xml, */*"
+        }
+    )
+    with urllib.request.urlopen(req, timeout=20, context=CTX) as resp:
+        return ET.fromstring(resp.read())
+
 def safe_float(val, default=0.0):
     if val is None:
         return default
@@ -118,14 +129,6 @@ def fetch_twse_mi_index():
     return result, trade_date
 
 def fetch_real_eps(stocks_map):
-    """
-    從證交所與櫃買中心官方綜合損益表 OpenAPI 抓取真實「基本每股盈餘(元)」：
-    - t187ap06_L_fh (金控業)
-    - t187ap06_L_basi (金融業/銀行/證券)
-    - t187ap06_L_ins (保險業)
-    - t187ap06_L_ci (一般業，如中租-KY)
-    - mopsfin_t187ap06_O_basi / _ci (上櫃金融與證券期貨)
-    """
     endpoints = [
         "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_fh",
         "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_basi",
@@ -164,9 +167,6 @@ def fetch_real_eps(stocks_map):
     print(f"Real EPS fetched for {count} stocks")
 
 def fetch_twse_ex_dividend(stocks_map):
-    """
-    從證交所除權息計算結果表 (TWT49U) 抓取真實「除權息前收盤價」與權值息值
-    """
     try:
         rows = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/TWT49U")
         if not isinstance(rows, list):
@@ -189,6 +189,95 @@ def fetch_twse_ex_dividend(stocks_map):
                 }
     except Exception as e:
         print("TWT49U ex-dividend error:", e)
+
+def fetch_financial_news():
+    """
+    整合三大來源：
+    1. 證交所公開資訊觀測站 42 檔金融股官方重大訊息 (t187ap04_L)
+    2. Google News 台灣財經媒體（工商時報、經濟日報、鉅亨網）金融股專題 RSS
+    3. Yahoo 奇摩股市大盤快訊 RSS
+    """
+    news_items = []
+    seen_titles = set()
+
+    # 來源 A：證交所 42 檔金融股官方重訊 (自結 EPS、股利決議、法說會)
+    try:
+        mops_rows = fetch_json("https://openapi.twse.com.tw/v1/opendata/t187ap04_L")
+        if isinstance(mops_rows, list):
+            for r in mops_rows:
+                code = str(r.get("公司代號") or "").strip()
+                if code not in TARGET_CODES:
+                    continue
+                name = STOCK_NAMES.get(code, str(r.get("公司簡稱") or code).strip())
+                subject = re.sub(r"\s+", " ", str(r.get("主旨") or "").strip())
+                pub_date = parse_roc_date(r.get("發言日期"))
+                if not subject:
+                    continue
+                full_title = f"【{code} {name}】{subject}"
+                if full_title in seen_titles:
+                    continue
+                seen_titles.add(full_title)
+                news_items.append({
+                    "tag": "官方重訊",
+                    "title": full_title,
+                    "published": f"證交所 · {pub_date}",
+                    "link": f"https://mops.twse.com.tw/mops/web/t05st01?co_id={code}"
+                })
+                if len(news_items) >= 6:
+                    break
+    except Exception as e:
+        print("MOPS t187ap04_L error:", e)
+
+    # 來源 B：Google News 金融股專題 RSS（鎖定工商時報、經濟日報、鉅亨網）
+    try:
+        q = urllib.parse.quote("(金融股 OR 金控 OR 產險) (site:ctee.com.tw OR site:money.udn.com OR site:news.cnyes.com)")
+        gnews_url = f"https://news.google.com/rss/search?q={q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+        root = fetch_xml(gnews_url)
+        g_count = 0
+        for item in root.findall("./channel/item"):
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            pub = (item.findtext("pubDate") or "")[:16]
+            if not title or not link or title in seen_titles:
+                continue
+            seen_titles.add(title)
+            news_items.append({
+                "tag": "金融專題",
+                "title": title,
+                "published": pub,
+                "link": link
+            })
+            g_count += 1
+            if g_count >= 6:
+                break
+    except Exception as e:
+        print("Google News RSS error:", e)
+
+    # 來源 C：Yahoo 奇摩股市大盤快訊 RSS
+    try:
+        rss_url = "https://tw.stock.yahoo.com/rss?category=tw-market"
+        root = fetch_xml(rss_url)
+        y_count = 0
+        for item in root.findall("./channel/item"):
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            pub = (item.findtext("pubDate") or "")[:16]
+            if not title or not link or title in seen_titles:
+                continue
+            seen_titles.add(title)
+            news_items.append({
+                "tag": "台股快訊",
+                "title": title,
+                "published": f"Yahoo股市 · {pub}",
+                "link": link
+            })
+            y_count += 1
+            if y_count >= 4:
+                break
+    except Exception as e:
+        print("Yahoo RSS error:", e)
+
+    return news_items[:16]
 
 def fetch_academic_literature():
     issns = "0304-405X|0893-9454|0378-4266|0022-4367|1018-5895"
@@ -379,26 +468,9 @@ def main():
     fetch_real_eps(stocks_map)
     fetch_twse_ex_dividend(stocks_map)
 
-    # 8. Yahoo 奇摩股市即時新聞 RSS
-    news_items = []
-    try:
-        rss_url = "https://tw.stock.yahoo.com/rss?category=tw-market"
-        req = urllib.request.Request(rss_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=15, context=CTX) as resp:
-            root = ET.fromstring(resp.read())
-            for item in root.findall("./channel/item")[:12]:
-                title = (item.findtext("title") or "").strip()
-                link = (item.findtext("link") or "").strip()
-                pub = (item.findtext("pubDate") or "")[:16]
-                if title and link:
-                    news_items.append({
-                        "tag": "台股快訊",
-                        "title": title,
-                        "published": pub,
-                        "link": link
-                    })
-    except Exception as e:
-        print("RSS error:", e)
+    # 8. 整合多來源財經新聞與官方重訊
+    news_items = fetch_financial_news()
+    print(f"News fetched: {len(news_items)} items (MOPS + Google News + Yahoo)")
 
     # 9. OpenAlex 頂尖金融與保險同儕審查期刊最新文獻
     literature_items = fetch_academic_literature()
