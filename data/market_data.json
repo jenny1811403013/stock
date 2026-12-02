@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02 12:59:39 CST",
+  "updatedAt": "2026-12-02 13:19:07 CST",
   "tradeDate": "2026-12-01",
   "totalCount": 40,
   "stocks": {
@@ -981,6 +981,9 @@
         "eps": 1.83,
         "year": 2026,
         "quarter": ""
+      },
+      "annualEps": {
+        "2026": 1.83
       }
     },
     "6015": {
@@ -1095,6 +1098,20 @@
   "news": [
     {
       "tag": "台股快訊",
+      "title": "台股開高走低又現4萬1保衛戰！00981A跌破23元轟37萬　「這檔」逆勢上揚噴29萬張",
+      "published": "Yahoo股市 · 2026-12-02 13:05",
+      "publishedAt": "2026-12-02T13:05:00+08:00",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E8%B5%B0%E4%BD%8E%E5%8F%88%E7%8F%BE4%E8%90%AC1%E4%BF%9D%E8%A1%9B%E6%88%B0-00981a%E8%B7%8C%E7%A0%B423%E5%85%83%E8%BD%9F37%E8%90%AC-%E9%80%99%E6%AA%94-%E9%80%86%E5%8B%A2%E4%B8%8A%E6%8F%9A%E5%99%B429%E8%90%AC%E5%BC%B5-050500199.html"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "不談葬禮、只辦股東會！巴菲特告別式回主場",
+      "published": "Yahoo股市 · 2026-12-02 12:58",
+      "publishedAt": "2026-12-02T12:58:50+08:00",
+      "link": "https://tw.news.yahoo.com/%E4%B8%8D%E8%AB%87%E8%91%AC%E7%A6%AE-%E5%8F%AA%E8%BE%A6%E8%82%A1%E6%9D%B1%E6%9C%83-%E5%B7%B4%E8%8F%B2%E7%89%B9%E5%91%8A%E5%88%A5%E5%BC%8F%E5%9B%9E%E4%B8%BB%E5%A0%B4-020801436.html"
+    },
+    {
+      "tag": "台股快訊",
       "title": "台積電稱霸全球跟政府無關？紐時揭台灣半導體成功秘辛：扶植而不干預",
       "published": "Yahoo股市 · 2026-12-02 12:50",
       "publishedAt": "2026-12-02T12:50:00+08:00",
@@ -1162,6 +1179,13 @@
       "published": "2026-12-02 11:49",
       "publishedAt": "2026-12-02T11:49:51+08:00",
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5iWHd1ZzZvZUtGZkwxOUVNNVhQTWFLcU8wa0psb0hHYm9oekl4d3VVUHlNZXpfUTA0bmtzQkt0bGY4aGN2WlVmR3RFd2k4V1k?oc=5"
+    },
+    {
+      "tag": "金融專題",
+      "title": "國泰產險推「SmartDelay™」 航班延誤或取消可免費享機場貴賓室服務",
+      "published": "鉅亨網 · 2026-12-02 11:49",
+      "publishedAt": "2026-12-02T11:49:51+08:00",
+      "link": "https://news.cnyes.com/news/id/6677990"
     },
     {
       "tag": "金融專題",
@@ -1283,6 +1307,13 @@
       "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%BC%94%E5%A4%A7%E6%80%92%E7%A5%9E-%E6%97%A9%E7%9B%A4%E7%8B%82%E9%A3%861115%E9%BB%9E%E5%BE%8C%E6%95%B8%E5%BA%A6%E7%BF%BB%E9%BB%91-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B0%8F%E6%BC%B21-%E9%A1%9E%E8%82%A1%E5%B9%BE%E4%B9%8E-%E7%89%87%E7%B6%A0-025100980.html"
     },
     {
+      "tag": "金融專題",
+      "title": "【2884 玉山金】「國民ETF」00878加持！第一金、永豐金連袂漲逾4%",
+      "published": "Yahoo股市 · 2026-12-02 10:50",
+      "publishedAt": "2026-12-02T10:50:37+08:00",
+      "link": "https://tw.stock.yahoo.com/news/%E3%80%8C%E5%9C%8B%E6%B0%91etf%E3%80%8D00878%E5%8A%A0%E6%8C%81%EF%BC%81%E7%AC%AC%E4%B8%80%E9%87%91%E3%80%81%E6%B0%B8%E8%B1%90%E9%87%91%E9%80%A3%E8%A2%82%E6%BC%B2%E9%80%BE4-025037627.html"
+    },
+    {
       "tag": "台股快訊",
       "title": "【台股盤中】漲逾千點後翻黑　機器人族群走強",
       "published": "Yahoo股市 · 2026-12-02 10:49",
@@ -1323,6 +1354,13 @@
       "published": "2026-12-02 10:39",
       "publishedAt": "2026-12-02T10:39:00+08:00",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5scFdhWElULUxHc3hfeGRlLWtVNGtkUm1Fd0lZSzEzSUU2bjd2S2tfZEhYNF96QkMxaHJLbHVOQVExaUhtRlVPNC1rWVkxZ1NvOFZmYUVLb0lnYW9ESXZZ?oc=5"
+    },
+    {
+      "tag": "金融專題",
+      "title": "人壽更名玉山；法人看玉山金2027獲利雙位數增",
+      "published": "Yahoo股市 · 2026-12-02 10:35",
+      "publishedAt": "2026-12-02T10:35:00+08:00",
+      "link": "https://tw.stock.yahoo.com/news/%E4%BA%BA%E5%A3%BD%E6%9B%B4%E5%90%8D%E7%8E%89%E5%B1%B1-%E6%B3%95%E4%BA%BA%E7%9C%8B%E7%8E%89%E5%B1%B1%E9%87%912027%E7%8D%B2%E5%88%A9%E9%9B%99%E4%BD%8D%E6%95%B8%E5%A2%9E-023500707.html"
     },
     {
       "tag": "台股快訊",
@@ -1374,18 +1412,18 @@
       "link": "https://tw.news.yahoo.com/%E8%82%A1%E7%A5%9E%E8%AC%9D%E5%B9%95-%E5%8F%B0%E7%A9%8D%E9%9B%BB60%E5%A4%9A%E5%85%83%E8%B2%B7%E9%80%B2-%E8%A2%AB%E5%A5%979%E5%B9%B4%E4%B8%8D%E8%B3%A3-%E9%97%95%E5%8F%88%E4%B8%8A%E4%BF%A1%E4%BA%86%E5%B7%B4%E8%8F%B2%E7%89%B930%E5%B9%B4-%E8%82%A1%E7%81%BD%E5%9C%A8%E9%98%B2%E7%96%AB%E8%BB%8A%E4%B8%8A%E7%A0%B8%E8%BF%91800%E8%90%AC%E5%8A%A0%E7%A2%BC-021500725.html"
     },
     {
+      "tag": "金融專題",
+      "title": "〈ETF成分股調整〉00878歲末換股三進二出 納入永豐金、第一金、群聯",
+      "published": "鉅亨網 · 2026-12-02 10:13",
+      "publishedAt": "2026-12-02T10:13:13+08:00",
+      "link": "https://news.cnyes.com/news/id/6677892"
+    },
+    {
       "tag": "台股快訊",
       "title": "富邦投顧陳奕光：台股2027年Q4上看5萬5　 建議BEYOND 選股術！",
       "published": "Yahoo股市 · 2026-12-02 10:10",
       "publishedAt": "2026-12-02T10:10:21+08:00",
       "link": "https://tw.news.yahoo.com/%E5%AF%8C%E9%82%A6%E6%8A%95%E9%A1%A7%E9%99%B3%E5%A5%95%E5%85%89-%E5%8F%B0%E8%82%A12027%E5%B9%B4q4%E4%B8%8A%E7%9C%8B5%E8%90%AC5-%E5%BB%BA%E8%AD%B0beyond-%E9%81%B8%E8%82%A1%E8%A1%93-021021620.html"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "不談葬禮、只辦股東會！巴菲特告別式回主場",
-      "published": "Yahoo股市 · 2026-12-02 10:08",
-      "publishedAt": "2026-12-02T10:08:01+08:00",
-      "link": "https://tw.news.yahoo.com/%E4%B8%8D%E8%AB%87%E8%91%AC%E7%A6%AE-%E5%8F%AA%E8%BE%A6%E8%82%A1%E6%9D%B1%E6%9C%83-%E5%B7%B4%E8%8F%B2%E7%89%B9%E5%91%8A%E5%88%A5%E5%BC%8F%E5%9B%9E%E4%B8%BB%E5%A0%B4-020801436.html"
     },
     {
       "tag": "金融專題",
@@ -1396,52 +1434,17 @@
     },
     {
       "tag": "金融專題",
-      "title": "國泰產險積極導入AI 獲3發明專利- 日報 - 工商時報",
-      "published": "2026-12-02 03:00",
-      "publishedAt": "2026-12-02T03:00:00+08:00",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9NS2FGNFhXaEVFVXU4eUFMUmplXzVxNEpWbmV0YTBSUGZidktlRF9MOWVOcWtsTExGUXgzWjZZWEhENmxvbFRndlBNMm53dVVybkRYRmNXTDJZV2trbVJj?oc=5"
+      "title": "【2884 玉山金】00878換股名單出爐！雙金攜手群聯入列  「這2檔」遭剔除",
+      "published": "Yahoo股市 · 2026-12-02 09:59",
+      "publishedAt": "2026-12-02T09:59:00+08:00",
+      "link": "https://tw.stock.yahoo.com/news/00878%E6%8F%9B%E8%82%A1%E5%90%8D%E5%96%AE%E5%87%BA%E7%88%90-%E9%9B%99%E9%87%91%E6%94%9C%E6%89%8B%E7%BE%A4%E8%81%AF%E5%85%A5%E5%88%97-%E9%80%992%E6%AA%94-%E9%81%AD%E5%89%94%E9%99%A4-015900608.html"
     },
     {
       "tag": "金融專題",
-      "title": "玉山人壽完成更名 既有保單權益不變 玉山金控四大事業版圖到位 | 金融脈動 | 金融 - 經濟日報",
-      "published": "2026-12-02 02:18",
-      "publishedAt": "2026-12-02T02:18:11+08:00",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aZXlsOHduOFUxZER5X3ByNEVPWm5LSDlUcF8zS1JKSWdIWHN6YldMSm1xQWZOdXpYZ2cybjdyNkpIMi1JZHBKRGoxTW16X1F0TXUzUFdVRUNVQQ?oc=5"
-    },
-    {
-      "tag": "金融專題",
-      "title": "國泰產險獲三專利 車險報告作業省逾6成 - 工商時報",
-      "published": "2026-12-01 22:45",
-      "publishedAt": "2026-12-01T22:45:00+08:00",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8tVm9SZ2Z5RVR2RjdlUFBOdFJGaUY1dmttcl82cG9SR3RBdGdsMzFhdTNjWUZGYTRDbXpPbV9EcU5hZmliSE1DZjVJaGJiVHhXb1VKeXA3MzhYNEtJTGs4?oc=5"
-    },
-    {
-      "tag": "金融專題",
-      "title": "第一金人壽董事長由第一金控總經理方螢基代理- 金融 - 工商時報",
-      "published": "2026-12-01 20:51",
-      "publishedAt": "2026-12-01T20:51:00+08:00",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1tSnJ2RFkyYl92cWFqVmFuVnJZLTNWU2xxa2o4NjB5QU1FbXdBTUZsTWdvR0VOVTlGeDBsM3YwS2k1UzBOU0UtWkFUbV95djhRSE95NEg0eXRJbjlwTlZr?oc=5"
-    },
-    {
-      "tag": "金融專題",
-      "title": "玉山人壽今正式亮相！金控四大事業版圖完整到位 - 經濟日報",
-      "published": "2026-12-01 18:33",
-      "publishedAt": "2026-12-01T18:33:48+08:00",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE53b2VpM3p6eWFhVGxMUjBCMUthaW5LV3hZQTNldG1STU1LbEtiMURheGVrcFJ6Y0NFVDRNcG84Tm1qRmt2eWNaZ1BuM3NBS216bkpTMnlrTDczZ9IBX0FVX3lxTE5xdXhDT2ZTQU1NSnFhNTBJSWI2Uk5OaWtaTTE2eHQwUnh5eHo0REFXV1Vlc0xLa2ZCY2FySHh2ZXdDaUhidm1XeEtXSjd2cFNVcGc3dWh6a2IxNUpteGNB?oc=5"
-    },
-    {
-      "tag": "金融專題",
-      "title": "玉山金:玉山金控代子公司三商美邦人壽公告變更公司名稱為「玉山人壽保險股份有限公司」 - 鉅亨網",
-      "published": "2026-12-01 17:02",
-      "publishedAt": "2026-12-01T17:02:30+08:00",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1GMmp1VFJtUWUzMDVwdkVBa255clZqeDFjRFJPSTFSaFA0SjNPbkhvOTg2d0VBZGcyVzJaQmtOUEhiQllzcHMxd1VtaVkyM1U?oc=5"
-    },
-    {
-      "tag": "金融專題",
-      "title": "產險聯盟拚車險理賠數位化- 金融 - 工商時報",
-      "published": "2026-12-01 17:02",
-      "publishedAt": "2026-12-01T17:02:00+08:00",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9TSW5BakhjNFh5dTJLTGR2c0UwbzFmSEItNi1nYzlqeVkyODdtMm4wdUdURHlHV2ZrLVl0UGhRbUtpVzg4dkdqVnBwQ0dyeldlSjNsVzI5QV9jQXFoSlN3?oc=5"
+      "title": "【2884 玉山金】國泰永續高股息ETF換股　第一金、永豐金與群聯入列",
+      "published": "Yahoo股市 · 2026-12-02 09:58",
+      "publishedAt": "2026-12-02T09:58:56+08:00",
+      "link": "https://tw.stock.yahoo.com/news/%E5%9C%8B%E6%B3%B0%E6%B0%B8%E7%BA%8C%E9%AB%98%E8%82%A1%E6%81%AFetf%E6%8F%9B%E8%82%A1-%E7%AC%AC-%E9%87%91-%E6%B0%B8%E8%B1%90%E9%87%91%E8%88%87%E7%BE%A4%E8%81%AF%E5%85%A5%E5%88%97-015856851.html"
     }
   ],
   "literature": [
