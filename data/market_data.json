@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02 12:31:58 CST",
+  "updatedAt": "2026-12-02 12:39:05 CST",
   "tradeDate": "2026-12-01",
   "totalCount": 40,
   "stocks": {
@@ -14,6 +14,9 @@
       "change": 0.15,
       "changePct": 0.58,
       "volumeLots": 17470,
+      "dividendYield": 4.05,
+      "peRatio": 14.91,
+      "pbRatio": 1.35,
       "institutional": {
         "foreign": 357,
         "trust": -1646,
@@ -23,6 +26,11 @@
       "revenue": {
         "monthlyBillion": 41.01,
         "yoyPct": 10.26
+      },
+      "latestEps": {
+        "eps": 1.44,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2812": {
@@ -36,6 +44,9 @@
       "change": -0.1,
       "changePct": -0.62,
       "volumeLots": 10438,
+      "dividendYield": 6.65,
+      "peRatio": 10.78,
+      "pbRatio": 1.07,
       "institutional": {
         "foreign": -5236,
         "trust": 180,
@@ -45,6 +56,11 @@
       "revenue": {
         "monthlyBillion": 15.31,
         "yoyPct": -15.13
+      },
+      "latestEps": {
+        "eps": 1.12,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2816": {
@@ -58,6 +74,9 @@
       "change": -0.15,
       "changePct": -0.4,
       "volumeLots": 245,
+      "dividendYield": 4.05,
+      "peRatio": 3.06,
+      "pbRatio": 0.82,
       "institutional": {
         "foreign": -123,
         "trust": 0,
@@ -67,6 +86,11 @@
       "revenue": {
         "monthlyBillion": 11.56,
         "yoyPct": -10.95
+      },
+      "latestEps": {
+        "eps": 10.12,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2820": {
@@ -80,6 +104,9 @@
       "change": 0.0,
       "changePct": 0.0,
       "volumeLots": 1221,
+      "dividendYield": 5.7,
+      "peRatio": 8.88,
+      "pbRatio": 0.78,
       "institutional": {
         "foreign": -608,
         "trust": 0,
@@ -89,6 +116,11 @@
       "revenue": {
         "monthlyBillion": 2.56,
         "yoyPct": 8.22
+      },
+      "latestEps": {
+        "eps": 1.49,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2832": {
@@ -102,6 +134,9 @@
       "change": -0.4,
       "changePct": -0.78,
       "volumeLots": 134,
+      "dividendYield": 6.85,
+      "peRatio": 8.78,
+      "pbRatio": 1.04,
       "institutional": {
         "foreign": -59,
         "trust": -4,
@@ -111,6 +146,11 @@
       "revenue": {
         "monthlyBillion": 9.07,
         "yoyPct": 5.53
+      },
+      "latestEps": {
+        "eps": 4.61,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2834": {
@@ -124,6 +164,9 @@
       "change": 0.0,
       "changePct": 0.0,
       "volumeLots": 15559,
+      "dividendYield": 6.08,
+      "peRatio": 12.28,
+      "pbRatio": 1.08,
       "institutional": {
         "foreign": -6717,
         "trust": -30,
@@ -133,6 +176,11 @@
       "revenue": {
         "monthlyBillion": 29.27,
         "yoyPct": 1.34
+      },
+      "latestEps": {
+        "eps": 1.1,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2836": {
@@ -146,6 +194,9 @@
       "change": 0.0,
       "changePct": 0.0,
       "volumeLots": 774,
+      "dividendYield": 3.93,
+      "peRatio": 14.49,
+      "pbRatio": 0.77,
       "institutional": {
         "foreign": -310,
         "trust": 0,
@@ -155,6 +206,11 @@
       "revenue": {
         "monthlyBillion": 4.15,
         "yoyPct": -3.19
+      },
+      "latestEps": {
+        "eps": 0.61,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2838": {
@@ -168,6 +224,9 @@
       "change": -0.35,
       "changePct": -1.83,
       "volumeLots": 1656,
+      "dividendYield": 5.65,
+      "peRatio": 13.3,
+      "pbRatio": 1.02,
       "institutional": {
         "foreign": -911,
         "trust": 0,
@@ -177,6 +236,11 @@
       "revenue": {
         "monthlyBillion": 18.69,
         "yoyPct": -2.05
+      },
+      "latestEps": {
+        "eps": 1.0,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2845": {
@@ -190,6 +254,9 @@
       "change": 0.0,
       "changePct": 0.0,
       "volumeLots": 5681,
+      "dividendYield": 5.21,
+      "peRatio": 11.98,
+      "pbRatio": 0.82,
       "institutional": {
         "foreign": -3780,
         "trust": -18,
@@ -199,6 +266,11 @@
       "revenue": {
         "monthlyBillion": 11.55,
         "yoyPct": 5.62
+      },
+      "latestEps": {
+        "eps": 0.79,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2849": {
@@ -212,6 +284,9 @@
       "change": -0.2,
       "changePct": -1.31,
       "volumeLots": 108,
+      "dividendYield": 3.39,
+      "peRatio": 15.52,
+      "pbRatio": 0.82,
       "institutional": {
         "foreign": -46,
         "trust": 0,
@@ -221,6 +296,11 @@
       "revenue": {
         "monthlyBillion": 5.04,
         "yoyPct": 1.94
+      },
+      "latestEps": {
+        "eps": 0.77,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2850": {
@@ -234,6 +314,9 @@
       "change": -1.0,
       "changePct": -0.64,
       "volumeLots": 477,
+      "dividendYield": 4.66,
+      "peRatio": 7.15,
+      "pbRatio": 1.97,
       "institutional": {
         "foreign": 7,
         "trust": 0,
@@ -243,6 +326,11 @@
       "revenue": {
         "monthlyBillion": 24.25,
         "yoyPct": 5.14
+      },
+      "latestEps": {
+        "eps": 18.01,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2851": {
@@ -256,6 +344,9 @@
       "change": 0.3,
       "changePct": 0.72,
       "volumeLots": 2251,
+      "dividendYield": 5.23,
+      "peRatio": 4.04,
+      "pbRatio": 1.26,
       "institutional": {
         "foreign": 548,
         "trust": 99,
@@ -265,6 +356,11 @@
       "revenue": {
         "monthlyBillion": 11.7,
         "yoyPct": -47.89
+      },
+      "latestEps": {
+        "eps": 8.76,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2852": {
@@ -278,6 +374,9 @@
       "change": -0.15,
       "changePct": -0.53,
       "volumeLots": 282,
+      "dividendYield": 5.94,
+      "peRatio": 6.77,
+      "pbRatio": 0.86,
       "institutional": {
         "foreign": -148,
         "trust": 0,
@@ -287,6 +386,11 @@
       "revenue": {
         "monthlyBillion": 7.95,
         "yoyPct": -1.39
+      },
+      "latestEps": {
+        "eps": 3.63,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2855": {
@@ -300,6 +404,9 @@
       "change": 0.7,
       "changePct": 1.5,
       "volumeLots": 2551,
+      "dividendYield": 4.45,
+      "peRatio": 5.02,
+      "pbRatio": 1.51,
       "institutional": {
         "foreign": 97,
         "trust": 22,
@@ -322,6 +429,9 @@
       "change": -3.25,
       "changePct": -7.17,
       "volumeLots": 37591,
+      "dividendYield": 3.45,
+      "peRatio": 17.97,
+      "pbRatio": 2.35,
       "institutional": {
         "foreign": -2535,
         "trust": -13074,
@@ -331,6 +441,11 @@
       "revenue": {
         "monthlyBillion": 63.14,
         "yoyPct": 5.0
+      },
+      "latestEps": {
+        "eps": 1.88,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2881": {
@@ -344,6 +459,9 @@
       "change": -0.5,
       "changePct": -0.35,
       "volumeLots": 24370,
+      "dividendYield": 3.02,
+      "peRatio": 13.94,
+      "pbRatio": 1.64,
       "institutional": {
         "foreign": 6773,
         "trust": -6035,
@@ -353,6 +471,11 @@
       "revenue": {
         "monthlyBillion": 123.51,
         "yoyPct": -83.38
+      },
+      "latestEps": {
+        "eps": 8.8,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2882": {
@@ -366,6 +489,9 @@
       "change": -0.5,
       "changePct": -0.48,
       "volumeLots": 74190,
+      "dividendYield": 3.37,
+      "peRatio": 12.21,
+      "pbRatio": 1.48,
       "institutional": {
         "foreign": 11871,
         "trust": -15900,
@@ -375,6 +501,11 @@
       "revenue": {
         "monthlyBillion": 229.3,
         "yoyPct": -61.4
+      },
+      "latestEps": {
+        "eps": 6.94,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2883": {
@@ -388,6 +519,9 @@
       "change": 0.05,
       "changePct": 0.16,
       "volumeLots": 36995,
+      "dividendYield": 3.26,
+      "peRatio": 11.41,
+      "pbRatio": 1.13,
       "institutional": {
         "foreign": 1542,
         "trust": -2816,
@@ -397,6 +531,11 @@
       "revenue": {
         "monthlyBillion": 54.45,
         "yoyPct": -77.49
+      },
+      "latestEps": {
+        "eps": 2.26,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2884": {
@@ -410,6 +549,9 @@
       "change": -0.4,
       "changePct": -1.01,
       "volumeLots": 34524,
+      "dividendYield": 3.58,
+      "peRatio": 17.02,
+      "pbRatio": 1.99,
       "institutional": {
         "foreign": -8265,
         "trust": -1506,
@@ -419,6 +561,11 @@
       "revenue": {
         "monthlyBillion": 68.47,
         "yoyPct": -16.03
+      },
+      "latestEps": {
+        "eps": 1.99,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2885": {
@@ -432,6 +579,9 @@
       "change": 0.9,
       "changePct": 1.4,
       "volumeLots": 25459,
+      "dividendYield": 3.38,
+      "peRatio": 13.94,
+      "pbRatio": 2.21,
       "institutional": {
         "foreign": -4238,
         "trust": 3086,
@@ -441,6 +591,11 @@
       "revenue": {
         "monthlyBillion": 128.8,
         "yoyPct": 3.03
+      },
+      "latestEps": {
+        "eps": 3.96,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2886": {
@@ -454,6 +609,9 @@
       "change": 1.95,
       "changePct": 4.07,
       "volumeLots": 81792,
+      "dividendYield": 3.51,
+      "peRatio": 18.67,
+      "pbRatio": 1.81,
       "institutional": {
         "foreign": -41057,
         "trust": 43312,
@@ -463,6 +621,11 @@
       "revenue": {
         "monthlyBillion": 61.47,
         "yoyPct": -9.56
+      },
+      "latestEps": {
+        "eps": 2.21,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2887": {
@@ -476,6 +639,9 @@
       "change": -0.5,
       "changePct": -1.44,
       "volumeLots": 78420,
+      "dividendYield": 3.21,
+      "peRatio": 11.55,
+      "pbRatio": 1.27,
       "institutional": {
         "foreign": -3012,
         "trust": -16241,
@@ -485,6 +651,11 @@
       "revenue": {
         "monthlyBillion": 150.84,
         "yoyPct": -56.12
+      },
+      "latestEps": {
+        "eps": 2.47,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2889": {
@@ -498,6 +669,9 @@
       "change": 0.0,
       "changePct": 0.0,
       "volumeLots": 6821,
+      "dividendYield": 4.05,
+      "peRatio": 12.44,
+      "pbRatio": 1.15,
       "institutional": {
         "foreign": -3899,
         "trust": 489,
@@ -507,6 +681,11 @@
       "revenue": {
         "monthlyBillion": 7.9,
         "yoyPct": -8.59
+      },
+      "latestEps": {
+        "eps": 1.01,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2890": {
@@ -520,6 +699,9 @@
       "change": 1.8,
       "changePct": 5.11,
       "volumeLots": 109473,
+      "dividendYield": 3.51,
+      "peRatio": 12.76,
+      "pbRatio": 1.95,
       "institutional": {
         "foreign": -41533,
         "trust": 53748,
@@ -529,6 +711,11 @@
       "revenue": {
         "monthlyBillion": 73.85,
         "yoyPct": 4.02
+      },
+      "latestEps": {
+        "eps": 2.49,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2891": {
@@ -542,6 +729,9 @@
       "change": -1.1,
       "changePct": -1.6,
       "volumeLots": 75737,
+      "dividendYield": 3.69,
+      "peRatio": 16.43,
+      "pbRatio": 1.87,
       "institutional": {
         "foreign": 5362,
         "trust": -15491,
@@ -551,6 +741,11 @@
       "revenue": {
         "monthlyBillion": 176.33,
         "yoyPct": -35.41
+      },
+      "latestEps": {
+        "eps": 3.18,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2892": {
@@ -564,6 +759,9 @@
       "change": 2.1,
       "changePct": 5.87,
       "volumeLots": 96258,
+      "dividendYield": 3.43,
+      "peRatio": 17.28,
+      "pbRatio": 1.76,
       "institutional": {
         "foreign": -44859,
         "trust": 53801,
@@ -573,6 +771,11 @@
       "revenue": {
         "monthlyBillion": 62.48,
         "yoyPct": 0.39
+      },
+      "latestEps": {
+        "eps": 1.82,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "2897": {
@@ -586,6 +789,9 @@
       "change": 0.0,
       "changePct": 0.0,
       "volumeLots": 4696,
+      "dividendYield": 5.15,
+      "peRatio": 11.74,
+      "pbRatio": 0.69,
       "institutional": {
         "foreign": -1766,
         "trust": -7,
@@ -595,6 +801,11 @@
       "revenue": {
         "monthlyBillion": 8.66,
         "yoyPct": 22.35
+      },
+      "latestEps": {
+        "eps": 0.8,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "5871": {
@@ -608,6 +819,9 @@
       "change": -2.0,
       "changePct": -2.03,
       "volumeLots": 38192,
+      "dividendYield": 6.22,
+      "peRatio": 8.86,
+      "pbRatio": 0.95,
       "institutional": {
         "foreign": -1125,
         "trust": -12171,
@@ -617,6 +831,11 @@
       "revenue": {
         "monthlyBillion": 83.86,
         "yoyPct": 3.62
+      },
+      "latestEps": {
+        "eps": 8.73,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "5876": {
@@ -630,6 +849,9 @@
       "change": -3.15,
       "changePct": -5.93,
       "volumeLots": 19024,
+      "dividendYield": 3.6,
+      "peRatio": 13.88,
+      "pbRatio": 1.14,
       "institutional": {
         "foreign": 3227,
         "trust": -5680,
@@ -639,6 +861,11 @@
       "revenue": {
         "monthlyBillion": 44.0,
         "yoyPct": -7.69
+      },
+      "latestEps": {
+        "eps": 3.11,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "5880": {
@@ -652,6 +879,9 @@
       "change": -0.55,
       "changePct": -2.04,
       "volumeLots": 14637,
+      "dividendYield": 3.98,
+      "peRatio": 17.11,
+      "pbRatio": 1.44,
       "institutional": {
         "foreign": -2394,
         "trust": -37,
@@ -661,6 +891,11 @@
       "revenue": {
         "monthlyBillion": 52.93,
         "yoyPct": 1.09
+      },
+      "latestEps": {
+        "eps": 1.22,
+        "year": 2026,
+        "quarter": "3"
       }
     },
     "6005": {
@@ -674,6 +909,9 @@
       "change": 0.65,
       "changePct": 2.69,
       "volumeLots": 5403,
+      "dividendYield": 6.9,
+      "peRatio": 5.3,
+      "pbRatio": 1.11,
       "institutional": {
         "foreign": -1387,
         "trust": 351,
@@ -696,6 +934,9 @@
       "change": 0.2,
       "changePct": 0.37,
       "volumeLots": 202,
+      "dividendYield": 6.32,
+      "peRatio": 7.66,
+      "pbRatio": 1.3,
       "institutional": {
         "foreign": -92,
         "trust": 0,
@@ -735,7 +976,12 @@
       "close": 32.05,
       "change": 0.0,
       "changePct": 0.0,
-      "volumeLots": 11
+      "volumeLots": 11,
+      "latestEps": {
+        "eps": 1.83,
+        "year": 2026,
+        "quarter": ""
+      }
     },
     "6015": {
       "code": "6015",
@@ -891,6 +1137,12 @@
     },
     {
       "tag": "台股快訊",
+      "title": "台股搭雲霄飛車翻黑 高低震盪1600點 法人建議提防二變數",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E6%90%AD%E9%9B%B2%E9%9C%84%E9%A3%9B%E8%BB%8A%E7%BF%BB%E9%BB%91-%E9%AB%98%E4%BD%8E%E9%9C%87%E7%9B%AA1600%E9%BB%9E-%E6%B3%95%E4%BA%BA%E5%BB%BA%E8%AD%B0%E6%8F%90%E9%98%B2%E4%BA%8C%E8%AE%8A%E6%95%B8-034106271.html"
+    },
+    {
+      "tag": "台股快訊",
       "title": "富邦投顧估台股明年上看55000點，「BEYOND 2027」為羊年選股術",
       "published": "Wed, 02 Dec 2026",
       "link": "https://tw.stock.yahoo.com/news/%E5%AF%8C%E9%82%A6%E6%8A%95%E9%A1%A7%E4%BC%B0%E5%8F%B0%E8%82%A1%E6%98%8E%E5%B9%B4%E4%B8%8A%E7%9C%8B55000%E9%BB%9E-beyond-2027-%E7%82%BA%E7%BE%8A%E5%B9%B4%E9%81%B8%E8%82%A1%E8%A1%93-032947514.html"
@@ -912,12 +1164,6 @@
       "title": "台股上演大怒神！開盤大漲千點急殺翻黑　盤中跌破41500點",
       "published": "Wed, 02 Dec 2026",
       "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%BC%94%E5%A4%A7%E6%80%92%E7%A5%9E-%E9%96%8B%E7%9B%A4%E5%A4%A7%E6%BC%B2%E5%8D%83%E9%BB%9E%E6%80%A5%E6%AE%BA%E7%BF%BB%E9%BB%91-%E7%9B%A4%E4%B8%AD%E8%B7%8C%E7%A0%B441500%E9%BB%9E-032216220.html"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "台股早盤狂飆逾千點、盤中急殺翻黑！下挫逾400點　面臨4萬1保衛戰",
-      "published": "Wed, 02 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%97%A9%E7%9B%A4%E7%8B%82%E9%A3%86%E9%80%BE%E5%8D%83%E9%BB%9E-%E7%9B%A4%E4%B8%AD%E6%80%A5%E6%AE%BA%E7%BF%BB%E9%BB%91-%E4%B8%8B%E6%8C%AB%E9%80%BE400%E9%BB%9E-%E9%9D%A2%E8%87%A84%E8%90%AC1%E4%BF%9D%E8%A1%9B%E6%88%B0-032000006.html"
     }
   ],
   "literature": [
