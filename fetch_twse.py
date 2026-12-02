@@ -4,6 +4,7 @@ import re
 import ssl
 from datetime import datetime, timezone, timedelta
 import urllib.request
+import urllib.parse
 import xml.etree.ElementTree as ET
 
 TW_TZ = timezone(timedelta(hours=8))
@@ -41,7 +42,7 @@ def fetch_json(url):
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            "User-Agent": "FinancialStockLab/1.0 (mailto:research@example.com)",
             "Accept": "application/json, text/plain, */*",
             "Referer": "https://www.twse.com.tw/"
         }
@@ -116,6 +117,64 @@ def fetch_twse_mi_index():
                 }
     return result, trade_date
 
+def fetch_academic_literature():
+    """
+    透過 OpenAlex API 自動抓取頂尖金融與保險同儕審查期刊最新論文（僅限 type:article）：
+    - JFE (0304-405X), RFS (0893-9454), JBF (0378-4266), JRI (0022-4367), Geneva Papers (1018-5895)
+    """
+    issns = "0304-405X|0893-9454|0378-4266|0022-4367|1018-5895"
+    queries = [
+        ("銀行資本與股利", "bank dividend capital"),
+        ("保險理賠與訴訟治理", "insurance claims litigation consumer")
+    ]
+    articles = []
+    seen_ids = set()
+
+    for topic_label, kw in queries:
+        try:
+            encoded_kw = urllib.parse.quote(kw)
+            url = (
+                f"https://api.openalex.org/works"
+                f"?filter=type:article,primary_location.source.issn:{issns},publication_year:>2022"
+                f"&search={encoded_kw}&sort=publication_date:desc&per-page=3"
+            )
+            res = fetch_json(url)
+            for w in res.get("results", []):
+                wid = w.get("id")
+                if not wid or wid in seen_ids:
+                    continue
+                seen_ids.add(wid)
+
+                title = (w.get("title") or "").strip()
+                pub_year = w.get("publication_year") or ""
+                source_name = ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or "Peer-Reviewed Journal"
+                doi_url = w.get("doi") or w.get("id")
+
+                authorships = w.get("authorships") or []
+                author_names = [a.get("author", {}).get("display_name", "") for a in authorships if a.get("author")]
+                if len(author_names) > 2:
+                    authors_str = f"{author_names[0]} et al."
+                elif len(author_names) == 2:
+                    authors_str = f"{author_names[0]} & {author_names[1]}"
+                elif len(author_names) == 1:
+                    authors_str = author_names[0]
+                else:
+                    authors_str = "Academic Authors"
+
+                if title and doi_url:
+                    articles.append({
+                        "topic": topic_label,
+                        "title": title,
+                        "authors": authors_str,
+                        "year": pub_year,
+                        "journal": source_name,
+                        "url": doi_url
+                    })
+        except Exception as e:
+            print(f"OpenAlex fetch error ({topic_label}):", e)
+
+    return articles[:6]
+
 def main():
     os.makedirs("data", exist_ok=True)
     stocks_map = {}
@@ -177,7 +236,7 @@ def main():
     except Exception as e:
         print("BWIBBU error:", e)
 
-    # 4. 上市三大法人買賣超（使用證交所官網 T86 JSON，精準解析中文欄位）
+    # 4. 上市三大法人買賣超（T86）
     try:
         t86_data = fetch_json("https://www.twse.com.tw/rwd/zh/fund/T86?selectType=ALLBUT0999&response=json")
         fields = t86_data.get("fields", [])
@@ -206,11 +265,10 @@ def main():
                         "dealer": round(d_shares / 1000),
                         "total": round(tot_shares / 1000)
                     }
-        print("TWSE T86 institutional fetched.")
     except Exception as e:
         print("TWSE T86 error:", e)
 
-    # 5. 上櫃三大法人買賣超（TPEx OpenAPI）
+    # 5. 上櫃三大法人買賣超（TPEx）
     try:
         tpex_inst = fetch_json("https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading")
         for row in tpex_inst:
@@ -229,7 +287,6 @@ def main():
                     "dealer": round(d_val / 1000),
                     "total": round(tot_val / 1000)
                 }
-        print("TPEx institutional fetched.")
     except Exception as e:
         print("TPEx institutional error:", e)
 
@@ -270,12 +327,17 @@ def main():
     except Exception as e:
         print("RSS error:", e)
 
+    # 8. OpenAlex 頂尖金融與保險同儕審查期刊最新文獻
+    literature_items = fetch_academic_literature()
+    print(f"Literature fetched: {len(literature_items)} peer-reviewed articles")
+
     market_payload = {
         "updatedAt": NOW_TW.strftime("%Y-%m-%d %H:%M:%S CST"),
         "tradeDate": trade_date_str,
         "totalCount": len(stocks_map),
         "stocks": stocks_map,
-        "news": news_items
+        "news": news_items,
+        "literature": literature_items
     }
     with open("data/market_data.json", "w", encoding="utf-8") as f:
         json.dump(market_payload, f, ensure_ascii=False, indent=2)
