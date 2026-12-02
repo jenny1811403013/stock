@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02 00:38:23 CST",
+  "updatedAt": "2026-12-02 11:28:47 CST",
   "tradeDate": "2026-12-01",
   "totalCount": 40,
   "stocks": {
@@ -14,8 +14,8 @@
       "change": 0.15,
       "changePct": 0.58,
       "volumeLots": 17470,
-      "dividendYield": 4.07,
-      "peRatio": 14.83,
+      "dividendYield": 4.05,
+      "peRatio": 14.91,
       "pbRatio": 1.35,
       "institutional": {
         "foreign": 357,
@@ -39,9 +39,9 @@
       "change": -0.1,
       "changePct": -0.62,
       "volumeLots": 10438,
-      "dividendYield": 6.6,
-      "peRatio": 10.84,
-      "pbRatio": 1.08,
+      "dividendYield": 6.65,
+      "peRatio": 10.78,
+      "pbRatio": 1.07,
       "institutional": {
         "foreign": -5236,
         "trust": 180,
@@ -64,8 +64,8 @@
       "change": -0.15,
       "changePct": -0.4,
       "volumeLots": 245,
-      "dividendYield": 4.04,
-      "peRatio": 3.07,
+      "dividendYield": 4.05,
+      "peRatio": 3.06,
       "pbRatio": 0.82,
       "institutional": {
         "foreign": -123,
@@ -114,9 +114,9 @@
       "change": -0.4,
       "changePct": -0.78,
       "volumeLots": 134,
-      "dividendYield": 6.8,
-      "peRatio": 8.85,
-      "pbRatio": 1.05,
+      "dividendYield": 6.85,
+      "peRatio": 8.78,
+      "pbRatio": 1.04,
       "institutional": {
         "foreign": -59,
         "trust": -4,
@@ -189,9 +189,9 @@
       "change": -0.35,
       "changePct": -1.83,
       "volumeLots": 1656,
-      "dividendYield": 5.55,
-      "peRatio": 13.55,
-      "pbRatio": 1.04,
+      "dividendYield": 5.65,
+      "peRatio": 13.3,
+      "pbRatio": 1.02,
       "institutional": {
         "foreign": -911,
         "trust": 0,
@@ -239,9 +239,9 @@
       "change": -0.2,
       "changePct": -1.31,
       "volumeLots": 108,
-      "dividendYield": 3.34,
-      "peRatio": 15.72,
-      "pbRatio": 0.83,
+      "dividendYield": 3.39,
+      "peRatio": 15.52,
+      "pbRatio": 0.82,
       "institutional": {
         "foreign": -46,
         "trust": 0,
@@ -264,9 +264,9 @@
       "change": -1.0,
       "changePct": -0.64,
       "volumeLots": 477,
-      "dividendYield": 4.63,
-      "peRatio": 7.2,
-      "pbRatio": 1.99,
+      "dividendYield": 4.66,
+      "peRatio": 7.15,
+      "pbRatio": 1.97,
       "institutional": {
         "foreign": 7,
         "trust": 0,
@@ -289,9 +289,9 @@
       "change": 0.3,
       "changePct": 0.72,
       "volumeLots": 2251,
-      "dividendYield": 5.26,
-      "peRatio": 4.01,
-      "pbRatio": 1.25,
+      "dividendYield": 5.23,
+      "peRatio": 4.04,
+      "pbRatio": 1.26,
       "institutional": {
         "foreign": 548,
         "trust": 99,
@@ -314,8 +314,8 @@
       "change": -0.15,
       "changePct": -0.53,
       "volumeLots": 282,
-      "dividendYield": 5.91,
-      "peRatio": 6.8,
+      "dividendYield": 5.94,
+      "peRatio": 6.77,
       "pbRatio": 0.86,
       "institutional": {
         "foreign": -148,
@@ -339,9 +339,9 @@
       "change": 0.7,
       "changePct": 1.5,
       "volumeLots": 2551,
-      "dividendYield": 4.51,
-      "peRatio": 4.95,
-      "pbRatio": 1.49,
+      "dividendYield": 4.45,
+      "peRatio": 5.02,
+      "pbRatio": 1.51,
       "institutional": {
         "foreign": 97,
         "trust": 22,
@@ -364,9 +364,9 @@
       "change": -3.25,
       "changePct": -7.17,
       "volumeLots": 37591,
-      "dividendYield": 3.2,
-      "peRatio": 19.36,
-      "pbRatio": 2.53,
+      "dividendYield": 3.45,
+      "peRatio": 17.97,
+      "pbRatio": 2.35,
       "institutional": {
         "foreign": -2535,
         "trust": -13074,
@@ -389,8 +389,8 @@
       "change": -0.5,
       "changePct": -0.35,
       "volumeLots": 24370,
-      "dividendYield": 3.01,
-      "peRatio": 13.99,
+      "dividendYield": 3.02,
+      "peRatio": 13.94,
       "pbRatio": 1.64,
       "institutional": {
         "foreign": 6773,
@@ -414,9 +414,9 @@
       "change": -0.5,
       "changePct": -0.48,
       "volumeLots": 74190,
-      "dividendYield": 3.35,
-      "peRatio": 12.27,
-      "pbRatio": 1.49,
+      "dividendYield": 3.37,
+      "peRatio": 12.21,
+      "pbRatio": 1.48,
       "institutional": {
         "foreign": 11871,
         "trust": -15900,
@@ -440,7 +440,7 @@
       "changePct": 0.16,
       "volumeLots": 36995,
       "dividendYield": 3.26,
-      "peRatio": 11.39,
+      "peRatio": 11.41,
       "pbRatio": 1.13,
       "institutional": {
         "foreign": 1542,
@@ -464,9 +464,9 @@
       "change": -0.4,
       "changePct": -1.01,
       "volumeLots": 34524,
-      "dividendYield": 3.54,
-      "peRatio": 17.2,
-      "pbRatio": 2.01,
+      "dividendYield": 3.58,
+      "peRatio": 17.02,
+      "pbRatio": 1.99,
       "institutional": {
         "foreign": -8265,
         "trust": -1506,
@@ -489,9 +489,9 @@
       "change": 0.9,
       "changePct": 1.4,
       "volumeLots": 25459,
-      "dividendYield": 3.43,
-      "peRatio": 13.75,
-      "pbRatio": 2.18,
+      "dividendYield": 3.38,
+      "peRatio": 13.94,
+      "pbRatio": 2.21,
       "institutional": {
         "foreign": -4238,
         "trust": 3086,
@@ -514,9 +514,9 @@
       "change": 1.95,
       "changePct": 4.07,
       "volumeLots": 81792,
-      "dividendYield": 3.65,
-      "peRatio": 17.94,
-      "pbRatio": 1.74,
+      "dividendYield": 3.51,
+      "peRatio": 18.67,
+      "pbRatio": 1.81,
       "institutional": {
         "foreign": -41057,
         "trust": 43312,
@@ -539,9 +539,9 @@
       "change": -0.5,
       "changePct": -1.44,
       "volumeLots": 78420,
-      "dividendYield": 3.16,
-      "peRatio": 11.72,
-      "pbRatio": 1.29,
+      "dividendYield": 3.21,
+      "peRatio": 11.55,
+      "pbRatio": 1.27,
       "institutional": {
         "foreign": -3012,
         "trust": -16241,
@@ -589,9 +589,9 @@
       "change": 1.8,
       "changePct": 5.11,
       "volumeLots": 109473,
-      "dividendYield": 3.69,
-      "peRatio": 12.14,
-      "pbRatio": 1.86,
+      "dividendYield": 3.51,
+      "peRatio": 12.76,
+      "pbRatio": 1.95,
       "institutional": {
         "foreign": -41533,
         "trust": 53748,
@@ -614,9 +614,9 @@
       "change": -1.1,
       "changePct": -1.6,
       "volumeLots": 75737,
-      "dividendYield": 3.63,
-      "peRatio": 16.7,
-      "pbRatio": 1.9,
+      "dividendYield": 3.69,
+      "peRatio": 16.43,
+      "pbRatio": 1.87,
       "institutional": {
         "foreign": 5362,
         "trust": -15491,
@@ -639,9 +639,9 @@
       "change": 2.1,
       "changePct": 5.87,
       "volumeLots": 96258,
-      "dividendYield": 3.64,
-      "peRatio": 16.32,
-      "pbRatio": 1.66,
+      "dividendYield": 3.43,
+      "peRatio": 17.28,
+      "pbRatio": 1.76,
       "institutional": {
         "foreign": -44859,
         "trust": 53801,
@@ -689,9 +689,9 @@
       "change": -2.0,
       "changePct": -2.03,
       "volumeLots": 38192,
-      "dividendYield": 6.09,
-      "peRatio": 9.04,
-      "pbRatio": 0.97,
+      "dividendYield": 6.22,
+      "peRatio": 8.86,
+      "pbRatio": 0.95,
       "institutional": {
         "foreign": -1125,
         "trust": -12171,
@@ -714,9 +714,9 @@
       "change": -3.15,
       "changePct": -5.93,
       "volumeLots": 19024,
-      "dividendYield": 3.39,
-      "peRatio": 14.75,
-      "pbRatio": 1.21,
+      "dividendYield": 3.6,
+      "peRatio": 13.88,
+      "pbRatio": 1.14,
       "institutional": {
         "foreign": 3227,
         "trust": -5680,
@@ -739,9 +739,9 @@
       "change": -0.55,
       "changePct": -2.04,
       "volumeLots": 14637,
-      "dividendYield": 3.9,
-      "peRatio": 17.47,
-      "pbRatio": 1.47,
+      "dividendYield": 3.98,
+      "peRatio": 17.11,
+      "pbRatio": 1.44,
       "institutional": {
         "foreign": -2394,
         "trust": -37,
@@ -764,9 +764,9 @@
       "change": 0.65,
       "changePct": 2.69,
       "volumeLots": 5403,
-      "dividendYield": 7.08,
-      "peRatio": 5.16,
-      "pbRatio": 1.08,
+      "dividendYield": 6.9,
+      "peRatio": 5.3,
+      "pbRatio": 1.11,
       "institutional": {
         "foreign": -1387,
         "trust": 351,
@@ -789,9 +789,9 @@
       "change": 0.2,
       "changePct": 0.37,
       "volumeLots": 202,
-      "dividendYield": 6.34,
-      "peRatio": 7.63,
-      "pbRatio": 1.29,
+      "dividendYield": 6.32,
+      "peRatio": 7.66,
+      "pbRatio": 1.3,
       "institutional": {
         "foreign": -92,
         "trust": 0,
@@ -945,75 +945,125 @@
   "news": [
     {
       "tag": "台股快訊",
-      "title": "黃仁勳赴國會約談！輝達股價仍狂飆4%　美股四大指數走揚、台積電ADR勁揚2.5%",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%B5%B4%E5%9C%8B%E6%9C%83%E7%B4%84%E8%AB%87-%E8%BC%9D%E9%81%94%E8%82%A1%E5%83%B9%E4%BB%8D%E7%8B%82%E9%A3%864-%E7%BE%8E%E8%82%A1%E5%9B%9B%E5%A4%A7%E6%8C%87%E6%95%B8%E8%B5%B0%E6%8F%9A-%E5%8F%B0%E7%A9%8D%E9%9B%BBadr%E5%8B%81%E6%8F%9A2-5-151000846.html"
+      "title": "外資一賣台股就千億元！立委喊國安基金加碼到2兆　央行楊金龍：尊重",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E5%A4%96%E8%B3%87%E4%B8%80%E8%B3%A3%E5%8F%B0%E8%82%A1%E5%B0%B1%E5%8D%83%E5%84%84%E5%85%83%EF%BC%81%E7%AB%8B%E5%A7%94%E5%96%8A%E5%9C%8B%E5%AE%89%E5%9F%BA%E9%87%91%E5%8A%A0%E7%A2%BC%E5%88%B02%E5%85%86-%E5%A4%AE%E8%A1%8C%E6%A5%8A%E9%87%91%E9%BE%8D%EF%BC%9A%E5%B0%8A%E9%87%8D-031539224.html"
     },
     {
       "tag": "台股快訊",
-      "title": "台積電股價還能漲回來嗎？阮慕驊曝歷史數據：跌破200日均線並不總是買點",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E8%82%A1%E5%83%B9%E9%82%84%E8%83%BD%E6%BC%B2%E5%9B%9E%E4%BE%86%E5%97%8E-%E9%98%AE%E6%85%95%E9%A9%8A%E6%9B%9D%E6%AD%B7%E5%8F%B2%E6%95%B8%E6%93%9A-%E8%B7%8C%E7%A0%B4200%E6%97%A5%E5%9D%87%E7%B7%9A%E4%B8%A6%E4%B8%8D%E7%B8%BD%E6%98%AF%E8%B2%B7%E9%BB%9E-145711246.html"
+      "title": "台股跳水跌22點！「股后」重返8千後急殺逾6%　鴻海小跌0.22%、世芯、台達電齊挫3%",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E8%B7%B3%E6%B0%B4%E8%B7%8C22%E9%BB%9E-%E8%82%A1%E5%90%8E-%E9%87%8D%E8%BF%948%E5%8D%83%E5%BE%8C%E6%80%A5%E6%AE%BA%E9%80%BE6-%E9%B4%BB%E6%B5%B7%E5%B0%8F%E8%B7%8C0-22-030000947.html"
     },
     {
       "tag": "台股快訊",
-      "title": "教父回歸難擋殺盤？11月台股基金重挫逾22%全球最慘 資金轉進印度、公用事業避險",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.stock.yahoo.com/news/%E6%95%99%E7%88%B6%E5%9B%9E%E6%AD%B8%E9%9B%A3%E6%93%8B%E6%AE%BA%E7%9B%A4-11%E6%9C%88%E5%8F%B0%E8%82%A1%E5%9F%BA%E9%87%91%E9%87%8D%E6%8C%AB%E9%80%BE22-%E5%85%A8%E7%90%83%E6%9C%80%E6%85%98-%E8%B3%87%E9%87%91%E8%BD%89%E9%80%B2%E5%8D%B0%E5%BA%A6-%E5%85%AC%E7%94%A8%E4%BA%8B%E6%A5%AD%E9%81%BF%E9%9A%AA-141828613.html"
+      "title": "「市值三寶」大對決！ 台股重挫後他獨愛這檔：多賺5%還免繳二代健保",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E5%B8%82%E5%80%BC%E4%B8%89%E5%AF%B6-%E5%A4%A7%E5%B0%8D%E6%B1%BA-%E5%8F%B0%E8%82%A1%E9%87%8D%E6%8C%AB%E5%BE%8C%E4%BB%96%E7%8D%A8%E6%84%9B%E9%80%99%E6%AA%94-%E5%A4%9A%E8%B3%BA5-%E9%82%84%E5%85%8D%E7%B9%B3%E4%BA%8C%E4%BB%A3%E5%81%A5%E4%BF%9D-025900114.html"
     },
     {
       "tag": "台股快訊",
-      "title": "輝達聯手台積電、鴻海！投注5千億美元擴大美國AI製造，創造30萬工作機會",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E8%81%AF%E6%89%8B%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E9%B4%BB%E6%B5%B7-%E6%8A%95%E6%B3%A85%E5%8D%83%E5%84%84%E7%BE%8E%E5%85%83%E6%93%B4%E5%A4%A7%E7%BE%8E%E5%9C%8Bai%E8%A3%BD%E9%80%A0-%E5%89%B5%E9%80%A030%E8%90%AC%E5%B7%A5%E4%BD%9C%E6%A9%9F%E6%9C%83-133000575.html"
+      "title": "台股衝高後震盪！「73檔」有望率先突圍",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E8%A1%9D%E9%AB%98%E5%BE%8C%E9%9C%87%E7%9B%AA-73%E6%AA%94-%E6%9C%89%E6%9C%9B%E7%8E%87%E5%85%88%E7%AA%81%E5%9C%8D-025800205.html"
     },
     {
       "tag": "台股快訊",
-      "title": "台股站上41000還能進場？杜金龍曝95％持股布局　《鋒燦晶算師》解析12月選股策略",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%AB%99%E4%B8%8A41000%E9%82%84%E8%83%BD%E9%80%B2%E5%A0%B4-%E6%9D%9C%E9%87%91%E9%BE%8D%E6%9B%9D95-%E6%8C%81%E8%82%A1%E5%B8%83%E5%B1%80-%E9%8B%92%E7%87%A6%E6%99%B6%E7%AE%97%E5%B8%AB-%E8%A7%A3%E6%9E%9012%E6%9C%88%E9%81%B8%E8%82%A1%E7%AD%96%E7%95%A5-132800386.html"
+      "title": "富邦投顧陳奕光看台股年底挑戰「黃仁勳防線」！農曆年前戰5萬點　全年上看5.5萬",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E5%AF%8C%E9%82%A6%E6%8A%95%E9%A1%A7%E9%99%B3%E5%A5%95%E5%85%89%E7%9C%8B%E5%8F%B0%E8%82%A1%E5%B9%B4%E5%BA%95%E6%8C%91%E6%88%B0-%E9%BB%83%E4%BB%81%E5%8B%B3%E9%98%B2%E7%B7%9A-%E8%BE%B2%E6%9B%86%E5%B9%B4%E5%89%8D%E6%88%B05%E8%90%AC%E9%BB%9E-%E5%85%A8%E5%B9%B4%E4%B8%8A%E7%9C%8B5-5%E8%90%AC-025400040.html"
     },
     {
       "tag": "台股快訊",
-      "title": "鴻海率先於美國量產輝達DSX POD，明年初問世",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.stock.yahoo.com/news/%E9%B4%BB%E6%B5%B7%E7%8E%87%E5%85%88%E6%96%BC%E7%BE%8E%E5%9C%8B%E9%87%8F%E7%94%A2%E8%BC%9D%E9%81%94dsx-pod-%E6%98%8E%E5%B9%B4%E5%88%9D%E5%95%8F%E4%B8%96-122200524.html"
+      "title": "台股上演大怒神！早盤狂飆1115點後數度翻黑　台積電小漲1%、類股幾乎一片綠",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%BC%94%E5%A4%A7%E6%80%92%E7%A5%9E-%E6%97%A9%E7%9B%A4%E7%8B%82%E9%A3%861115%E9%BB%9E%E5%BE%8C%E6%95%B8%E5%BA%A6%E7%BF%BB%E9%BB%91-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E5%B0%8F%E6%BC%B21-%E9%A1%9E%E8%82%A1%E5%B9%BE%E4%B9%8E-%E7%89%87%E7%B6%A0-025100980.html"
     },
     {
       "tag": "台股快訊",
-      "title": "輝達擴大美國製造　鴻海：模組化AI工廠明年初交付",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%93%B4%E5%A4%A7%E7%BE%8E%E5%9C%8B%E8%A3%BD%E9%80%A0-%E9%B4%BB%E6%B5%B7-%E6%A8%A1%E7%B5%84%E5%8C%96ai%E5%B7%A5%E5%BB%A0%E6%98%8E%E5%B9%B4%E5%88%9D%E4%BA%A4%E4%BB%98-121234720.html"
+      "title": "【台股盤中】漲逾千點後翻黑　機器人族群走強",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD-%E6%BC%B2%E9%80%BE%E5%8D%83%E9%BB%9E%E5%BE%8C%E7%BF%BB%E9%BB%91-%E6%A9%9F%E5%99%A8%E4%BA%BA%E6%97%8F%E7%BE%A4%E8%B5%B0%E5%BC%B7-024926753.html"
     },
     {
       "tag": "台股快訊",
-      "title": "台股爆量上漲！外資空單回補在即　陳龍逆勢抄底大賺：這幾檔強攻漲停",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%88%86%E9%87%8F%E4%B8%8A%E6%BC%B2-%E5%A4%96%E8%B3%87%E7%A9%BA%E5%96%AE%E5%9B%9E%E8%A3%9C%E5%9C%A8%E5%8D%B3-%E9%99%B3%E9%BE%8D%E9%80%86%E5%8B%A2%E6%8A%84%E5%BA%95%E5%A4%A7%E8%B3%BA-%E9%80%99%E5%B9%BE%E6%AA%94%E5%BC%B7%E6%94%BB%E6%BC%B2%E5%81%9C-115500617.html"
+      "title": "台股漲逾千點後翻黑　機器人族群走強",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E6%BC%B2%E9%80%BE%E5%8D%83%E9%BB%9E%E5%BE%8C%E7%BF%BB%E9%BB%91-%E6%A9%9F%E5%99%A8%E4%BA%BA%E6%97%8F%E7%BE%A4%E8%B5%B0%E5%BC%B7-024840420.html"
     },
     {
       "tag": "台股快訊",
-      "title": "00981A年終除息0.47元！今加碼台股逾80億　增減這些股票",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/00981a%E5%B9%B4%E7%B5%82%E9%99%A4%E6%81%AF0-47%E5%85%83-%E4%BB%8A%E5%8A%A0%E7%A2%BC%E5%8F%B0%E8%82%A1%E9%80%BE80%E5%84%84-%E5%A2%9E%E6%B8%9B%E9%80%99%E4%BA%9B%E8%82%A1%E7%A5%A8-115439707.html"
+      "title": "輝達攜手SpaceX布局太空AI！分析師點名台股「這三檔」受惠",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%94%9C%E6%89%8Bspacex%E5%B8%83%E5%B1%80%E5%A4%AA%E7%A9%BAai-%E5%88%86%E6%9E%90%E5%B8%AB%E9%BB%9E%E5%90%8D%E5%8F%B0%E8%82%A1-%E9%80%99%E4%B8%89%E6%AA%94-%E5%8F%97%E6%83%A0-024600336.html"
     },
     {
       "tag": "台股快訊",
-      "title": "輝達攜台積電、鴻海與美光擴大美AI製造　估創30萬就業機會",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%94%9C%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E9%B4%BB%E6%B5%B7%E8%88%87%E7%BE%8E%E5%85%89%E6%93%B4%E5%A4%A7%E7%BE%8Eai%E8%A3%BD%E9%80%A0-%E4%BC%B0%E5%89%B530%E8%90%AC%E5%B0%B1%E6%A5%AD%E6%A9%9F%E6%9C%83-115323819.html"
+      "title": "巴菲特曾買台積電！ 「1理由」全賣光 錯失8700億獲利",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.stock.yahoo.com/news/%E5%B7%B4%E8%8F%B2%E7%89%B9%E6%9B%BE%E8%B2%B7%E5%8F%B0%E7%A9%8D%E9%9B%BB-1%E7%90%86%E7%94%B1-%E5%85%A8%E8%B3%A3%E5%85%89-%E9%8C%AF%E5%A4%B18700%E5%84%84%E7%8D%B2%E5%88%A9-024100037.html"
     },
     {
       "tag": "台股快訊",
-      "title": "輝達攜鴻海開創模組化AI工廠新局　董座劉揚偉喊話：鴻海準備好了！",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E8%BC%9D%E9%81%94%E6%94%9C%E9%B4%BB%E6%B5%B7%E9%96%8B%E5%89%B5%E6%A8%A1%E7%B5%84%E5%8C%96ai%E5%B7%A5%E5%BB%A0%E6%96%B0%E5%B1%80-%E8%91%A3%E5%BA%A7%E5%8A%89%E6%8F%9A%E5%81%89%E5%96%8A%E8%A9%B1-%E9%B4%BB%E6%B5%B7%E6%BA%96%E5%82%99%E5%A5%BD%E4%BA%86-115000061.html"
+      "title": "別再只追輝達、台積電！它70％聚焦機器人題材　明年1月掛牌",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.news.yahoo.com/%E5%88%A5%E5%86%8D%E5%8F%AA%E8%BF%BD%E8%BC%9D%E9%81%94-%E5%8F%B0%E7%A9%8D%E9%9B%BB-%E5%AE%8370-%E8%81%9A%E7%84%A6%E6%A9%9F%E5%99%A8%E4%BA%BA%E9%A1%8C%E6%9D%90-%E6%98%8E%E5%B9%B41%E6%9C%88%E6%8E%9B%E7%89%8C-023200213.html"
     },
     {
       "tag": "台股快訊",
-      "title": "台股10月重挫 勞動基金單月虧損2297億",
-      "published": "Tue, 01 Dec 2026",
-      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A110%E6%9C%88%E9%87%8D%E6%8C%AB-%E5%8B%9E%E5%8B%95%E5%9F%BA%E9%87%91%E5%96%AE%E6%9C%88%E8%99%A7%E6%90%8D2297%E5%84%84-114728554.html"
+      "title": "九合一大選7縣市變天、台股破紀錄的一年、尼泊爾冰河崩塌、經典賽首勝韓國｜Yahoo 2026十大新聞揭曉",
+      "published": "Wed, 02 Dec 2026",
+      "link": "https://tw.news.yahoo.com/%E4%B9%9D%E5%90%88%E4%B8%80%E5%A4%A7%E9%81%B87%E7%B8%A3%E5%B8%82%E8%AE%8A%E5%A4%A9%E3%80%81%E5%8F%B0%E8%82%A1%E7%A0%B4%E7%B4%80%E9%8C%84%E7%9A%84%E4%B8%80%E5%B9%B4%E3%80%81%E5%B0%BC%E6%B3%8A%E7%88%BE%E5%86%B0%E6%B2%B3%E5%B4%A9%E5%A1%8C%E3%80%81%E7%B6%93%E5%85%B8%E8%B3%BD%E9%A6%96%E5%8B%9D%E9%9F%93%E5%9C%8B%EF%BD%9Cyahoo-2026%E5%8D%81%E5%A4%A7%E6%96%B0%E8%81%9E%E6%8F%AD%E6%9B%89-023000065.html"
+    }
+  ],
+  "literature": [
+    {
+      "topic": "銀行資本與股利",
+      "title": "The rise of anti-activist poison pills",
+      "authors": "Ofer Eldar et al.",
+      "year": 2026,
+      "journal": "Journal of Financial Economics",
+      "url": "https://doi.org/10.1016/j.jfineco.2026.104406"
+    },
+    {
+      "topic": "銀行資本與股利",
+      "title": "Private debt versus bank debt in corporate borrowing",
+      "authors": "Sharjil Haque et al.",
+      "year": 2026,
+      "journal": "Journal of Financial Economics",
+      "url": "https://doi.org/10.1016/j.jfineco.2026.104401"
+    },
+    {
+      "topic": "銀行資本與股利",
+      "title": "Forward Return Expectations",
+      "authors": "Mihir Gandhi et al.",
+      "year": 2026,
+      "journal": "Review of Financial Studies",
+      "url": "https://doi.org/10.1093/rfs/hhag096"
+    },
+    {
+      "topic": "保險理賠與訴訟治理",
+      "title": "The value of trademarks",
+      "authors": "Pranav Desai et al.",
+      "year": 2026,
+      "journal": "Journal of Financial Economics",
+      "url": "https://doi.org/10.1016/j.jfineco.2026.104358"
+    },
+    {
+      "topic": "保險理賠與訴訟治理",
+      "title": "Cyber risk reporting in German listed enterprises: a textual analysis of disclosure informativeness",
+      "authors": "Alina Salzberger & Felix Hausruckinger",
+      "year": 2026,
+      "journal": "The Geneva Papers on Risk and Insurance Issues and Practice",
+      "url": "https://doi.org/10.1057/s41288-026-00390-7"
+    },
+    {
+      "topic": "保險理賠與訴訟治理",
+      "title": "Pollution liability insurance and corporate environmental compliance in China",
+      "authors": "Alecia Cassidy et al.",
+      "year": 2025,
+      "journal": "Journal of Risk & Insurance",
+      "url": "https://doi.org/10.1111/jori.70029"
     }
   ]
 }
