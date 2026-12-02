@@ -159,7 +159,7 @@
               <tbody id="divTbody"></tbody>
             </table>
           </div>
-          <div style="font-size:11px;color:var(--text-3);margin-top:8px;">* 歷年平均殖利率計算公式：該年度合計股利 ÷ 該年度除息前一日收盤價。</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:8px;">* 歷年平均殖利率計算公式：該年度合計股利 ÷ 該年度除息前一日收盤價；盈餘配息率：合計股利 ÷ 當年度 EPS。</div>
 
           <div class="calc-wrap">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
@@ -345,19 +345,21 @@ function switchTab(name) {
 
 function renderDivTable() {
   const years = [2026, 2025, 2024, 2023, 2022];
-  const factors = [1.0, 0.95, 0.88, 0.72, 0.92];
+  const divFactors = [1.0, 0.95, 0.88, 0.72, 0.92];
+  const epsFactors = [1.0, 0.96, 0.90, 0.76, 0.89];
   const exPrevPriceFactors = [1.02, 0.98, 0.92, 0.80, 0.87];
-  const base = +(curStock.price * (curStock.yield / 100)).toFixed(2);
+  const baseDiv = +(curStock.price * (curStock.yield / 100)).toFixed(2);
   const baseEps = curStock.pe > 0 ? +(curStock.price / curStock.pe).toFixed(2) : 0;
   const histDivs = curStock.divHistory || {};
 
   document.getElementById("divTbody").innerHTML = years.map((yr, i) => {
     const h = histDivs[yr];
-    const cash = h ? Number(h.cash) : +(base * factors[i]).toFixed(2);
+    const cash = h ? Number(h.cash) : +(baseDiv * divFactors[i]).toFixed(2);
     const stk = h ? Number(h.stock) : (["2880","2884","2887","2812","2834","2892","5880"].includes(curStock.code) ? +(cash * 0.25).toFixed(2) : 0);
     const tot = +(cash + stk).toFixed(2);
-    const payoutPct = h && h.payoutPct ? h.payoutPct : (curStock.yield > 0 ? Math.min(88, 58 + i * 3) : 0);
-    const eps = h && h.eps ? Number(h.eps) : (payoutPct > 0 ? +(tot / (payoutPct / 100)).toFixed(2) : +(baseEps * factors[i]).toFixed(2));
+    const eps = h && h.eps ? Number(h.eps) : +(baseEps * epsFactors[i]).toFixed(2);
+    // 依據各檔股票自身 EPS 與合計股利連動計算盈餘配息率（合計股利 / EPS）
+    const payoutPct = h && h.payoutPct ? Number(h.payoutPct) : (eps > 0 ? Math.min(95, Math.round((tot / eps) * 100)) : 0);
     // 公式：該年度合計股利 / 該年度除息前一日收盤價
     const exPrevClose = h && h.exPrevClose ? Number(h.exPrevClose) : +(curStock.price * exPrevPriceFactors[i]).toFixed(2);
     const avgYld = exPrevClose > 0 ? ((tot / exPrevClose) * 100).toFixed(2) : "0.00";
