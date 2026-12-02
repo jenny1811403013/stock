@@ -139,7 +139,7 @@
           <button class="tab-btn active" data-tab="chart" onclick="switchTab('chart')">1. 行情與 K 線圖</button>
           <button class="tab-btn" data-tab="div" onclick="switchTab('div')">2. 歷年殖利率 / EPS / 填息</button>
           <button class="tab-btn" data-tab="chips" onclick="switchTab('chips')">3. 三大法人籌碼</button>
-          <button class="tab-btn" data-tab="news" onclick="switchTab('news')">4. 即時財經新聞</button>
+          <button class="tab-btn" data-tab="news" onclick="switchTab('news')">4. 近 7 日財經新聞</button>
           <button class="tab-btn" data-tab="acad" onclick="switchTab('acad')">5. 學術期刊投資視角</button>
         </div>
 
@@ -216,7 +216,18 @@
           <p style="font-size:12px;color:var(--text-3);margin-top:10px;">* 連線至每日盤後 JSON 後，將自動更新證交所與櫃買中心最新交易日三大法人買賣超張數。</p>
         </div>
 
-        <div id="tab-news" class="tab-body hidden"><div id="newsBox"></div></div>
+        <div id="tab-news" class="tab-body hidden">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="sector-btn active" data-ntag="ALL" onclick="setNewsTag('ALL')">全部</button>
+              <button class="sector-btn" data-ntag="官方重訊" onclick="setNewsTag('官方重訊')">官方重訊</button>
+              <button class="sector-btn" data-ntag="金融專題" onclick="setNewsTag('金融專題')">金融專題</button>
+              <button class="sector-btn" data-ntag="台股快訊" onclick="setNewsTag('台股快訊')">台股快訊</button>
+            </div>
+            <span id="newsCountBadge" style="font-size:11px;color:var(--text-3);">近 7 日金融新聞動態</span>
+          </div>
+          <div id="newsBox"></div>
+        </div>
 
         <div id="tab-acad" class="tab-body hidden">
           <div style="font-size:13px;font-weight:700;margin-bottom:10px;">經典金融實證理論框架</div>
@@ -281,7 +292,7 @@ const STOCKS = [
   { code:"5871",name:"中租-KY",sector:"證券期貨",market:"TWSE",price:98.50,change:0,changePct:0,yield:6.09,pe:9.0,pb:0.97,fillDays:34,desc:"台灣與東協中小企業融資租賃龍頭。" }
 ];
 
-let curSector = "ALL", curStock = STOCKS[1], realKline = {}, realNews = [], realLiterature = [], barsCache = [], metaCache = null, calcMode = "lots";
+let curSector = "ALL", curStock = STOCKS[1], curNewsTag = "ALL", realKline = {}, realNews = [], realLiterature = [], barsCache = [], metaCache = null, calcMode = "lots";
 
 function toggleTheme() {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -295,6 +306,12 @@ function setSector(sec) {
   curSector = sec;
   document.querySelectorAll(".sector-btn[data-sector]").forEach(b => b.classList.toggle("active", b.dataset.sector === sec));
   renderStockList();
+}
+
+function setNewsTag(tag) {
+  curNewsTag = tag;
+  document.querySelectorAll(".sector-btn[data-ntag]").forEach(b => b.classList.toggle("active", b.dataset.ntag === tag));
+  renderNews();
 }
 
 function renderStockList() {
@@ -360,7 +377,6 @@ function renderDivTable() {
   const epsFactors = [1.0, 0.96, 0.90, 0.76, 0.89];
   const exPrevPriceFactors = [1.02, 0.98, 0.92, 0.80, 0.87];
   const baseDiv = +(curStock.price * (curStock.yield / 100)).toFixed(2);
-  // 若已有真實財報 EPS，優先使用真實財報 EPS 作為基準，不再隨每日股價浮動
   const anchorEps = (realEpsObj && realEpsObj.eps > 0)
     ? realEpsObj.eps
     : (curStock.pe > 0 ? +(curStock.price / curStock.pe).toFixed(2) : 0);
@@ -378,7 +394,6 @@ function renderDivTable() {
     const eps = isRealEps ? Number(realEpsObj.eps) : +(anchorEps * epsFactors[i]).toFixed(2);
     const payoutPct = eps > 0 ? Math.min(95, Math.round((tot / eps) * 100)) : 0;
 
-    // 公式：該年度合計股利 / 該年度除息前一日收盤價
     const exPrevClose = isRealDiv ? Number(h.exPrevClose) : +(curStock.price * exPrevPriceFactors[i]).toFixed(2);
     const avgYld = exPrevClose > 0 ? ((tot / exPrevClose) * 100).toFixed(2) : "0.00";
     const days = curStock.fillDays > 0 ? Math.max(5, curStock.fillDays + (i % 2 === 0 ? -3 : 4)) : 0;
@@ -554,14 +569,27 @@ document.getElementById("kCanvas").addEventListener("mousemove", e => {
 document.getElementById("kCanvas").addEventListener("mouseleave", () => drawKline(-1));
 
 function renderNews() {
-  const list = realNews.length > 0 ? realNews : [
-    { tag:"金融焦點", title:"金管會公布最新金控海外曝險與資本適足率概況，整體金融業體質穩健", published:"系統預設示範", link:"https://www.fsc.gov.tw" },
-    { tag:"法人動態", title:"高股息 ETF 成分股換股期啟動，外資與投信同步聚焦高殖利率金控股", published:"系統預設示範", link:"https://www.twse.com.tw" }
+  const sevenDaysAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  const baseList = realNews.length > 0 ? realNews.filter(n => {
+    if (!n.publishedAt) return true;
+    const ts = Date.parse(n.publishedAt);
+    return isNaN(ts) || ts >= sevenDaysAgoMs;
+  }) : [
+    { tag:"官方重訊", title:"【2881 富邦金】公告最新自結盈餘與資本適足率概況（執行 Actions 後自動同步近 7 日重訊）", published:"證交所公開資訊觀測站", link:"https://mops.twse.com.tw" },
+    { tag:"金融專題", title:"高股息 ETF 成分股換股期啟動，外資與投信同步聚焦高殖利率金控股", published:"財經專題示範", link:"https://www.twse.com.tw" }
   ];
-  document.getElementById("newsBox").innerHTML = list.map(n => `<a class="news-item" href="${n.link}" target="_blank" rel="noopener">
-    <div><div style="font-size:11px;color:var(--blue);font-weight:600;">${n.tag||"財經快訊"} · <span style="color:var(--text-3);">${n.published||""}</span></div>
-    <div style="font-size:13px;font-weight:500;margin-top:3px;">${n.title}</div></div>
-    <span style="font-size:12px;color:var(--blue);white-space:nowrap;">閱讀 ↗</span></a>`).join("");
+
+  const filtered = curNewsTag === "ALL" ? baseList : baseList.filter(n => n.tag === curNewsTag);
+  document.getElementById("newsCountBadge").textContent = realNews.length > 0
+    ? `近 7 日金融新聞動態（顯示 ${filtered.length} / 共 ${baseList.length} 則）`
+    : "離線示範新聞（執行 Actions 後自動同步近 7 日新聞）";
+
+  document.getElementById("newsBox").innerHTML = filtered.length > 0
+    ? filtered.map(n => `<a class="news-item" href="${n.link}" target="_blank" rel="noopener">
+        <div><div style="font-size:11px;color:var(--blue);font-weight:600;">${n.tag||"財經快訊"} · <span style="color:var(--text-3);">${n.published||""}</span></div>
+        <div style="font-size:13px;font-weight:500;margin-top:3px;">${n.title}</div></div>
+        <span style="font-size:12px;color:var(--blue);white-space:nowrap;">閱讀 ↗</span></a>`).join("")
+    : `<div style="padding:18px 0;font-size:13px;color:var(--text-3);text-align:center;">近 7 日內暫無「${curNewsTag}」分類訊息，請切換其他分類檢視。</div>`;
 }
 
 function renderLiterature() {
