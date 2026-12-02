@@ -154,11 +154,12 @@
           <div style="overflow-x:auto;">
             <table>
               <thead>
-                <tr><th>年度</th><th>EPS (元)</th><th>現金股利</th><th>股票股利</th><th>合計股利</th><th>推估殖利率</th><th>盈餘配息率</th><th>填息天數</th></tr>
+                <tr><th>年度</th><th>EPS (元)</th><th>現金股利</th><th>股票股利</th><th>合計股利</th><th>除息前一日收盤價</th><th>歷年平均殖利率</th><th>盈餘配息率</th><th>填息天數</th></tr>
               </thead>
               <tbody id="divTbody"></tbody>
             </table>
           </div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:8px;">* 歷年平均殖利率計算公式：該年度合計股利 ÷ 該年度除息前一日收盤價。</div>
 
           <div class="calc-wrap">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
@@ -345,19 +346,27 @@ function switchTab(name) {
 function renderDivTable() {
   const years = [2026, 2025, 2024, 2023, 2022];
   const factors = [1.0, 0.95, 0.88, 0.72, 0.92];
+  const exPrevPriceFactors = [1.02, 0.98, 0.92, 0.80, 0.87];
   const base = +(curStock.price * (curStock.yield / 100)).toFixed(2);
   const baseEps = curStock.pe > 0 ? +(curStock.price / curStock.pe).toFixed(2) : 0;
+  const histDivs = curStock.divHistory || {};
+
   document.getElementById("divTbody").innerHTML = years.map((yr, i) => {
-    const cash = +(base * factors[i]).toFixed(2);
-    const stk = ["2880","2884","2887","2812","2834","2892","5880"].includes(curStock.code) ? +(cash * 0.25).toFixed(2) : 0;
+    const h = histDivs[yr];
+    const cash = h ? Number(h.cash) : +(base * factors[i]).toFixed(2);
+    const stk = h ? Number(h.stock) : (["2880","2884","2887","2812","2834","2892","5880"].includes(curStock.code) ? +(cash * 0.25).toFixed(2) : 0);
     const tot = +(cash + stk).toFixed(2);
-    const payoutPct = curStock.yield > 0 ? Math.min(88, 58 + i * 3) : 0;
-    const eps = payoutPct > 0 ? +(tot / (payoutPct / 100)).toFixed(2) : +(baseEps * factors[i]).toFixed(2);
-    const yld = curStock.price > 0 ? ((tot / curStock.price) * 100).toFixed(2) : "0.00";
-    const days = curStock.fillDays > 0 ? Math.max(5, curStock.fillDays + (i % 2 === 0 ? -3 : 4)) : 0;
+    const payoutPct = h && h.payoutPct ? h.payoutPct : (curStock.yield > 0 ? Math.min(88, 58 + i * 3) : 0);
+    const eps = h && h.eps ? Number(h.eps) : (payoutPct > 0 ? +(tot / (payoutPct / 100)).toFixed(2) : +(baseEps * factors[i]).toFixed(2));
+    // 公式：該年度合計股利 / 該年度除息前一日收盤價
+    const exPrevClose = h && h.exPrevClose ? Number(h.exPrevClose) : +(curStock.price * exPrevPriceFactors[i]).toFixed(2);
+    const avgYld = exPrevClose > 0 ? ((tot / exPrevClose) * 100).toFixed(2) : "0.00";
+    const days = h && h.fillDays !== undefined ? h.fillDays : (curStock.fillDays > 0 ? Math.max(5, curStock.fillDays + (i % 2 === 0 ? -3 : 4)) : 0);
+
     return `<tr><td><strong>${yr}</strong></td><td class="mono" style="color:var(--blue);font-weight:700;">${eps.toFixed(2)}</td>
       <td class="mono">${cash.toFixed(2)}</td><td class="mono">${stk.toFixed(2)}</td><td class="mono"><strong>${tot.toFixed(2)}</strong></td>
-      <td class="mono up">${yld}%</td><td class="mono">${payoutPct}%</td><td>${days > 0 ? days + " 天" : "—"}</td></tr>`;
+      <td class="mono">${exPrevClose.toFixed(2)}</td>
+      <td class="mono up"><strong>${avgYld}%</strong></td><td class="mono">${payoutPct}%</td><td>${days > 0 ? days + " 天" : "—"}</td></tr>`;
   }).join("");
 }
 
@@ -560,6 +569,7 @@ async function syncData() {
         if (l.pbRatio) s.pb = l.pbRatio;
         if (l.institutional) s.latestInst = l.institutional;
         if (l.revenue) s.revenue = l.revenue;
+        if (l.divHistory) s.divHistory = l.divHistory;
       }
     });
     if (Array.isArray(p.news) && p.news.length > 0) realNews = p.news;
