@@ -117,11 +117,80 @@ def fetch_twse_mi_index():
                 }
     return result, trade_date
 
+def fetch_real_eps(stocks_map):
+    """
+    從證交所與櫃買中心官方綜合損益表 OpenAPI 抓取真實「基本每股盈餘(元)」：
+    - t187ap06_L_fh (金控業)
+    - t187ap06_L_basi (金融業/銀行/證券)
+    - t187ap06_L_ins (保險業)
+    - t187ap06_L_ci (一般業，如中租-KY)
+    - mopsfin_t187ap06_O_basi / _ci (上櫃金融與證券期貨)
+    """
+    endpoints = [
+        "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_fh",
+        "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_basi",
+        "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ins",
+        "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
+        "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_basi",
+        "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci"
+    ]
+    count = 0
+    for ep in endpoints:
+        try:
+            rows = fetch_json(ep)
+            if not isinstance(rows, list):
+                continue
+            for r in rows:
+                code = str(r.get("公司代號") or r.get("SecuritiesCompanyCode") or "").strip()
+                if code not in stocks_map:
+                    continue
+                eps_val = None
+                for k, v in r.items():
+                    if "基本每股盈餘" in k:
+                        eps_val = safe_float(v, None)
+                        break
+                if eps_val is not None and eps_val != 0:
+                    roc_yr = str(r.get("年度") or "").strip()
+                    ad_yr = int(roc_yr) + 1911 if roc_yr.isdigit() else NOW_TW.year
+                    qtr = str(r.get("季別") or "").strip()
+                    stocks_map[code]["latestEps"] = {
+                        "eps": round(eps_val, 2),
+                        "year": ad_yr,
+                        "quarter": qtr
+                    }
+                    count += 1
+        except Exception as e:
+            print(f"EPS endpoint error ({ep}):", e)
+    print(f"Real EPS fetched for {count} stocks")
+
+def fetch_twse_ex_dividend(stocks_map):
+    """
+    從證交所除權息計算結果表 (TWT49U) 抓取真實「除權息前收盤價」與權值息值
+    """
+    try:
+        rows = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/TWT49U")
+        if not isinstance(rows, list):
+            return
+        for r in rows:
+            code = str(r.get("Code") or "").strip()
+            if code not in stocks_map:
+                continue
+            ex_date = parse_roc_date(r.get("Date"))
+            yr = int(ex_date[:4])
+            prev_close = safe_float(r.get("ClosingPriceBeforeExDividend"))
+            cash_div = safe_float(r.get("CashDividend"))
+            stk_div = safe_float(r.get("StockDividend"))
+            if prev_close > 0 and (cash_div > 0 or stk_div > 0):
+                hist = stocks_map[code].setdefault("divHistory", {})
+                hist[str(yr)] = {
+                    "cash": round(cash_div, 2),
+                    "stock": round(stk_div, 2),
+                    "exPrevClose": round(prev_close, 2)
+                }
+    except Exception as e:
+        print("TWT49U ex-dividend error:", e)
+
 def fetch_academic_literature():
-    """
-    透過 OpenAlex API 自動抓取頂尖金融與保險同儕審查期刊最新論文（僅限 type:article）：
-    - JFE (0304-405X), RFS (0893-9454), JBF (0378-4266), JRI (0022-4367), Geneva Papers (1018-5895)
-    """
     issns = "0304-405X|0893-9454|0378-4266|0022-4367|1018-5895"
     queries = [
         ("銀行資本與股利", "bank dividend capital"),
@@ -306,7 +375,11 @@ def main():
     except Exception as e:
         print("Revenue error:", e)
 
-    # 7. Yahoo 奇摩股市即時新聞 RSS
+    # 7. 真實財報 EPS 與真實除權息前一日收盤價
+    fetch_real_eps(stocks_map)
+    fetch_twse_ex_dividend(stocks_map)
+
+    # 8. Yahoo 奇摩股市即時新聞 RSS
     news_items = []
     try:
         rss_url = "https://tw.stock.yahoo.com/rss?category=tw-market"
@@ -327,7 +400,7 @@ def main():
     except Exception as e:
         print("RSS error:", e)
 
-    # 8. OpenAlex 頂尖金融與保險同儕審查期刊最新文獻
+    # 9. OpenAlex 頂尖金融與保險同儕審查期刊最新文獻
     literature_items = fetch_academic_literature()
     print(f"Literature fetched: {len(literature_items)} peer-reviewed articles")
 
