@@ -194,7 +194,7 @@
                   </div>
                 </div>
                 <input id="cYrsSlider" type="range" min="1" max="30" step="1" value="10" style="width:100%;" oninput="syncYearsFromSlider()" />
-                <div style="font-size:11px;color:var(--text-3);margin-top:4px;">套用殖利率：<span id="cRateHint">3.01%</span>（股息全數再投入）</div>
+                <div style="font-size:11px;color:var(--text-3);margin-top:4px;">套用殖利率：<span id="cRateHint">3.02%</span>（股息全數再投入）</div>
               </div>
 
               <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;">
@@ -251,7 +251,7 @@
 <script>
 const STOCKS = [
   { code:"2880",name:"華南金",sector:"金控",market:"TWSE",price:45.30,change:0,changePct:0,yield:3.20,pe:19.3,pb:2.53,fillDays:28,desc:"公股金控代表，銀行獲利穩健。" },
-  { code:"2881",name:"富邦金",sector:"金控",market:"TWSE",price:140.50,change:0,changePct:0,yield:3.01,pe:13.9,pb:1.64,fillDays:24,desc:"台灣壽險與金控龍頭，具高度資本市場敏感度。",annualEps:{"2025":8.37,"2024":10.77,"2023":4.80,"2022":3.54},divHistory:{"2026":{cash:4.25,stock:0,exPrevClose:140.50},"2025":{cash:4.25,stock:0.25,exPrevClose:129.50}} },
+  { code:"2881",name:"富邦金",sector:"金控",market:"TWSE",price:140.50,change:0,changePct:0,yield:3.02,pe:13.9,pb:1.64,fillDays:24,desc:"台灣壽險與金控龍頭，具高度資本市場敏感度。",annualEps:{"2025":8.37,"2024":10.77,"2023":4.80,"2022":3.54},divHistory:{"2026":{cash:4.25,stock:0,exPrevClose:129.50},"2025":{cash:4.25,stock:0.25,exPrevClose:129.50}} },
   { code:"2882",name:"國泰金",sector:"金控",market:"TWSE",price:104.50,change:0,changePct:0,yield:3.35,pe:12.2,pb:1.49,fillDays:29,desc:"國內最大資產管理與壽險金控。" },
   { code:"2883",name:"凱基金",sector:"金控",market:"TWSE",price:30.65,change:0,changePct:0,yield:3.26,pe:11.4,pb:1.13,fillDays:35,desc:"結合凱基人壽、凱基證券與凱基銀行多元引擎。" },
   { code:"2884",name:"玉山金",sector:"金控",market:"TWSE",price:39.15,change:0,changePct:0,yield:3.54,pe:17.2,pb:2.01,fillDays:21,desc:"消金與財富管理標竿民營金控。" },
@@ -389,7 +389,6 @@ function renderDivTable() {
     const h = histDivs[String(yr)];
     const isRealDiv = Boolean(h && h.exPrevClose > 0);
 
-    // 優先取用已結算年度財報 annualEps，其次取 latestEps（若年份相符）
     let eps = 0;
     let isRealEps = false;
     if (annEpsMap[String(yr)] !== undefined) {
@@ -406,11 +405,9 @@ function renderDivTable() {
     const stk = isRealDiv ? Number(h.stock || 0) : (["2880","2884","2887","2812","2834","2892","5880"].includes(curStock.code) ? +(cash * 0.25).toFixed(2) : 0);
     const tot = +(cash + stk).toFixed(2);
 
-    // 盈餘配息率對齊「前一年度 EPS」發放當年度股利（若無前一年則用當年度 EPS）
     const prevYrEps = annEpsMap[String(yr - 1)] !== undefined ? Number(annEpsMap[String(yr - 1)]) : eps;
     const payoutPct = prevYrEps > 0 ? Math.min(98, Math.round((tot / prevYrEps) * 100)) : 0;
 
-    // 歷年平均殖利率 = 該年度合計股利 / 該年度除息前一日收盤價
     const exPrevClose = isRealDiv ? Number(h.exPrevClose) : +(curStock.price * exPrevPriceFactors[i]).toFixed(2);
     const avgYld = exPrevClose > 0 ? ((tot / exPrevClose) * 100).toFixed(2) : "0.00";
     const days = curStock.fillDays > 0 ? Math.max(5, curStock.fillDays + (i % 2 === 0 ? -3 : 4)) : 0;
