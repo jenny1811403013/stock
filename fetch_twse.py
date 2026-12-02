@@ -216,59 +216,95 @@ def fetch_twse_ex_dividend(stocks_map):
 
 def fetch_financial_news_7d(existing_news):
     """
-    彙整近 7 日財經新聞與官方重訊，並與既有 market_data.json 合併去重（保留近 7 日內紀錄）：
-    1. 證交所公開資訊觀測站 42 檔金融股官方重大訊息 (t187ap04_L)
-    2. Google News 金融股專題 RSS (when:7d，鎖定工商時報、經濟日報、鉅亨網)
-    3. Yahoo 奇摩股市大盤快訊 RSS
+    彙整近 7 日財經新聞與官方重訊（上市＋上櫃雙端點 + 近 7 日重訊回補 + 跨日滾動保留）：
+    1. 證交所 (t187ap04_L) 與櫃買中心 (mopsfin_t187ap04_O) 42 檔金融股官方重訊
+    2. Google News 近 7 日金融股官方重訊公告回補 (when:7d)
+    3. Google News 近 7 日金融股專題 RSS (工商時報、經濟日報、鉅亨網)
+    4. Yahoo 奇摩股市近 7 日大盤快訊 RSS
     """
     candidates = []
 
-    # 保留既有檔案中仍在近 7 日內的新聞（跨日滾動累積官方重訊）
+    # 保留既有檔案中仍在近 7 日內的新聞
     for item in (existing_news or []):
         dt = parse_iso_datetime(item.get("publishedAt"))
         if dt and dt >= SEVEN_DAYS_AGO:
             candidates.append(item)
 
-    # 來源 A：證交所 42 檔金融股官方重訊 (t187ap04_L)
+    # 來源 A1：證交所 (TWSE) 與櫃買中心 (TPEx) 最新官方重訊快照
+    mops_endpoints = [
+        ("證交所", "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"),
+        ("櫃買中心", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O")
+    ]
+    for mkt_label, ep in mops_endpoints:
+        try:
+            mops_rows = fetch_json(ep)
+            if isinstance(mops_rows, list):
+                for r in mops_rows:
+                    code = str(r.get("公司代號") or r.get("SecuritiesCompanyCode") or "").strip()
+                    if code not in TARGET_CODES:
+                        continue
+                    name = STOCK_NAMES.get(code, str(r.get("公司簡稱") or r.get("CompanyName") or code).strip())
+                    subject = re.sub(r"\s+", " ", str(r.get("主旨") or r.get("Subject") or "").strip())
+                    if not subject:
+                        continue
+                    pub_date_str = parse_roc_date(r.get("發言日期") or r.get("Date"))
+                    time_digits = re.sub(r"\D", "", str(r.get("發言時間") or r.get("Time") or "")).zfill(6)
+                    try:
+                        dt = datetime.strptime(
+                            f"{pub_date_str} {time_digits[:2]}:{time_digits[2:4]}:{time_digits[4:6]}",
+                            "%Y-%m-%d %H:%M:%S"
+                        ).replace(tzinfo=TW_TZ)
+                    except Exception:
+                        dt = NOW_TW
+
+                    if dt < SEVEN_DAYS_AGO:
+                        continue
+
+                    candidates.append({
+                        "tag": "官方重訊",
+                        "title": f"【{code} {name}】{subject}",
+                        "published": f"{mkt_label} · {dt.strftime('%Y-%m-%d %H:%M')}",
+                        "publishedAt": dt.isoformat(),
+                        "link": f"https://mops.twse.com.tw/mops/web/t05st01?co_id={code}"
+                    })
+        except Exception as e:
+            print(f"MOPS endpoint error ({mkt_label}):", e)
+
+    # 來源 A2：近 7 日金控與產險官方重訊公告回補（補足 OpenAPI 僅有當日快照的限制）
     try:
-        mops_rows = fetch_json("https://openapi.twse.com.tw/v1/opendata/t187ap04_L")
-        if isinstance(mops_rows, list):
-            for r in mops_rows:
-                code = str(r.get("公司代號") or "").strip()
-                if code not in TARGET_CODES:
-                    continue
-                name = STOCK_NAMES.get(code, str(r.get("公司簡稱") or code).strip())
-                subject = re.sub(r"\s+", " ", str(r.get("主旨") or "").strip())
-                if not subject:
-                    continue
-                pub_date_str = parse_roc_date(r.get("發言日期"))
-                time_digits = re.sub(r"\D", "", str(r.get("發言時間") or "")).zfill(6)
-                try:
-                    dt = datetime.strptime(
-                        f"{pub_date_str} {time_digits[:2]}:{time_digits[2:4]}:{time_digits[4:6]}",
-                        "%Y-%m-%d %H:%M:%S"
-                    ).replace(tzinfo=TW_TZ)
-                except Exception:
-                    dt = NOW_TW
-
-                if dt < SEVEN_DAYS_AGO:
-                    continue
-
-                candidates.append({
-                    "tag": "官方重訊",
-                    "title": f"【{code} {name}】{subject}",
-                    "published": f"證交所 · {dt.strftime('%Y-%m-%d %H:%M')}",
-                    "publishedAt": dt.isoformat(),
-                    "link": f"https://mops.twse.com.tw/mops/web/t05st01?co_id={code}"
-                })
+        q_mops = urllib.parse.quote(
+            '("重大訊息" OR "自結" OR "法說會" OR "董事會" OR "股利") '
+            '(富邦金 OR 國泰金 OR 中信金 OR 兆豐金 OR 玉山金 OR 第一金 OR 華南金 OR 合庫金 OR 元大金 OR 永豐金 OR 凱基金 OR 台新新光金 OR 產險) '
+            'when:7d'
+        )
+        mops_rss_url = f"https://news.google.com/rss/search?q={q_mops}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
+        root = fetch_xml(mops_rss_url)
+        m_count = 0
+        for item in root.findall("./channel/item"):
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            dt = parse_rss_datetime(item.findtext("pubDate"))
+            if not title or not link or not dt or dt < SEVEN_DAYS_AGO:
+                continue
+            candidates.append({
+                "tag": "官方重訊",
+                "title": title,
+                "published": f"重訊公告 · {dt.strftime('%Y-%m-%d %H:%M')}",
+                "publishedAt": dt.isoformat(),
+                "link": link
+            })
+            m_count += 1
+            if m_count >= 12:
+                break
     except Exception as e:
-        print("MOPS t187ap04_L error:", e)
+        print("MOPS 7d backfill RSS error:", e)
 
     # 來源 B：Google News 近 7 日金融股專題 RSS（工商時報、經濟日報、鉅亨網）
     try:
         q = urllib.parse.quote("(金融股 OR 金控 OR 產險) (site:ctee.com.tw OR site:money.udn.com OR site:news.cnyes.com) when:7d")
         gnews_url = f"https://news.google.com/rss/search?q={q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
         root = fetch_xml(gnews_url)
+        g_count = 0
         for item in root.findall("./channel/item"):
             title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
@@ -282,6 +318,9 @@ def fetch_financial_news_7d(existing_news):
                 "publishedAt": dt.isoformat(),
                 "link": link
             })
+            g_count += 1
+            if g_count >= 15:
+                break
     except Exception as e:
         print("Google News RSS error:", e)
 
@@ -289,6 +328,7 @@ def fetch_financial_news_7d(existing_news):
     try:
         rss_url = "https://tw.stock.yahoo.com/rss?category=tw-market"
         root = fetch_xml(rss_url)
+        y_count = 0
         for item in root.findall("./channel/item"):
             title = (item.findtext("title") or "").strip()
             link = (item.findtext("link") or "").strip()
@@ -302,10 +342,13 @@ def fetch_financial_news_7d(existing_news):
                 "publishedAt": dt.isoformat(),
                 "link": link
             })
+            y_count += 1
+            if y_count >= 10:
+                break
     except Exception as e:
         print("Yahoo RSS error:", e)
 
-    # 依時間由新到舊排序並依標題去重，最多保留近 7 日內 40 則
+    # 依時間由新到舊排序並依標題去重，最多保留近 7 日內 50 則
     candidates.sort(key=lambda x: x.get("publishedAt", ""), reverse=True)
     deduped = []
     seen_titles = set()
@@ -314,7 +357,7 @@ def fetch_financial_news_7d(existing_news):
         if t and t not in seen_titles:
             seen_titles.add(t)
             deduped.append(item)
-        if len(deduped) >= 40:
+        if len(deduped) >= 50:
             break
 
     return deduped
@@ -518,7 +561,7 @@ def main():
     fetch_real_eps(stocks_map)
     fetch_twse_ex_dividend(stocks_map)
 
-    # 8. 近 7 日財經新聞與官方重訊（含跨日滾動保留）
+    # 8. 近 7 日財經新聞與官方重訊（含跨日滾動保留與 7 日回補）
     news_items = fetch_financial_news_7d(existing_news)
     print(f"7-day News fetched: {len(news_items)} items")
 
