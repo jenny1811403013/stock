@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02 12:52:30 CST",
+  "updatedAt": "2026-12-02 12:59:39 CST",
   "tradeDate": "2026-12-01",
   "totalCount": 40,
   "stocks": {
@@ -1095,6 +1095,20 @@
   "news": [
     {
       "tag": "台股快訊",
+      "title": "台積電稱霸全球跟政府無關？紐時揭台灣半導體成功秘辛：扶植而不干預",
+      "published": "Yahoo股市 · 2026-12-02 12:50",
+      "publishedAt": "2026-12-02T12:50:00+08:00",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E7%A9%8D%E9%9B%BB%E7%A8%B1%E9%9C%B8%E5%85%A8%E7%90%83%E8%B7%9F%E6%94%BF%E5%BA%9C%E7%84%A1%E9%97%9C-%E7%B4%90%E6%99%82%E6%8F%AD%E5%8F%B0%E7%81%A3%E5%8D%8A%E5%B0%8E%E9%AB%94%E6%88%90%E5%8A%9F%E7%A7%98%E8%BE%9B-%E6%89%B6%E6%A4%8D%E8%80%8C%E4%B8%8D%E5%B9%B2%E9%A0%90-045000988.html"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "台股盤中震盪1300點力守41K　這12檔最抗跌",
+      "published": "Yahoo股市 · 2026-12-02 12:49",
+      "publishedAt": "2026-12-02T12:49:00+08:00",
+      "link": "https://tw.news.yahoo.com/%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD%E9%9C%87%E7%9B%AA1300%E9%BB%9E%E5%8A%9B%E5%AE%8841k-%E9%80%9912%E6%AA%94%E6%9C%80%E6%8A%97%E8%B7%8C-044900518.html"
+    },
+    {
+      "tag": "台股快訊",
       "title": "台股開高走低「狂殺1600點」 法人曝漲勢急吐三因素",
       "published": "Yahoo股市 · 2026-12-02 12:37",
       "publishedAt": "2026-12-02T12:37:00+08:00",
@@ -1372,6 +1386,62 @@
       "published": "Yahoo股市 · 2026-12-02 10:08",
       "publishedAt": "2026-12-02T10:08:01+08:00",
       "link": "https://tw.news.yahoo.com/%E4%B8%8D%E8%AB%87%E8%91%AC%E7%A6%AE-%E5%8F%AA%E8%BE%A6%E8%82%A1%E6%9D%B1%E6%9C%83-%E5%B7%B4%E8%8F%B2%E7%89%B9%E5%91%8A%E5%88%A5%E5%BC%8F%E5%9B%9E%E4%B8%BB%E5%A0%B4-020801436.html"
+    },
+    {
+      "tag": "金融專題",
+      "title": "臺大國際政經學院「忠興館」揭幕 富邦金控力挺國際政經人才發展 | 產學研訓 | 商情 - 經濟日報",
+      "published": "2026-12-02 10:01",
+      "publishedAt": "2026-12-02T10:01:57+08:00",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKSi1yQ1FhaTBDM3FsNnJOWE1XQ3BFNXhkT1BpQm8xNE5JUm42d3Y2YnhBUkQxRmZVdzFBeW81ZVhlQ256aFZsV1ctTzJpek9WeVQ5SlBEdWVmUQ?oc=5"
+    },
+    {
+      "tag": "金融專題",
+      "title": "國泰產險積極導入AI 獲3發明專利- 日報 - 工商時報",
+      "published": "2026-12-02 03:00",
+      "publishedAt": "2026-12-02T03:00:00+08:00",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9NS2FGNFhXaEVFVXU4eUFMUmplXzVxNEpWbmV0YTBSUGZidktlRF9MOWVOcWtsTExGUXgzWjZZWEhENmxvbFRndlBNMm53dVVybkRYRmNXTDJZV2trbVJj?oc=5"
+    },
+    {
+      "tag": "金融專題",
+      "title": "玉山人壽完成更名 既有保單權益不變 玉山金控四大事業版圖到位 | 金融脈動 | 金融 - 經濟日報",
+      "published": "2026-12-02 02:18",
+      "publishedAt": "2026-12-02T02:18:11+08:00",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5aZXlsOHduOFUxZER5X3ByNEVPWm5LSDlUcF8zS1JKSWdIWHN6YldMSm1xQWZOdXpYZ2cybjdyNkpIMi1JZHBKRGoxTW16X1F0TXUzUFdVRUNVQQ?oc=5"
+    },
+    {
+      "tag": "金融專題",
+      "title": "國泰產險獲三專利 車險報告作業省逾6成 - 工商時報",
+      "published": "2026-12-01 22:45",
+      "publishedAt": "2026-12-01T22:45:00+08:00",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE8tVm9SZ2Z5RVR2RjdlUFBOdFJGaUY1dmttcl82cG9SR3RBdGdsMzFhdTNjWUZGYTRDbXpPbV9EcU5hZmliSE1DZjVJaGJiVHhXb1VKeXA3MzhYNEtJTGs4?oc=5"
+    },
+    {
+      "tag": "金融專題",
+      "title": "第一金人壽董事長由第一金控總經理方螢基代理- 金融 - 工商時報",
+      "published": "2026-12-01 20:51",
+      "publishedAt": "2026-12-01T20:51:00+08:00",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1tSnJ2RFkyYl92cWFqVmFuVnJZLTNWU2xxa2o4NjB5QU1FbXdBTUZsTWdvR0VOVTlGeDBsM3YwS2k1UzBOU0UtWkFUbV95djhRSE95NEg0eXRJbjlwTlZr?oc=5"
+    },
+    {
+      "tag": "金融專題",
+      "title": "玉山人壽今正式亮相！金控四大事業版圖完整到位 - 經濟日報",
+      "published": "2026-12-01 18:33",
+      "publishedAt": "2026-12-01T18:33:48+08:00",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE53b2VpM3p6eWFhVGxMUjBCMUthaW5LV3hZQTNldG1STU1LbEtiMURheGVrcFJ6Y0NFVDRNcG84Tm1qRmt2eWNaZ1BuM3NBS216bkpTMnlrTDczZ9IBX0FVX3lxTE5xdXhDT2ZTQU1NSnFhNTBJSWI2Uk5OaWtaTTE2eHQwUnh5eHo0REFXV1Vlc0xLa2ZCY2FySHh2ZXdDaUhidm1XeEtXSjd2cFNVcGc3dWh6a2IxNUpteGNB?oc=5"
+    },
+    {
+      "tag": "金融專題",
+      "title": "玉山金:玉山金控代子公司三商美邦人壽公告變更公司名稱為「玉山人壽保險股份有限公司」 - 鉅亨網",
+      "published": "2026-12-01 17:02",
+      "publishedAt": "2026-12-01T17:02:30+08:00",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1GMmp1VFJtUWUzMDVwdkVBa255clZqeDFjRFJPSTFSaFA0SjNPbkhvOTg2d0VBZGcyVzJaQmtOUEhiQllzcHMxd1VtaVkyM1U?oc=5"
+    },
+    {
+      "tag": "金融專題",
+      "title": "產險聯盟拚車險理賠數位化- 金融 - 工商時報",
+      "published": "2026-12-01 17:02",
+      "publishedAt": "2026-12-01T17:02:00+08:00",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9TSW5BakhjNFh5dTJLTGR2c0UwbzFmSEItNi1nYzlqeVkyODdtMm4wdUdURHlHV2ZrLVl0UGhRbUtpVzg4dkdqVnBwQ0dyeldlSjNsVzI5QV9jQXFoSlN3?oc=5"
     }
   ],
   "literature": [
