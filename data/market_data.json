@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02 13:19:07 CST",
+  "updatedAt": "2026-12-02 13:44:25 CST",
   "tradeDate": "2026-12-01",
   "totalCount": 40,
   "stocks": {
@@ -977,13 +977,13 @@
       "change": 0.0,
       "changePct": 0.0,
       "volumeLots": 11,
+      "annualEps": {
+        "2026": 1.83
+      },
       "latestEps": {
         "eps": 1.83,
         "year": 2026,
         "quarter": ""
-      },
-      "annualEps": {
-        "2026": 1.83
       }
     },
     "6015": {
@@ -1098,6 +1098,20 @@
   "news": [
     {
       "tag": "台股快訊",
+      "title": "快訊／台股上沖下洗1771點！終場收黑死守4萬1　台積電逆勢漲30元、聯發科殺逾5%",
+      "published": "Yahoo股市 · 2026-12-02 13:37",
+      "publishedAt": "2026-12-02T13:37:00+08:00",
+      "link": "https://tw.stock.yahoo.com/news/%E5%BF%AB%E8%A8%8A-%E5%8F%B0%E8%82%A1%E4%B8%8A%E6%B2%96%E4%B8%8B%E6%B4%971771%E9%BB%9E-%E7%B5%82%E5%A0%B4%E6%94%B6%E9%BB%91%E6%AD%BB%E5%AE%884%E8%90%AC1-%E5%8F%B0%E7%A9%8D%E9%9B%BB%E9%80%86%E5%8B%A2%E6%BC%B230%E5%85%83-%E8%81%AF%E7%99%BC%E7%A7%91%E6%AE%BA%E9%80%BE5-053700968.html"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "搶下1.4奈米製程首單！「它」2028年成台積電最大客戶？",
+      "published": "Yahoo股市 · 2026-12-02 13:35",
+      "publishedAt": "2026-12-02T13:35:00+08:00",
+      "link": "https://tw.news.yahoo.com/%E6%90%B6%E4%B8%8B1-4%E5%A5%88%E7%B1%B3%E8%A3%BD%E7%A8%8B%E9%A6%96%E5%96%AE-%E5%AE%83-2028%E5%B9%B4%E6%88%90%E5%8F%B0%E7%A9%8D%E9%9B%BB%E6%9C%80%E5%A4%A7%E5%AE%A2%E6%88%B6-053500302.html"
+    },
+    {
+      "tag": "台股快訊",
       "title": "台股開高走低又現4萬1保衛戰！00981A跌破23元轟37萬　「這檔」逆勢上揚噴29萬張",
       "published": "Yahoo股市 · 2026-12-02 13:05",
       "publishedAt": "2026-12-02T13:05:00+08:00",
@@ -1130,6 +1144,20 @@
       "published": "Yahoo股市 · 2026-12-02 12:37",
       "publishedAt": "2026-12-02T12:37:00+08:00",
       "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E9%96%8B%E9%AB%98%E8%B5%B0%E4%BD%8E-%E7%8B%82%E6%AE%BA1600%E9%BB%9E-%E6%B3%95%E4%BA%BA%E6%9B%9D%E6%BC%B2%E5%8B%A2%E6%80%A5%E5%90%90%E4%B8%89%E5%9B%A0%E7%B4%A0-043700856.html"
+    },
+    {
+      "tag": "金融專題",
+      "title": "【2881 富邦金】富邦：台股明年上看55000點 選股聚焦六大方向",
+      "published": "Yahoo股市 · 2026-12-02 12:32",
+      "publishedAt": "2026-12-02T12:32:00+08:00",
+      "link": "https://tw.stock.yahoo.com/news/%E5%AF%8C%E9%82%A6-%E5%8F%B0%E8%82%A1%E6%98%8E%E5%B9%B4%E4%B8%8A%E7%9C%8B55000%E9%BB%9E-%E9%81%B8%E8%82%A1%E8%81%9A%E7%84%A6%E5%85%AD%E5%A4%A7%E6%96%B9%E5%90%91-043200420.html"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "富邦：台股明年上看55000點 選股聚焦六大方向",
+      "published": "Yahoo股市 · 2026-12-02 12:32",
+      "publishedAt": "2026-12-02T12:32:00+08:00",
+      "link": "https://tw.stock.yahoo.com/news/%E5%AF%8C%E9%82%A6-%E5%8F%B0%E8%82%A1%E6%98%8E%E5%B9%B4%E4%B8%8A%E7%9C%8B55000%E9%BB%9E-%E9%81%B8%E8%82%A1%E8%81%9A%E7%84%A6%E5%85%AD%E5%A4%A7%E6%96%B9%E5%90%91-043200420.html"
     },
     {
       "tag": "台股快訊",
@@ -1417,34 +1445,6 @@
       "published": "鉅亨網 · 2026-12-02 10:13",
       "publishedAt": "2026-12-02T10:13:13+08:00",
       "link": "https://news.cnyes.com/news/id/6677892"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "富邦投顧陳奕光：台股2027年Q4上看5萬5　 建議BEYOND 選股術！",
-      "published": "Yahoo股市 · 2026-12-02 10:10",
-      "publishedAt": "2026-12-02T10:10:21+08:00",
-      "link": "https://tw.news.yahoo.com/%E5%AF%8C%E9%82%A6%E6%8A%95%E9%A1%A7%E9%99%B3%E5%A5%95%E5%85%89-%E5%8F%B0%E8%82%A12027%E5%B9%B4q4%E4%B8%8A%E7%9C%8B5%E8%90%AC5-%E5%BB%BA%E8%AD%B0beyond-%E9%81%B8%E8%82%A1%E8%A1%93-021021620.html"
-    },
-    {
-      "tag": "金融專題",
-      "title": "臺大國際政經學院「忠興館」揭幕 富邦金控力挺國際政經人才發展 | 產學研訓 | 商情 - 經濟日報",
-      "published": "2026-12-02 10:01",
-      "publishedAt": "2026-12-02T10:01:57+08:00",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKSi1yQ1FhaTBDM3FsNnJOWE1XQ3BFNXhkT1BpQm8xNE5JUm42d3Y2YnhBUkQxRmZVdzFBeW81ZVhlQ256aFZsV1ctTzJpek9WeVQ5SlBEdWVmUQ?oc=5"
-    },
-    {
-      "tag": "金融專題",
-      "title": "【2884 玉山金】00878換股名單出爐！雙金攜手群聯入列  「這2檔」遭剔除",
-      "published": "Yahoo股市 · 2026-12-02 09:59",
-      "publishedAt": "2026-12-02T09:59:00+08:00",
-      "link": "https://tw.stock.yahoo.com/news/00878%E6%8F%9B%E8%82%A1%E5%90%8D%E5%96%AE%E5%87%BA%E7%88%90-%E9%9B%99%E9%87%91%E6%94%9C%E6%89%8B%E7%BE%A4%E8%81%AF%E5%85%A5%E5%88%97-%E9%80%992%E6%AA%94-%E9%81%AD%E5%89%94%E9%99%A4-015900608.html"
-    },
-    {
-      "tag": "金融專題",
-      "title": "【2884 玉山金】國泰永續高股息ETF換股　第一金、永豐金與群聯入列",
-      "published": "Yahoo股市 · 2026-12-02 09:58",
-      "publishedAt": "2026-12-02T09:58:56+08:00",
-      "link": "https://tw.stock.yahoo.com/news/%E5%9C%8B%E6%B3%B0%E6%B0%B8%E7%BA%8C%E9%AB%98%E8%82%A1%E6%81%AFetf%E6%8F%9B%E8%82%A1-%E7%AC%AC-%E9%87%91-%E6%B0%B8%E8%B1%90%E9%87%91%E8%88%87%E7%BE%A4%E8%81%AF%E5%85%A5%E5%88%97-015856851.html"
     }
   ],
   "literature": [
