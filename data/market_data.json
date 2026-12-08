@@ -662,7 +662,8 @@
           "fillDays": 24
         }
       },
-      "volume": 17415
+      "volume": 17415,
+      "fillDays": 24
     },
     "2882": {
       "code": "2882",
@@ -1667,13 +1668,6 @@
     },
     {
       "tag": "台股快訊",
-      "title": "加權指數重挫 2,077 點，創歷史第 4 大跌點！股災 3 大潛在原因、重災區與避風港一次看｜股市話題 - 永豐金證券",
-      "link": "https://news.google.com/rss/articles/CBMitwRBVV95cUxQek9MWXprOXRIMlpEUDlMaGlDZUhsSDlveWJXLUdOc1l5bkRqYUpDYnZmbnVJQTVvZHZXYUdkS3hXQmx0OTB3bkhHc1pCbm9keTg3MW80RWl4TUZORnh4NU1jMUtybXRmXzNsYURaaGdaNF9wU19WUTgtYTNKSmVYb2lxMndIWENibjBkb0lFcWxlMXNGNUZjT0xVV2NRaE5wdmhwR0hQZENoeDd1a3BZN0NXTzY5ZEZ0X1VIUGEwV3RjSFc0VWwzOEQwNVhEeGlGQ2JRSEh4Rkt4bk1iNUs5TVlwMTQ3OWNnNUloRE5YTzJSUzlqaUpqSTRKTzM0S2dfdmNNUmxubmljbnRNekNrTWllSEwybm1SaGluQjFVZzFiczlMazJITVJyMkJTNGIya05aNURicXQtNkZua0xtZmZHcW5hUU0xWEVqTy1mSWlqb295M29vYUpmUnMwRVM0RFFPb0I0emVEU2tQLTh5NkpNZk5RT2hUMEZibU5oeUFVR0s4Yl8yZ2lULTJFS1pQV2c2UU8wRVVSZjZmbGtBUXpzTHQzTldPaXV3Z0ZsUlA1c2c3VjgyUlo2ZE95TWVvbEZnWnlQSDY5NFJYb2tSU2FtZUlYNHJoUkdIUHUwblltOF9fNmx5aXJheVJRVnphd2VuSkFnTnl5aGFZM3R5ZjU3Q0UwMVpFdWxSanl1MHdKRTI1UkdxbU1rZDRaX0JHMWluRHFBeHF0T3Q3U29WQ1NtZDRTOXM?oc=5",
-      "published": "Mon, 07 Dec 2026",
-      "publishedAt": "Mon, 07 Dec 2026 08:11:18 GMT"
-    },
-    {
-      "tag": "台股快訊",
       "title": "36 檔盤後零股賣在跌停價？金融、電子權值股成重災區、價差近 1,500 萬元 - Business Insider Taiwan",
       "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBhR3pMQ1RkdmZ6TTk5VVFoaVN4SDdZSFRRQXdyY2pQOVhwNS1CZVhOLWI3T3J0VURLYV9Qa1d0VkxVSjVTRjNQYzRmbkcya29NcnFFcnZtbw?oc=5",
       "published": "Fri, 04 Dec 2026",
@@ -1681,10 +1675,31 @@
     },
     {
       "tag": "台股快訊",
+      "title": "加權指數重挫 2,077 點，創歷史第 4 大跌點！股災 3 大潛在原因、重災區與避風港一次看｜股市話題 - 永豐金證券",
+      "link": "https://news.google.com/rss/articles/CBMitwRBVV95cUxQek9MWXprOXRIMlpEUDlMaGlDZUhsSDlveWJXLUdOc1l5bkRqYUpDYnZmbnVJQTVvZHZXYUdkS3hXQmx0OTB3bkhHc1pCbm9keTg3MW80RWl4TUZORnh4NU1jMUtybXRmXzNsYURaaGdaNF9wU19WUTgtYTNKSmVYb2lxMndIWENibjBkb0lFcWxlMXNGNUZjT0xVV2NRaE5wdmhwR0hQZENoeDd1a3BZN0NXTzY5ZEZ0X1VIUGEwV3RjSFc0VWwzOEQwNVhEeGlGQ2JRSEh4Rkt4bk1iNUs5TVlwMTQ3OWNnNUloRE5YTzJSUzlqaUpqSTRKTzM0S2dfdmNNUmxubmljbnRNekNrTWllSEwybm1SaGluQjFVZzFiczlMazJITVJyMkJTNGIya05aNURicXQtNkZua0xtZmZHcW5hUU0xWEVqTy1mSWlqb295M29vYUpmUnMwRVM0RFFPb0I0emVEU2tQLTh5NkpNZk5RT2hUMEZibU5oeUFVR0s4Yl8yZ2lULTJFS1pQV2c2UU8wRVVSZjZmbGtBUXpzTHQzTldPaXV3Z0ZsUlA1c2c3VjgyUlo2ZE95TWVvbEZnWnlQSDY5NFJYb2tSU2FtZUlYNHJoUkdIUHUwblltOF9fNmx5aXJheVJRVnphd2VuSkFnTnl5aGFZM3R5ZjU3Q0UwMVpFdWxSanl1MHdKRTI1UkdxbU1rZDRaX0JHMWluRHFBeHF0T3Q3U29WQ1NtZDRTOXM?oc=5",
+      "published": "Mon, 07 Dec 2026",
+      "publishedAt": "Mon, 07 Dec 2026 08:11:18 GMT"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "聯準會升息就該買金融股？分析師直言「大錯特錯」 富邦金、國泰金恐面臨1大壓力- 上市櫃 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5FcTR0REVPWHNEMHQ3N3dCU0F1Z2FfeUlFd21tLTNKT0t0dWRjcXd4RmNBY0ZMeDFHS1V3WFd4Mmhhb0ZjQjZlQkVQM0pPbnlCdXo0eFQ3M3lVTjdabGYyd2VWOXpDdzVJb3c?oc=5",
+      "published": "Mon, 07 Dec 2026",
+      "publishedAt": "Mon, 07 Dec 2026 22:46:30 GMT"
+    },
+    {
+      "tag": "台股快訊",
       "title": "12檔電金權值股零股閃崩？7日新制上路也難解！ - 自由財經",
       "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE50MjFyWGhSQWVzZy03eUVNNWx3TlZHbURTUEZ6eS1HZm5NanFNYk5OOUNxRk43S2NTNXBZQWZNMGwzMkJIX3lOeFpRbnlzX2I5Vk5aUXpmRkNmQ09ERmFZ0gFkQVVfeXFMUDFKRFotQk5zcTlodlU1MHZGa1lKZDJjcEdXQVdmVXluMHV3MTBhcldJQkpJRkEyRUFQV25QbU5PY242SjVsd1NNVEc1Vkw2ZjMwUUp4bmFpRXdMS3FQUFFiRGVnWA?oc=5",
       "published": "Sat, 05 Dec 2026",
       "publishedAt": "Sat, 05 Dec 2026 02:37:39 GMT"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "外資終止連2買轉賣 減碼金融股買進ETF - 中央社 CNA",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBYT0pwTVJrSWdXeFpYMHFud3BJd0Q1bUtYelhnVTdoUERKMHZ2Q1ZnUkhRZ2FRN0xfaC05dW13bVhweU4zTEgzRDlrQTdrYVVVYkRJcEpMWWhfS3hUZmc?oc=5",
+      "published": "Wed, 02 Dec 2026",
+      "publishedAt": "Wed, 02 Dec 2026 12:13:00 GMT"
     },
     {
       "tag": "台股快訊",
@@ -1699,20 +1714,6 @@
       "link": "https://news.google.com/rss/articles/CBMivANBVV95cUxOSXZVTkhOTWVuNlFZNlhWX0YtdTdXM3BkQ0toRTN3UHdzZ2VzSzVXVWp6aVNmN1VNaGtPX01HbHpaZW9ualpHdXVudV9ia2JadHYyZVhxTjBjY1ZkdnVlVkhvUlJidFJGbEJCUF9RTnpXUDBZaXB5YWdiUFlFZWE5aTlUck1SMW5BaWFFOW5tbm9uVk42Zk9VTkxyUTh5SU12MzNOTnF6M2g4NmFjUUgxNXFhSmpmRjlRMHlzSGFaaTA5N0VjakZhampfQUFsYVZkVHRCMENUMGliNTNTVWhSNl85enhoZTVjYjYyYzUwQ1l6LTNYem5FTTRha01JS0gtaFlwbGdsTnNGcmtWYWZtTDA2WDdNaTY0Mzkybk5WZjVDdUZXc3lkd3hoZzR4VWdFN1FuQTFsWUdwSkRlTHJVUDZUenpvUVVCVWhNcGVYUnlRQ2NOWjljWnJYeUpBNDdjU0l1ZHFmZWRsaURyOWRQS1hVRWNJUUJ0emtxdG1ScFczNDlMVlJzOUxEY01PU1lNZUpmcTdTNlZSN2hnX3lhYXFIVEFDbl9IWXM1ZEo2cDJfNWJ1QTNmX2dkNE0?oc=5",
       "published": "Tue, 08 Dec 2026",
       "publishedAt": "Tue, 08 Dec 2026 00:31:10 GMT"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "2027投資報告6》明年挑戰新高！自研晶片、庫藏股、金融股 三大潛力族群領軍台股先拚反彈 - 財訊",
-      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAyQUdmZUpsMzN6SUhQT0dYam40LUU5ci13UFlKNWt1WHRVSlZSQld0VFAzTXVrVWpUd29RYXdvQlpFc1JWTk5uc2Z3RV95UHgtV2RtLTVhZG95RWh4RE16RkJpWDFwRUJ1TDVGRkx4eVJEZ19kNjhVekRZOA?oc=5",
-      "published": "Tue, 08 Dec 2026",
-      "publishedAt": "Tue, 08 Dec 2026 08:33:11 GMT"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "台股崩跌2077點史上第4慘！投信賣67億卻獨寵金融股 「這檔」連11買最吃香 - 自由時報",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5XM3FOMVNSaG5sUU95cE9yNXY2SmdjU2tjbUV6ZHdNSUlwRmNzeUJ6Wl9pS1UyTUxBVU02QXNpSUEzT2RoRXA4Ulo2ZWpWdFRBS09uV3RMRVY?oc=5",
-      "published": "Mon, 07 Dec 2026",
-      "publishedAt": "Mon, 07 Dec 2026 08:18:16 GMT"
     }
   ],
   "literature": [
