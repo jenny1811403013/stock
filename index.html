@@ -368,7 +368,7 @@ function renderDivTable() {
   const annEpsMap = curStock.annualEps || {};
   if (realEpsObj && realEpsObj.eps) {
     const qLabel = realEpsObj.quarter ? `第 ${realEpsObj.quarter} 季累積` : "最新財報";
-    banner.innerHTML = `最新財報基本每股盈餘（EPS）：<strong style="color:var(--blue);">${realEpsObj.year} 年 ${qLabel} ${realEpsObj.eps.toFixed(2)} 元</strong> <span class="pill-real">公開資訊觀測站真實財報</span>`;
+    banner.innerHTML = `最新財報基本每股盈餘（EPS）：<strong style="color:var(--blue);">${realEpsObj.year} 年 ${qLabel} ${realEpsObj.eps.toFixed(2)} 元</strong> <span class="pill-real">公開資訊觀測站</span>`;
   } else if (annEpsMap["2025"]) {
     banner.innerHTML = `2025 年度已結算財報 EPS：<strong style="color:var(--blue);">${annEpsMap["2025"].toFixed(2)} 元</strong> <span class="pill-real">年度財報</span>`;
   } else {
@@ -387,7 +387,7 @@ function renderDivTable() {
 
   document.getElementById("divTbody").innerHTML = years.map((yr, i) => {
     const h = histDivs[String(yr)];
-    const isRealDiv = Boolean(h && h.exPrevClose > 0);
+    const hasDivRecord = Boolean(h && h.exPrevClose > 0);
 
     let eps = 0;
     let isRealEps = false;
@@ -401,19 +401,19 @@ function renderDivTable() {
       eps = +(anchorEps * epsFactors[i]).toFixed(2);
     }
 
-    const cash = isRealDiv ? Number(h.cash) : +(baseDiv * divFactors[i]).toFixed(2);
-    const stk = isRealDiv ? Number(h.stock || 0) : (["2880","2884","2887","2812","2834","2892","5880"].includes(curStock.code) ? +(cash * 0.25).toFixed(2) : 0);
+    const cash = hasDivRecord ? Number(h.cash) : +(baseDiv * divFactors[i]).toFixed(2);
+    const stk = hasDivRecord ? Number(h.stock || 0) : (["2880","2884","2887","2812","2834","2892","5880"].includes(curStock.code) ? +(cash * 0.25).toFixed(2) : 0);
     const tot = +(cash + stk).toFixed(2);
 
     const prevYrEps = annEpsMap[String(yr - 1)] !== undefined ? Number(annEpsMap[String(yr - 1)]) : eps;
     const payoutPct = prevYrEps > 0 ? Math.min(98, Math.round((tot / prevYrEps) * 100)) : 0;
 
-    const exPrevClose = isRealDiv ? Number(h.exPrevClose) : +(curStock.price * exPrevPriceFactors[i]).toFixed(2);
+    const exPrevClose = hasDivRecord ? Number(h.exPrevClose) : +(curStock.price * exPrevPriceFactors[i]).toFixed(2);
     const avgYld = exPrevClose > 0 ? ((tot / exPrevClose) * 100).toFixed(2) : "0.00";
     const days = curStock.fillDays > 0 ? Math.max(5, curStock.fillDays + (i % 2 === 0 ? -3 : 4)) : 0;
 
     return `<tr>
-      <td><strong>${yr}</strong>${isRealDiv ? '<span class="pill-real">真實除息</span>' : ''}</td>
+      <td><strong>${yr}</strong></td>
       <td class="mono" style="color:var(--blue);font-weight:700;">${eps.toFixed(2)}${isRealEps ? '<span class="pill-real">財報</span>' : ''}</td>
       <td class="mono">${cash.toFixed(2)}</td>
       <td class="mono">${stk.toFixed(2)}</td>
