@@ -28,19 +28,57 @@
         "yoyPct": 10.26
       },
       "annualEps": {
-        "2022": 0.24,
-        "2023": 0.26,
-        "2024": 0.33,
-        "2025": 0.31,
-        "2026": 1.44
+        "2022": 1.04,
+        "2023": 1.2,
+        "2024": 1.33,
+        "2025": 1.51,
+        "2026": 1.45,
+        "2021": 0.84
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 1.44
+        "eps": 1.45
       },
-      "divHistory": {},
-      "volume": 13469
+      "divHistory": {
+        "2021": {
+          "cash": 0.5,
+          "stock": 0.1,
+          "exPrevClose": 18.2,
+          "exDate": "2022-08-11",
+          "fillDays": 183
+        },
+        "2022": {
+          "cash": 0.55,
+          "stock": 0.25,
+          "exPrevClose": 18.75,
+          "exDate": "2023-08-10",
+          "fillDays": 219
+        },
+        "2023": {
+          "cash": 0.55,
+          "stock": 0.32,
+          "exPrevClose": 18.45,
+          "exDate": "2024-08-15",
+          "fillDays": 174
+        },
+        "2024": {
+          "cash": 0.5,
+          "stock": 0.5,
+          "exPrevClose": 19.95,
+          "exDate": "2025-07-31",
+          "fillDays": 11
+        },
+        "2025": {
+          "cash": 0.8,
+          "stock": 0.25,
+          "exPrevClose": 25.2,
+          "exDate": "2026-08-05",
+          "fillDays": 20
+        }
+      },
+      "volume": 13469,
+      "fillDays": 121
     },
     "2812": {
       "code": "2812",
@@ -67,19 +105,57 @@
         "yoyPct": -15.13
       },
       "annualEps": {
-        "2022": 0.29,
-        "2023": 0.37,
-        "2024": 0.35,
-        "2025": 0.4,
-        "2026": 1.12
+        "2022": 1.12,
+        "2023": 1.31,
+        "2024": 1.5,
+        "2025": 1.53,
+        "2026": 1.17,
+        "2021": 1.1
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 1.12
+        "eps": 1.17
       },
-      "divHistory": {},
-      "volume": 9942
+      "divHistory": {
+        "2021": {
+          "cash": 0.25,
+          "stock": 0.5,
+          "exPrevClose": 13.7,
+          "exDate": "2022-07-19",
+          "fillDays": 18
+        },
+        "2022": {
+          "cash": 0.3,
+          "stock": 0.42,
+          "exPrevClose": 15.75,
+          "exDate": "2023-07-18",
+          "fillDays": 89
+        },
+        "2023": {
+          "cash": 0.4,
+          "stock": 0.56,
+          "exPrevClose": 19.55,
+          "exDate": "2024-07-23",
+          "fillDays": 93
+        },
+        "2024": {
+          "cash": 0.39,
+          "stock": 0.73,
+          "exPrevClose": 23.4,
+          "exDate": "2025-08-13",
+          "fillDays": 1
+        },
+        "2025": {
+          "cash": 0.39,
+          "stock": 0.67,
+          "exPrevClose": 20.65,
+          "exDate": "2026-08-04",
+          "fillDays": null
+        }
+      },
+      "volume": 9942,
+      "fillDays": 50
     },
     "2816": {
       "code": "2816",
@@ -106,19 +182,43 @@
         "yoyPct": -10.95
       },
       "annualEps": {
-        "2022": -2.3,
-        "2023": 0.69,
-        "2024": 1.68,
-        "2025": 1.99,
-        "2026": 10.12
+        "2022": -5.91,
+        "2023": 5.37,
+        "2024": 5.46,
+        "2025": 4.66,
+        "2026": 10.11,
+        "2021": 3.12
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 10.12
+        "eps": 10.11
       },
-      "divHistory": {},
-      "volume": 299
+      "divHistory": {
+        "2021": {
+          "cash": 1.0,
+          "stock": 0.0,
+          "exPrevClose": 16.9,
+          "exDate": "2022-08-04",
+          "fillDays": 183
+        },
+        "2024": {
+          "cash": 1.5,
+          "stock": 0.0,
+          "exPrevClose": 26.4,
+          "exDate": "2025-06-17",
+          "fillDays": 8
+        },
+        "2025": {
+          "cash": 1.5,
+          "stock": 0.0,
+          "exPrevClose": 33.8,
+          "exDate": "2026-06-16",
+          "fillDays": 2
+        }
+      },
+      "volume": 299,
+      "fillDays": 64
     },
     "2820": {
       "code": "2820",
@@ -145,19 +245,57 @@
         "yoyPct": 8.22
       },
       "annualEps": {
-        "2022": 0.08,
-        "2023": 0.15,
-        "2024": 0.21,
-        "2025": 0.29,
-        "2026": 1.49
+        "2022": 0.77,
+        "2023": 0.96,
+        "2024": 1.02,
+        "2025": 1.34,
+        "2026": 1.49,
+        "2021": 1.38
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 1.49
       },
-      "divHistory": {},
-      "volume": 1614
+      "divHistory": {
+        "2021": {
+          "cash": 0.9,
+          "stock": 0.0,
+          "exPrevClose": 16.7,
+          "exDate": "2022-07-04",
+          "fillDays": 762
+        },
+        "2022": {
+          "cash": 0.5,
+          "stock": 0.0,
+          "exPrevClose": 15.55,
+          "exDate": "2023-07-05",
+          "fillDays": 201
+        },
+        "2023": {
+          "cash": 0.73,
+          "stock": 0.0,
+          "exPrevClose": 15.6,
+          "exDate": "2024-07-02",
+          "fillDays": 226
+        },
+        "2024": {
+          "cash": 0.78,
+          "stock": 0.0,
+          "exPrevClose": 15.6,
+          "exDate": "2025-06-30",
+          "fillDays": 10
+        },
+        "2025": {
+          "cash": 0.9,
+          "stock": 0.0,
+          "exPrevClose": 17.75,
+          "exDate": "2026-07-02",
+          "fillDays": null
+        }
+      },
+      "volume": 1614,
+      "fillDays": 300
     },
     "2832": {
       "code": "2832",
@@ -184,19 +322,57 @@
         "yoyPct": 5.53
       },
       "annualEps": {
-        "2022": 0.14,
-        "2023": 0.35,
-        "2024": 0.48,
-        "2025": 1.16,
-        "2026": 4.61
+        "2022": 1.86,
+        "2023": 2.7,
+        "2024": 3.21,
+        "2025": 3.91,
+        "2026": 4.61,
+        "2021": 1.03
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 4.61
       },
-      "divHistory": {},
-      "volume": 83
+      "divHistory": {
+        "2021": {
+          "cash": 0.75,
+          "stock": 0.0,
+          "exPrevClose": 20.85,
+          "exDate": "2022-04-08",
+          "fillDays": 205
+        },
+        "2022": {
+          "cash": 1.0,
+          "stock": 0.0,
+          "exPrevClose": 23.0,
+          "exDate": "2023-07-05",
+          "fillDays": 9
+        },
+        "2023": {
+          "cash": 1.3,
+          "stock": 0.0,
+          "exPrevClose": 28.45,
+          "exDate": "2024-06-18",
+          "fillDays": 18
+        },
+        "2024": {
+          "cash": 2.0,
+          "stock": 0.0,
+          "exPrevClose": 33.85,
+          "exDate": "2025-06-16",
+          "fillDays": 41
+        },
+        "2025": {
+          "cash": 3.5,
+          "stock": 0.0,
+          "exPrevClose": 54.9,
+          "exDate": "2026-06-15",
+          "fillDays": 3
+        }
+      },
+      "volume": 83,
+      "fillDays": 55
     },
     "2834": {
       "code": "2834",
@@ -223,19 +399,57 @@
         "yoyPct": 1.34
       },
       "annualEps": {
-        "2022": 0.38,
-        "2023": 0.27,
-        "2024": 0.26,
-        "2025": 0.25,
-        "2026": 1.1
+        "2022": 1.26,
+        "2023": 1.29,
+        "2024": 1.23,
+        "2025": 1.26,
+        "2026": 1.12,
+        "2021": 0.66
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 1.1
+        "eps": 1.12
       },
-      "divHistory": {},
-      "volume": 17636
+      "divHistory": {
+        "2021": {
+          "cash": 0.1,
+          "stock": 0.37,
+          "exPrevClose": 12.5,
+          "exDate": "2022-08-02",
+          "fillDays": 7
+        },
+        "2022": {
+          "cash": 0.1,
+          "stock": 0.24,
+          "exPrevClose": 13.9,
+          "exDate": "2023-08-31",
+          "fillDays": 73
+        },
+        "2023": {
+          "cash": 0.2,
+          "stock": 1.15,
+          "exPrevClose": 17.95,
+          "exDate": "2024-08-08",
+          "fillDays": 455
+        },
+        "2024": {
+          "cash": 0.2,
+          "stock": 0.6,
+          "exPrevClose": 16.25,
+          "exDate": "2025-08-05",
+          "fillDays": 96
+        },
+        "2025": {
+          "cash": 0.3,
+          "stock": 0.7,
+          "exPrevClose": 18.2,
+          "exDate": "2026-08-04",
+          "fillDays": 30
+        }
+      },
+      "volume": 17636,
+      "fillDays": 132
     },
     "2836": {
       "code": "2836",
@@ -262,19 +476,57 @@
         "yoyPct": -3.19
       },
       "annualEps": {
-        "2022": 0.12,
-        "2023": 0.14,
-        "2024": 0.14,
-        "2025": 0.19,
-        "2026": 0.61
+        "2022": 0.75,
+        "2023": 0.7,
+        "2024": 0.55,
+        "2025": 0.68,
+        "2026": 0.61,
+        "2021": 0.78
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 0.61
       },
-      "divHistory": {},
-      "volume": 728
+      "divHistory": {
+        "2021": {
+          "cash": 0.4,
+          "stock": 0.3,
+          "exPrevClose": 14.3,
+          "exDate": "2022-07-28",
+          "fillDays": null
+        },
+        "2022": {
+          "cash": 0.0,
+          "stock": 0.3,
+          "exPrevClose": 12.9,
+          "exDate": "2023-08-02",
+          "fillDays": 227
+        },
+        "2023": {
+          "cash": 0.3,
+          "stock": 0.3,
+          "exPrevClose": 12.45,
+          "exDate": "2024-01-30",
+          "fillDays": 101
+        },
+        "2024": {
+          "cash": 0.3,
+          "stock": 0.3,
+          "exPrevClose": 12.3,
+          "exDate": "2025-07-24",
+          "fillDays": 60
+        },
+        "2025": {
+          "cash": 0.4,
+          "stock": 0.1,
+          "exPrevClose": 13.0,
+          "exDate": "2026-07-29",
+          "fillDays": null
+        }
+      },
+      "volume": 728,
+      "fillDays": 129
     },
     "2838": {
       "code": "2838",
@@ -301,19 +553,57 @@
         "yoyPct": -2.05
       },
       "annualEps": {
-        "2022": 0.32,
-        "2023": 0.18,
-        "2024": 0.22,
-        "2025": 0.38,
-        "2026": 1.0
+        "2022": 0.85,
+        "2023": 1.02,
+        "2024": 1.16,
+        "2025": 1.29,
+        "2026": 1.02,
+        "2021": 1.21
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 1.0
+        "eps": 1.02
       },
-      "divHistory": {},
-      "volume": 1615
+      "divHistory": {
+        "2021": {
+          "cash": 0.15,
+          "stock": 0.89,
+          "exPrevClose": 15.7,
+          "exDate": "2022-07-06",
+          "fillDays": 35
+        },
+        "2022": {
+          "cash": 0.1,
+          "stock": 0.5,
+          "exPrevClose": 16.3,
+          "exDate": "2023-07-26",
+          "fillDays": 221
+        },
+        "2023": {
+          "cash": 0.2,
+          "stock": 0.7,
+          "exPrevClose": 16.5,
+          "exDate": "2024-07-24",
+          "fillDays": 148
+        },
+        "2024": {
+          "cash": 0.35,
+          "stock": 0.7,
+          "exPrevClose": 18.1,
+          "exDate": "2025-07-23",
+          "fillDays": 50
+        },
+        "2025": {
+          "cash": 0.46,
+          "stock": 0.6,
+          "exPrevClose": 22.95,
+          "exDate": "2026-07-15",
+          "fillDays": null
+        }
+      },
+      "volume": 1615,
+      "fillDays": 114
     },
     "2845": {
       "code": "2845",
@@ -340,19 +630,57 @@
         "yoyPct": 5.62
       },
       "annualEps": {
-        "2022": 0.3,
-        "2023": 0.19,
-        "2024": 0.18,
-        "2025": 0.23,
-        "2026": 0.79
+        "2022": 1.0,
+        "2023": 1.03,
+        "2024": 1.01,
+        "2025": 0.93,
+        "2026": 0.79,
+        "2021": 0.84
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 0.79
       },
-      "divHistory": {},
-      "volume": 5066
+      "divHistory": {
+        "2021": {
+          "cash": 0.43,
+          "stock": 0.16,
+          "exPrevClose": 12.3,
+          "exDate": "2022-09-06",
+          "fillDays": 304
+        },
+        "2022": {
+          "cash": 0.41,
+          "stock": 0.0,
+          "exPrevClose": 11.8,
+          "exDate": "2023-07-06",
+          "fillDays": 15
+        },
+        "2023": {
+          "cash": 0.51,
+          "stock": 0.51,
+          "exPrevClose": 15.95,
+          "exDate": "2024-08-27",
+          "fillDays": null
+        },
+        "2024": {
+          "cash": 0.5,
+          "stock": 0.25,
+          "exPrevClose": 13.6,
+          "exDate": "2025-09-02",
+          "fillDays": 210
+        },
+        "2025": {
+          "cash": 0.51,
+          "stock": 0.12,
+          "exPrevClose": 13.65,
+          "exDate": "2026-09-02",
+          "fillDays": 2
+        }
+      },
+      "volume": 5066,
+      "fillDays": 133
     },
     "2849": {
       "code": "2849",
@@ -379,19 +707,57 @@
         "yoyPct": 1.94
       },
       "annualEps": {
-        "2022": -0.28,
-        "2023": 0.17,
-        "2024": 0.11,
-        "2025": 0.21,
-        "2026": 0.77
+        "2022": 0.54,
+        "2023": 0.56,
+        "2024": 0.68,
+        "2025": 0.79,
+        "2026": 0.77,
+        "2021": 1.19
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 0.77
       },
-      "divHistory": {},
-      "volume": 1089
+      "divHistory": {
+        "2021": {
+          "cash": 0.73,
+          "stock": 0.0,
+          "exPrevClose": 15.1,
+          "exDate": "2022-07-19",
+          "fillDays": 104
+        },
+        "2022": {
+          "cash": 0.4,
+          "stock": 0.0,
+          "exPrevClose": 15.45,
+          "exDate": "2023-07-18",
+          "fillDays": 237
+        },
+        "2023": {
+          "cash": 0.38,
+          "stock": 0.0,
+          "exPrevClose": 14.9,
+          "exDate": "2024-07-23",
+          "fillDays": 3
+        },
+        "2024": {
+          "cash": 0.38,
+          "stock": 0.0,
+          "exPrevClose": 13.8,
+          "exDate": "2025-07-15",
+          "fillDays": 1
+        },
+        "2025": {
+          "cash": 0.51,
+          "stock": 0.0,
+          "exPrevClose": 14.65,
+          "exDate": "2026-07-14",
+          "fillDays": 1
+        }
+      },
+      "volume": 1089,
+      "fillDays": 69
     },
     "2850": {
       "code": "2850",
@@ -418,19 +784,57 @@
         "yoyPct": 5.14
       },
       "annualEps": {
-        "2022": 1.56,
-        "2023": 2.36,
-        "2024": 2.55,
-        "2025": 3.82,
-        "2026": 18.01
+        "2022": 6.34,
+        "2023": 9.22,
+        "2024": 10.47,
+        "2025": 12.28,
+        "2026": 18.01,
+        "2021": 7.13
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 18.01
       },
-      "divHistory": {},
-      "volume": 371
+      "divHistory": {
+        "2021": {
+          "cash": 3.2,
+          "stock": 0.0,
+          "exPrevClose": 53.4,
+          "exDate": "2022-06-14",
+          "fillDays": 44
+        },
+        "2022": {
+          "cash": 2.54,
+          "stock": 0.0,
+          "exPrevClose": 53.4,
+          "exDate": "2023-06-12",
+          "fillDays": 22
+        },
+        "2023": {
+          "cash": 4.99,
+          "stock": 0.0,
+          "exPrevClose": 95.2,
+          "exDate": "2024-06-12",
+          "fillDays": 6
+        },
+        "2024": {
+          "cash": 7.15,
+          "stock": 0.0,
+          "exPrevClose": 103.0,
+          "exDate": "2025-06-27",
+          "fillDays": 30
+        },
+        "2025": {
+          "cash": 7.27,
+          "stock": 0.0,
+          "exPrevClose": 148.0,
+          "exDate": "2026-06-16",
+          "fillDays": 20
+        }
+      },
+      "volume": 371,
+      "fillDays": 24
     },
     "2851": {
       "code": "2851",
@@ -457,19 +861,50 @@
         "yoyPct": -47.89
       },
       "annualEps": {
-        "2022": 0.28,
-        "2023": 0.69,
-        "2024": 0.51,
-        "2025": 1.66,
-        "2026": 8.76
+        "2022": 0.41,
+        "2023": 2.61,
+        "2024": 3.14,
+        "2025": 3.66,
+        "2026": 8.76,
+        "2021": 3.5
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 8.76
       },
-      "divHistory": {},
-      "volume": 2415
+      "divHistory": {
+        "2021": {
+          "cash": 1.8,
+          "stock": 0.0,
+          "exPrevClose": 28.9,
+          "exDate": "2022-06-16",
+          "fillDays": 458
+        },
+        "2023": {
+          "cash": 1.4,
+          "stock": 0.0,
+          "exPrevClose": 27.45,
+          "exDate": "2024-06-13",
+          "fillDays": 22
+        },
+        "2024": {
+          "cash": 1.9,
+          "stock": 0.0,
+          "exPrevClose": 25.3,
+          "exDate": "2025-06-27",
+          "fillDays": 92
+        },
+        "2025": {
+          "cash": 2.2,
+          "stock": 0.0,
+          "exPrevClose": 37.15,
+          "exDate": "2026-06-29",
+          "fillDays": 4
+        }
+      },
+      "volume": 2415,
+      "fillDays": 144
     },
     "2852": {
       "code": "2852",
@@ -496,19 +931,57 @@
         "yoyPct": -1.39
       },
       "annualEps": {
-        "2022": 0.09,
-        "2023": 0.43,
-        "2024": 0.42,
-        "2025": 0.49,
-        "2026": 3.63
+        "2022": 1.86,
+        "2023": 2.11,
+        "2024": 3.0,
+        "2025": 2.92,
+        "2026": 3.63,
+        "2021": 1.84
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 3.63
       },
-      "divHistory": {},
-      "volume": 178
+      "divHistory": {
+        "2021": {
+          "cash": 1.21,
+          "stock": 0.0,
+          "exPrevClose": 15.8,
+          "exDate": "2022-07-25",
+          "fillDays": 93
+        },
+        "2022": {
+          "cash": 0.72,
+          "stock": 0.0,
+          "exPrevClose": 16.6,
+          "exDate": "2023-07-24",
+          "fillDays": 31
+        },
+        "2023": {
+          "cash": 1.13,
+          "stock": 0.0,
+          "exPrevClose": 24.45,
+          "exDate": "2024-07-25",
+          "fillDays": 22
+        },
+        "2024": {
+          "cash": 2.1,
+          "stock": 0.0,
+          "exPrevClose": 28.3,
+          "exDate": "2025-07-15",
+          "fillDays": 98
+        },
+        "2025": {
+          "cash": 1.66,
+          "stock": 0.0,
+          "exPrevClose": 27.85,
+          "exDate": "2026-06-17",
+          "fillDays": 45
+        }
+      },
+      "volume": 178,
+      "fillDays": 58
     },
     "2855": {
       "code": "2855",
@@ -535,19 +1008,57 @@
         "yoyPct": -33.33
       },
       "annualEps": {
-        "2022": 0.15,
-        "2023": 0.3,
-        "2024": 0.52,
-        "2025": 1.33,
-        "2026": 8.11
+        "2022": 0.5,
+        "2023": 1.98,
+        "2024": 3.0,
+        "2025": 3.0,
+        "2026": 8.11,
+        "2021": 2.75
       },
-      "divHistory": {},
+      "divHistory": {
+        "2021": {
+          "cash": 1.89,
+          "stock": 0.0,
+          "exPrevClose": 17.5,
+          "exDate": "2022-07-12",
+          "fillDays": 25
+        },
+        "2022": {
+          "cash": 0.39,
+          "stock": 0.0,
+          "exPrevClose": 17.75,
+          "exDate": "2023-06-20",
+          "fillDays": 2
+        },
+        "2023": {
+          "cash": 1.32,
+          "stock": 0.0,
+          "exPrevClose": 28.65,
+          "exDate": "2024-07-23",
+          "fillDays": 143
+        },
+        "2024": {
+          "cash": 1.1,
+          "stock": 1.0,
+          "exPrevClose": 22.6,
+          "exDate": "2025-07-08",
+          "fillDays": 49
+        },
+        "2025": {
+          "cash": 2.11,
+          "stock": 0.0,
+          "exPrevClose": 52.0,
+          "exDate": "2026-06-23",
+          "fillDays": 4
+        }
+      },
       "volume": 2331,
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 8.11
-      }
+      },
+      "fillDays": 45
     },
     "2880": {
       "code": "2880",
@@ -574,19 +1085,57 @@
         "yoyPct": 5.0
       },
       "annualEps": {
-        "2022": 0.25,
-        "2023": 0.34,
-        "2024": 0.38,
-        "2025": 0.47,
-        "2026": 1.88
+        "2022": 1.27,
+        "2023": 1.58,
+        "2024": 1.68,
+        "2025": 1.9,
+        "2026": 1.88,
+        "2021": 1.3
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 1.88
       },
-      "divHistory": {},
-      "volume": 19155
+      "divHistory": {
+        "2021": {
+          "cash": 0.78,
+          "stock": 0.34,
+          "exPrevClose": 24.35,
+          "exDate": "2022-08-11",
+          "fillDays": 415
+        },
+        "2022": {
+          "cash": 0.59,
+          "stock": 0.0,
+          "exPrevClose": 21.6,
+          "exDate": "2023-08-17",
+          "fillDays": 64
+        },
+        "2023": {
+          "cash": 1.2,
+          "stock": 0.1,
+          "exPrevClose": 27.45,
+          "exDate": "2024-08-13",
+          "fillDays": 80
+        },
+        "2024": {
+          "cash": 1.25,
+          "stock": 0.1,
+          "exPrevClose": 29.35,
+          "exDate": "2025-08-13",
+          "fillDays": 16
+        },
+        "2025": {
+          "cash": 1.35,
+          "stock": 0.1,
+          "exPrevClose": 43.2,
+          "exDate": "2026-08-13",
+          "fillDays": 16
+        }
+      },
+      "volume": 19155,
+      "fillDays": 118
     },
     "2881": {
       "code": "2881",
@@ -599,7 +1148,7 @@
       "change": -5.0,
       "changePct": -3.83,
       "volumeLots": 17032,
-      "dividendYield": 3.28,
+      "dividendYield": 3.39,
       "peRatio": 12.45,
       "pbRatio": 1.46,
       "institutional": {
@@ -617,7 +1166,8 @@
         "2023": 4.8,
         "2024": 10.77,
         "2025": 8.37,
-        "2026": 8.8
+        "2026": 8.8,
+        "2021": 12.49
       },
       "latestEps": {
         "year": 2026,
@@ -632,32 +1182,32 @@
           "fillDays": null
         },
         "2025": {
-          "cash": 4.25,
+          "cash": 8.5,
           "stock": 0.0,
           "exPrevClose": 129.5,
           "fillDays": 21
         },
         "2024": {
-          "cash": 4.5,
-          "stock": 0.25,
+          "cash": 8.75,
+          "stock": 0.5,
           "exPrevClose": 92.5,
           "fillDays": 18
         },
         "2023": {
-          "cash": 2.5,
-          "stock": 0.5,
+          "cash": 5.0,
+          "stock": 1.0,
           "exPrevClose": 82.8,
           "fillDays": 27
         },
         "2022": {
-          "cash": 1.5,
-          "stock": 0.5,
+          "cash": 3.0,
+          "stock": 1.0,
           "exPrevClose": 62.6,
           "fillDays": 29
         },
         "2021": {
-          "cash": 3.5,
-          "stock": 0.5,
+          "cash": 7.0,
+          "stock": 1.0,
           "exPrevClose": 60.4,
           "fillDays": 24
         }
@@ -690,19 +1240,57 @@
         "yoyPct": -61.4
       },
       "annualEps": {
-        "2022": -1.25,
-        "2023": -0.57,
-        "2024": 0.51,
-        "2025": 2.22,
-        "2026": 6.94
+        "2022": 2.58,
+        "2023": 3.24,
+        "2024": 7.29,
+        "2025": 7.06,
+        "2026": 6.94,
+        "2021": 10.34
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 6.94
       },
-      "divHistory": {},
-      "volume": 24279
+      "divHistory": {
+        "2021": {
+          "cash": 3.5,
+          "stock": 0.0,
+          "exPrevClose": 49.7,
+          "exDate": "2022-07-04",
+          "fillDays": 430
+        },
+        "2022": {
+          "cash": 0.9,
+          "stock": 0.0,
+          "exPrevClose": 44.15,
+          "exDate": "2023-06-28",
+          "fillDays": 12
+        },
+        "2023": {
+          "cash": 2.0,
+          "stock": 0.0,
+          "exPrevClose": 59.0,
+          "exDate": "2024-07-01",
+          "fillDays": 3
+        },
+        "2024": {
+          "cash": 3.5,
+          "stock": 0.0,
+          "exPrevClose": 67.9,
+          "exDate": "2025-06-30",
+          "fillDays": 110
+        },
+        "2025": {
+          "cash": 3.5,
+          "stock": 0.0,
+          "exPrevClose": 101.5,
+          "exDate": "2026-06-30",
+          "fillDays": 23
+        }
+      },
+      "volume": 24279,
+      "fillDays": 116
     },
     "2883": {
       "code": "2883",
@@ -729,19 +1317,50 @@
         "yoyPct": -77.49
       },
       "annualEps": {
-        "2022": -0.23,
-        "2023": 0.08,
-        "2024": 0.26,
-        "2025": 0.65,
-        "2026": 2.26
+        "2022": 0.98,
+        "2023": 1.13,
+        "2024": 1.97,
+        "2025": 1.74,
+        "2026": 2.26,
+        "2021": 2.34
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 2.26
       },
-      "divHistory": {},
-      "volume": 29674
+      "divHistory": {
+        "2021": {
+          "cash": 1.0,
+          "stock": 0.0,
+          "exPrevClose": 14.25,
+          "exDate": "2022-07-06",
+          "fillDays": 410
+        },
+        "2023": {
+          "cash": 0.5,
+          "stock": 0.0,
+          "exPrevClose": 15.1,
+          "exDate": "2024-07-01",
+          "fillDays": 3
+        },
+        "2024": {
+          "cash": 0.85,
+          "stock": 0.1,
+          "exPrevClose": 16.1,
+          "exDate": "2025-06-30",
+          "fillDays": 40
+        },
+        "2025": {
+          "cash": 1.0,
+          "stock": 0.0,
+          "exPrevClose": 29.65,
+          "exDate": "2026-06-30",
+          "fillDays": 6
+        }
+      },
+      "volume": 29674,
+      "fillDays": 115
     },
     "2884": {
       "code": "2884",
@@ -768,19 +1387,57 @@
         "yoyPct": -16.03
       },
       "annualEps": {
-        "2022": 0.28,
-        "2023": 0.37,
-        "2024": 0.32,
-        "2025": 0.5,
-        "2026": 1.99
+        "2022": 1.1,
+        "2023": 1.41,
+        "2024": 1.63,
+        "2025": 2.12,
+        "2026": 1.99,
+        "2021": 1.54
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 1.99
       },
-      "divHistory": {},
-      "volume": 32949
+      "divHistory": {
+        "2021": {
+          "cash": 0.67,
+          "stock": 0.67,
+          "exPrevClose": 29.35,
+          "exDate": "2022-07-28",
+          "fillDays": 438
+        },
+        "2022": {
+          "cash": 0.19,
+          "stock": 0.38,
+          "exPrevClose": 25.45,
+          "exDate": "2023-04-07",
+          "fillDays": 6
+        },
+        "2023": {
+          "cash": 1.2,
+          "stock": 0.2,
+          "exPrevClose": 29.8,
+          "exDate": "2024-07-25",
+          "fillDays": 141
+        },
+        "2024": {
+          "cash": 1.2,
+          "stock": 0.1,
+          "exPrevClose": 34.2,
+          "exDate": "2025-07-22",
+          "fillDays": 18
+        },
+        "2025": {
+          "cash": 1.4,
+          "stock": 0.0,
+          "exPrevClose": 34.45,
+          "exDate": "2026-07-01",
+          "fillDays": 3
+        }
+      },
+      "volume": 32949,
+      "fillDays": 121
     },
     "2885": {
       "code": "2885",
@@ -807,19 +1464,57 @@
         "yoyPct": 3.03
       },
       "annualEps": {
-        "2022": 0.15,
-        "2023": 0.24,
-        "2024": 0.68,
-        "2025": 0.74,
-        "2026": 3.96
+        "2022": 1.72,
+        "2023": 2.09,
+        "2024": 2.77,
+        "2025": 2.74,
+        "2026": 4.0,
+        "2021": 2.87
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 3.96
+        "eps": 4.0
       },
-      "divHistory": {},
-      "volume": 15406
+      "divHistory": {
+        "2021": {
+          "cash": 1.5,
+          "stock": 0.3,
+          "exPrevClose": 23.3,
+          "exDate": "2022-06-28",
+          "fillDays": 216
+        },
+        "2022": {
+          "cash": 0.8,
+          "stock": 0.15,
+          "exPrevClose": 24.1,
+          "exDate": "2023-06-29",
+          "fillDays": 13
+        },
+        "2023": {
+          "cash": 1.1,
+          "stock": 0.2,
+          "exPrevClose": 33.8,
+          "exDate": "2024-06-27",
+          "fillDays": 11
+        },
+        "2024": {
+          "cash": 1.55,
+          "stock": 0.3,
+          "exPrevClose": 34.15,
+          "exDate": "2025-07-01",
+          "fillDays": 53
+        },
+        "2025": {
+          "cash": 1.8,
+          "stock": 0.4,
+          "exPrevClose": 62.9,
+          "exDate": "2026-07-21",
+          "fillDays": 2
+        }
+      },
+      "volume": 15406,
+      "fillDays": 59
     },
     "2886": {
       "code": "2886",
@@ -846,19 +1541,57 @@
         "yoyPct": -9.56
       },
       "annualEps": {
-        "2022": 0.34,
-        "2023": 0.45,
-        "2024": 0.37,
-        "2025": 0.45,
-        "2026": 2.21
+        "2022": 1.32,
+        "2023": 2.37,
+        "2024": 2.35,
+        "2025": 2.36,
+        "2026": 2.21,
+        "2021": 1.89
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 2.21
       },
-      "divHistory": {},
-      "volume": 21129
+      "divHistory": {
+        "2021": {
+          "cash": 1.4,
+          "stock": 0.25,
+          "exPrevClose": 37.2,
+          "exDate": "2022-08-11",
+          "fillDays": 199
+        },
+        "2022": {
+          "cash": 1.24,
+          "stock": 0.08,
+          "exPrevClose": 39.95,
+          "exDate": "2023-08-10",
+          "fillDays": 75
+        },
+        "2023": {
+          "cash": 1.5,
+          "stock": 0.3,
+          "exPrevClose": 41.55,
+          "exDate": "2024-08-08",
+          "fillDays": 213
+        },
+        "2024": {
+          "cash": 1.6,
+          "stock": 0.0,
+          "exPrevClose": 43.0,
+          "exDate": "2025-08-07",
+          "fillDays": 8
+        },
+        "2025": {
+          "cash": 1.75,
+          "stock": 0.0,
+          "exPrevClose": 48.7,
+          "exDate": "2026-08-13",
+          "fillDays": 12
+        }
+      },
+      "volume": 21129,
+      "fillDays": 101
     },
     "2887": {
       "code": "2887",
@@ -885,19 +1618,57 @@
         "yoyPct": -56.12
       },
       "annualEps": {
-        "2022": 0.51,
-        "2023": 0.16,
-        "2024": 0.22,
-        "2025": 0.61,
-        "2026": 2.47
+        "2022": 1.09,
+        "2023": 1.01,
+        "2024": 1.39,
+        "2025": 1.91,
+        "2026": 2.48,
+        "2021": 1.63
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 2.47
+        "eps": 2.48
       },
-      "divHistory": {},
-      "volume": 71111
+      "divHistory": {
+        "2021": {
+          "cash": 0.6,
+          "stock": 0.49,
+          "exPrevClose": 16.85,
+          "exDate": "2022-06-28",
+          "fillDays": 1
+        },
+        "2022": {
+          "cash": 0.51,
+          "stock": 0.42,
+          "exPrevClose": 19.3,
+          "exDate": "2023-07-26",
+          "fillDays": 230
+        },
+        "2023": {
+          "cash": 0.6,
+          "stock": 0.4,
+          "exPrevClose": 18.8,
+          "exDate": "2024-08-06",
+          "fillDays": 7
+        },
+        "2024": {
+          "cash": 0.9,
+          "stock": 0.0,
+          "exPrevClose": 16.55,
+          "exDate": "2025-08-12",
+          "fillDays": 16
+        },
+        "2025": {
+          "cash": 1.0,
+          "stock": 0.1,
+          "exPrevClose": 35.15,
+          "exDate": "2026-07-21",
+          "fillDays": 9
+        }
+      },
+      "volume": 71111,
+      "fillDays": 53
     },
     "2889": {
       "code": "2889",
@@ -924,19 +1695,50 @@
         "yoyPct": -8.59
       },
       "annualEps": {
-        "2022": 0.03,
-        "2023": 0.12,
-        "2024": 0.13,
-        "2025": 0.16,
-        "2026": 1.01
+        "2022": 0.41,
+        "2023": 0.58,
+        "2024": 0.61,
+        "2025": 0.63,
+        "2026": 1.02,
+        "2021": 1.3
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 1.01
+        "eps": 1.02
       },
-      "divHistory": {},
-      "volume": 5515
+      "divHistory": {
+        "2021": {
+          "cash": 0.65,
+          "stock": 0.5,
+          "exPrevClose": 15.75,
+          "exDate": "2022-06-29",
+          "fillDays": 450
+        },
+        "2023": {
+          "cash": 0.73,
+          "stock": 0.25,
+          "exPrevClose": 17.05,
+          "exDate": "2024-07-15",
+          "fillDays": 237
+        },
+        "2024": {
+          "cash": 0.3,
+          "stock": 0.29,
+          "exPrevClose": 15.85,
+          "exDate": "2025-07-29",
+          "fillDays": 12
+        },
+        "2025": {
+          "cash": 0.5,
+          "stock": 0.09,
+          "exPrevClose": 15.95,
+          "exDate": "2026-09-01",
+          "fillDays": 2
+        }
+      },
+      "volume": 5515,
+      "fillDays": 175
     },
     "2890": {
       "code": "2890",
@@ -963,19 +1765,57 @@
         "yoyPct": 4.02
       },
       "annualEps": {
-        "2022": 0.26,
-        "2023": 0.33,
-        "2024": 0.3,
-        "2025": 0.4,
-        "2026": 2.49
+        "2022": 1.4,
+        "2023": 1.62,
+        "2024": 1.75,
+        "2025": 1.97,
+        "2026": 2.51,
+        "2021": 1.44
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 2.49
+        "eps": 2.51
       },
-      "divHistory": {},
-      "volume": 61938
+      "divHistory": {
+        "2021": {
+          "cash": 0.8,
+          "stock": 0.1,
+          "exPrevClose": 17.7,
+          "exDate": "2022-08-10",
+          "fillDays": 19
+        },
+        "2022": {
+          "cash": 0.6,
+          "stock": 0.2,
+          "exPrevClose": 17.35,
+          "exDate": "2023-02-07",
+          "fillDays": 1
+        },
+        "2023": {
+          "cash": 0.75,
+          "stock": 0.25,
+          "exPrevClose": 26.7,
+          "exDate": "2024-08-22",
+          "fillDays": 292
+        },
+        "2024": {
+          "cash": 0.91,
+          "stock": 0.34,
+          "exPrevClose": 25.85,
+          "exDate": "2025-08-21",
+          "fillDays": 30
+        },
+        "2025": {
+          "cash": 1.1,
+          "stock": 0.2,
+          "exPrevClose": 40.4,
+          "exDate": "2026-07-23",
+          "fillDays": 7
+        }
+      },
+      "volume": 61938,
+      "fillDays": 70
     },
     "2891": {
       "code": "2891",
@@ -1002,19 +1842,57 @@
         "yoyPct": -35.41
       },
       "annualEps": {
-        "2022": -0.05,
-        "2023": 0.38,
-        "2024": 0.69,
-        "2025": 1.02,
-        "2026": 3.18
+        "2022": 1.55,
+        "2023": 2.82,
+        "2024": 3.64,
+        "2025": 4.08,
+        "2026": 3.18,
+        "2021": 2.73
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 3.18
       },
-      "divHistory": {},
-      "volume": 37188
+      "divHistory": {
+        "2021": {
+          "cash": 1.25,
+          "stock": 0.0,
+          "exPrevClose": 23.45,
+          "exDate": "2022-07-14",
+          "fillDays": 12
+        },
+        "2022": {
+          "cash": 1.0,
+          "stock": 0.0,
+          "exPrevClose": 26.15,
+          "exDate": "2023-08-04",
+          "fillDays": 70
+        },
+        "2023": {
+          "cash": 1.8,
+          "stock": 0.0,
+          "exPrevClose": 40.2,
+          "exDate": "2024-07-15",
+          "fillDays": 136
+        },
+        "2024": {
+          "cash": 2.3,
+          "stock": 0.0,
+          "exPrevClose": 43.85,
+          "exDate": "2025-07-14",
+          "fillDays": 92
+        },
+        "2025": {
+          "cash": 2.5,
+          "stock": 0.0,
+          "exPrevClose": 69.9,
+          "exDate": "2026-07-10",
+          "fillDays": 1
+        }
+      },
+      "volume": 37188,
+      "fillDays": 62
     },
     "2892": {
       "code": "2892",
@@ -1041,19 +1919,57 @@
         "yoyPct": 0.39
       },
       "annualEps": {
-        "2022": 0.32,
-        "2023": 0.25,
-        "2024": 0.33,
-        "2025": 0.36,
-        "2026": 1.82
+        "2022": 1.56,
+        "2023": 1.65,
+        "2024": 1.81,
+        "2025": 1.87,
+        "2026": 1.82,
+        "2021": 1.52
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 1.82
       },
-      "divHistory": {},
-      "volume": 63345
+      "divHistory": {
+        "2021": {
+          "cash": 1.0,
+          "stock": 0.2,
+          "exPrevClose": 26.95,
+          "exDate": "2022-08-04",
+          "fillDays": 27
+        },
+        "2022": {
+          "cash": 0.8,
+          "stock": 0.3,
+          "exPrevClose": 29.25,
+          "exDate": "2023-08-11",
+          "fillDays": 229
+        },
+        "2023": {
+          "cash": 0.85,
+          "stock": 0.3,
+          "exPrevClose": 28.25,
+          "exDate": "2024-08-08",
+          "fillDays": 206
+        },
+        "2024": {
+          "cash": 0.95,
+          "stock": 0.25,
+          "exPrevClose": 30.75,
+          "exDate": "2025-08-07",
+          "fillDays": 203
+        },
+        "2025": {
+          "cash": 1.3,
+          "stock": 0.0,
+          "exPrevClose": 34.95,
+          "exDate": "2026-08-11",
+          "fillDays": 15
+        }
+      },
+      "volume": 63345,
+      "fillDays": 136
     },
     "2897": {
       "code": "2897",
@@ -1080,19 +1996,57 @@
         "yoyPct": 22.35
       },
       "annualEps": {
-        "2022": 1.22,
-        "2023": 0.13,
-        "2024": 0.21,
-        "2025": 0.08,
-        "2026": 0.8
+        "2022": 1.8,
+        "2023": 0.87,
+        "2024": 1.0,
+        "2025": 0.61,
+        "2026": 0.8,
+        "2021": 0.63
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 0.8
       },
-      "divHistory": {},
-      "volume": 2457
+      "divHistory": {
+        "2021": {
+          "cash": 0.3,
+          "stock": 0.0,
+          "exPrevClose": 8.22,
+          "exDate": "2022-07-19",
+          "fillDays": 6
+        },
+        "2022": {
+          "cash": 0.38,
+          "stock": 0.0,
+          "exPrevClose": 10.25,
+          "exDate": "2023-07-27",
+          "fillDays": 153
+        },
+        "2023": {
+          "cash": 0.44,
+          "stock": 0.0,
+          "exPrevClose": 10.75,
+          "exDate": "2024-07-24",
+          "fillDays": 513
+        },
+        "2024": {
+          "cash": 0.5,
+          "stock": 0.0,
+          "exPrevClose": 9.35,
+          "exDate": "2025-07-10",
+          "fillDays": 147
+        },
+        "2025": {
+          "cash": 0.52,
+          "stock": 0.0,
+          "exPrevClose": 10.5,
+          "exDate": "2026-07-23",
+          "fillDays": 29
+        }
+      },
+      "volume": 2457,
+      "fillDays": 170
     },
     "5871": {
       "code": "5871",
@@ -1119,19 +2073,57 @@
         "yoyPct": 3.62
       },
       "annualEps": {
-        "2022": 3.86,
-        "2023": 3.55,
-        "2024": 2.48,
-        "2025": 2.79,
-        "2026": 8.73
+        "2022": 17.17,
+        "2023": 15.15,
+        "2024": 13.31,
+        "2025": 11.24,
+        "2026": 8.8,
+        "2021": 14.8
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 8.73
+        "eps": 8.8
       },
-      "divHistory": {},
-      "volume": 9903
+      "divHistory": {
+        "2021": {
+          "cash": 6.0,
+          "stock": 0.5,
+          "exPrevClose": 224.5,
+          "exDate": "2022-06-22",
+          "fillDays": 37
+        },
+        "2022": {
+          "cash": 6.4,
+          "stock": 0.2,
+          "exPrevClose": 208.0,
+          "exDate": "2023-08-01",
+          "fillDays": null
+        },
+        "2023": {
+          "cash": 6.5,
+          "stock": 0.2,
+          "exPrevClose": 162.0,
+          "exDate": "2024-07-18",
+          "fillDays": 49
+        },
+        "2024": {
+          "cash": 6.1,
+          "stock": 0.2,
+          "exPrevClose": 126.5,
+          "exDate": "2025-07-30",
+          "fillDays": null
+        },
+        "2025": {
+          "cash": 5.8,
+          "stock": 0.2,
+          "exPrevClose": 120.0,
+          "exDate": "2026-07-29",
+          "fillDays": null
+        }
+      },
+      "volume": 9903,
+      "fillDays": 43
     },
     "5876": {
       "code": "5876",
@@ -1158,19 +2150,57 @@
         "yoyPct": -7.69
       },
       "annualEps": {
-        "2022": 0.42,
-        "2023": -0.01,
-        "2024": 0.6,
-        "2025": 0.5,
-        "2026": 3.11
+        "2022": 3.33,
+        "2023": 3.02,
+        "2024": 2.78,
+        "2025": 3.06,
+        "2026": 3.12,
+        "2021": 3.19
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 3.11
+        "eps": 3.12
       },
-      "divHistory": {},
-      "volume": 6483
+      "divHistory": {
+        "2021": {
+          "cash": 1.8,
+          "stock": 0.0,
+          "exPrevClose": 51.1,
+          "exDate": "2022-07-07",
+          "fillDays": 22
+        },
+        "2022": {
+          "cash": 1.8,
+          "stock": 0.0,
+          "exPrevClose": 46.05,
+          "exDate": "2023-07-06",
+          "fillDays": 95
+        },
+        "2023": {
+          "cash": 1.8,
+          "stock": 0.0,
+          "exPrevClose": 45.1,
+          "exDate": "2024-07-17",
+          "fillDays": 163
+        },
+        "2024": {
+          "cash": 1.8,
+          "stock": 0.0,
+          "exPrevClose": 46.4,
+          "exDate": "2025-07-01",
+          "fillDays": 1
+        },
+        "2025": {
+          "cash": 1.8,
+          "stock": 0.1,
+          "exPrevClose": 47.0,
+          "exDate": "2026-07-28",
+          "fillDays": 31
+        }
+      },
+      "volume": 6483,
+      "fillDays": 62
     },
     "5880": {
       "code": "5880",
@@ -1197,19 +2227,57 @@
         "yoyPct": 1.09
       },
       "annualEps": {
-        "2022": 0.39,
-        "2023": 0.18,
-        "2024": 0.22,
-        "2025": 0.33,
-        "2026": 1.22
+        "2022": 1.45,
+        "2023": 1.17,
+        "2024": 1.26,
+        "2025": 1.36,
+        "2026": 1.23,
+        "2021": 1.51
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 1.22
+        "eps": 1.23
       },
-      "divHistory": {},
-      "volume": 15349
+      "divHistory": {
+        "2021": {
+          "cash": 1.0,
+          "stock": 0.3,
+          "exPrevClose": 28.5,
+          "exDate": "2022-08-10",
+          "fillDays": 227
+        },
+        "2022": {
+          "cash": 0.5,
+          "stock": 0.5,
+          "exPrevClose": 29.35,
+          "exDate": "2023-08-09",
+          "fillDays": 784
+        },
+        "2023": {
+          "cash": 0.65,
+          "stock": 0.35,
+          "exPrevClose": 26.45,
+          "exDate": "2024-08-14",
+          "fillDays": 475
+        },
+        "2024": {
+          "cash": 0.7,
+          "stock": 0.3,
+          "exPrevClose": 25.95,
+          "exDate": "2025-08-13",
+          "fillDays": 230
+        },
+        "2025": {
+          "cash": 0.8,
+          "stock": 0.25,
+          "exPrevClose": 26.1,
+          "exDate": "2026-08-11",
+          "fillDays": 17
+        }
+      },
+      "volume": 15349,
+      "fillDays": 347
     },
     "6005": {
       "code": "6005",
@@ -1236,19 +2304,57 @@
         "yoyPct": -8.81
       },
       "annualEps": {
-        "2022": 0.27,
-        "2023": 0.39,
-        "2024": 0.48,
-        "2025": 0.77,
-        "2026": 4.0
+        "2022": 0.39,
+        "2023": 1.89,
+        "2024": 2.25,
+        "2025": 2.64,
+        "2026": 4.15,
+        "2021": 2.43
       },
-      "divHistory": {},
+      "divHistory": {
+        "2021": {
+          "cash": 1.65,
+          "stock": 0.0,
+          "exPrevClose": 12.65,
+          "exDate": "2022-07-14",
+          "fillDays": 181
+        },
+        "2022": {
+          "cash": 0.39,
+          "stock": 0.0,
+          "exPrevClose": 14.5,
+          "exDate": "2023-07-13",
+          "fillDays": 2
+        },
+        "2023": {
+          "cash": 1.33,
+          "stock": 0.0,
+          "exPrevClose": 24.85,
+          "exDate": "2024-07-16",
+          "fillDays": 110
+        },
+        "2024": {
+          "cash": 1.5,
+          "stock": 0.0,
+          "exPrevClose": 22.1,
+          "exDate": "2025-06-17",
+          "fillDays": 44
+        },
+        "2025": {
+          "cash": 0.4,
+          "stock": 1.31,
+          "exPrevClose": 33.8,
+          "exDate": "2026-08-11",
+          "fillDays": null
+        }
+      },
       "volume": 3883,
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 4.0
-      }
+        "eps": 4.15
+      },
+      "fillDays": 84
     },
     "6024": {
       "code": "6024",
@@ -1275,19 +2381,57 @@
         "yoyPct": 36.13
       },
       "annualEps": {
-        "2022": 1.15,
-        "2023": 1.15,
-        "2024": 1.11,
-        "2025": 1.48,
-        "2026": 5.79
+        "2022": 3.72,
+        "2023": 4.79,
+        "2024": 5.66,
+        "2025": 5.48,
+        "2026": 5.9,
+        "2021": 2.33
       },
-      "divHistory": {},
+      "divHistory": {
+        "2021": {
+          "cash": 1.6,
+          "stock": 0.0,
+          "exPrevClose": 35.9,
+          "exDate": "2022-07-11",
+          "fillDays": 22
+        },
+        "2022": {
+          "cash": 3.02,
+          "stock": 0.0,
+          "exPrevClose": 44.9,
+          "exDate": "2023-06-20",
+          "fillDays": 32
+        },
+        "2023": {
+          "cash": 3.44,
+          "stock": 0.0,
+          "exPrevClose": 60.9,
+          "exDate": "2024-06-18",
+          "fillDays": 475
+        },
+        "2024": {
+          "cash": 2.83,
+          "stock": 0.0,
+          "exPrevClose": 57.5,
+          "exDate": "2025-02-13",
+          "fillDays": 1
+        },
+        "2025": {
+          "cash": 2.8,
+          "stock": 0.67,
+          "exPrevClose": 62.9,
+          "exDate": "2026-07-31",
+          "fillDays": 16
+        }
+      },
       "volume": 158,
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 5.79
-      }
+        "eps": 5.9
+      },
+      "fillDays": 109
     },
     "5864": {
       "code": "5864",
@@ -1307,21 +2451,59 @@
         "total": 0
       },
       "annualEps": {
-        "2022": 0.19,
-        "2023": 0.77,
-        "2024": -0.53,
-        "2025": 1.39,
-        "2026": 9.95
+        "2022": -0.84,
+        "2023": 3.18,
+        "2024": 1.98,
+        "2025": 2.56,
+        "2026": 10.28,
+        "2021": 2.79
       },
-      "divHistory": {},
+      "divHistory": {
+        "2021": {
+          "cash": 0.6,
+          "stock": 0.6,
+          "exPrevClose": 14.25,
+          "exDate": "2022-06-17",
+          "fillDays": 176
+        },
+        "2022": {
+          "cash": 0.2,
+          "stock": 0.2,
+          "exPrevClose": 25.55,
+          "exDate": "2023-06-15",
+          "fillDays": 1
+        },
+        "2023": {
+          "cash": 0.5,
+          "stock": 1.0,
+          "exPrevClose": 23.3,
+          "exDate": "2024-06-25",
+          "fillDays": 389
+        },
+        "2024": {
+          "cash": 0.4,
+          "stock": 0.8,
+          "exPrevClose": 13.35,
+          "exDate": "2025-07-04",
+          "fillDays": 36
+        },
+        "2025": {
+          "cash": 0.5,
+          "stock": 1.1,
+          "exPrevClose": 46.15,
+          "exDate": "2026-07-03",
+          "fillDays": null
+        }
+      },
       "volume": 1919,
       "peRatio": 1.89,
       "pbRatio": 0.82,
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 9.95
-      }
+        "eps": 10.28
+      },
+      "fillDays": 150
     },
     "5878": {
       "code": "5878",
@@ -1342,24 +2524,62 @@
       },
       "annualEps": {
         "2026": 1.83,
-        "2022": 0.73,
-        "2023": 0.73,
-        "2024": 0.59,
-        "2025": 0.75
+        "2022": 2.64,
+        "2023": 2.2,
+        "2024": 2.22,
+        "2025": 2.86,
+        "2021": 2.98
       },
       "latestEps": {
         "year": 2026,
         "quarter": "3",
         "eps": 1.83
       },
-      "divHistory": {},
+      "divHistory": {
+        "2021": {
+          "cash": 3.0,
+          "stock": 0.0,
+          "exPrevClose": 49.5,
+          "exDate": "2022-06-14",
+          "fillDays": 33
+        },
+        "2022": {
+          "cash": 2.7,
+          "stock": 0.0,
+          "exPrevClose": 49.75,
+          "exDate": "2023-06-15",
+          "fillDays": 191
+        },
+        "2023": {
+          "cash": 2.5,
+          "stock": 0.0,
+          "exPrevClose": 49.9,
+          "exDate": "2024-06-05",
+          "fillDays": 55
+        },
+        "2024": {
+          "cash": 2.3,
+          "stock": 0.0,
+          "exPrevClose": 44.75,
+          "exDate": "2025-06-05",
+          "fillDays": null
+        },
+        "2025": {
+          "cash": 2.4,
+          "stock": 0.0,
+          "exPrevClose": 41.7,
+          "exDate": "2026-06-04",
+          "fillDays": null
+        }
+      },
       "volume": 4,
       "peRatio": 12.29,
       "pbRatio": 1.51,
       "revenue": {
         "monthlyBillion": 0.72,
         "yoyPct": -14.33
-      }
+      },
+      "fillDays": 93
     },
     "6015": {
       "code": "6015",
@@ -1379,21 +2599,52 @@
         "total": 0
       },
       "annualEps": {
-        "2022": -0.33,
-        "2023": 0.12,
-        "2024": -0.05,
-        "2025": 0.5,
-        "2026": 4.13
+        "2022": -0.65,
+        "2023": 0.51,
+        "2024": 0.94,
+        "2025": 0.76,
+        "2026": 4.14,
+        "2021": 3.75
       },
-      "divHistory": {},
+      "divHistory": {
+        "2021": {
+          "cash": 1.8,
+          "stock": 0.6,
+          "exPrevClose": 13.8,
+          "exDate": "2022-07-28",
+          "fillDays": 242
+        },
+        "2023": {
+          "cash": 0.25,
+          "stock": 0.0,
+          "exPrevClose": 12.45,
+          "exDate": "2024-03-27",
+          "fillDays": 4
+        },
+        "2024": {
+          "cash": 0.5,
+          "stock": 0.0,
+          "exPrevClose": 10.85,
+          "exDate": "2025-03-20",
+          "fillDays": 55
+        },
+        "2025": {
+          "cash": 0.55,
+          "stock": 0.0,
+          "exPrevClose": 13.6,
+          "exDate": "2026-04-16",
+          "fillDays": 7
+        }
+      },
       "volume": 657,
       "peRatio": 2.97,
       "pbRatio": 0.77,
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 4.13
-      }
+        "eps": 4.14
+      },
+      "fillDays": 77
     },
     "6016": {
       "code": "6016",
@@ -1413,21 +2664,52 @@
         "total": 0
       },
       "annualEps": {
-        "2022": 0.19,
-        "2023": 0.01,
-        "2024": 0.29,
-        "2025": 0.87,
-        "2026": 5.33
+        "2022": -0.25,
+        "2023": 1.69,
+        "2024": 1.83,
+        "2025": 1.92,
+        "2026": 5.52,
+        "2021": 2.34
       },
-      "divHistory": {},
+      "divHistory": {
+        "2021": {
+          "cash": 1.55,
+          "stock": 0.0,
+          "exPrevClose": 11.25,
+          "exDate": "2022-07-12",
+          "fillDays": 159
+        },
+        "2023": {
+          "cash": 0.65,
+          "stock": 0.5,
+          "exPrevClose": 15.4,
+          "exDate": "2024-08-30",
+          "fillDays": 332
+        },
+        "2024": {
+          "cash": 0.23,
+          "stock": 1.0,
+          "exPrevClose": 11.75,
+          "exDate": "2025-08-04",
+          "fillDays": 17
+        },
+        "2025": {
+          "cash": 0.15,
+          "stock": 1.25,
+          "exPrevClose": 24.45,
+          "exDate": "2026-07-27",
+          "fillDays": 49
+        }
+      },
       "volume": 2473,
       "peRatio": 2.59,
       "pbRatio": 0.8,
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 5.33
-      }
+        "eps": 5.52
+      },
+      "fillDays": 139
     },
     "6020": {
       "code": "6020",
@@ -1447,13 +2729,43 @@
         "total": 0
       },
       "annualEps": {
-        "2022": 0.05,
-        "2023": 0.09,
-        "2024": -0.1,
-        "2025": 0.06,
-        "2026": 2.63
+        "2022": -1.07,
+        "2023": 1.29,
+        "2024": 0.73,
+        "2025": 0.38,
+        "2026": 2.63,
+        "2021": 3.39
       },
-      "divHistory": {},
+      "divHistory": {
+        "2021": {
+          "cash": 2.38,
+          "stock": 0.0,
+          "exPrevClose": 24.45,
+          "exDate": "2022-04-14",
+          "fillDays": 988
+        },
+        "2023": {
+          "cash": 0.9,
+          "stock": 0.0,
+          "exPrevClose": 19.65,
+          "exDate": "2024-04-18",
+          "fillDays": 57
+        },
+        "2024": {
+          "cash": 0.51,
+          "stock": 0.0,
+          "exPrevClose": 19.0,
+          "exDate": "2025-03-27",
+          "fillDays": 1
+        },
+        "2025": {
+          "cash": 0.27,
+          "stock": 0.0,
+          "exPrevClose": 19.3,
+          "exDate": "2026-03-26",
+          "fillDays": 1
+        }
+      },
       "volume": 13,
       "peRatio": 6.91,
       "pbRatio": 0.86,
@@ -1461,7 +2773,8 @@
         "year": 2026,
         "quarter": "3",
         "eps": 2.63
-      }
+      },
+      "fillDays": 262
     },
     "6021": {
       "code": "6021",
@@ -1481,13 +2794,43 @@
         "total": 0
       },
       "annualEps": {
-        "2022": -0.18,
-        "2023": -0.21,
-        "2024": 0.36,
-        "2025": 1.31,
-        "2026": 7.84
+        "2022": 0.16,
+        "2023": 0.35,
+        "2024": 1.44,
+        "2025": 3.75,
+        "2026": 7.84,
+        "2021": 1.05
       },
-      "divHistory": {},
+      "divHistory": {
+        "2022": {
+          "cash": 0.3,
+          "stock": 0.0,
+          "exPrevClose": 15.3,
+          "exDate": "2023-09-11",
+          "fillDays": 9
+        },
+        "2023": {
+          "cash": 0.9,
+          "stock": 0.0,
+          "exPrevClose": 17.0,
+          "exDate": "2024-03-28",
+          "fillDays": 1
+        },
+        "2024": {
+          "cash": 1.84,
+          "stock": 0.0,
+          "exPrevClose": 23.35,
+          "exDate": "2025-04-17",
+          "fillDays": 116
+        },
+        "2025": {
+          "cash": 3.01,
+          "stock": 0.0,
+          "exPrevClose": 31.0,
+          "exDate": "2026-04-16",
+          "fillDays": 7
+        }
+      },
       "volume": 24,
       "peRatio": 4.58,
       "pbRatio": 1.0,
@@ -1495,7 +2838,8 @@
         "year": 2026,
         "quarter": "3",
         "eps": 7.84
-      }
+      },
+      "fillDays": 33
     },
     "6023": {
       "code": "6023",
@@ -1515,25 +2859,63 @@
         "total": 0
       },
       "annualEps": {
-        "2022": 1.11,
-        "2023": 1.5,
-        "2024": 1.94,
-        "2025": 2.02,
-        "2026": 6.97
+        "2022": 3.95,
+        "2023": 6.39,
+        "2024": 7.47,
+        "2025": 8.45,
+        "2026": 7.22,
+        "2021": 2.97
       },
-      "divHistory": {},
+      "divHistory": {
+        "2021": {
+          "cash": 2.3,
+          "stock": 0.0,
+          "exPrevClose": 49.0,
+          "exDate": "2022-06-09",
+          "fillDays": 127
+        },
+        "2022": {
+          "cash": 2.5,
+          "stock": 0.0,
+          "exPrevClose": 54.0,
+          "exDate": "2023-06-09",
+          "fillDays": 16
+        },
+        "2023": {
+          "cash": 5.0,
+          "stock": 0.0,
+          "exPrevClose": 93.4,
+          "exDate": "2024-06-21",
+          "fillDays": 7
+        },
+        "2024": {
+          "cash": 4.8,
+          "stock": 0.0,
+          "exPrevClose": 89.5,
+          "exDate": "2025-02-18",
+          "fillDays": 1
+        },
+        "2025": {
+          "cash": 4.0,
+          "stock": 1.5,
+          "exPrevClose": 106.0,
+          "exDate": "2026-07-17",
+          "fillDays": 14
+        }
+      },
       "volume": 113,
       "peRatio": 11.25,
       "pbRatio": 1.35,
       "latestEps": {
         "year": 2026,
         "quarter": "3",
-        "eps": 6.97
+        "eps": 7.22
       },
       "revenue": {
         "monthlyBillion": 3.45,
         "yoyPct": 2.05
-      }
+      },
+      "fillDays": 33
     },
     "6026": {
       "code": "6026",
@@ -1553,13 +2935,50 @@
         "total": 0
       },
       "annualEps": {
-        "2022": -0.02,
-        "2023": 0.41,
-        "2024": 0.11,
-        "2025": 1.02,
-        "2026": 2.94
+        "2022": -0.84,
+        "2023": 1.61,
+        "2024": 1.12,
+        "2025": 1.72,
+        "2026": 2.94,
+        "2021": 5.2
       },
-      "divHistory": {},
+      "divHistory": {
+        "2021": {
+          "cash": 1.28,
+          "stock": 2.0,
+          "exPrevClose": 15.8,
+          "exDate": "2022-09-16",
+          "fillDays": 359
+        },
+        "2022": {
+          "cash": 0.0,
+          "stock": 0.0,
+          "exPrevClose": 10.65,
+          "exDate": "2023-02-10",
+          "fillDays": 1
+        },
+        "2023": {
+          "cash": 1.28,
+          "stock": 0.0,
+          "exPrevClose": 15.95,
+          "exDate": "2024-07-16",
+          "fillDays": 435
+        },
+        "2024": {
+          "cash": 1.1,
+          "stock": 0.0,
+          "exPrevClose": 12.7,
+          "exDate": "2025-06-13",
+          "fillDays": 135
+        },
+        "2025": {
+          "cash": 1.36,
+          "stock": 0.0,
+          "exPrevClose": 16.5,
+          "exDate": "2026-06-30",
+          "fillDays": 5
+        }
+      },
       "volume": 402,
       "peRatio": 3.6,
       "pbRatio": 0.8,
@@ -1571,7 +2990,8 @@
       "revenue": {
         "monthlyBillion": 0.31,
         "yoyPct": -81.54
-      }
+      },
+      "fillDays": 187
     }
   },
   "news": [
@@ -1668,13 +3088,6 @@
     },
     {
       "tag": "台股快訊",
-      "title": "36 檔盤後零股賣在跌停價？金融、電子權值股成重災區、價差近 1,500 萬元 - Business Insider Taiwan",
-      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBhR3pMQ1RkdmZ6TTk5VVFoaVN4SDdZSFRRQXdyY2pQOVhwNS1CZVhOLWI3T3J0VURLYV9Qa1d0VkxVSjVTRjNQYzRmbkcya29NcnFFcnZtbw?oc=5",
-      "published": "Fri, 04 Dec 2026",
-      "publishedAt": "Fri, 04 Dec 2026 15:47:00 GMT"
-    },
-    {
-      "tag": "台股快訊",
       "title": "加權指數重挫 2,077 點，創歷史第 4 大跌點！股災 3 大潛在原因、重災區與避風港一次看｜股市話題 - 永豐金證券",
       "link": "https://news.google.com/rss/articles/CBMitwRBVV95cUxQek9MWXprOXRIMlpEUDlMaGlDZUhsSDlveWJXLUdOc1l5bkRqYUpDYnZmbnVJQTVvZHZXYUdkS3hXQmx0OTB3bkhHc1pCbm9keTg3MW80RWl4TUZORnh4NU1jMUtybXRmXzNsYURaaGdaNF9wU19WUTgtYTNKSmVYb2lxMndIWENibjBkb0lFcWxlMXNGNUZjT0xVV2NRaE5wdmhwR0hQZENoeDd1a3BZN0NXTzY5ZEZ0X1VIUGEwV3RjSFc0VWwzOEQwNVhEeGlGQ2JRSEh4Rkt4bk1iNUs5TVlwMTQ3OWNnNUloRE5YTzJSUzlqaUpqSTRKTzM0S2dfdmNNUmxubmljbnRNekNrTWllSEwybm1SaGluQjFVZzFiczlMazJITVJyMkJTNGIya05aNURicXQtNkZua0xtZmZHcW5hUU0xWEVqTy1mSWlqb295M29vYUpmUnMwRVM0RFFPb0I0emVEU2tQLTh5NkpNZk5RT2hUMEZibU5oeUFVR0s4Yl8yZ2lULTJFS1pQV2c2UU8wRVVSZjZmbGtBUXpzTHQzTldPaXV3Z0ZsUlA1c2c3VjgyUlo2ZE95TWVvbEZnWnlQSDY5NFJYb2tSU2FtZUlYNHJoUkdIUHUwblltOF9fNmx5aXJheVJRVnphd2VuSkFnTnl5aGFZM3R5ZjU3Q0UwMVpFdWxSanl1MHdKRTI1UkdxbU1rZDRaX0JHMWluRHFBeHF0T3Q3U29WQ1NtZDRTOXM?oc=5",
       "published": "Mon, 07 Dec 2026",
@@ -1682,24 +3095,17 @@
     },
     {
       "tag": "台股快訊",
-      "title": "聯準會升息就該買金融股？分析師直言「大錯特錯」 富邦金、國泰金恐面臨1大壓力- 上市櫃 - 旺得富理財網",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5FcTR0REVPWHNEMHQ3N3dCU0F1Z2FfeUlFd21tLTNKT0t0dWRjcXd4RmNBY0ZMeDFHS1V3WFd4Mmhhb0ZjQjZlQkVQM0pPbnlCdXo0eFQ3M3lVTjdabGYyd2VWOXpDdzVJb3c?oc=5",
+      "title": "36 檔盤後零股賣在跌停價？金融、電子權值股成重災區、價差近 1,500 萬元 - Business Insider Taiwan",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBhR3pMQ1RkdmZ6TTk5VVFoaVN4SDdZSFRRQXdyY2pQOVhwNS1CZVhOLWI3T3J0VURLYV9Qa1d0VkxVSjVTRjNQYzRmbkcya29NcnFFcnZtbw?oc=5",
+      "published": "Fri, 04 Dec 2026",
+      "publishedAt": "Fri, 04 Dec 2026 15:47:00 GMT"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "台股崩跌2077點史上第4慘！投信賣67億卻獨寵金融股 「這檔」連11買最吃香 - 自由時報",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5XM3FOMVNSaG5sUU95cE9yNXY2SmdjU2tjbUV6ZHdNSUlwRmNzeUJ6Wl9pS1UyTUxBVU02QXNpSUEzT2RoRXA4Ulo2ZWpWdFRBS09uV3RMRVY?oc=5",
       "published": "Mon, 07 Dec 2026",
-      "publishedAt": "Mon, 07 Dec 2026 22:46:30 GMT"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "12檔電金權值股零股閃崩？7日新制上路也難解！ - 自由財經",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE50MjFyWGhSQWVzZy03eUVNNWx3TlZHbURTUEZ6eS1HZm5NanFNYk5OOUNxRk43S2NTNXBZQWZNMGwzMkJIX3lOeFpRbnlzX2I5Vk5aUXpmRkNmQ09ERmFZ0gFkQVVfeXFMUDFKRFotQk5zcTlodlU1MHZGa1lKZDJjcEdXQVdmVXluMHV3MTBhcldJQkpJRkEyRUFQV25QbU5PY242SjVsd1NNVEc1Vkw2ZjMwUUp4bmFpRXdMS3FQUFFiRGVnWA?oc=5",
-      "published": "Sat, 05 Dec 2026",
-      "publishedAt": "Sat, 05 Dec 2026 02:37:39 GMT"
-    },
-    {
-      "tag": "台股快訊",
-      "title": "外資終止連2買轉賣 減碼金融股買進ETF - 中央社 CNA",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBYT0pwTVJrSWdXeFpYMHFud3BJd0Q1bUtYelhnVTdoUERKMHZ2Q1ZnUkhRZ2FRN0xfaC05dW13bVhweU4zTEgzRDlrQTdrYVVVYkRJcEpMWWhfS3hUZmc?oc=5",
-      "published": "Wed, 02 Dec 2026",
-      "publishedAt": "Wed, 02 Dec 2026 12:13:00 GMT"
+      "publishedAt": "Mon, 07 Dec 2026 08:18:16 GMT"
     },
     {
       "tag": "台股快訊",
@@ -1710,10 +3116,24 @@
     },
     {
       "tag": "台股快訊",
+      "title": "聯準會升息就該買金融股？分析師直言「大錯特錯」 富邦金、國泰金恐面臨1大壓力- 上市櫃 - 旺得富理財網",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5FcTR0REVPWHNEMHQ3N3dCU0F1Z2FfeUlFd21tLTNKT0t0dWRjcXd4RmNBY0ZMeDFHS1V3WFd4Mmhhb0ZjQjZlQkVQM0pPbnlCdXo0eFQ3M3lVTjdabGYyd2VWOXpDdzVJb3c?oc=5",
+      "published": "Mon, 07 Dec 2026",
+      "publishedAt": "Mon, 07 Dec 2026 22:46:30 GMT"
+    },
+    {
+      "tag": "台股快訊",
       "title": "金融股不是升息最大贏家！分析師揭壽險金控「最大隱憂」 這2檔恐受影響 - Yahoo股市",
       "link": "https://news.google.com/rss/articles/CBMivANBVV95cUxOSXZVTkhOTWVuNlFZNlhWX0YtdTdXM3BkQ0toRTN3UHdzZ2VzSzVXVWp6aVNmN1VNaGtPX01HbHpaZW9ualpHdXVudV9ia2JadHYyZVhxTjBjY1ZkdnVlVkhvUlJidFJGbEJCUF9RTnpXUDBZaXB5YWdiUFlFZWE5aTlUck1SMW5BaWFFOW5tbm9uVk42Zk9VTkxyUTh5SU12MzNOTnF6M2g4NmFjUUgxNXFhSmpmRjlRMHlzSGFaaTA5N0VjakZhampfQUFsYVZkVHRCMENUMGliNTNTVWhSNl85enhoZTVjYjYyYzUwQ1l6LTNYem5FTTRha01JS0gtaFlwbGdsTnNGcmtWYWZtTDA2WDdNaTY0Mzkybk5WZjVDdUZXc3lkd3hoZzR4VWdFN1FuQTFsWUdwSkRlTHJVUDZUenpvUVVCVWhNcGVYUnlRQ2NOWjljWnJYeUpBNDdjU0l1ZHFmZWRsaURyOWRQS1hVRWNJUUJ0emtxdG1ScFczNDlMVlJzOUxEY01PU1lNZUpmcTdTNlZSN2hnX3lhYXFIVEFDbl9IWXM1ZEo2cDJfNWJ1QTNmX2dkNE0?oc=5",
       "published": "Tue, 08 Dec 2026",
       "publishedAt": "Tue, 08 Dec 2026 00:31:10 GMT"
+    },
+    {
+      "tag": "台股快訊",
+      "title": "2027投資報告6》明年挑戰新高！自研晶片、庫藏股、金融股 三大潛力族群領軍台股先拚反彈 - 財訊",
+      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAyQUdmZUpsMzN6SUhQT0dYam40LUU5ci13UFlKNWt1WHRVSlZSQld0VFAzTXVrVWpUd29RYXdvQlpFc1JWTk5uc2Z3RV95UHgtV2RtLTVhZG95RWh4RE16RkJpWDFwRUJ1TDVGRkx4eVJEZ19kNjhVekRZOA?oc=5",
+      "published": "Tue, 08 Dec 2026",
+      "publishedAt": "Tue, 08 Dec 2026 08:33:11 GMT"
     }
   ],
   "literature": [
