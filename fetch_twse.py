@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import time
 import urllib.request
@@ -42,7 +43,6 @@ STOCK_NAMES = {
     "6023": "元大期", "6024": "群益期", "6026": "福邦證", "5871": "中租-KY"
 }
 
-# 子公司與別名對照表（讓新聞提到子公司或舊名時也能精準備註受影響母公司）
 STOCK_ALIASES = {
     "2880": ["華南銀行", "華南永昌"],
     "2881": ["富邦人壽", "台北富邦", "富邦產險", "富邦證券"],
@@ -60,6 +60,8 @@ STOCK_ALIASES = {
     "2897": ["王道銀"],
     "5871": ["中租迪和", "中租"]
 }
+
+GENERIC_SOURCES = {"金融專題", "台股快訊", "綜合財經", "財經快訊", "財經媒體", "Google新聞", ""}
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
@@ -378,7 +380,6 @@ def update_kline_latest_bar(stocks_map, kline_data, trade_date):
 
 
 def detect_affected_stocks(text):
-    """比對新聞標題，回傳受影響的股票清單 [{'code': '2881', 'name': '富邦金'}, ...]"""
     affected = []
     seen = set()
     for code, name in STOCK_NAMES.items():
@@ -388,6 +389,50 @@ def detect_affected_stocks(text):
                 seen.add(code)
                 affected.append({"code": code, "name": name})
     return affected
+
+
+def normalize_publisher_name(raw_name):
+    name = str(raw_name or "").strip()
+    mapping = {
+        "FTNN 新聞網": "FTNN新聞網",
+        "FTNN": "FTNN新聞網",
+        "中時新聞網": "時報新聞",
+        "時報資訊": "時報新聞",
+        "旺得富理財網": "時報新聞",
+        "工商時報": "工商時報",
+        "經濟日報": "經濟日報",
+        "聯合新聞網": "聯合新聞網",
+        "中央社": "中央社",
+        "中央通訊社": "中央社",
+        "鉅亨網": "鉅亨網",
+        "Anue鉅亨": "鉅亨網",
+        "Yahoo奇摩股市": "Yahoo股市",
+        "Yahoo奇摩新聞": "Yahoo股市",
+        "聚財網": "聚財網"
+    }
+    return mapping.get(name, name)
+
+
+def extract_title_and_publisher(raw_title, xml_item, default_source):
+    title = " ".join(str(raw_title).split()).strip()
+    publisher = default_source
+
+    src_el = xml_item.find("source") if xml_item is not None else None
+    if src_el is not None and (src_el.text or "").strip():
+        publisher = normalize_publisher_name(src_el.text.strip())
+
+    if " - " in title:
+        parts = title.rsplit(" - ", 1)
+        tail = parts[1].strip()
+        if 2 <= len(tail) <= 18:
+            title = parts[0].strip()
+            if publisher in GENERIC_SOURCES:
+                publisher = normalize_publisher_name(tail)
+
+    publisher = normalize_publisher_name(publisher)
+    if publisher in GENERIC_SOURCES:
+        publisher = "財經新聞網"
+    return title, publisher
 
 
 def parse_pub_timestamp(pub_str):
@@ -414,45 +459,49 @@ def google_news_rss(query):
 
 
 def fetch_and_merge_60d_news(existing_news):
-    """
-    整合 FTNN新聞網、聚財網、時報新聞(中時/旺得富)、中央社、經濟日報、鉅亨網、Yahoo股市與官方重訊，
-    並與既有的近兩個月（60 天）新聞合併去重、自動淘汰超過 60 天的舊資料。
-    """
     cutoff_ts = (NOW - timedelta(days=60)).timestamp()
     merged = []
     seen_titles = set()
 
-    def register_news(tag, source, title, link, published_display, published_at, timestamp, preset_affected=None):
+    def register_news(source, title, link, published_time_only, published_at, timestamp, scan_text="", preset_affected=None):
         clean_title = " ".join(str(title).split()).strip()
+        clean_source = normalize_publisher_name(source)
         if not clean_title or clean_title in seen_titles:
+            return
+        if clean_source in GENERIC_SOURCES:
             return
         if timestamp < cutoff_ts:
             return
         seen_titles.add(clean_title)
-        affected = preset_affected if preset_affected is not None else detect_affected_stocks(clean_title)
+        full_text = f"{clean_title} {scan_text}"
+        affected = preset_affected if preset_affected is not None else detect_affected_stocks(full_text)
         merged.append({
-            "tag": tag,
-            "source": source,
+            "source": clean_source,
             "title": clean_title,
             "link": link,
-            "published": published_display,
+            "published": published_time_only,
             "publishedAt": published_at,
             "timestamp": timestamp,
             "affectedStocks": affected
         })
 
-    # 先保留過去 60 天內已儲存的新聞（重新跑一次受影響股票標註以確保規則同步）
     for old in (existing_news or []):
+        old_src = normalize_publisher_name(old.get("source") or old.get("tag") or "")
+        if old_src in GENERIC_SOURCES:
+            continue
         ts = old.get("timestamp") or parse_pub_timestamp(old.get("publishedAt", ""))
         if ts >= cutoff_ts:
+            raw_t = old.get("title", "")
+            clean_t, resolved_src = extract_title_and_publisher(raw_t, None, old_src)
+            dt_str = datetime.fromtimestamp(ts, TZ_TW).strftime("%Y/%m/%d %H:%M")
             register_news(
-                old.get("tag", "財經快訊"),
-                old.get("source", "財經媒體"),
-                old.get("title", ""),
+                resolved_src,
+                clean_t,
                 old.get("link", ""),
-                old.get("published", ""),
+                dt_str,
                 old.get("publishedAt", ""),
                 ts,
+                "",
                 old.get("affectedStocks")
             )
 
@@ -463,17 +512,16 @@ def fetch_and_merge_60d_news(existing_news):
         if code in STOCK_CODES:
             name = STOCK_NAMES.get(code, str(row.get("公司名稱", "")).strip())
             subj = str(row.get("主旨 ", "") or row.get("主旨", "")).strip()
-            d_raw = str(row.get("發言日期", "")).strip()
-            t_raw = str(row.get("發言時間", "")).strip()
             if subj:
+                dt_str = NOW.strftime("%Y/%m/%d %H:%M")
                 register_news(
-                    "官方重訊",
                     "證交所重訊",
                     f"【{code} {name}】{subj}",
                     f"https://mops.twse.com.tw/mops/web/t05st01?co_id={code}",
-                    f"證交所重訊 · {d_raw} {t_raw[:5]}",
+                    dt_str,
                     NOW.isoformat(),
                     NOW.timestamp(),
+                    "",
                     [{"code": code, "name": name}]
                 )
 
@@ -484,30 +532,30 @@ def fetch_and_merge_60d_news(existing_news):
         if code in STOCK_CODES:
             name = STOCK_NAMES.get(code, "")
             subj = str(row.get("Subject") or row.get("主旨") or "").strip()
-            d_raw = str(row.get("Date") or row.get("發言日期") or "").strip()
             if subj:
+                dt_str = NOW.strftime("%Y/%m/%d %H:%M")
                 register_news(
-                    "官方重訊",
                     "櫃買重訊",
                     f"【{code} {name}】{subj}",
                     f"https://mops.twse.com.tw/mops/web/t05st01?co_id={code}",
-                    f"櫃買重訊 · {d_raw}",
+                    dt_str,
                     NOW.isoformat(),
                     NOW.timestamp(),
+                    "",
                     [{"code": code, "name": name}]
                 )
 
-    # 3. 各大財經媒體（中央社、FTNN新聞網、聚財網、時報資訊、經濟日報、鉅亨網、Yahoo股市）
+    # 3. 各大新聞網站 RSS
     rss_sources = [
-        ("中央社", "中央社", "https://feeds.feedburner.com/rsscna/finance", True),
-        ("FTNN新聞", "FTNN新聞網", google_news_rss("site:ftnn.com.tw (金融股 OR 金控 OR 銀行 OR 壽險 OR 股利 OR 配息) when:60d"), False),
-        ("聚財網", "聚財網", google_news_rss("site:wearn.com (金融股 OR 金控 OR 銀行 OR 股利 OR 除息) when:60d"), False),
-        ("時報新聞", "時報資訊", google_news_rss("site:chinatimes.com (金控 OR 銀行 OR 壽險 OR 產險 OR 金融股) when:60d"), False),
-        ("經濟日報", "經濟日報", google_news_rss("site:money.udn.com (金控 OR 銀行 OR 壽險 OR 產險 OR 金融股) when:60d"), False),
-        ("鉅亨網", "鉅亨網", "https://news.cnyes.com/rss/v1/news/category/tw_stock", True),
-        ("Yahoo股市", "Yahoo股市", "https://tw.stock.yahoo.com/rss?category=news", True),
-        ("金融專題", "綜合財經", google_news_rss("(富邦金 OR 國泰金 OR 中信金 OR 兆豐金 OR 玉山金 OR 元大金) (股利 OR 盈餘 OR 法說會) when:60d"), False),
-        ("金融專題", "綜合財經", google_news_rss("(凱基金 OR 永豐金 OR 第一金 OR 合庫金 OR 華南金 OR 台新新光金) (股利 OR 盈餘 OR 法說會) when:60d"), False)
+        ("FTNN新聞網", google_news_rss("site:ftnn.com.tw (金融股 OR 金控 OR 銀行 OR 壽險 OR 股利 OR 配息) when:60d"), False),
+        ("時報新聞", google_news_rss("site:chinatimes.com (金控 OR 銀行 OR 壽險 OR 產險 OR 金融股) when:60d"), False),
+        ("經濟日報", google_news_rss("site:money.udn.com (金控 OR 銀行 OR 壽險 OR 產險 OR 金融股) when:60d"), False),
+        ("聚財網", google_news_rss("site:wearn.com (金融股 OR 金控 OR 銀行 OR 股利 OR 除息) when:60d"), False),
+        ("中央社", "https://feeds.feedburner.com/rsscna/finance", True),
+        ("鉅亨網", "https://news.cnyes.com/rss/v1/news/category/tw_stock", True),
+        ("Yahoo股市", "https://tw.stock.yahoo.com/rss?category=news", True),
+        ("Google新聞", google_news_rss("(富邦金 OR 國泰金 OR 中信金 OR 兆豐金 OR 玉山金 OR 元大金) (股利 OR 盈餘 OR 法說會 OR 總資產) when:60d"), False),
+        ("Google新聞", google_news_rss("(凱基金 OR 永豐金 OR 第一金 OR 合庫金 OR 華南金 OR 台新新光金) (股利 OR 盈餘 OR 法說會 OR 賣超 OR 買超) when:60d"), False)
     ]
 
     finance_keywords = (
@@ -516,27 +564,31 @@ def fetch_and_merge_60d_news(existing_news):
         "金管會", "央行", "利率", "降息", "升息", "ETF", "除息", "填息"
     ) + tuple(STOCK_NAMES.values())
 
-    for tag, src_label, url, need_kw_filter in rss_sources:
+    for default_src, url, need_kw_filter in rss_sources:
         try:
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=15) as resp:
                 xml_data = resp.read()
             root = ET.fromstring(xml_data)
-            for item in root.findall(".//item")[:30]:
-                title = (item.findtext("title") or "").strip()
+            for item in root.findall(".//item")[:35]:
+                raw_title = (item.findtext("title") or "").strip()
+                desc_html = (item.findtext("description") or "").strip()
+                desc_clean = re.sub(r"<[^>]+>", " ", desc_html)
                 link = (item.findtext("link") or "").strip()
                 pub = (item.findtext("pubDate") or "").strip()
-                if not title or not link:
+                if not raw_title or not link:
                     continue
-                if need_kw_filter and not any(kw in title for kw in finance_keywords):
-                    continue
-                ts = parse_pub_timestamp(pub)
-                dt_str = datetime.fromtimestamp(ts, TZ_TW).strftime("%Y-%m-%d %H:%M")
-                register_news(tag, src_label, title, link, f"{src_label} · {dt_str}", pub, ts)
-        except Exception as e:
-            print(f"[WARN] RSS fetch failed ({src_label}): {e}")
 
-    # 依時間新到舊排序，最多保存 300 則近兩個月新聞
+                clean_title, real_publisher = extract_title_and_publisher(raw_title, item, default_src)
+                if need_kw_filter and not any(kw in f"{clean_title} {desc_clean}" for kw in finance_keywords):
+                    continue
+
+                ts = parse_pub_timestamp(pub)
+                dt_str = datetime.fromtimestamp(ts, TZ_TW).strftime("%Y/%m/%d %H:%M")
+                register_news(real_publisher, clean_title, link, dt_str, pub, ts, desc_clean)
+        except Exception as e:
+            print(f"[WARN] RSS fetch failed ({default_src}): {e}")
+
     merged.sort(key=lambda x: x.get("timestamp", 0), reverse=True)
     return merged[:300]
 
