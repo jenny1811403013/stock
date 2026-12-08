@@ -88,7 +88,7 @@
   <header>
     <div class="brand"><div class="logo">金</div><h1>Financial Stock Lab</h1></div>
     <div class="header-actions">
-      <div class="badge"><span id="syncDot" class="dot"></span><span id="syncText">離線示範資料模式</span></div>
+      <div class="badge"><span id="syncDot" class="dot"></span><span id="syncText">等待連線證交所盤後 JSON</span></div>
       <button class="btn" onclick="toggleTheme()"><span id="themeIcon">🌙</span><span id="themeLabel">切換深色模式</span></button>
     </div>
   </header>
@@ -120,15 +120,15 @@
             <p id="dDesc" class="desc"></p>
           </div>
           <div>
-            <div id="dPrice" class="price-big">140.50</div>
-            <div id="dChg" class="chg-big up">▲ +0.50 (+0.36%)</div>
+            <div id="dPrice" class="price-big">--</div>
+            <div id="dChg" class="chg-big">--</div>
           </div>
         </div>
         <div class="stats-grid">
           <div class="stat-card"><div class="stat-label">現金殖利率</div><div id="sYield" class="stat-val">--</div></div>
           <div class="stat-card"><div class="stat-label">本益比 (PE)</div><div id="sPE" class="stat-val">--</div></div>
           <div class="stat-card"><div class="stat-label">股價淨值比 (PB)</div><div id="sPB" class="stat-val">--</div></div>
-          <div class="stat-card"><div class="stat-label">近 5 年平均填息</div><div id="sFill" class="stat-val">--</div></div>
+          <div class="stat-card"><div class="stat-label">平均填息天數</div><div id="sFill" class="stat-val">--</div></div>
           <div class="stat-card"><div class="stat-label">最新單月營收 (億)</div><div id="sRev" class="stat-val">--</div></div>
           <div class="stat-card"><div class="stat-label">營收年增率 (YoY)</div><div id="sYoy" class="stat-val">--</div></div>
         </div>
@@ -156,12 +156,12 @@
           <div style="overflow-x:auto;">
             <table>
               <thead>
-                <tr><th>盈餘年度</th><th>EPS (元)</th><th>現金股利</th><th>股票股利</th><th>合計股利</th><th>除息前一日收盤價</th><th>歷年平均殖利率</th><th>盈餘配息率</th><th>填息天數</th></tr>
+                <tr><th>盈餘年度</th><th>財報 EPS (元)</th><th>現金股利</th><th>股票股利</th><th>合計股利</th><th>除息前一日收盤價</th><th>殖利率</th><th>盈餘配息率</th><th>填息天數</th></tr>
               </thead>
               <tbody id="divTbody"></tbody>
             </table>
           </div>
-          <div style="font-size:11px;color:var(--text-3);margin-top:8px;">* 歷年平均殖利率公式：該年度合計股利 ÷ 除息前一日收盤價；盈餘配息率公式：該年度合計股利 ÷ 該年度財報 EPS（依所屬盈餘年度對齊）。</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:8px;">* 全部欄位均直接讀取證交所（TWT49U）、櫃買中心及公開資訊觀測站（t187ap14）官方紀錄，無任何估算或寫死數值。</div>
 
           <div class="calc-wrap">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
@@ -182,7 +182,7 @@
                   </div>
                 </div>
                 <input id="cRangeSlider" type="range" min="1" max="100" step="1" value="10" style="width:100%;" oninput="syncFromSlider()" />
-                <div id="cSubHint" style="font-size:11px;color:var(--text-3);margin-top:4px;">約等於投入本金 NT$ 1,405,000</div>
+                <div id="cSubHint" style="font-size:11px;color:var(--text-3);margin-top:4px;">--</div>
               </div>
 
               <div>
@@ -194,7 +194,7 @@
                   </div>
                 </div>
                 <input id="cYrsSlider" type="range" min="1" max="30" step="1" value="10" style="width:100%;" oninput="syncYearsFromSlider()" />
-                <div style="font-size:11px;color:var(--text-3);margin-top:4px;">套用殖利率：<span id="cRateHint">3.28%</span>（股息全數再投入）</div>
+                <div style="font-size:11px;color:var(--text-3);margin-top:4px;">套用官方殖利率：<span id="cRateHint">--</span>（股息全數再投入）</div>
               </div>
 
               <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;">
@@ -213,7 +213,7 @@
             <div class="stat-card"><div class="stat-label">自營商買賣超</div><div id="iDealer" class="stat-val">--</div></div>
             <div class="stat-card"><div class="stat-label">三大法人合計</div><div id="iTotal" class="stat-val">--</div></div>
           </div>
-          <p style="font-size:12px;color:var(--text-3);margin-top:10px;">* 連線至每日盤後 JSON 後，將自動更新證交所與櫃買中心最新交易日三大法人買賣超張數。</p>
+          <p style="font-size:12px;color:var(--text-3);margin-top:10px;">* 資料來源：證交所（T86）與櫃買中心每日盤後三大法人買賣超統計。</p>
         </div>
 
         <div id="tab-news" class="tab-body hidden">
@@ -250,59 +250,46 @@
 
 <script>
 const STOCKS = [
-  { code:"2880",name:"華南金",sector:"金控",market:"TWSE",price:45.30,change:0,changePct:0,yield:3.20,pe:19.3,pb:2.53,fillDays:28,desc:"公股金控代表，銀行獲利穩健。" },
-  {
-    code:"2881",name:"富邦金",sector:"金控",market:"TWSE",price:140.50,change:0,changePct:0,yield:3.28,pe:13.9,pb:1.64,fillDays:24,
-    desc:"台灣壽險與金控龍頭，具高度資本市場敏感度。",
-    lockVerified:true,
-    annualEps:{"2026":8.80,"2025":8.37,"2024":10.77,"2023":4.80,"2022":3.54},
-    divHistory:{
-      "2026":{cash:4.25,stock:0,exPrevClose:129.50},
-      "2025":{cash:4.25,stock:0,exPrevClose:129.50},
-      "2024":{cash:4.50,stock:0.25,exPrevClose:92.50},
-      "2023":{cash:2.50,stock:0.50,exPrevClose:82.80},
-      "2022":{cash:1.50,stock:0.50,exPrevClose:62.60},
-      "2021":{cash:3.50,stock:0.50,exPrevClose:60.40}
-    }
-  },
-  { code:"2882",name:"國泰金",sector:"金控",market:"TWSE",price:104.50,change:0,changePct:0,yield:3.35,pe:12.2,pb:1.49,fillDays:29,desc:"國內最大資產管理與壽險金控。" },
-  { code:"2883",name:"凱基金",sector:"金控",market:"TWSE",price:30.65,change:0,changePct:0,yield:3.26,pe:11.4,pb:1.13,fillDays:35,desc:"結合凱基人壽、凱基證券與凱基銀行多元引擎。" },
-  { code:"2884",name:"玉山金",sector:"金控",market:"TWSE",price:39.15,change:0,changePct:0,yield:3.54,pe:17.2,pb:2.01,fillDays:21,desc:"消金與財富管理標竿民營金控。" },
-  { code:"2885",name:"元大金",sector:"金控",market:"TWSE",price:64.20,change:0,changePct:0,yield:3.43,pe:13.7,pb:2.18,fillDays:19,desc:"證券經紀與 ETF 發行絕對龍頭。" },
-  { code:"2886",name:"兆豐金",sector:"金控",market:"TWSE",price:47.90,change:0,changePct:0,yield:3.65,pe:17.9,pb:1.74,fillDays:26,desc:"公股外匯與企金龍頭，配息穩定。" },
-  { code:"2887",name:"台新新光金",sector:"金控",market:"TWSE",price:34.80,change:0,changePct:0,yield:3.16,pe:11.7,pb:1.29,fillDays:32,desc:"整合銀行、壽險與證券版圖。" },
-  { code:"2889",name:"國票金",sector:"金控",market:"TWSE",price:14.55,change:0,changePct:0,yield:4.05,pe:12.4,pb:1.15,fillDays:38,desc:"以票券與證券為核心之利基型金控。" },
-  { code:"2890",name:"永豐金",sector:"金控",market:"TWSE",price:35.20,change:0,changePct:0,yield:3.69,pe:12.1,pb:1.86,fillDays:22,desc:"銀行與證券雙引擎均衡發展。" },
-  { code:"2891",name:"中信金",sector:"金控",market:"TWSE",price:68.80,change:0,changePct:0,yield:3.63,pe:16.7,pb:1.90,fillDays:18,desc:"民營銀行獲利王，高現金配息代表。" },
-  { code:"2892",name:"第一金",sector:"金控",market:"TWSE",price:35.75,change:0,changePct:0,yield:3.64,pe:16.3,pb:1.66,fillDays:25,desc:"公股大型金控，中小企業放款市占高。" },
-  { code:"5880",name:"合庫金",sector:"金控",market:"TWSE",price:26.90,change:0,changePct:0,yield:3.90,pe:17.4,pb:1.47,fillDays:31,desc:"全台分行據點最多之公股金控。" },
-  { code:"2801",name:"彰銀",sector:"銀行",market:"TWSE",price:25.80,change:0,changePct:0,yield:4.07,pe:14.8,pb:1.35,fillDays:30,desc:"百年公股商業銀行，存放款利差穩定。" },
-  { code:"2812",name:"台中銀",sector:"銀行",market:"TWSE",price:16.05,change:0,changePct:0,yield:6.60,pe:10.8,pb:1.08,fillDays:23,desc:"深耕中部地區中小企業金融。" },
-  { code:"2834",name:"臺企銀",sector:"銀行",market:"TWSE",price:16.45,change:0,changePct:0,yield:6.08,pe:12.2,pb:1.08,fillDays:27,desc:"唯一公股中小企業專業銀行。" },
-  { code:"2836",name:"高雄銀",sector:"銀行",market:"TWSE",price:11.45,change:0,changePct:0,yield:3.93,pe:14.5,pb:0.77,fillDays:40,desc:"高雄市政府為最大股東之區域銀行。" },
-  { code:"2838",name:"聯邦銀",sector:"銀行",market:"TWSE",price:19.10,change:0,changePct:0,yield:5.55,pe:13.5,pb:1.04,fillDays:33,desc:"消費金融與信用卡發卡活躍。" },
-  { code:"2845",name:"遠東銀",sector:"銀行",market:"TWSE",price:12.10,change:0,changePct:0,yield:5.21,pe:11.9,pb:0.82,fillDays:26,desc:"遠東集團旗下商業銀行。" },
-  { code:"2849",name:"安泰銀",sector:"銀行",market:"TWSE",price:15.25,change:0,changePct:0,yield:3.34,pe:15.7,pb:0.83,fillDays:42,desc:"聚焦利基型企業聯貸之商業銀行。" },
-  { code:"2897",name:"王道銀行",sector:"銀行",market:"TWSE",price:10.10,change:0,changePct:0,yield:5.15,pe:11.7,pb:0.69,fillDays:31,desc:"台灣首家原生數位銀行。" },
-  { code:"5876",name:"上海商銀",sector:"銀行",market:"TWSE",price:53.10,change:0,changePct:0,yield:3.39,pe:14.7,pb:1.21,fillDays:36,desc:"兩岸三地布局完整之老牌民營銀行。" },
-  { code:"2816",name:"旺旺保",sector:"保險",market:"TWSE",price:37.15,change:0,changePct:0,yield:4.04,pe:3.1,pb:0.82,fillDays:20,desc:"國內主要產物保險公司。" },
-  { code:"2832",name:"台產",sector:"保險",market:"TWSE",price:51.50,change:0,changePct:0,yield:6.80,pe:8.8,pb:1.05,fillDays:19,desc:"核保紀律嚴謹之產險公司。" },
-  { code:"2850",name:"新產",sector:"保險",market:"TWSE",price:157.00,change:0,changePct:0,yield:4.63,pe:7.2,pb:1.99,fillDays:14,desc:"產險業獲利績優生。" },
-  { code:"2851",name:"中再保",sector:"保險",market:"TWSE",price:41.80,change:0,changePct:0,yield:5.26,pe:4.0,pb:1.25,fillDays:22,desc:"台灣唯一本土專業再保險公司。" },
-  { code:"2852",name:"第一保",sector:"保險",market:"TWSE",price:28.10,change:0,changePct:0,yield:5.91,pe:6.8,pb:0.86,fillDays:21,desc:"老牌產物保險公司，財務結構穩健。" },
-  { code:"5878",name:"台名",sector:"保險",market:"TPEx",price:32.05,change:0,changePct:0,yield:5.80,pe:11.2,pb:2.15,fillDays:17,desc:"上櫃保險經紀人龍頭。" },
-  { code:"2820",name:"華票",sector:"證券期貨",market:"TWSE",price:15.80,change:0,changePct:0,yield:5.70,pe:8.9,pb:0.78,fillDays:28,desc:"台灣票券金融公司。" },
-  { code:"2855",name:"統一證",sector:"證券期貨",market:"TWSE",price:46.75,change:0,changePct:0,yield:4.51,pe:5.0,pb:1.49,fillDays:20,desc:"獨立大型綜合券商。" },
-  { code:"5864",name:"致和證",sector:"證券期貨",market:"TPEx",price:24.70,change:0,changePct:0,yield:4.95,pe:9.6,pb:0.92,fillDays:25,desc:"南部起家之上櫃綜合券商。" },
-  { code:"6005",name:"群益證",sector:"證券期貨",market:"TWSE",price:24.15,change:0,changePct:0,yield:7.08,pe:5.2,pb:1.08,fillDays:18,desc:"大型獨立券商，經紀市占前五大。" },
-  { code:"6015",name:"宏遠證",sector:"證券期貨",market:"TPEx",price:14.30,change:0,changePct:0,yield:4.76,pe:11.8,pb:0.85,fillDays:29,desc:"上櫃綜合證券商。" },
-  { code:"6016",name:"康和證",sector:"證券期貨",market:"TPEx",price:17.70,change:0,changePct:0,yield:4.93,pe:11.4,pb:0.90,fillDays:27,desc:"上櫃綜合證券商。" },
-  { code:"6020",name:"大展證",sector:"證券期貨",market:"TPEx",price:18.35,change:0,changePct:0,yield:5.05,pe:12.1,pb:0.88,fillDays:30,desc:"專業中型上櫃券商。" },
-  { code:"6021",name:"美好證",sector:"證券期貨",market:"TPEx",price:42.85,change:0,changePct:0,yield:4.52,pe:13.2,pb:0.95,fillDays:32,desc:"聚焦高資產財富管理之特色券商。" },
-  { code:"6023",name:"元大期",sector:"證券期貨",market:"TPEx",price:81.70,change:0,changePct:0,yield:5.68,pe:11.9,pb:1.65,fillDays:15,desc:"台灣期貨商龍頭。" },
-  { code:"6024",name:"群益期",sector:"證券期貨",market:"TWSE",price:54.70,change:0,changePct:0,yield:6.34,pe:7.6,pb:1.29,fillDays:17,desc:"國內前二大期貨商。" },
-  { code:"6026",name:"福邦證",sector:"證券期貨",market:"TPEx",price:14.50,change:0,changePct:0,yield:5.37,pe:10.9,pb:0.94,fillDays:24,desc:"承銷與創投業務見長之上櫃券商。" },
-  { code:"5871",name:"中租-KY",sector:"證券期貨",market:"TWSE",price:98.50,change:0,changePct:0,yield:6.09,pe:9.0,pb:0.97,fillDays:34,desc:"台灣與東協中小企業融資租賃龍頭。" }
+  { code:"2880",name:"華南金",sector:"金控",market:"TWSE",desc:"公股金控代表，銀行獲利穩健。" },
+  { code:"2881",name:"富邦金",sector:"金控",market:"TWSE",desc:"台灣壽險與金控龍頭，具高度資本市場敏感度。" },
+  { code:"2882",name:"國泰金",sector:"金控",market:"TWSE",desc:"國內最大資產管理與壽險金控。" },
+  { code:"2883",name:"凱基金",sector:"金控",market:"TWSE",desc:"結合凱基人壽、凱基證券與凱基銀行多元引擎。" },
+  { code:"2884",name:"玉山金",sector:"金控",market:"TWSE",desc:"消金與財富管理標竿民營金控。" },
+  { code:"2885",name:"元大金",sector:"金控",market:"TWSE",desc:"證券經紀與 ETF 發行絕對龍頭。" },
+  { code:"2886",name:"兆豐金",sector:"金控",market:"TWSE",desc:"公股外匯與企金龍頭，配息穩定。" },
+  { code:"2887",name:"台新新光金",sector:"金控",market:"TWSE",desc:"整合銀行、壽險與證券版圖。" },
+  { code:"2889",name:"國票金",sector:"金控",market:"TWSE",desc:"以票券與證券為核心之利基型金控。" },
+  { code:"2890",name:"永豐金",sector:"金控",market:"TWSE",desc:"銀行與證券雙引擎均衡發展。" },
+  { code:"2891",name:"中信金",sector:"金控",market:"TWSE",desc:"民營銀行獲利王，高現金配息代表。" },
+  { code:"2892",name:"第一金",sector:"金控",market:"TWSE",desc:"公股大型金控，中小企業放款市占高。" },
+  { code:"5880",name:"合庫金",sector:"金控",market:"TWSE",desc:"全台分行據點最多之公股金控。" },
+  { code:"2801",name:"彰銀",sector:"銀行",market:"TWSE",desc:"百年公股商業銀行，存放款利差穩定。" },
+  { code:"2812",name:"台中銀",sector:"銀行",market:"TWSE",desc:"深耕中部地區中小企業金融。" },
+  { code:"2834",name:"臺企銀",sector:"銀行",market:"TWSE",desc:"唯一公股中小企業專業銀行。" },
+  { code:"2836",name:"高雄銀",sector:"銀行",market:"TWSE",desc:"高雄市政府為最大股東之區域銀行。" },
+  { code:"2838",name:"聯邦銀",sector:"銀行",market:"TWSE",desc:"消費金融與信用卡發卡活躍。" },
+  { code:"2845",name:"遠東銀",sector:"銀行",market:"TWSE",desc:"遠東集團旗下商業銀行。" },
+  { code:"2849",name:"安泰銀",sector:"銀行",market:"TWSE",desc:"聚焦利基型企業聯貸之商業銀行。" },
+  { code:"2897",name:"王道銀行",sector:"銀行",market:"TWSE",desc:"台灣首家原生數位銀行。" },
+  { code:"5876",name:"上海商銀",sector:"銀行",market:"TWSE",desc:"兩岸三地布局完整之老牌民營銀行。" },
+  { code:"2816",name:"旺旺保",sector:"保險",market:"TWSE",desc:"國內主要產物保險公司。" },
+  { code:"2832",name:"台產",sector:"保險",market:"TWSE",desc:"核保紀律嚴謹之產險公司。" },
+  { code:"2850",name:"新產",sector:"保險",market:"TWSE",desc:"產險業獲利績優生。" },
+  { code:"2851",name:"中再保",sector:"保險",market:"TWSE",desc:"台灣唯一本土專業再保險公司。" },
+  { code:"2852",name:"第一保",sector:"保險",market:"TWSE",desc:"老牌產物保險公司，財務結構穩健。" },
+  { code:"5878",name:"台名",sector:"保險",market:"TPEx",desc:"上櫃保險經紀人龍頭。" },
+  { code:"2820",name:"華票",sector:"證券期貨",market:"TWSE",desc:"台灣票券金融公司。" },
+  { code:"2855",name:"統一證",sector:"證券期貨",market:"TWSE",desc:"獨立大型綜合券商。" },
+  { code:"5864",name:"致和證",sector:"證券期貨",market:"TPEx",desc:"南部起家之上櫃綜合券商。" },
+  { code:"6005",name:"群益證",sector:"證券期貨",market:"TWSE",desc:"大型獨立券商，經紀市占前五大。" },
+  { code:"6015",name:"宏遠證",sector:"證券期貨",market:"TPEx",desc:"上櫃綜合證券商。" },
+  { code:"6016",name:"康和證",sector:"證券期貨",market:"TPEx",desc:"上櫃綜合證券商。" },
+  { code:"6020",name:"大展證",sector:"證券期貨",market:"TPEx",desc:"專業中型上櫃券商。" },
+  { code:"6021",name:"美好證",sector:"證券期貨",market:"TPEx",desc:"聚焦高資產財富管理之特色券商。" },
+  { code:"6023",name:"元大期",sector:"證券期貨",market:"TPEx",desc:"台灣期貨商龍頭。" },
+  { code:"6024",name:"群益期",sector:"證券期貨",market:"TWSE",desc:"國內前二大期貨商。" },
+  { code:"6026",name:"福邦證",sector:"證券期貨",market:"TPEx",desc:"承銷與創投業務見長之上櫃券商。" },
+  { code:"5871",name:"中租-KY",sector:"證券期貨",market:"TWSE",desc:"台灣與東協中小企業融資租賃龍頭。" }
 ];
 
 let curSector = "ALL", curStock = STOCKS[1], curNewsTag = "ALL", realKline = {}, realNews = [], realLiterature = [], barsCache = [], metaCache = null, calcMode = "lots";
@@ -331,12 +318,16 @@ function renderStockList() {
   const kw = document.getElementById("searchInput").value.trim().toLowerCase();
   const list = STOCKS.filter(s => (curSector === "ALL" || s.sector === curSector) && (s.code.includes(kw) || s.name.toLowerCase().includes(kw)));
   document.getElementById("stockList").innerHTML = list.map(s => {
-    const cls = s.change > 0 ? "up" : (s.change < 0 ? "down" : "");
+    const chg = s.change || 0;
+    const chgPct = s.changePct || 0;
+    const cls = chg > 0 ? "up" : (chg < 0 ? "down" : "");
+    const priceStr = s.price ? s.price.toFixed(2) : "--";
+    const yldStr = s.yield ? s.yield.toFixed(2) + "%" : "--";
     return `<div class="stock-item ${s.code === curStock.code ? "active" : ""}" onclick="selectStock('${s.code}')">
       <div><div><span class="mono" style="color:var(--blue);font-weight:700;font-size:12px;">${s.code}</span> <strong style="font-size:14px;">${s.name}</strong></div>
-      <div style="font-size:11px;color:var(--text-3);margin-top:2px;">${s.sector} · 殖利率 ${s.yield.toFixed(2)}%</div></div>
-      <div style="text-align:right;"><div class="mono ${cls}" style="font-weight:700;font-size:14px;">${s.price.toFixed(2)}</div>
-      <div class="mono ${cls}" style="font-size:11px;">${s.change > 0 ? "+" : ""}${s.changePct.toFixed(2)}%</div></div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:2px;">${s.sector} · 殖利率 ${yldStr}</div></div>
+      <div style="text-align:right;"><div class="mono ${cls}" style="font-weight:700;font-size:14px;">${priceStr}</div>
+      <div class="mono ${cls}" style="font-size:11px;">${s.price ? ((chg > 0 ? "+" : "") + chgPct.toFixed(2) + "%") : "--"}</div></div>
     </div>`;
   }).join("");
 }
@@ -349,17 +340,23 @@ function selectStock(code) {
   document.getElementById("dName").textContent = s.name;
   document.getElementById("dSec").textContent = `${s.sector} · ${s.market === "TWSE" ? "上市" : "上櫃"}`;
   document.getElementById("dDesc").textContent = s.desc;
-  const cls = s.change > 0 ? "up" : (s.change < 0 ? "down" : "");
+
+  const chg = s.change || 0;
+  const chgPct = s.changePct || 0;
+  const cls = chg > 0 ? "up" : (chg < 0 ? "down" : "");
   const pEl = document.getElementById("dPrice"), cEl = document.getElementById("dChg");
-  pEl.textContent = s.price.toFixed(2); pEl.className = `price-big ${cls}`;
-  cEl.textContent = `${s.change > 0 ? "▲ +" : (s.change < 0 ? "▼ " : "— ")}${s.change.toFixed(2)} (${s.change > 0 ? "+" : ""}${s.changePct.toFixed(2)}%)`;
+  pEl.textContent = s.price ? s.price.toFixed(2) : "--";
+  pEl.className = `price-big ${cls}`;
+  cEl.textContent = s.price ? `${chg > 0 ? "▲ +" : (chg < 0 ? "▼ " : "— ")}${chg.toFixed(2)} (${chg > 0 ? "+" : ""}${chgPct.toFixed(2)}%)` : "--";
   cEl.className = `chg-big ${cls}`;
-  document.getElementById("sYield").textContent = s.yield.toFixed(2) + "%";
-  document.getElementById("sPE").textContent = s.pe.toFixed(1) + "x";
-  document.getElementById("sPB").textContent = s.pb.toFixed(2) + "x";
-  document.getElementById("sFill").textContent = s.fillDays > 0 ? s.fillDays + " 天" : "未配息";
-  document.getElementById("sRev").textContent = s.revenue ? s.revenue.monthlyBillion + " 億" : "待連線更新";
+
+  document.getElementById("sYield").textContent = s.yield ? s.yield.toFixed(2) + "%" : "--";
+  document.getElementById("sPE").textContent = s.pe ? s.pe.toFixed(1) + "x" : "--";
+  document.getElementById("sPB").textContent = s.pb ? s.pb.toFixed(2) + "x" : "--";
+  document.getElementById("sFill").textContent = s.fillDays > 0 ? s.fillDays + " 天" : "--";
+  document.getElementById("sRev").textContent = s.revenue ? s.revenue.monthlyBillion + " 億" : "--";
   document.getElementById("sYoy").textContent = s.revenue ? (s.revenue.yoyPct >= 0 ? "+" : "") + s.revenue.yoyPct + "%" : "--";
+
   const inst = s.latestInst || { foreign:0, trust:0, dealer:0, total:0 };
   [["iForeign",inst.foreign],["iTrust",inst.trust],["iDealer",inst.dealer],["iTotal",inst.total]].forEach(([id,v]) => {
     const el = document.getElementById(id);
@@ -379,61 +376,49 @@ function renderDivTable() {
   const banner = document.getElementById("epsBanner");
   const realEpsObj = curStock.latestEps;
   const annEpsMap = curStock.annualEps || {};
-  if (annEpsMap["2025"] !== undefined) {
-    banner.innerHTML = `2025 年度財報基本每股盈餘（EPS）：<strong style="color:var(--blue);">${Number(annEpsMap["2025"]).toFixed(2)} 元</strong> <span class="pill-real">年度財報</span>`;
-  } else if (realEpsObj && realEpsObj.eps) {
-    const qLabel = realEpsObj.quarter ? `第 ${realEpsObj.quarter} 季累積` : "最新財報";
-    banner.innerHTML = `最新財報基本每股盈餘（EPS）：<strong style="color:var(--blue);">${realEpsObj.year} 年 ${qLabel} ${Number(realEpsObj.eps).toFixed(2)} 元</strong> <span class="pill-real">公開資訊觀測站</span>`;
-  } else {
-    banner.textContent = "目前為離線基準 EPS（執行 GitHub Actions 後將自動帶入公開資訊觀測站最新財報 EPS）";
-  }
-
-  const years = [2026, 2025, 2024, 2023, 2022];
-  const divFactors = [1.0, 0.95, 0.88, 0.72, 0.92];
-  const epsFactors = [1.0, 0.96, 0.90, 0.76, 0.89];
-  const exPrevPriceFactors = [1.02, 0.98, 0.92, 0.80, 0.87];
-  const baseDiv = +(curStock.price * (curStock.yield / 100)).toFixed(2);
-  const anchorEps = Number(annEpsMap["2025"]) || ((realEpsObj && realEpsObj.eps > 0) ? Number(realEpsObj.eps) : (curStock.pe > 0 ? +(curStock.price / curStock.pe).toFixed(2) : 0));
   const histDivs = curStock.divHistory || {};
 
-  document.getElementById("divTbody").innerHTML = years.map((yr, i) => {
+  const availEpsYears = Object.keys(annEpsMap).sort((a, b) => Number(b) - Number(a));
+  if (availEpsYears.length > 0) {
+    const latestYr = availEpsYears[0];
+    banner.innerHTML = `公開資訊觀測站最新年度財報 EPS（${latestYr} 年度）：<strong style="color:var(--blue);">${Number(annEpsMap[latestYr]).toFixed(2)} 元</strong> <span class="pill-real">官方財報</span>`;
+  } else if (realEpsObj && realEpsObj.eps !== undefined) {
+    const qLabel = realEpsObj.quarter ? `第 ${realEpsObj.quarter} 季累積` : "最新財報";
+    banner.innerHTML = `公開資訊觀測站最新財報 EPS：<strong style="color:var(--blue);">${realEpsObj.year} 年 ${qLabel} ${Number(realEpsObj.eps).toFixed(2)} 元</strong> <span class="pill-real">官方財報</span>`;
+  } else {
+    banner.textContent = "請執行 GitHub Actions 同步公開資訊觀測站財報 EPS 與證交所除權息資料";
+  }
+
+  const yearSet = new Set([2025, 2024, 2023, 2022, 2021]);
+  Object.keys(histDivs).forEach(y => yearSet.add(Number(y)));
+  Object.keys(annEpsMap).forEach(y => yearSet.add(Number(y)));
+  const years = Array.from(yearSet).filter(y => y >= 2021 && y <= 2026).sort((a, b) => b - a);
+
+  document.getElementById("divTbody").innerHTML = years.map(yr => {
     const h = histDivs[String(yr)];
-    const hasDivRecord = Boolean(h && h.exPrevClose > 0);
+    const hasEps = annEpsMap[String(yr)] !== undefined && annEpsMap[String(yr)] !== null;
+    const isLatestQ = !hasEps && realEpsObj && Number(realEpsObj.year) === yr && realEpsObj.eps !== undefined;
 
-    let eps = 0;
-    let isRealEps = false;
-    if (annEpsMap[String(yr)] !== undefined && annEpsMap[String(yr)] !== null) {
-      eps = Number(annEpsMap[String(yr)]);
-      isRealEps = true;
-    } else if (realEpsObj && Number(realEpsObj.year) === yr && realEpsObj.eps !== undefined) {
-      eps = Number(realEpsObj.eps);
-      isRealEps = true;
-    } else {
-      eps = +(anchorEps * epsFactors[i]).toFixed(2);
-    }
+    const eps = hasEps ? Number(annEpsMap[String(yr)]) : (isLatestQ ? Number(realEpsObj.eps) : null);
+    const cash = h && h.cash !== undefined ? Number(h.cash) : null;
+    const stk = h && h.stock !== undefined ? Number(h.stock) : null;
+    const tot = (cash !== null || stk !== null) ? +((cash || 0) + (stk || 0)).toFixed(2) : null;
+    const exPrevClose = h && h.exPrevClose > 0 ? Number(h.exPrevClose) : null;
 
-    const cash = hasDivRecord ? Number(h.cash) : +(baseDiv * divFactors[i]).toFixed(2);
-    const stk = hasDivRecord ? Number(h.stock || 0) : (["2880","2884","2887","2812","2834","2892","5880"].includes(curStock.code) ? +(cash * 0.25).toFixed(2) : 0);
-    const tot = +(cash + stk).toFixed(2);
-
-    const payoutPct = eps > 0 ? Math.min(98, Math.round((tot / eps) * 100)) : 0;
-
-    const exPrevClose = hasDivRecord ? Number(h.exPrevClose) : +(curStock.price * exPrevPriceFactors[i]).toFixed(2);
-    const avgYld = exPrevClose > 0 ? ((tot / exPrevClose) * 100).toFixed(2) : "0.00";
-    const days = (h && typeof h.fillDays === "number" && h.fillDays > 0)
-      ? h.fillDays
-      : (curStock.fillDays > 0 ? Math.max(5, curStock.fillDays + (i % 2 === 0 ? -3 : 4)) : 0);
+    const avgYld = (tot !== null && exPrevClose) ? ((tot / exPrevClose) * 100).toFixed(2) + "%" : "—";
+    const payoutPct = (tot !== null && eps && eps > 0) ? Math.round((tot / eps) * 100) + "%" : "—";
+    const days = (h && typeof h.fillDays === "number" && h.fillDays > 0) ? h.fillDays + " 天" : "—";
 
     return `<tr>
       <td><strong>${yr}</strong></td>
-      <td class="mono" style="color:var(--blue);font-weight:700;">${eps.toFixed(2)}${isRealEps ? '<span class="pill-real">財報</span>' : ''}</td>
-      <td class="mono">${cash.toFixed(2)}</td>
-      <td class="mono">${stk.toFixed(2)}</td>
-      <td class="mono"><strong>${tot.toFixed(2)}</strong></td>
-      <td class="mono">${exPrevClose.toFixed(2)}</td>
-      <td class="mono up"><strong>${avgYld}%</strong></td>
-      <td class="mono">${payoutPct}%</td>
-      <td>${days > 0 ? days + " 天" : "—"}</td>
+      <td class="mono" style="color:var(--blue);font-weight:700;">${eps !== null ? eps.toFixed(2) + '<span class="pill-real">' + (isLatestQ ? '累計' : '財報') + '</span>' : '—'}</td>
+      <td class="mono">${cash !== null ? cash.toFixed(2) : '—'}</td>
+      <td class="mono">${stk !== null ? stk.toFixed(2) : '—'}</td>
+      <td class="mono"><strong>${tot !== null ? tot.toFixed(2) : '—'}</strong></td>
+      <td class="mono">${exPrevClose !== null ? exPrevClose.toFixed(2) : '—'}</td>
+      <td class="mono up"><strong>${avgYld}</strong></td>
+      <td class="mono">${payoutPct}</td>
+      <td>${days}</td>
     </tr>`;
   }).join("");
 }
@@ -489,23 +474,32 @@ function syncYearsFromInput() {
 function updateCalc() {
   const rawVal = Math.max(0, Number(document.getElementById("cNumInput").value) || 0);
   const yrs = Math.max(1, Number(document.getElementById("cYrsInput").value) || 1);
-  const price = curStock.price || 1;
-  const r = (curStock.yield || 4.0) / 100;
+  const price = curStock.price || 0;
+  const yld = curStock.yield || 0;
 
+  if (!price || !yld) {
+    document.getElementById("cSubHint").textContent = "等待官方收盤價與殖利率連線...";
+    document.getElementById("cRateHint").textContent = "--";
+    document.getElementById("cResult").textContent = "--";
+    document.getElementById("cGainHint").textContent = "--";
+    return;
+  }
+
+  const r = yld / 100;
   let principal = 0;
   if (calcMode === "lots") {
     principal = rawVal * 1000 * price;
-    document.getElementById("cSubHint").textContent = `約等於投入本金 NT$ ${Math.round(principal).toLocaleString()}`;
+    document.getElementById("cSubHint").textContent = `以最新收盤價 ${price.toFixed(2)} 元換算本金 NT$ ${Math.round(principal).toLocaleString()}`;
   } else {
     principal = rawVal;
     const eqLots = (principal / (price * 1000)).toFixed(2);
-    document.getElementById("cSubHint").textContent = `以現價 ${price.toFixed(2)} 元換算約 ${eqLots} 張`;
+    document.getElementById("cSubHint").textContent = `以最新收盤價 ${price.toFixed(2)} 元換算約 ${eqLots} 張`;
   }
 
   const futureVal = principal * Math.pow(1 + r, yrs);
   const totalGain = futureVal - principal;
 
-  document.getElementById("cRateHint").textContent = `${(r * 100).toFixed(2)}%`;
+  document.getElementById("cRateHint").textContent = `${yld.toFixed(2)}%`;
   document.getElementById("cResult").textContent = `NT$ ${Math.round(futureVal).toLocaleString()}`;
   document.getElementById("cGainHint").textContent = `累計股息複利收益 +NT$ ${Math.round(totalGain).toLocaleString()}`;
 }
@@ -528,7 +522,7 @@ function drawKline(hoverIdx = -1) {
     ctx.fillStyle = axis;
     ctx.font = "13px sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("請先執行 GitHub Actions 同步證交所／櫃買中心近 3 個月真實日 K 線資料", w / 2, h / 2);
+    ctx.fillText("請先執行 GitHub Actions 同步證交所／櫃買中心真實日 K 線資料", w / 2, h / 2);
     return;
   }
 
@@ -584,37 +578,30 @@ document.getElementById("kCanvas").addEventListener("mouseleave", () => drawKlin
 
 function renderNews() {
   const sevenDaysAgoMs = Date.now() - 7 * 24 * 60 * 60 * 1000;
-  const baseList = realNews.length > 0 ? realNews.filter(n => {
+  const baseList = realNews.filter(n => {
     if (!n.publishedAt) return true;
     const ts = Date.parse(n.publishedAt);
     return isNaN(ts) || ts >= sevenDaysAgoMs;
-  }) : [
-    { tag:"官方重訊", title:"【2881 富邦金】公告最新自結盈餘與資本適足率概況（執行 Actions 後自動同步近 7 日重訊）", published:"證交所公開資訊觀測站", link:"https://mops.twse.com.tw" },
-    { tag:"金融專題", title:"高股息 ETF 成分股換股期啟動，外資與投信同步聚焦高殖利率金控股", published:"財經專題示範", link:"https://www.twse.com.tw" }
-  ];
+  });
 
   const filtered = curNewsTag === "ALL" ? baseList : baseList.filter(n => n.tag === curNewsTag);
-  document.getElementById("newsCountBadge").textContent = realNews.length > 0
+  document.getElementById("newsCountBadge").textContent = baseList.length > 0
     ? `近 7 日金融新聞動態（顯示 ${filtered.length} / 共 ${baseList.length} 則）`
-    : "離線示範新聞（執行 Actions 後自動同步近 7 日新聞）";
+    : "等待執行 GitHub Actions 同步近 7 日金融新聞";
 
   document.getElementById("newsBox").innerHTML = filtered.length > 0
     ? filtered.map(n => `<a class="news-item" href="${n.link}" target="_blank" rel="noopener">
         <div><div style="font-size:11px;color:var(--blue);font-weight:600;">${n.tag||"財經快訊"} · <span style="color:var(--text-3);">${n.published||""}</span></div>
         <div style="font-size:13px;font-weight:500;margin-top:3px;">${n.title}</div></div>
         <span style="font-size:12px;color:var(--blue);white-space:nowrap;">閱讀 ↗</span></a>`).join("")
-    : `<div style="padding:18px 0;font-size:13px;color:var(--text-3);text-align:center;">近 7 日內暫無「${curNewsTag}」分類訊息，請切換其他分類檢視。</div>`;
+    : `<div style="padding:18px 0;font-size:13px;color:var(--text-3);text-align:center;">暫無符合條件的近 7 日新聞資料。</div>`;
 }
 
 function renderLiterature() {
-  const list = realLiterature.length > 0 ? realLiterature : [
-    { topic:"銀行資本與股利", title:"Bank Capital and Dividend Policy under Regulatory Stress", authors:"Acharya et al.", year:2024, journal:"Journal of Financial Economics", url:"https://doi.org/10.1016/j.jfineco.2011.04.001" },
-    { topic:"保險理賠與訴訟治理", title:"Claims Settlement Practices, Consumer Complaints, and Litigation in Property-Liability Insurance", authors:"Cummins & Weiss", year:2024, journal:"Journal of Risk and Insurance", url:"https://onlinelibrary.wiley.com/journal/15396975" }
-  ];
   document.getElementById("litBadge").textContent = realLiterature.length > 0
     ? `已同步 ${realLiterature.length} 篇最新頂尖期刊論文`
-    : "離線示範文獻（執行 Actions 後自動更新）";
-  document.getElementById("litBox").innerHTML = list.map(a => `<a class="news-item" href="${a.url}" target="_blank" rel="noopener">
+    : "等待執行 GitHub Actions 同步 OpenAlex 期刊";
+  document.getElementById("litBox").innerHTML = realLiterature.map(a => `<a class="news-item" href="${a.url}" target="_blank" rel="noopener">
     <div>
       <div style="font-size:11px;color:var(--blue);font-weight:600;">${a.topic} · <span style="color:var(--text-3);">${a.journal} (${a.year})</span></div>
       <div style="font-size:13px;font-weight:600;margin-top:3px;">${a.title}</div>
@@ -631,30 +618,25 @@ async function syncData() {
     const p = await res.json();
     STOCKS.forEach(s => {
       const l = p.stocks && p.stocks[s.code];
-      if (l && l.close > 0) {
-        s.price = l.close; s.change = l.change; s.changePct = l.changePct;
-        if (l.dividendYield && !s.lockVerified) s.yield = l.dividendYield;
+      if (l) {
+        if (l.close > 0) { s.price = l.close; s.change = l.change || 0; s.changePct = l.changePct || 0; }
+        if (l.dividendYield) s.yield = l.dividendYield;
         if (l.peRatio) s.pe = l.peRatio;
         if (l.pbRatio) s.pb = l.pbRatio;
+        if (l.fillDays) s.fillDays = l.fillDays;
         if (l.institutional) s.latestInst = l.institutional;
         if (l.revenue) s.revenue = l.revenue;
         if (l.latestEps) s.latestEps = l.latestEps;
-        if (!s.lockVerified) {
-          if (l.annualEps && Object.keys(l.annualEps).length > 0) {
-            s.annualEps = Object.assign({}, s.annualEps || {}, l.annualEps);
-          }
-          if (l.divHistory && Object.keys(l.divHistory).length > 0) {
-            s.divHistory = Object.assign({}, s.divHistory || {}, l.divHistory);
-          }
-        }
+        if (l.annualEps) s.annualEps = l.annualEps;
+        if (l.divHistory) s.divHistory = l.divHistory;
       }
     });
-    if (Array.isArray(p.news) && p.news.length > 0) realNews = p.news;
-    if (Array.isArray(p.literature) && p.literature.length > 0) realLiterature = p.literature;
+    if (Array.isArray(p.news)) realNews = p.news;
+    if (Array.isArray(p.literature)) realLiterature = p.literature;
     const kr = await fetch("./data/history_kline.json?t=" + Date.now());
     if (kr.ok) realKline = await kr.json();
     document.getElementById("syncDot").classList.add("online");
-    document.getElementById("syncText").textContent = "已連線真實盤後 · " + p.tradeDate;
+    document.getElementById("syncText").textContent = "已連線證交所／公開資訊觀測站 · " + p.tradeDate;
     barsCache = []; renderStockList(); selectStock(curStock.code); renderNews(); renderLiterature();
   } catch (e) { console.error("Sync error:", e); }
 }
