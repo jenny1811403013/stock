@@ -2,7 +2,6 @@ import os
 import json
 import time
 import urllib.request
-import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
@@ -26,21 +25,6 @@ STOCK_CODES = {
     "2820": "TWSE", "2855": "TWSE", "5864": "TPEx", "6005": "TWSE",
     "6015": "TPEx", "6016": "TPEx", "6020": "TPEx", "6021": "TPEx",
     "6023": "TPEx", "6024": "TWSE", "6026": "TPEx", "5871": "TWSE"
-}
-
-VERIFIED_OVERRIDES = {
-    "2881": {
-        "yield": 3.28,
-        "annualEps": {"2026": 8.80, "2025": 8.37, "2024": 10.77, "2023": 4.80, "2022": 3.54},
-        "divHistory": {
-            "2026": {"cash": 4.25, "stock": 0.0, "exPrevClose": 129.50, "fillDays": None},
-            "2025": {"cash": 4.25, "stock": 0.0, "exPrevClose": 129.50, "fillDays": 21},
-            "2024": {"cash": 4.50, "stock": 0.25, "exPrevClose": 92.50, "fillDays": 18},
-            "2023": {"cash": 2.50, "stock": 0.50, "exPrevClose": 82.80, "fillDays": 27},
-            "2022": {"cash": 1.50, "stock": 0.50, "exPrevClose": 62.60, "fillDays": 29},
-            "2021": {"cash": 3.50, "stock": 0.50, "exPrevClose": 60.40, "fillDays": 24}
-        }
-    }
 }
 
 HEADERS = {
@@ -84,6 +68,8 @@ def roc_to_ad_year(roc_str):
         part = s.split("/")[0]
     elif "-" in s:
         part = s.split("-")[0]
+    elif "年" in s:
+        part = s.split("年")[0]
     elif len(s) >= 7 and s.isdigit():
         part = s[:3]
     else:
@@ -96,13 +82,15 @@ def roc_to_ad_year(roc_str):
 
 
 def roc_date_to_iso(roc_date_str):
-    """將 '115/12/08' 或 '115/12/08＊' 轉為 '2026-12-08'"""
-    s = str(roc_date_str).replace("＊", "").replace("*", "").strip()
+    """將 '115/12/08' 或 '115年07月10日' 轉為 '2026-12-08'"""
+    s = str(roc_date_str).replace("＊", "").replace("*", "").replace("年", "/").replace("月", "/").replace("日", "").strip()
     parts = s.split("/")
     if len(parts) != 3:
         return None
     try:
-        y = int(parts[0]) + 1911
+        y = int(parts[0])
+        if y < 1911:
+            y += 1911
         m = int(parts[1])
         d = int(parts[2])
         return f"{y:04d}-{m:02d}-{d:02d}"
@@ -111,7 +99,6 @@ def roc_date_to_iso(roc_date_str):
 
 
 def get_recent_month_anchors(months_back=3):
-    """取得最近 months_back 個月的每月 1 號 datetime 物件（由舊到新）"""
     anchors = []
     y, m = NOW.year, NOW.month
     for _ in range(months_back):
@@ -144,10 +131,7 @@ def load_existing_data():
 
 
 def backfill_real_kline(kline_data):
-    """
-    針對歷史 K 線筆數不足 45 筆的個股，自動向 TWSE (STOCK_DAY) 與 TPEx (st43_result)
-    抓取最近 3 個月份的真實歷史日成交開高低收與成交張數。
-    """
+    """向 TWSE (STOCK_DAY) 與 TPEx (st43_result) 回補近 3 個月真實歷史日 K 線"""
     month_anchors = get_recent_month_anchors(months_back=3)
 
     for code, market in STOCK_CODES.items():
@@ -165,7 +149,6 @@ def backfill_real_kline(kline_data):
                 res = fetch_json(url, timeout=15)
                 if res and res.get("stat") == "OK":
                     for row in res.get("data", []):
-                        # 欄位: [日期, 成交股數, 成交金額, 開盤價, 最高價, 最低價, 收盤價, 漲跌價差, 成交筆數]
                         if len(row) < 7:
                             continue
                         iso_d = roc_date_to_iso(row[0])
@@ -191,7 +174,6 @@ def backfill_real_kline(kline_data):
                 res = fetch_json(url, timeout=15)
                 rows = (res or {}).get("aaData") or []
                 for row in rows:
-                    # 欄位: [日期, 成交仟股, 成交仟元, 開盤, 最高, 最低, 收盤, 漲跌, 筆數]
                     if len(row) < 7:
                         continue
                     iso_d = roc_date_to_iso(row[0])
@@ -217,7 +199,6 @@ def backfill_real_kline(kline_data):
 
 
 def fetch_daily_quotes_and_valuation(stocks_map):
-    # 1. TWSE 每日收盤價
     twse_day = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL") or []
     for row in twse_day:
         code = str(row.get("Code", "")).strip()
@@ -236,7 +217,6 @@ def fetch_daily_quotes_and_valuation(stocks_map):
                 st["low"] = to_float(row.get("LowestPrice"), close_p)
                 st["volume"] = round(to_float(row.get("TradeVolume")) / 1000)
 
-    # 2. TWSE 本益比 / 殖利率 / 股價淨值比
     twse_bwibbu = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/BWIBBU_ALL") or []
     for row in twse_bwibbu:
         code = str(row.get("Code", "")).strip()
@@ -252,7 +232,6 @@ def fetch_daily_quotes_and_valuation(stocks_map):
             if pb > 0:
                 st["pbRatio"] = pb
 
-    # 3. TPEx 上櫃每日收盤與估值
     tpex_day = fetch_json("https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes") or []
     for row in tpex_day:
         code = str(row.get("SecuritiesCompanyCode", "")).strip()
@@ -288,6 +267,7 @@ def fetch_daily_quotes_and_valuation(stocks_map):
 
 
 def fetch_official_eps(stocks_map):
+    """抓取公開資訊觀測站官方財報基本每股盈餘（EPS）"""
     eps_endpoints = [
         "https://openapi.twse.com.tw/v1/opendata/t187ap14_L",
         "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_basi",
@@ -330,25 +310,14 @@ def fetch_official_eps(stocks_map):
                     }
 
 
-def normalize_date_str(raw_d):
-    s = str(raw_d).strip().replace("/", "-")
-    if len(s) == 7 and s.isdigit():
-        y = int(s[:3]) + 1911
-        return f"{y}-{s[3:5]}-{s[5:7]}"
-    if len(s) == 8 and s.isdigit():
-        return f"{s[:4]}-{s[4:6]}-{s[6:8]}"
-    return s
-
-
-def compute_fill_days(code, ex_date_raw, target_price, kline_data):
+def compute_fill_days(code, ex_iso_date, target_price, kline_data):
     bars = kline_data.get(code, [])
-    if not bars or target_price <= 0:
+    if not bars or not ex_iso_date or target_price <= 0:
         return None
-    ex_iso = normalize_date_str(ex_date_raw)
     trading_days = 0
     for b in bars:
         b_date = b.get("date", "")
-        if b_date > ex_iso:
+        if b_date > ex_iso_date:
             trading_days += 1
             if to_float(b.get("high")) >= target_price or to_float(b.get("close")) >= target_price:
                 return trading_days
@@ -356,8 +325,80 @@ def compute_fill_days(code, ex_date_raw, target_price, kline_data):
 
 
 def fetch_official_dividends_and_fill_days(stocks_map, kline_data):
-    twse_divs = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/TWT49U") or []
-    for row in twse_divs:
+    """
+    直接向證交所歷史除權息結果表 API (20220101 ~ 今日) 與櫃買除權息 API 抓取近 5 年真實股利與除息前一日收盤價。
+    台灣市場慣例：於 Y 年除權息者，其所屬盈餘年度為 Y - 1。
+    """
+    end_ymd = NOW.strftime("%Y%m%d")
+    hist_url = f"https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20220101&endDate={end_ymd}&response=json"
+    res = fetch_json(hist_url, timeout=25)
+
+    if res and res.get("stat") == "OK":
+        fields = res.get("fields", [])
+        idx_date = next((i for i, f in enumerate(fields) if "資料日期" in f or "日期" in f), 0)
+        idx_code = next((i for i, f in enumerate(fields) if "股票代號" in f or "代號" in f), 1)
+        idx_prev = next((i for i, f in enumerate(fields) if "除權息前收盤價" in f), 3)
+        idx_ref = next((i for i, f in enumerate(fields) if "除權息參考價" in f), 4)
+        idx_type = next((i for i, f in enumerate(fields) if "權/息" in f or "權息" in f), 5)
+
+        for row in res.get("data", []):
+            if len(row) <= max(idx_date, idx_code, idx_prev, idx_ref):
+                continue
+            code = str(row[idx_code]).strip()
+            if code not in STOCK_CODES:
+                continue
+
+            iso_d = roc_date_to_iso(row[idx_date])
+            if not iso_d:
+                continue
+            pay_year = int(iso_d[:4])
+            earnings_year = pay_year - 1
+
+            ex_prev = to_float(row[idx_prev])
+            ex_ref = to_float(row[idx_ref])
+            ex_type = str(row[idx_type]).strip() if len(row) > idx_type else ""
+
+            if ex_prev <= 0:
+                continue
+
+            st = stocks_map.setdefault(code, {})
+            dh = st.setdefault("divHistory", {})
+            rec = dh.setdefault(str(earnings_year), {
+                "cash": 0.0,
+                "stock": 0.0,
+                "exPrevClose": round(ex_prev, 2),
+                "exDate": iso_d,
+                "fillDays": None
+            })
+
+            # 判斷該筆除權息事件為「息(現金股利)」或「權(股票股利)」
+            if "息" in ex_type and "權" not in ex_type:
+                cash_div = round(max(0.0, ex_prev - ex_ref), 2)
+                if cash_div > 0:
+                    rec["cash"] = round(rec["cash"] + cash_div, 2)
+                    rec["exPrevClose"] = round(ex_prev, 2)
+                    rec["exDate"] = iso_d
+            elif "權" in ex_type and "息" not in ex_type:
+                # 除權參考價 = 前收盤 / (1 + 配股率)，反推每股股票股利 = (前收盤 / 參考價 - 1) * 10
+                if ex_ref > 0 and ex_prev > ex_ref:
+                    stk_div = round(((ex_prev / ex_ref) - 1.0) * 10.0, 2)
+                    if stk_div > 0:
+                        rec["stock"] = round(rec["stock"] + stk_div, 2)
+                        if rec["cash"] == 0:
+                            rec["exPrevClose"] = round(ex_prev, 2)
+            else:
+                # 權息同日除權息時，先以差額估算現金股利並保留紀錄
+                diff = round(max(0.0, ex_prev - ex_ref), 2)
+                if diff > 0 and rec["cash"] == 0:
+                    rec["cash"] = diff
+                    rec["exPrevClose"] = round(ex_prev, 2)
+                    rec["exDate"] = iso_d
+
+            rec["fillDays"] = compute_fill_days(code, rec["exDate"], rec["exPrevClose"], kline_data)
+
+    # 補充最新年度 OpenAPI TWT49U（含明確 CashDividend / StockDividendRatio 欄位）
+    twse_latest = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/TWT49U") or []
+    for row in twse_latest:
         code = str(row.get("Code", "")).strip()
         if code not in STOCK_CODES:
             continue
@@ -372,6 +413,7 @@ def fetch_official_dividends_and_fill_days(stocks_map, kline_data):
         if cash_div == 0 and ex_prev > 0 and ex_ref > 0 and ex_prev > ex_ref:
             cash_div = round(ex_prev - ex_ref, 2)
         stock_div = to_float(row.get("StockDividendRatio"))
+        iso_d = roc_date_to_iso(ex_date_raw) or ex_date_raw
 
         if ex_prev > 0:
             st = stocks_map.setdefault(code, {})
@@ -380,10 +422,11 @@ def fetch_official_dividends_and_fill_days(stocks_map, kline_data):
                 "cash": round(cash_div, 2),
                 "stock": round(stock_div, 2),
                 "exPrevClose": round(ex_prev, 2),
-                "exDate": ex_date_raw,
-                "fillDays": compute_fill_days(code, ex_date_raw, ex_prev, kline_data)
+                "exDate": iso_d,
+                "fillDays": compute_fill_days(code, iso_d, ex_prev, kline_data)
             }
 
+    # TPEx 上櫃除權息
     tpex_divs = fetch_json("https://www.tpex.org.tw/openapi/v1/tpex_mainboard_exright_daily") or []
     for row in tpex_divs:
         code = str(row.get("SecuritiesCompanyCode", "")).strip()
@@ -397,6 +440,7 @@ def fetch_official_dividends_and_fill_days(stocks_map, kline_data):
         ex_prev = to_float(row.get("PreviousClose"))
         cash_div = to_float(row.get("CashDividend"))
         stock_div = to_float(row.get("StockDividend"))
+        iso_d = roc_date_to_iso(ex_date_raw) or ex_date_raw
         if ex_prev > 0:
             st = stocks_map.setdefault(code, {})
             dh = st.setdefault("divHistory", {})
@@ -404,8 +448,8 @@ def fetch_official_dividends_and_fill_days(stocks_map, kline_data):
                 "cash": round(cash_div, 2),
                 "stock": round(stock_div, 2),
                 "exPrevClose": round(ex_prev, 2),
-                "exDate": ex_date_raw,
-                "fillDays": compute_fill_days(code, ex_date_raw, ex_prev, kline_data)
+                "exDate": iso_d,
+                "fillDays": compute_fill_days(code, iso_d, ex_prev, kline_data)
             }
 
     for code, st in stocks_map.items():
@@ -471,19 +515,6 @@ def update_kline_latest_bar(stocks_map, kline_data, trade_date):
         kline_data[code] = bars[-120:]
 
 
-def apply_verified_overrides(stocks_map):
-    for code, ov in VERIFIED_OVERRIDES.items():
-        st = stocks_map.setdefault(code, {})
-        if "yield" in ov:
-            st["dividendYield"] = ov["yield"]
-        if "annualEps" in ov:
-            st.setdefault("annualEps", {}).update(ov["annualEps"])
-        if "divHistory" in ov:
-            dh = st.setdefault("divHistory", {})
-            for yr, item in ov["divHistory"].items():
-                dh[yr] = item
-
-
 def fetch_news():
     news_list = []
     rss_sources = [
@@ -540,15 +571,11 @@ def main():
     market_data, kline_data = load_existing_data()
     stocks_map = market_data.get("stocks", {})
 
-    # 1. 先補齊近 3 個月真實歷史日 K 線
     backfill_real_kline(kline_data)
-
-    # 2. 更新最新盤後報價、財報 EPS、除權息與填息天數、法人與營收
     fetch_daily_quotes_and_valuation(stocks_map)
     fetch_official_eps(stocks_map)
     fetch_official_dividends_and_fill_days(stocks_map, kline_data)
     fetch_institutional_and_revenue(stocks_map)
-    apply_verified_overrides(stocks_map)
 
     trade_date = NOW.strftime("%Y-%m-%d")
     update_kline_latest_bar(stocks_map, kline_data, trade_date)
@@ -568,7 +595,7 @@ def main():
     with open("data/history_kline.json", "w", encoding="utf-8") as f:
         json.dump(kline_data, f, ensure_ascii=False, indent=2)
 
-    print(f"[OK] Synced {len(stocks_map)} stocks & real K-lines on {trade_date}")
+    print(f"[OK] Synced {len(stocks_map)} stocks from TWSE/TPEx/MOPS on {trade_date}")
 
 
 if __name__ == "__main__":
