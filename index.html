@@ -300,7 +300,7 @@ const STOCKS = [
   { code:"5871",name:"中租-KY",sector:"證券期貨",market:"TWSE",desc:"台灣與東協中小企業融資租賃龍頭。" }
 ];
 
-let curSector = "ALL", curStock = STOCKS[1], curNewsSource = "ALL", realKline = {}, realNews = [], realLiterature = [], barsCache = [], metaCache = null, calcMode = "lots";
+let curSector = "ALL", curStock = STOCKS[1], curNewsCat = "ALL", realKline = {}, realNews = [], realLiterature = [], barsCache = [], metaCache = null, calcMode = "lots";
 
 function toggleTheme() {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -316,8 +316,8 @@ function setSector(sec) {
   renderStockList();
 }
 
-function setNewsSource(src) {
-  curNewsSource = src;
+function setNewsCat(cat) {
+  curNewsCat = cat;
   renderNews();
 }
 
@@ -611,6 +611,12 @@ function getCleanPublisherAndTime(n) {
   return { title, src, timeStr };
 }
 
+function mapNewsCategory(src) {
+  if (src === "證交所重訊" || src === "櫃買重訊") return "官方重訊";
+  if (["經濟日報", "工商時報", "中央社", "鉅亨網", "時報新聞", "FTNN新聞網", "Yahoo股市"].includes(src)) return src;
+  return "其他媒體";
+}
+
 function renderNews() {
   const sixtyDaysAgoMs = Date.now() - 60 * 24 * 60 * 60 * 1000;
   const kw = (document.getElementById("newsSearchInput")?.value || "").trim().toLowerCase();
@@ -621,31 +627,21 @@ function renderNews() {
     return isNaN(ts) || ts >= sixtyDaysAgoMs;
   }).map(n => {
     const cleaned = getCleanPublisherAndTime(n);
-    return { ...n, _title: cleaned.title, _src: cleaned.src, _time: cleaned.timeStr };
+    return { ...n, _title: cleaned.title, _src: cleaned.src, _cat: mapNewsCategory(cleaned.src), _time: cleaned.timeStr };
   });
 
-  const preferredOrder = ["FTNN新聞網", "時報新聞", "經濟日報", "工商時報", "中央社", "鉅亨網", "聚財網", "Yahoo股市", "證交所重訊", "櫃買重訊"];
-  const foundSources = Array.from(new Set(baseList.map(x => x._src)));
-  foundSources.sort((a, b) => {
-    const ia = preferredOrder.indexOf(a), ib = preferredOrder.indexOf(b);
-    if (ia !== -1 && ib !== -1) return ia - ib;
-    if (ia !== -1) return -1;
-    if (ib !== -1) return 1;
-    return a.localeCompare(b, "zh-Hant");
-  });
-
+  const catList = ["ALL", "官方重訊", "經濟日報", "工商時報", "中央社", "鉅亨網", "時報新聞", "FTNN新聞網", "Yahoo股市", "其他媒體"];
   const barEl = document.getElementById("newsSourceBar");
   if (barEl) {
-    const allBtns = ["ALL", ...foundSources];
-    barEl.innerHTML = allBtns.map(src => {
-      const label = src === "ALL" ? "全部網站" : src;
-      const active = curNewsSource === src ? "active" : "";
-      return `<button class="sector-btn ${active}" onclick="setNewsSource('${src.replace(/'/g, "\\'")}')">${label}</button>`;
+    barEl.innerHTML = catList.map(cat => {
+      const label = cat === "ALL" ? "全部" : cat;
+      const active = curNewsCat === cat ? "active" : "";
+      return `<button class="sector-btn ${active}" onclick="setNewsCat('${cat}')">${label}</button>`;
     }).join("");
   }
 
   const filtered = baseList.filter(n => {
-    if (curNewsSource !== "ALL" && n._src !== curNewsSource) return false;
+    if (curNewsCat !== "ALL" && n._cat !== curNewsCat) return false;
     const affected = n.affectedStocks || [];
     if (onlyCur && !affected.some(a => a.code === curStock.code)) return false;
     if (kw) {
