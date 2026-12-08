@@ -145,7 +145,7 @@
 
         <div id="tab-chart" class="tab-body">
           <div class="chart-head">
-            <div><strong>日 K 線（紅漲綠跌）</strong> · <span style="color:#f59e0b;font-weight:600;">MA5</span> · <span style="color:#3b82f6;font-weight:600;">MA20</span></div>
+            <div><strong>證交所／櫃買中心真實日 K 線（紅漲綠跌）</strong> · <span style="color:#f59e0b;font-weight:600;">MA5</span> · <span style="color:#3b82f6;font-weight:600;">MA20</span></div>
             <div id="kHover" class="mono" style="color:var(--text-2);">移動滑鼠至 K 線查看開高低收與成交量</div>
           </div>
           <div class="canvas-wrap"><canvas id="kCanvas"></canvas></div>
@@ -510,22 +510,6 @@ function updateCalc() {
   document.getElementById("cGainHint").textContent = `累計股息複利收益 +NT$ ${Math.round(totalGain).toLocaleString()}`;
 }
 
-function buildBars(basePrice, count = 45) {
-  const dates = [], bars = []; let d = new Date(), p = basePrice * 0.94;
-  while (dates.length < count) {
-    if (d.getDay() !== 0 && d.getDay() !== 6) dates.unshift(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`);
-    d.setDate(d.getDate() - 1);
-  }
-  for (let i = 0; i < count; i++) {
-    const open = +(p + (Math.random() - 0.48) * basePrice * 0.012).toFixed(2);
-    const close = +(open + (basePrice - p) / (count - i) + (Math.random() - 0.48) * basePrice * 0.015).toFixed(2);
-    bars.push({ date: dates[i], open, close, high: +(Math.max(open, close) + Math.random() * basePrice * 0.008).toFixed(2), low: +(Math.min(open, close) - Math.random() * basePrice * 0.008).toFixed(2), volume: Math.round(3000 + Math.random() * 12000) });
-    p = close;
-  }
-  bars[bars.length - 1].close = basePrice;
-  return bars;
-}
-
 function drawKline(hoverIdx = -1) {
   const canvas = document.getElementById("kCanvas");
   if (!canvas) return;
@@ -539,12 +523,16 @@ function drawKline(hoverIdx = -1) {
   const up = st.getPropertyValue("--up").trim(), down = st.getPropertyValue("--down").trim();
   ctx.clearRect(0, 0, w, h);
 
-  if (hoverIdx === -1 || barsCache.length === 0) {
-    let b = buildBars(curStock.price, 45);
-    const real = realKline[curStock.code];
-    if (real && real.length > 0) b = b.slice(0, Math.max(0, 45 - real.length)).concat(real.slice(-45));
-    barsCache = b;
+  const real = realKline[curStock.code];
+  if (!real || real.length === 0) {
+    ctx.fillStyle = axis;
+    ctx.font = "13px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("請先執行 GitHub Actions 同步證交所／櫃買中心近 3 個月真實日 K 線資料", w / 2, h / 2);
+    return;
   }
+
+  barsCache = real.slice(-45);
   const bars = barsCache, padL = 14, padR = 54, padT = 18, padB = 24, pW = w - padL - padR, pH = h - padT - padB;
   let maxP = -Infinity, minP = Infinity;
   bars.forEach(b => { if (b.high > maxP) maxP = b.high; if (b.low < minP) minP = b.low; });
