@@ -458,8 +458,9 @@ def google_news_rss(query):
     return f"https://news.google.com/rss/search?q={encoded_q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
 
 
-def fetch_and_merge_60d_news(existing_news):
-    cutoff_ts = (NOW - timedelta(days=60)).timestamp()
+def fetch_and_merge_30d_news(existing_news):
+    """完整保留近一個月（30 天）內所有新聞，最高上限 1000 則並自動去重與淘汰超過 30 天的舊聞"""
+    cutoff_ts = (NOW - timedelta(days=30)).timestamp()
     merged = []
     seen_titles = set()
 
@@ -545,17 +546,17 @@ def fetch_and_merge_60d_news(existing_news):
                     [{"code": code, "name": name}]
                 )
 
-    # 3. 各大新聞網站 RSS
+    # 3. 各大新聞網站 RSS（近 30 天完整抓取）
     rss_sources = [
-        ("FTNN新聞網", google_news_rss("site:ftnn.com.tw (金融股 OR 金控 OR 銀行 OR 壽險 OR 股利 OR 配息) when:60d"), False),
-        ("時報新聞", google_news_rss("site:chinatimes.com (金控 OR 銀行 OR 壽險 OR 產險 OR 金融股) when:60d"), False),
-        ("經濟日報", google_news_rss("site:money.udn.com (金控 OR 銀行 OR 壽險 OR 產險 OR 金融股) when:60d"), False),
-        ("聚財網", google_news_rss("site:wearn.com (金融股 OR 金控 OR 銀行 OR 股利 OR 除息) when:60d"), False),
+        ("FTNN新聞網", google_news_rss("site:ftnn.com.tw (金融股 OR 金控 OR 銀行 OR 壽險 OR 股利 OR 配息) when:30d"), False),
+        ("時報新聞", google_news_rss("site:chinatimes.com (金控 OR 銀行 OR 壽險 OR 產險 OR 金融股) when:30d"), False),
+        ("經濟日報", google_news_rss("site:money.udn.com (金控 OR 銀行 OR 壽險 OR 產險 OR 金融股) when:30d"), False),
+        ("聚財網", google_news_rss("site:wearn.com (金融股 OR 金控 OR 銀行 OR 股利 OR 除息) when:30d"), False),
         ("中央社", "https://feeds.feedburner.com/rsscna/finance", True),
         ("鉅亨網", "https://news.cnyes.com/rss/v1/news/category/tw_stock", True),
         ("Yahoo股市", "https://tw.stock.yahoo.com/rss?category=news", True),
-        ("Google新聞", google_news_rss("(富邦金 OR 國泰金 OR 中信金 OR 兆豐金 OR 玉山金 OR 元大金) (股利 OR 盈餘 OR 法說會 OR 總資產) when:60d"), False),
-        ("Google新聞", google_news_rss("(凱基金 OR 永豐金 OR 第一金 OR 合庫金 OR 華南金 OR 台新新光金) (股利 OR 盈餘 OR 法說會 OR 賣超 OR 買超) when:60d"), False)
+        ("Google新聞", google_news_rss("(富邦金 OR 國泰金 OR 中信金 OR 兆豐金 OR 玉山金 OR 元大金) (股利 OR 盈餘 OR 法說會 OR 總資產) when:30d"), False),
+        ("Google新聞", google_news_rss("(凱基金 OR 永豐金 OR 第一金 OR 合庫金 OR 華南金 OR 台新新光金) (股利 OR 盈餘 OR 法說會 OR 賣超 OR 買超) when:30d"), False)
     ]
 
     finance_keywords = (
@@ -570,7 +571,7 @@ def fetch_and_merge_60d_news(existing_news):
             with urllib.request.urlopen(req, timeout=15) as resp:
                 xml_data = resp.read()
             root = ET.fromstring(xml_data)
-            for item in root.findall(".//item")[:35]:
+            for item in root.findall(".//item"):
                 raw_title = (item.findtext("title") or "").strip()
                 desc_html = (item.findtext("description") or "").strip()
                 desc_clean = re.sub(r"<[^>]+>", " ", desc_html)
@@ -590,7 +591,7 @@ def fetch_and_merge_60d_news(existing_news):
             print(f"[WARN] RSS fetch failed ({default_src}): {e}")
 
     merged.sort(key=lambda x: x.get("timestamp", 0), reverse=True)
-    return merged[:300]
+    return merged[:1000]
 
 
 def fetch_openalex_literature():
@@ -627,7 +628,7 @@ def main():
     trade_date = NOW.strftime("%Y-%m-%d")
     update_kline_latest_bar(stocks_map, kline_data, trade_date)
 
-    news = fetch_and_merge_60d_news(market_data.get("news", []))
+    news = fetch_and_merge_30d_news(market_data.get("news", []))
     lit = fetch_openalex_literature()
 
     market_data["tradeDate"] = trade_date
@@ -641,7 +642,7 @@ def main():
     with open("data/history_kline.json", "w", encoding="utf-8") as f:
         json.dump(kline_data, f, ensure_ascii=False, indent=2)
 
-    print(f"[OK] Synced {len(stocks_map)} stocks & {len(news)} rolling 60-day news items on {trade_date}")
+    print(f"[OK] Synced {len(stocks_map)} stocks & {len(news)} rolling 30-day news items on {trade_date}")
 
 
 if __name__ == "__main__":
