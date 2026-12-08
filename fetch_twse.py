@@ -2,6 +2,7 @@ import os
 import json
 import time
 import urllib.request
+import urllib.parse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
@@ -44,6 +45,19 @@ def fetch_json(url, timeout=20):
         return None
 
 
+def fetch_finmind(dataset, data_id, start_date="2021-01-01"):
+    params = urllib.parse.urlencode({
+        "dataset": dataset,
+        "data_id": data_id,
+        "start_date": start_date
+    })
+    url = f"https://api.finmindtrade.com/api/v4/data?{params}"
+    res = fetch_json(url, timeout=20)
+    if res and res.get("status") == 200:
+        return res.get("data", [])
+    return []
+
+
 def to_float(val, default=0.0):
     if val is None:
         return default
@@ -58,57 +72,6 @@ def to_float(val, default=0.0):
 
 def to_int(val, default=0):
     return int(round(to_float(val, default)))
-
-
-def roc_to_ad_year(roc_str):
-    s = str(roc_str).strip()
-    if not s:
-        return None
-    if "/" in s:
-        part = s.split("/")[0]
-    elif "-" in s:
-        part = s.split("-")[0]
-    elif "年" in s:
-        part = s.split("年")[0]
-    elif len(s) >= 7 and s.isdigit():
-        part = s[:3]
-    else:
-        part = s
-    try:
-        y = int(part)
-        return y + 1911 if y < 1911 else y
-    except ValueError:
-        return None
-
-
-def roc_date_to_iso(roc_date_str):
-    """將 '115/12/08' 或 '115年07月10日' 轉為 '2026-12-08'"""
-    s = str(roc_date_str).replace("＊", "").replace("*", "").replace("年", "/").replace("月", "/").replace("日", "").strip()
-    parts = s.split("/")
-    if len(parts) != 3:
-        return None
-    try:
-        y = int(parts[0])
-        if y < 1911:
-            y += 1911
-        m = int(parts[1])
-        d = int(parts[2])
-        return f"{y:04d}-{m:02d}-{d:02d}"
-    except ValueError:
-        return None
-
-
-def get_recent_month_anchors(months_back=3):
-    anchors = []
-    y, m = NOW.year, NOW.month
-    for _ in range(months_back):
-        anchors.append(datetime(y, m, 1, tzinfo=TZ_TW))
-        m -= 1
-        if m == 0:
-            m = 12
-            y -= 1
-    anchors.reverse()
-    return anchors
 
 
 def load_existing_data():
@@ -130,75 +93,155 @@ def load_existing_data():
     return market_data, kline_data
 
 
-def backfill_real_kline(kline_data):
-    """向 TWSE (STOCK_DAY) 與 TPEx (st43_result) 回補近 3 個月真實歷史日 K 線"""
-    month_anchors = get_recent_month_anchors(months_back=3)
+def sync_all_stocks_5yr_history(stocks_map, kline_data):
+    """
+    透過 FinMind 免費公開端點一次補齊 40 檔上市櫃金融股 2021~2026 的：
+    1. 真實歷史日 K 線 (TaiwanStockPrice) -> 用於 K 線圖 + 除息前一日收盤價 + 精準填息天數
+    2. 真實歷年現金股利與股票股利 (TaiwanStockDividend) -> 按盈餘所屬年度對齊
+    3. 真實歷年財報 EPS (TaiwanStockFinancialStatements) -> 逐季加總為年度 EPS
+    """
+    for idx, (code, market) in enumerate(STOCK_CODES.items(), 1):
+        print(f"[{idx}/40] Syncing 5-year official history for {code} ({market})...")
+        st = stocks_map.setdefault(code, {})
 
-    for code, market in STOCK_CODES.items():
-        existing_bars = kline_data.get(code, [])
-        if len(existing_bars) >= 45:
-            continue
+        # 1. 抓 2021-01-01 至今每日股價
+        prices = fetch_finmind("TaiwanStockPrice", code, start_date="2021-01-01")
+        price_by_date = {}
+        sorted_dates = []
+        bars_all = []
 
-        bar_map = {b["date"]: b for b in existing_bars if b.get("date")}
-        print(f"[INFO] Backfilling 3-month real K-line for {code} ({market})...")
+        for p in prices:
+            d = p.get("date")
+            close_p = to_float(p.get("close"))
+            if not d or close_p <= 0:
+                continue
+            open_p = to_float(p.get("open"), close_p) or close_p
+            high_p = to_float(p.get("max"), close_p) or close_p
+            low_p = to_float(p.get("min"), close_p) or close_p
+            vol_lots = round(to_float(p.get("Trading_Volume")) / 1000)
+            bar = {
+                "date": d,
+                "open": round(open_p, 2),
+                "high": round(high_p, 2),
+                "low": round(low_p, 2),
+                "close": round(close_p, 2),
+                "volume": vol_lots
+            }
+            price_by_date[d] = bar
+            sorted_dates.append(d)
+            bars_all.append(bar)
 
-        if market == "TWSE":
-            for dt in month_anchors:
-                ymd = dt.strftime("%Y%m%d")
-                url = f"https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date={ymd}&stockNo={code}"
-                res = fetch_json(url, timeout=15)
-                if res and res.get("stat") == "OK":
-                    for row in res.get("data", []):
-                        if len(row) < 7:
-                            continue
-                        iso_d = roc_date_to_iso(row[0])
-                        close_p = to_float(row[6])
-                        if iso_d and close_p > 0:
-                            open_p = to_float(row[3], close_p) or close_p
-                            high_p = to_float(row[4], close_p) or close_p
-                            low_p = to_float(row[5], close_p) or close_p
-                            vol_lots = round(to_float(row[1]) / 1000)
-                            bar_map[iso_d] = {
-                                "date": iso_d,
-                                "open": round(open_p, 2),
-                                "high": round(high_p, 2),
-                                "low": round(low_p, 2),
-                                "close": round(close_p, 2),
-                                "volume": vol_lots
-                            }
-                time.sleep(0.6)
-        else:
-            for dt in month_anchors:
-                roc_ym = f"{dt.year - 1911}/{dt.month:02d}"
-                url = f"https://www.tpex.org.tw/web/stock/aftertrading/daily_trading_info/st43_result.php?l=zh-tw&d={roc_ym}&stkno={code}"
-                res = fetch_json(url, timeout=15)
-                rows = (res or {}).get("aaData") or []
-                for row in rows:
-                    if len(row) < 7:
-                        continue
-                    iso_d = roc_date_to_iso(row[0])
-                    close_p = to_float(row[6])
-                    if iso_d and close_p > 0:
-                        open_p = to_float(row[3], close_p) or close_p
-                        high_p = to_float(row[4], close_p) or close_p
-                        low_p = to_float(row[5], close_p) or close_p
-                        vol_lots = to_int(row[1])
-                        bar_map[iso_d] = {
-                            "date": iso_d,
-                            "open": round(open_p, 2),
-                            "high": round(high_p, 2),
-                            "low": round(low_p, 2),
-                            "close": round(close_p, 2),
-                            "volume": vol_lots
-                        }
-                time.sleep(0.6)
+        if bars_all:
+            kline_data[code] = bars_all[-120:]
+            last_bar = bars_all[-1]
+            st["close"] = last_bar["close"]
+            st["open"] = last_bar["open"]
+            st["high"] = last_bar["high"]
+            st["low"] = last_bar["low"]
+            st["volume"] = last_bar["volume"]
+            if len(bars_all) >= 2:
+                prev_close = bars_all[-2]["close"]
+                chg = round(last_bar["close"] - prev_close, 2)
+                st["change"] = chg
+                st["changePct"] = round((chg / prev_close) * 100, 2) if prev_close > 0 else 0.0
 
-        sorted_bars = [bar_map[k] for k in sorted(bar_map.keys())]
-        if sorted_bars:
-            kline_data[code] = sorted_bars[-120:]
+        # 2. 抓 2021-01-01 至今財報 EPS
+        fin_rows = fetch_finmind("TaiwanStockFinancialStatements", code, start_date="2021-01-01")
+        quarterly_eps = {}
+        for r in fin_rows:
+            if r.get("type") == "EPS":
+                d = r.get("date", "")
+                val = to_float(r.get("value"), default=None)
+                if len(d) >= 7 and val is not None:
+                    yr = d[:4]
+                    q_key = d[:7]
+                    quarterly_eps.setdefault(yr, {})[q_key] = val
+
+        ann_eps = st.setdefault("annualEps", {})
+        for yr, q_map in quarterly_eps.items():
+            # FinMind 損益表為單季 EPS，加總該年度已公布各季即為年度累計 EPS
+            total_eps = round(sum(q_map.values()), 2)
+            ann_eps[yr] = total_eps
+            if yr == str(NOW.year) or yr == str(NOW.year - 1):
+                st["latestEps"] = {
+                    "year": int(yr),
+                    "quarter": str(len(q_map)),
+                    "eps": total_eps
+                }
+
+        # 3. 抓 2022-01-01 至今除權息紀錄（2022 發放對應 2021 盈餘年度）
+        div_rows = fetch_finmind("TaiwanStockDividend", code, start_date="2022-01-01")
+        dh = st.setdefault("divHistory", {})
+
+        for r in div_rows:
+            ex_cash_date = str(r.get("CashExDividendTradingDate") or "").strip()
+            ex_stock_date = str(r.get("StockExDividendTradingDate") or "").strip()
+            ex_date = ex_cash_date or ex_stock_date
+            if len(ex_date) < 10:
+                continue
+
+            pay_year = int(ex_date[:4])
+            # 確認盈餘所屬年度（若 API 有提供 year 欄位則優先解析，否則以發放年 - 1）
+            raw_yr = str(r.get("year") or "").strip()
+            if raw_yr.isdigit():
+                y_num = int(raw_yr)
+                earnings_year = y_num + 1911 if y_num < 1911 else y_num
+            else:
+                earnings_year = pay_year - 1
+
+            cash_div = round(
+                to_float(r.get("CashEarningsDistribution")) + to_float(r.get("CashStatutorySurplus")),
+                2
+            )
+            stock_div = round(
+                to_float(r.get("StockEarningsDistribution")) + to_float(r.get("StockStatutorySurplus")),
+                2
+            )
+
+            # 尋找除息交易日「前一個交易日」的真實收盤價，並計算實際填息天數
+            ex_prev_close = 0.0
+            fill_days = None
+            if sorted_dates:
+                prev_dates = [d for d in sorted_dates if d < ex_date]
+                if prev_dates:
+                    prev_d = prev_dates[-1]
+                    ex_prev_close = price_by_date[prev_d]["close"]
+
+                if ex_prev_close > 0:
+                    after_dates = [d for d in sorted_dates if d >= ex_date]
+                    for day_idx, ad in enumerate(after_dates, 1):
+                        b = price_by_date[ad]
+                        if b["high"] >= ex_prev_close or b["close"] >= ex_prev_close:
+                            fill_days = day_idx
+                            break
+
+            yr_key = str(earnings_year)
+            existing_rec = dh.get(yr_key)
+            if existing_rec:
+                existing_rec["cash"] = round(existing_rec["cash"] + cash_div, 2)
+                existing_rec["stock"] = round(existing_rec["stock"] + stock_div, 2)
+                if ex_prev_close > 0 and existing_rec.get("exPrevClose", 0) == 0:
+                    existing_rec["exPrevClose"] = ex_prev_close
+                if fill_days and not existing_rec.get("fillDays"):
+                    existing_rec["fillDays"] = fill_days
+            else:
+                dh[yr_key] = {
+                    "cash": cash_div,
+                    "stock": stock_div,
+                    "exPrevClose": ex_prev_close,
+                    "exDate": ex_date,
+                    "fillDays": fill_days
+                }
+
+        days_list = [v["fillDays"] for v in dh.values() if isinstance(v.get("fillDays"), (int, float)) and v["fillDays"] > 0]
+        if days_list:
+            st["fillDays"] = round(sum(days_list) / len(days_list))
+
+        time.sleep(0.35)
 
 
 def fetch_daily_quotes_and_valuation(stocks_map):
+    """用證交所與櫃買中心最新盤後 API 更新當日最新收盤價、殖利率、PE、PB"""
     twse_day = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL") or []
     for row in twse_day:
         code = str(row.get("Code", "")).strip()
@@ -264,199 +307,6 @@ def fetch_daily_quotes_and_valuation(stocks_map):
                 st["peRatio"] = pe
             if pb > 0:
                 st["pbRatio"] = pb
-
-
-def fetch_official_eps(stocks_map):
-    """抓取公開資訊觀測站官方財報基本每股盈餘（EPS）"""
-    eps_endpoints = [
-        "https://openapi.twse.com.tw/v1/opendata/t187ap14_L",
-        "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_basi",
-        "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ins",
-        "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_bd",
-        "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_fh",
-        "https://openapi.twse.com.tw/v1/opendata/t187ap06_L_ci",
-        "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap14_O",
-        "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_bd",
-        "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap06_O_ci"
-    ]
-
-    for url in eps_endpoints:
-        rows = fetch_json(url) or []
-        for row in rows:
-            code = str(row.get("公司代號") or row.get("SecuritiesCompanyCode") or "").strip()
-            if code not in STOCK_CODES:
-                continue
-            ad_year = roc_to_ad_year(row.get("年度") or row.get("Year"))
-            quarter = str(row.get("季別") or row.get("Quarter") or "").strip()
-            eps_val = None
-            for k, v in row.items():
-                if "基本每股盈餘" in k or "每股盈餘" in k:
-                    parsed = to_float(v, default=None)
-                    if parsed is not None:
-                        eps_val = parsed
-                        break
-            if ad_year and eps_val is not None:
-                st = stocks_map.setdefault(code, {})
-                ann = st.setdefault("annualEps", {})
-                if quarter in ("4", "04", ""):
-                    ann[str(ad_year)] = round(eps_val, 2)
-                else:
-                    if str(ad_year) not in ann:
-                        ann[str(ad_year)] = round(eps_val, 2)
-                    st["latestEps"] = {
-                        "year": ad_year,
-                        "quarter": quarter,
-                        "eps": round(eps_val, 2)
-                    }
-
-
-def compute_fill_days(code, ex_iso_date, target_price, kline_data):
-    bars = kline_data.get(code, [])
-    if not bars or not ex_iso_date or target_price <= 0:
-        return None
-    trading_days = 0
-    for b in bars:
-        b_date = b.get("date", "")
-        if b_date > ex_iso_date:
-            trading_days += 1
-            if to_float(b.get("high")) >= target_price or to_float(b.get("close")) >= target_price:
-                return trading_days
-    return None
-
-
-def fetch_official_dividends_and_fill_days(stocks_map, kline_data):
-    """
-    直接向證交所歷史除權息結果表 API (20220101 ~ 今日) 與櫃買除權息 API 抓取近 5 年真實股利與除息前一日收盤價。
-    台灣市場慣例：於 Y 年除權息者，其所屬盈餘年度為 Y - 1。
-    """
-    end_ymd = NOW.strftime("%Y%m%d")
-    hist_url = f"https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate=20220101&endDate={end_ymd}&response=json"
-    res = fetch_json(hist_url, timeout=25)
-
-    if res and res.get("stat") == "OK":
-        fields = res.get("fields", [])
-        idx_date = next((i for i, f in enumerate(fields) if "資料日期" in f or "日期" in f), 0)
-        idx_code = next((i for i, f in enumerate(fields) if "股票代號" in f or "代號" in f), 1)
-        idx_prev = next((i for i, f in enumerate(fields) if "除權息前收盤價" in f), 3)
-        idx_ref = next((i for i, f in enumerate(fields) if "除權息參考價" in f), 4)
-        idx_type = next((i for i, f in enumerate(fields) if "權/息" in f or "權息" in f), 5)
-
-        for row in res.get("data", []):
-            if len(row) <= max(idx_date, idx_code, idx_prev, idx_ref):
-                continue
-            code = str(row[idx_code]).strip()
-            if code not in STOCK_CODES:
-                continue
-
-            iso_d = roc_date_to_iso(row[idx_date])
-            if not iso_d:
-                continue
-            pay_year = int(iso_d[:4])
-            earnings_year = pay_year - 1
-
-            ex_prev = to_float(row[idx_prev])
-            ex_ref = to_float(row[idx_ref])
-            ex_type = str(row[idx_type]).strip() if len(row) > idx_type else ""
-
-            if ex_prev <= 0:
-                continue
-
-            st = stocks_map.setdefault(code, {})
-            dh = st.setdefault("divHistory", {})
-            rec = dh.setdefault(str(earnings_year), {
-                "cash": 0.0,
-                "stock": 0.0,
-                "exPrevClose": round(ex_prev, 2),
-                "exDate": iso_d,
-                "fillDays": None
-            })
-
-            # 判斷該筆除權息事件為「息(現金股利)」或「權(股票股利)」
-            if "息" in ex_type and "權" not in ex_type:
-                cash_div = round(max(0.0, ex_prev - ex_ref), 2)
-                if cash_div > 0:
-                    rec["cash"] = round(rec["cash"] + cash_div, 2)
-                    rec["exPrevClose"] = round(ex_prev, 2)
-                    rec["exDate"] = iso_d
-            elif "權" in ex_type and "息" not in ex_type:
-                # 除權參考價 = 前收盤 / (1 + 配股率)，反推每股股票股利 = (前收盤 / 參考價 - 1) * 10
-                if ex_ref > 0 and ex_prev > ex_ref:
-                    stk_div = round(((ex_prev / ex_ref) - 1.0) * 10.0, 2)
-                    if stk_div > 0:
-                        rec["stock"] = round(rec["stock"] + stk_div, 2)
-                        if rec["cash"] == 0:
-                            rec["exPrevClose"] = round(ex_prev, 2)
-            else:
-                # 權息同日除權息時，先以差額估算現金股利並保留紀錄
-                diff = round(max(0.0, ex_prev - ex_ref), 2)
-                if diff > 0 and rec["cash"] == 0:
-                    rec["cash"] = diff
-                    rec["exPrevClose"] = round(ex_prev, 2)
-                    rec["exDate"] = iso_d
-
-            rec["fillDays"] = compute_fill_days(code, rec["exDate"], rec["exPrevClose"], kline_data)
-
-    # 補充最新年度 OpenAPI TWT49U（含明確 CashDividend / StockDividendRatio 欄位）
-    twse_latest = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/TWT49U") or []
-    for row in twse_latest:
-        code = str(row.get("Code", "")).strip()
-        if code not in STOCK_CODES:
-            continue
-        ex_date_raw = str(row.get("Date", "")).strip()
-        pay_year = roc_to_ad_year(ex_date_raw)
-        if not pay_year:
-            continue
-        earnings_year = pay_year - 1
-        ex_prev = to_float(row.get("ClosingPriceBeforeExDividend"))
-        ex_ref = to_float(row.get("ExDividendReferencePrice"))
-        cash_div = to_float(row.get("CashDividend"))
-        if cash_div == 0 and ex_prev > 0 and ex_ref > 0 and ex_prev > ex_ref:
-            cash_div = round(ex_prev - ex_ref, 2)
-        stock_div = to_float(row.get("StockDividendRatio"))
-        iso_d = roc_date_to_iso(ex_date_raw) or ex_date_raw
-
-        if ex_prev > 0:
-            st = stocks_map.setdefault(code, {})
-            dh = st.setdefault("divHistory", {})
-            dh[str(earnings_year)] = {
-                "cash": round(cash_div, 2),
-                "stock": round(stock_div, 2),
-                "exPrevClose": round(ex_prev, 2),
-                "exDate": iso_d,
-                "fillDays": compute_fill_days(code, iso_d, ex_prev, kline_data)
-            }
-
-    # TPEx 上櫃除權息
-    tpex_divs = fetch_json("https://www.tpex.org.tw/openapi/v1/tpex_mainboard_exright_daily") or []
-    for row in tpex_divs:
-        code = str(row.get("SecuritiesCompanyCode", "")).strip()
-        if code not in STOCK_CODES:
-            continue
-        ex_date_raw = str(row.get("ExDate", "")).strip()
-        pay_year = roc_to_ad_year(ex_date_raw)
-        if not pay_year:
-            continue
-        earnings_year = pay_year - 1
-        ex_prev = to_float(row.get("PreviousClose"))
-        cash_div = to_float(row.get("CashDividend"))
-        stock_div = to_float(row.get("StockDividend"))
-        iso_d = roc_date_to_iso(ex_date_raw) or ex_date_raw
-        if ex_prev > 0:
-            st = stocks_map.setdefault(code, {})
-            dh = st.setdefault("divHistory", {})
-            dh[str(earnings_year)] = {
-                "cash": round(cash_div, 2),
-                "stock": round(stock_div, 2),
-                "exPrevClose": round(ex_prev, 2),
-                "exDate": iso_d,
-                "fillDays": compute_fill_days(code, iso_d, ex_prev, kline_data)
-            }
-
-    for code, st in stocks_map.items():
-        dh = st.get("divHistory", {})
-        days_list = [v["fillDays"] for v in dh.values() if isinstance(v.get("fillDays"), (int, float)) and v["fillDays"] > 0]
-        if days_list:
-            st["fillDays"] = round(sum(days_list) / len(days_list))
 
 
 def fetch_institutional_and_revenue(stocks_map):
@@ -571,10 +421,13 @@ def main():
     market_data, kline_data = load_existing_data()
     stocks_map = market_data.get("stocks", {})
 
-    backfill_real_kline(kline_data)
+    # 1. 一次補齊 40 檔上市櫃 2021~2026 真實日 K 線、財報 EPS、現金/股票股利與填息天數
+    sync_all_stocks_5yr_history(stocks_map, kline_data)
+
+    # 2. 用證交所 / 櫃買中心最新盤後 API 覆蓋當日最新收盤價、殖利率、PE、PB
     fetch_daily_quotes_and_valuation(stocks_map)
-    fetch_official_eps(stocks_map)
-    fetch_official_dividends_and_fill_days(stocks_map, kline_data)
+
+    # 3. 補齊三大法人買賣超與單月營收
     fetch_institutional_and_revenue(stocks_map)
 
     trade_date = NOW.strftime("%Y-%m-%d")
@@ -595,7 +448,7 @@ def main():
     with open("data/history_kline.json", "w", encoding="utf-8") as f:
         json.dump(kline_data, f, ensure_ascii=False, indent=2)
 
-    print(f"[OK] Synced {len(stocks_map)} stocks from TWSE/TPEx/MOPS on {trade_date}")
+    print(f"[OK] Synced all {len(stocks_map)} stocks (5-year EPS, dividends, fill days & K-lines) on {trade_date}")
 
 
 if __name__ == "__main__":
