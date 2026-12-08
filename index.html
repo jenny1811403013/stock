@@ -76,12 +76,12 @@
     .num-input { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text-1); font-family: monospace; font-weight: 700; text-align: right; font-size: 13px; }
     .chips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (min-width: 768px) { .chips-grid { grid-template-columns: repeat(4, 1fr); } }
-    .news-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border); }
+    .news-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border); }
     .news-link { text-decoration: none; color: inherit; }
     .news-link:hover .news-title { color: var(--blue); }
-    .news-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; color: var(--text-3); }
+    .news-top-line { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); margin-bottom: 5px; }
     .news-tag-blue { background: var(--blue-soft); color: var(--blue); padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; display: inline-block; }
-    .news-stocks-inline { color: var(--stock-gold); font-weight: 600; line-height: 1.5; }
+    .news-stocks-bottom { margin-top: 5px; font-size: 12px; color: var(--stock-gold); font-weight: 600; line-height: 1.5; }
     .stock-inline-btn { background: none; border: none; padding: 0; font: inherit; color: var(--stock-gold); cursor: pointer; }
     .stock-inline-btn:hover { text-decoration: underline; }
     .acad-grid { display: grid; gap: 12px; }
@@ -664,21 +664,21 @@ function renderNews() {
     ? filtered.map(n => {
         const affected = n.affectedStocks || [];
         const stocksHtml = affected.length > 0
-          ? `<span class="news-stocks-inline">${affected.map(a => `<button type="button" class="stock-inline-btn" onclick="selectStock('${a.code}')">${a.name}</button>`).join(", ")}</span>`
+          ? `<div class="news-stocks-bottom">${affected.map(a => `<button type="button" class="stock-inline-btn" onclick="selectStock('${a.code}')">${a.name}</button>`).join(", ")}</div>`
           : "";
 
         return `<div class="news-item">
           <div style="flex:1;">
-            <a class="news-link" href="${n.link}" target="_blank" rel="noopener">
-              <div class="news-title" style="font-size:15px;font-weight:600;line-height:1.45;">${n._title}</div>
-            </a>
-            <div class="news-meta-line">
+            <div class="news-top-line">
               <span class="news-tag-blue">${n._src}</span>
               <span>${n._time}</span>
-              ${stocksHtml}
             </div>
+            <a class="news-link" href="${n.link}" target="_blank" rel="noopener">
+              <div class="news-title" style="font-size:14px;font-weight:600;line-height:1.45;">${n._title}</div>
+            </a>
+            ${stocksHtml}
           </div>
-          <a href="${n.link}" target="_blank" rel="noopener" style="font-size:12px;color:var(--blue);white-space:nowrap;text-decoration:none;margin-top:2px;">閱讀 ↗</a>
+          <a href="${n.link}" target="_blank" rel="noopener" style="font-size:12px;color:var(--blue);white-space:nowrap;text-decoration:none;">閱讀 ↗</a>
         </div>`;
       }).join("")
     : `<div style="padding:18px 0;font-size:13px;color:var(--text-3);text-align:center;">查無符合條件的近兩個月新聞資料。</div>`;
