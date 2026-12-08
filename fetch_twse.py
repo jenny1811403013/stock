@@ -2,6 +2,7 @@ import json
 import os
 import re
 import ssl
+import time
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
 import urllib.request
@@ -153,9 +154,6 @@ def fetch_twse_mi_index():
     return result, trade_date
 
 def fetch_real_eps(stocks_map, old_stocks):
-    """
-    保留既有年度真實 EPS 紀錄，並從證交所與櫃買中心官方綜合損益表 OpenAPI 更新最新財報基本每股盈餘(元)
-    """
     for code, s in stocks_map.items():
         if code in old_stocks and isinstance(old_stocks[code].get("annualEps"), dict):
             s["annualEps"] = dict(old_stocks[code]["annualEps"])
@@ -193,7 +191,6 @@ def fetch_real_eps(stocks_map, old_stocks):
                         "year": ad_yr,
                         "quarter": qtr
                     }
-                    # 若為第4季(全年)財報，寫入該年度已結算真實 EPS
                     if qtr in ("4", "04", ""):
                         ann = stocks_map[code].setdefault("annualEps", {})
                         ann[str(ad_yr)] = rounded_eps
@@ -202,57 +199,11 @@ def fetch_real_eps(stocks_map, old_stocks):
             print(f"EPS endpoint error ({ep}):", e)
     print(f"Real EPS fetched for {count} stocks")
 
-def fetch_twse_ex_dividend_5y(stocks_map, old_stocks):
-    """
-    從證交所除權息計算結果表 (TWT49U) 抓取近 5 年真實「除權息前收盤價」與現金/股票股利
-    """
+def fetch_twse_ex_dividend_latest(stocks_map, old_stocks):
     for code, s in stocks_map.items():
         if code in old_stocks and isinstance(old_stocks[code].get("divHistory"), dict):
             s["divHistory"] = dict(old_stocks[code]["divHistory"])
 
-    start_date = f"{NOW_TW.year - 4}0101"
-    end_date = NOW_TW.strftime("%Y%m%d")
-    try:
-        url = f"https://www.twse.com.tw/rwd/zh/exRight/TWT49U?startDate={start_date}&endDate={end_date}&response=json"
-        res = fetch_json(url)
-        fields = res.get("fields", [])
-        rows = res.get("data", [])
-        if fields and rows:
-            idx_date = fields.index("資料日期")
-            idx_code = fields.index("股票代號")
-            idx_prev = fields.index("除權息前收盤價")
-            idx_val = fields.index("權值+息值")
-            idx_type = fields.index("權/息")
-
-            for r in rows:
-                code = str(r[idx_code]).strip()
-                if code not in stocks_map:
-                    continue
-                ex_date = parse_roc_date(r[idx_date])
-                yr = ex_date[:4]
-                prev_close = safe_float(r[idx_prev])
-                div_val = safe_float(r[idx_val])
-                div_type = str(r[idx_type]).strip()
-                if prev_close <= 0 or div_val <= 0:
-                    continue
-
-                hist = stocks_map[code].setdefault("divHistory", {})
-                entry = hist.setdefault(yr, {"cash": 0.0, "stock": 0.0, "exPrevClose": round(prev_close, 2)})
-                if "息" in div_type and "權" not in div_type:
-                    entry["cash"] = round(div_val, 2)
-                    entry["exPrevClose"] = round(prev_close, 2)
-                elif "權" in div_type and "息" not in div_type:
-                    # 股票股利權值還原為每股配股元數（每張配股面額10元）
-                    entry["stock"] = round((div_val / prev_close) * 10, 2) if prev_close > 0 else 0.0
-                else:
-                    entry["cash"] = round(div_val, 2)
-                    entry["exPrevClose"] = round(prev_close, 2)
-            print(f"TWT49U 5-year history synced ({start_date} ~ {end_date})")
-            return
-    except Exception as e:
-        print("TWT49U RWD 5y error:", e)
-
-    # 備援：最新年度 OpenAPI TWT49U
     try:
         rows = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/TWT49U")
         if isinstance(rows, list):
@@ -273,7 +224,91 @@ def fetch_twse_ex_dividend_5y(stocks_map, old_stocks):
                         "exPrevClose": round(prev_close, 2)
                     }
     except Exception as e:
-        print("TWT49U fallback error:", e)
+        print("TWT49U OpenAPI error:", e)
+
+def fetch_finmind_5y_history(stocks_map):
+    """
+    透過 FinMind 免費公開 API 一次性補齊 2022~2026 真實歷年股利、除息前一日收盤價與歷年財報 EPS。
+    已寫入 market_data.json 的歷史年度會自動快取保留，不重複請求。
+    """
+    base_url = "https://api.finmindtrade.com/api/v4/data"
+    synced_count = 0
+
+    for code, s in stocks_map.items():
+        hist = s.setdefault("divHistory", {})
+        ann_eps = s.setdefault("annualEps", {})
+
+        has_div_5y = all(str(y) in hist and hist[str(y)].get("exPrevClose", 0) > 0 for y in (2022, 2023, 2024, 2025))
+        has_eps_4y = all(str(y) in ann_eps for y in (2022, 2023, 2024, 2025))
+        if has_div_5y and has_eps_4y:
+            continue
+
+        # 1. 補齊近 5 年真實股利與除息前一日收盤價
+        if not has_div_5y:
+            try:
+                q_div = urllib.parse.urlencode({
+                    "dataset": "TaiwanStockDividend",
+                    "data_id": code,
+                    "start_date": "2022-01-01"
+                })
+                res_div = fetch_json(f"{base_url}?{q_div}")
+                for row in res_div.get("data", []):
+                    yr_raw = str(row.get("year") or "")
+                    # FinMind year 欄位可能為 '111年' 或 '2022' 或從 CashExDividendTradingDate 取年份
+                    ex_date_str = str(row.get("CashExDividendTradingDate") or row.get("StockExDividendTradingDate") or "")
+                    if len(ex_date_str) >= 4 and ex_date_str[:4].isdigit():
+                        yr = ex_date_str[:4]
+                    elif yr_raw.isdigit() and len(yr_raw) == 4:
+                        yr = yr_raw
+                    else:
+                        continue
+
+                    if int(yr) < 2022:
+                        continue
+
+                    cash = safe_float(row.get("CashEarningsDistribution")) + safe_float(row.get("CashStatutorySurplus"))
+                    stk = safe_float(row.get("StockEarningsDistribution")) + safe_float(row.get("StockStatutorySurplus"))
+                    # ReferencePrice 為除息參考價，還原除息前一日收盤價 = ReferencePrice + cash
+                    ref_p = safe_float(row.get("ReferencePrice"))
+                    prev_close = round(ref_p + cash, 2) if ref_p > 0 else 0.0
+
+                    if (cash > 0 or stk > 0) and prev_close > 0:
+                        # 若證交所官方當年度已有更精準數據則優先保留
+                        if yr not in hist or hist[yr].get("exPrevClose", 0) <= 0:
+                            hist[yr] = {
+                                "cash": round(cash, 2),
+                                "stock": round(stk, 2),
+                                "exPrevClose": prev_close
+                            }
+            except Exception as e:
+                print(f"FinMind dividend error ({code}):", e)
+
+        # 2. 補齊 2022~2025 全年真實財報 EPS
+        if not has_eps_4y:
+            try:
+                q_fs = urllib.parse.urlencode({
+                    "dataset": "TaiwanStockFinancialStatements",
+                    "data_id": code,
+                    "start_date": "2022-10-01"
+                })
+                res_fs = fetch_json(f"{base_url}?{q_fs}")
+                for row in res_fs.get("data", []):
+                    if str(row.get("type")) != "EPS":
+                        continue
+                    dt_str = str(row.get("date") or "")
+                    # 第4季年報日期為 YYYY-12-31
+                    if dt_str.endswith("-12-31"):
+                        yr = dt_str[:4]
+                        val = safe_float(row.get("value"), None)
+                        if val is not None and yr not in ann_eps:
+                            ann_eps[yr] = round(val, 2)
+            except Exception as e:
+                print(f"FinMind EPS error ({code}):", e)
+
+        synced_count += 1
+        time.sleep(0.25)
+
+    print(f"FinMind 5-year history synced for {synced_count} stocks")
 
 def fetch_financial_news_7d(existing_news):
     candidates = []
@@ -604,9 +639,10 @@ def main():
     except Exception as e:
         print("Revenue error:", e)
 
-    # 7. 真實財報 EPS 與近 5 年真實除權息前一日收盤價
+    # 7. 官方最新財報 EPS、官方最新除權息、以及 FinMind 5 年歷史股利與財報 EPS 補齊
     fetch_real_eps(stocks_map, old_stocks)
-    fetch_twse_ex_dividend_5y(stocks_map, old_stocks)
+    fetch_twse_ex_dividend_latest(stocks_map, old_stocks)
+    fetch_finmind_5y_history(stocks_map)
 
     # 8. 近 7 日財經新聞與官方重訊
     news_items = fetch_financial_news_7d(existing_news)
