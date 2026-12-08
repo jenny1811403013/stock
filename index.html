@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="light">
+<html lang="zh-Hant" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -79,12 +79,12 @@
     .news-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
     .news-link { text-decoration: none; color: inherit; }
     .news-link:hover .news-title { color: var(--blue); }
-    .affected-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(37,99,235,0.25); cursor: pointer; margin-right: 5px; margin-top: 5px; }
+    .affected-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(59,130,246,0.35); cursor: pointer; margin-right: 5px; margin-top: 5px; }
     .affected-pill:hover { background: var(--blue); color: #fff; }
     .acad-grid { display: grid; gap: 12px; }
     @media (min-width: 768px) { .acad-grid { grid-template-columns: repeat(2, 1fr); } }
     .acad-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .pill-real { background: rgba(16,185,129,0.15); color: #059669; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-left: 4px; }
+    .pill-real { background: rgba(16,185,129,0.18); color: #34d399; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-left: 4px; }
     .up { color: var(--up); } .down { color: var(--down); } .mono { font-family: monospace; }
   </style>
 </head>
@@ -93,7 +93,7 @@
     <div class="brand"><div class="logo">金</div><h1>Financial Stock Lab</h1></div>
     <div class="header-actions">
       <div class="badge"><span id="syncDot" class="dot"></span><span id="syncText">等待連線證交所盤後 JSON</span></div>
-      <button class="btn" onclick="toggleTheme()"><span id="themeIcon">🌙</span><span id="themeLabel">切換深色模式</span></button>
+      <button class="btn" onclick="toggleTheme()"><span id="themeIcon">☀️</span><span id="themeLabel">切換明亮模式</span></button>
     </div>
   </header>
 
@@ -249,8 +249,8 @@
           <div class="acad-grid">
             <div class="acad-card"><strong style="font-size:13px;color:var(--blue);">視角一：利率週期與淨利差敏感度</strong><p style="font-size:12px;color:var(--text-2);margin:6px 0;line-height:1.5;">高活存比（CASA）銀行在升息週期中存款定價具黏性，淨利差擴大；壽險型金控則受美債殖利率與避險成本主導。</p><div class="mono" style="font-size:11px;color:var(--text-3);">Drechsler, Savov, & Schnabl (2017), QJE.</div></div>
             <div class="acad-card"><strong style="font-size:13px;color:var(--down);">視角二：資本緩衝（CET1）與配息續航力</strong><p style="font-size:12px;color:var(--text-2);margin:6px 0;line-height:1.5;">受巴塞爾協定監管，當資本適足率貼近法定下限時，即便當期 EPS 成長仍可能受限於保留盈餘規定而縮減現金股利。</p><div class="mono" style="font-size:11px;color:var(--text-3);">Acharya et al. (2011), JFE.</div></div>
-            <div class="acad-card"><strong style="font-size:13px;color:#7c3aed;">視角三：金融消費申訴與理賠訴訟治理風險</strong><p style="font-size:12px;color:var(--text-2);margin:6px 0;line-height:1.5;">產壽險公司的評議申訴率與理賠訴訟率反映核保與理賠治理品質，高爭議率會透過聲譽折價反映於股價淨值比。</p><div class="mono" style="font-size:11px;color:var(--text-3);">Cummins & Weiss (2014), JRI.</div></div>
-            <div class="acad-card"><strong style="font-size:13px;color:#d97706;">視角四：高股息 ETF 換股資金流與均值回歸</strong><p style="font-size:12px;color:var(--text-2);margin:6px 0;line-height:1.5;">被動式高股息 ETF 成分股調整期間常推升中大型金融股短期價格壓力，生效後易出現均值回歸，宜避免追高。</p><div class="mono" style="font-size:11px;color:var(--text-3);">Lou (2012), RFS.</div></div>
+            <div class="acad-card"><strong style="font-size:13px;color:#a78bfa;">視角三：金融消費申訴與理賠訴訟治理風險</strong><p style="font-size:12px;color:var(--text-2);margin:6px 0;line-height:1.5;">產壽險公司的評議申訴率與理賠訴訟率反映核保與理賠治理品質，高爭議率會透過聲譽折價反映於股價淨值比。</p><div class="mono" style="font-size:11px;color:var(--text-3);">Cummins & Weiss (2014), JRI.</div></div>
+            <div class="acad-card"><strong style="font-size:13px;color:#fbbf24;">視角四：高股息 ETF 換股資金流與均值回歸</strong><p style="font-size:12px;color:var(--text-2);margin:6px 0;line-height:1.5;">被動式高股息 ETF 成分股調整期間常推升中大型金融股短期價格壓力，生效後易出現均值回歸，宜避免追高。</p><div class="mono" style="font-size:11px;color:var(--text-3);">Lou (2012), RFS.</div></div>
           </div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;">
@@ -417,7 +417,6 @@ function renderDivTable() {
     const isLatestQ = !hasEps && realEpsObj && Number(realEpsObj.year) === yr && realEpsObj.eps !== undefined;
     const eps = hasEps ? Number(annEpsMap[String(yr)]) : (isLatestQ ? Number(realEpsObj.eps) : null);
 
-    // 若已結算年度（yr < currentYear）有財報紀錄但無除權息事件，代表該年不配發股利（0.00）
     const isSettledNoDiv = (!h && yr < currentYear && eps !== null);
 
     const cash = h && h.cash !== undefined ? Number(h.cash) : (isSettledNoDiv ? 0.0 : null);
