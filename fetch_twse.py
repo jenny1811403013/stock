@@ -1,11 +1,9 @@
 import os
-import re
 import json
 import time
 import urllib.request
 import urllib.parse
 import xml.etree.ElementTree as ET
-from email.utils import parsedate_to_datetime
 from datetime import datetime, timedelta, timezone
 
 TZ_TW = timezone(timedelta(hours=8))
@@ -30,42 +28,9 @@ STOCK_CODES = {
     "6023": "TPEx", "6024": "TWSE", "6026": "TPEx", "5871": "TWSE"
 }
 
-STOCK_NAMES = {
-    "2880": "華南金", "2881": "富邦金", "2882": "國泰金", "2883": "凱基金",
-    "2884": "玉山金", "2885": "元大金", "2886": "兆豐金", "2887": "台新新光金",
-    "2889": "國票金", "2890": "永豐金", "2891": "中信金", "2892": "第一金",
-    "5880": "合庫金", "2801": "彰銀", "2812": "台中銀", "2834": "臺企銀",
-    "2836": "高雄銀", "2838": "聯邦銀", "2845": "遠東銀", "2849": "安泰銀",
-    "2897": "王道銀行", "5876": "上海商銀", "2816": "旺旺保", "2832": "台產",
-    "2850": "新產", "2851": "中再保", "2852": "第一保", "5878": "台名",
-    "2820": "華票", "2855": "統一證", "5864": "致和證", "6005": "群益證",
-    "6015": "宏遠證", "6016": "康和證", "6020": "大展證", "6021": "美好證",
-    "6023": "元大期", "6024": "群益期", "6026": "福邦證", "5871": "中租-KY"
-}
-
-STOCK_ALIASES = {
-    "2880": ["華南銀行", "華南永昌"],
-    "2881": ["富邦人壽", "台北富邦", "富邦產險", "富邦證券"],
-    "2882": ["國泰人壽", "國泰世華", "國泰產險", "國泰證券"],
-    "2883": ["開發金", "凱基人壽", "凱基銀行", "凱基證券"],
-    "2884": ["玉山銀行", "玉山證券"],
-    "2885": ["元大證券", "元大銀行", "元大投信"],
-    "2886": ["兆豐銀行", "兆豐票券", "兆豐產險"],
-    "2887": ["台新金", "新光金", "台新銀行", "新光人壽", "台新證券"],
-    "2889": ["國際票券", "國票證券"],
-    "2890": ["永豐銀行", "永豐金證券"],
-    "2891": ["中國信託", "中信銀", "台灣人壽"],
-    "2892": ["第一銀行", "第一金證券"],
-    "5880": ["合作金庫", "合庫銀"],
-    "2897": ["王道銀"],
-    "5871": ["中租迪和", "中租"]
-}
-
-GENERIC_SOURCES = {"金融專題", "台股快訊", "綜合財經", "財經快訊", "財經媒體", "Google新聞", ""}
-
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-    "Accept": "application/json, application/xml, text/xml, text/plain, */*"
+    "Accept": "application/json, text/plain, */*"
 }
 
 
@@ -87,11 +52,9 @@ def fetch_finmind(dataset, data_id, start_date="2021-01-01"):
         "start_date": start_date
     })
     url = f"https://api.finmindtrade.com/api/v4/data?{params}"
-    for _ in range(2):
-        res = fetch_json(url, timeout=20)
-        if res and res.get("status") == 200:
-            return res.get("data", [])
-        time.sleep(0.8)
+    res = fetch_json(url, timeout=20)
+    if res and res.get("status") == 200:
+        return res.get("data", [])
     return []
 
 
@@ -131,10 +94,17 @@ def load_existing_data():
 
 
 def sync_all_stocks_5yr_history(stocks_map, kline_data):
+    """
+    透過 FinMind 免費公開端點一次補齊 40 檔上市櫃金融股 2021~2026 的：
+    1. 真實歷史日 K 線 (TaiwanStockPrice) -> 用於 K 線圖 + 除息前一日收盤價 + 精準填息天數
+    2. 真實歷年現金股利與股票股利 (TaiwanStockDividend) -> 按盈餘所屬年度對齊
+    3. 真實歷年財報 EPS (TaiwanStockFinancialStatements) -> 逐季加總為年度 EPS
+    """
     for idx, (code, market) in enumerate(STOCK_CODES.items(), 1):
-        print(f"[{idx}/40] Syncing 5-year history for {code} ({market})...")
+        print(f"[{idx}/40] Syncing 5-year official history for {code} ({market})...")
         st = stocks_map.setdefault(code, {})
 
+        # 1. 抓 2021-01-01 至今每日股價
         prices = fetch_finmind("TaiwanStockPrice", code, start_date="2021-01-01")
         price_by_date = {}
         sorted_dates = []
@@ -175,6 +145,7 @@ def sync_all_stocks_5yr_history(stocks_map, kline_data):
                 st["change"] = chg
                 st["changePct"] = round((chg / prev_close) * 100, 2) if prev_close > 0 else 0.0
 
+        # 2. 抓 2021-01-01 至今財報 EPS
         fin_rows = fetch_finmind("TaiwanStockFinancialStatements", code, start_date="2021-01-01")
         quarterly_eps = {}
         for r in fin_rows:
@@ -188,15 +159,17 @@ def sync_all_stocks_5yr_history(stocks_map, kline_data):
 
         ann_eps = st.setdefault("annualEps", {})
         for yr, q_map in quarterly_eps.items():
+            # FinMind 損益表為單季 EPS，加總該年度已公布各季即為年度累計 EPS
             total_eps = round(sum(q_map.values()), 2)
             ann_eps[yr] = total_eps
-            if yr in (str(NOW.year), str(NOW.year - 1)):
+            if yr == str(NOW.year) or yr == str(NOW.year - 1):
                 st["latestEps"] = {
                     "year": int(yr),
                     "quarter": str(len(q_map)),
                     "eps": total_eps
                 }
 
+        # 3. 抓 2022-01-01 至今除權息紀錄（2022 發放對應 2021 盈餘年度）
         div_rows = fetch_finmind("TaiwanStockDividend", code, start_date="2022-01-01")
         dh = st.setdefault("divHistory", {})
 
@@ -208,6 +181,7 @@ def sync_all_stocks_5yr_history(stocks_map, kline_data):
                 continue
 
             pay_year = int(ex_date[:4])
+            # 確認盈餘所屬年度（若 API 有提供 year 欄位則優先解析，否則以發放年 - 1）
             raw_yr = str(r.get("year") or "").strip()
             if raw_yr.isdigit():
                 y_num = int(raw_yr)
@@ -224,12 +198,14 @@ def sync_all_stocks_5yr_history(stocks_map, kline_data):
                 2
             )
 
+            # 尋找除息交易日「前一個交易日」的真實收盤價，並計算實際填息天數
             ex_prev_close = 0.0
             fill_days = None
             if sorted_dates:
                 prev_dates = [d for d in sorted_dates if d < ex_date]
                 if prev_dates:
-                    ex_prev_close = price_by_date[prev_dates[-1]]["close"]
+                    prev_d = prev_dates[-1]
+                    ex_prev_close = price_by_date[prev_d]["close"]
 
                 if ex_prev_close > 0:
                     after_dates = [d for d in sorted_dates if d >= ex_date]
@@ -240,22 +216,32 @@ def sync_all_stocks_5yr_history(stocks_map, kline_data):
                             break
 
             yr_key = str(earnings_year)
-            dh[yr_key] = {
-                "cash": cash_div,
-                "stock": stock_div,
-                "exPrevClose": ex_prev_close,
-                "exDate": ex_date,
-                "fillDays": fill_days
-            }
+            existing_rec = dh.get(yr_key)
+            if existing_rec:
+                existing_rec["cash"] = round(existing_rec["cash"] + cash_div, 2)
+                existing_rec["stock"] = round(existing_rec["stock"] + stock_div, 2)
+                if ex_prev_close > 0 and existing_rec.get("exPrevClose", 0) == 0:
+                    existing_rec["exPrevClose"] = ex_prev_close
+                if fill_days and not existing_rec.get("fillDays"):
+                    existing_rec["fillDays"] = fill_days
+            else:
+                dh[yr_key] = {
+                    "cash": cash_div,
+                    "stock": stock_div,
+                    "exPrevClose": ex_prev_close,
+                    "exDate": ex_date,
+                    "fillDays": fill_days
+                }
 
         days_list = [v["fillDays"] for v in dh.values() if isinstance(v.get("fillDays"), (int, float)) and v["fillDays"] > 0]
         if days_list:
             st["fillDays"] = round(sum(days_list) / len(days_list))
 
-        time.sleep(0.45)
+        time.sleep(0.35)
 
 
 def fetch_daily_quotes_and_valuation(stocks_map):
+    """用證交所與櫃買中心最新盤後 API 更新當日最新收盤價、殖利率、PE、PB"""
     twse_day = fetch_json("https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL") or []
     for row in twse_day:
         code = str(row.get("Code", "")).strip()
@@ -379,219 +365,33 @@ def update_kline_latest_bar(stocks_map, kline_data, trade_date):
         kline_data[code] = bars[-120:]
 
 
-def detect_affected_stocks(text):
-    affected = []
-    seen = set()
-    for code, name in STOCK_NAMES.items():
-        aliases = STOCK_ALIASES.get(code, [])
-        if code in text or name in text or any(a in text for a in aliases):
-            if code not in seen:
-                seen.add(code)
-                affected.append({"code": code, "name": name})
-    return affected
-
-
-def normalize_publisher_name(raw_name):
-    name = str(raw_name or "").strip()
-    mapping = {
-        "FTNN 新聞網": "FTNN新聞網",
-        "FTNN": "FTNN新聞網",
-        "中時新聞網": "時報新聞",
-        "時報資訊": "時報新聞",
-        "旺得富理財網": "時報新聞",
-        "工商時報": "工商時報",
-        "經濟日報": "經濟日報",
-        "聯合新聞網": "聯合新聞網",
-        "中央社": "中央社",
-        "中央通訊社": "中央社",
-        "鉅亨網": "鉅亨網",
-        "Anue鉅亨": "鉅亨網",
-        "Yahoo奇摩股市": "Yahoo股市",
-        "Yahoo奇摩新聞": "Yahoo股市",
-        "聚財網": "聚財網"
-    }
-    return mapping.get(name, name)
-
-
-def extract_title_and_publisher(raw_title, xml_item, default_source):
-    title = " ".join(str(raw_title).split()).strip()
-    publisher = default_source
-
-    src_el = xml_item.find("source") if xml_item is not None else None
-    if src_el is not None and (src_el.text or "").strip():
-        publisher = normalize_publisher_name(src_el.text.strip())
-
-    if " - " in title:
-        parts = title.rsplit(" - ", 1)
-        tail = parts[1].strip()
-        if 2 <= len(tail) <= 18:
-            title = parts[0].strip()
-            if publisher in GENERIC_SOURCES:
-                publisher = normalize_publisher_name(tail)
-
-    publisher = normalize_publisher_name(publisher)
-    if publisher in GENERIC_SOURCES:
-        publisher = "財經新聞網"
-    return title, publisher
-
-
-def parse_pub_timestamp(pub_str):
-    if not pub_str:
-        return NOW.timestamp()
-    try:
-        dt = parsedate_to_datetime(pub_str)
-        if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=TZ_TW)
-        return dt.timestamp()
-    except Exception:
-        try:
-            dt = datetime.fromisoformat(pub_str)
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=TZ_TW)
-            return dt.timestamp()
-        except Exception:
-            return NOW.timestamp()
-
-
-def google_news_rss(query):
-    encoded_q = urllib.parse.quote(query)
-    return f"https://news.google.com/rss/search?q={encoded_q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
-
-
-def fetch_and_merge_60d_news(existing_news):
-    """完整保留近兩個月（60 天）內所有新聞，最高上限 2000 則並自動去重與淘汰超過 60 天的舊聞"""
-    cutoff_ts = (NOW - timedelta(days=60)).timestamp()
-    merged = []
-    seen_titles = set()
-
-    def register_news(source, title, link, published_time_only, published_at, timestamp, scan_text="", preset_affected=None):
-        clean_title = " ".join(str(title).split()).strip()
-        clean_source = normalize_publisher_name(source)
-        if not clean_title or clean_title in seen_titles:
-            return
-        if clean_source in GENERIC_SOURCES:
-            return
-        if timestamp < cutoff_ts:
-            return
-        seen_titles.add(clean_title)
-        full_text = f"{clean_title} {scan_text}"
-        affected = preset_affected if preset_affected is not None else detect_affected_stocks(full_text)
-        merged.append({
-            "source": clean_source,
-            "title": clean_title,
-            "link": link,
-            "published": published_time_only,
-            "publishedAt": published_at,
-            "timestamp": timestamp,
-            "affectedStocks": affected
-        })
-
-    for old in (existing_news or []):
-        old_src = normalize_publisher_name(old.get("source") or old.get("tag") or "")
-        if old_src in GENERIC_SOURCES:
-            continue
-        ts = old.get("timestamp") or parse_pub_timestamp(old.get("publishedAt", ""))
-        if ts >= cutoff_ts:
-            raw_t = old.get("title", "")
-            clean_t, resolved_src = extract_title_and_publisher(raw_t, None, old_src)
-            dt_str = datetime.fromtimestamp(ts, TZ_TW).strftime("%Y/%m/%d %H:%M")
-            register_news(
-                resolved_src,
-                clean_t,
-                old.get("link", ""),
-                dt_str,
-                old.get("publishedAt", ""),
-                ts,
-                "",
-                old.get("affectedStocks")
-            )
-
-    # 1. 證交所每日重大訊息 OpenAPI (t187ap04_L)
-    twse_mops = fetch_json("https://openapi.twse.com.tw/v1/opendata/t187ap04_L", timeout=20) or []
-    for row in twse_mops:
-        code = str(row.get("公司代號", "")).strip()
-        if code in STOCK_CODES:
-            name = STOCK_NAMES.get(code, str(row.get("公司名稱", "")).strip())
-            subj = str(row.get("主旨 ", "") or row.get("主旨", "")).strip()
-            if subj:
-                dt_str = NOW.strftime("%Y/%m/%d %H:%M")
-                register_news(
-                    "證交所重訊",
-                    f"【{code} {name}】{subj}",
-                    f"https://mops.twse.com.tw/mops/web/t05st01?co_id={code}",
-                    dt_str,
-                    NOW.isoformat(),
-                    NOW.timestamp(),
-                    "",
-                    [{"code": code, "name": name}]
-                )
-
-    # 2. 櫃買中心每日重大訊息 OpenAPI
-    tpex_mops = fetch_json("https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O", timeout=20) or []
-    for row in tpex_mops:
-        code = str(row.get("SecuritiesCompanyCode") or row.get("公司代號") or "").strip()
-        if code in STOCK_CODES:
-            name = STOCK_NAMES.get(code, "")
-            subj = str(row.get("Subject") or row.get("主旨") or "").strip()
-            if subj:
-                dt_str = NOW.strftime("%Y/%m/%d %H:%M")
-                register_news(
-                    "櫃買重訊",
-                    f"【{code} {name}】{subj}",
-                    f"https://mops.twse.com.tw/mops/web/t05st01?co_id={code}",
-                    dt_str,
-                    NOW.isoformat(),
-                    NOW.timestamp(),
-                    "",
-                    [{"code": code, "name": name}]
-                )
-
-    # 3. 各大新聞網站 RSS（近 60 天完整抓取）
+def fetch_news():
+    news_list = []
     rss_sources = [
-        ("FTNN新聞網", google_news_rss("site:ftnn.com.tw (金融股 OR 金控 OR 銀行 OR 壽險 OR 股利 OR 配息) when:60d"), False),
-        ("時報新聞", google_news_rss("site:chinatimes.com (金控 OR 銀行 OR 壽險 OR 產險 OR 金融股) when:60d"), False),
-        ("經濟日報", google_news_rss("site:money.udn.com (金控 OR 銀行 OR 壽險 OR 產險 OR 金融股) when:60d"), False),
-        ("聚財網", google_news_rss("site:wearn.com (金融股 OR 金控 OR 銀行 OR 股利 OR 除息) when:60d"), False),
-        ("中央社", "https://feeds.feedburner.com/rsscna/finance", True),
-        ("鉅亨網", "https://news.cnyes.com/rss/v1/news/category/tw_stock", True),
-        ("Yahoo股市", "https://tw.stock.yahoo.com/rss?category=news", True),
-        ("Google新聞", google_news_rss("(富邦金 OR 國泰金 OR 中信金 OR 兆豐金 OR 玉山金 OR 元大金) (股利 OR 盈餘 OR 法說會 OR 總資產) when:60d"), False),
-        ("Google新聞", google_news_rss("(凱基金 OR 永豐金 OR 第一金 OR 合庫金 OR 華南金 OR 台新新光金) (股利 OR 盈餘 OR 法說會 OR 賣超 OR 買超) when:60d"), False)
+        ("金融專題", "https://news.google.com/rss/search?q=%E9%87%91%E6%8E%A7+OR+%E9%8A%80%E8%A1%8C+OR+%E5%A3%BD%E9%9A%AA+%E8%82%A1%E5%88%A9+OR+%E7%9B%88%E9%A4%98+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
+        ("台股快訊", "https://news.google.com/rss/search?q=%E5%8F%B0%E8%82%A1+%E9%87%91%E8%9E%8D%E8%82%A1+when:7d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant")
     ]
-
-    finance_keywords = (
-        "金控", "銀行", "壽險", "產險", "保經", "證券", "期貨", "票券", "租賃",
-        "金融股", "股利", "配息", "殖利率", "法說", "自結", "EPS", "外資", "投信",
-        "金管會", "央行", "利率", "降息", "升息", "ETF", "除息", "填息"
-    ) + tuple(STOCK_NAMES.values())
-
-    for default_src, url, need_kw_filter in rss_sources:
+    for tag, url in rss_sources:
         try:
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=15) as resp:
                 xml_data = resp.read()
             root = ET.fromstring(xml_data)
-            for item in root.findall(".//item"):
-                raw_title = (item.findtext("title") or "").strip()
-                desc_html = (item.findtext("description") or "").strip()
-                desc_clean = re.sub(r"<[^>]+>", " ", desc_html)
+            for item in root.findall(".//item")[:10]:
+                title = (item.findtext("title") or "").strip()
                 link = (item.findtext("link") or "").strip()
                 pub = (item.findtext("pubDate") or "").strip()
-                if not raw_title or not link:
-                    continue
-
-                clean_title, real_publisher = extract_title_and_publisher(raw_title, item, default_src)
-                if need_kw_filter and not any(kw in f"{clean_title} {desc_clean}" for kw in finance_keywords):
-                    continue
-
-                ts = parse_pub_timestamp(pub)
-                dt_str = datetime.fromtimestamp(ts, TZ_TW).strftime("%Y/%m/%d %H:%M")
-                register_news(real_publisher, clean_title, link, dt_str, pub, ts, desc_clean)
+                if title and link:
+                    news_list.append({
+                        "tag": tag,
+                        "title": title,
+                        "link": link,
+                        "published": pub[:16],
+                        "publishedAt": pub
+                    })
         except Exception as e:
-            print(f"[WARN] RSS fetch failed ({default_src}): {e}")
-
-    merged.sort(key=lambda x: x.get("timestamp", 0), reverse=True)
-    return merged[:2000]
+            print(f"[WARN] RSS fetch failed: {e}")
+    return news_list[:20]
 
 
 def fetch_openalex_literature():
@@ -621,19 +421,25 @@ def main():
     market_data, kline_data = load_existing_data()
     stocks_map = market_data.get("stocks", {})
 
+    # 1. 一次補齊 40 檔上市櫃 2021~2026 真實日 K 線、財報 EPS、現金/股票股利與填息天數
     sync_all_stocks_5yr_history(stocks_map, kline_data)
+
+    # 2. 用證交所 / 櫃買中心最新盤後 API 覆蓋當日最新收盤價、殖利率、PE、PB
     fetch_daily_quotes_and_valuation(stocks_map)
+
+    # 3. 補齊三大法人買賣超與單月營收
     fetch_institutional_and_revenue(stocks_map)
 
     trade_date = NOW.strftime("%Y-%m-%d")
     update_kline_latest_bar(stocks_map, kline_data, trade_date)
 
-    news = fetch_and_merge_60d_news(market_data.get("news", []))
+    news = fetch_news()
     lit = fetch_openalex_literature()
 
     market_data["tradeDate"] = trade_date
     market_data["stocks"] = stocks_map
-    market_data["news"] = news
+    if news:
+        market_data["news"] = news
     if lit:
         market_data["literature"] = lit
 
@@ -642,7 +448,7 @@ def main():
     with open("data/history_kline.json", "w", encoding="utf-8") as f:
         json.dump(kline_data, f, ensure_ascii=False, indent=2)
 
-    print(f"[OK] Synced {len(stocks_map)} stocks & {len(news)} rolling 60-day news items on {trade_date}")
+    print(f"[OK] Synced all {len(stocks_map)} stocks (5-year EPS, dividends, fill days & K-lines) on {trade_date}")
 
 
 if __name__ == "__main__":
