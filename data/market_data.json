@@ -1175,12 +1175,6 @@
         "eps": 8.8
       },
       "divHistory": {
-        "2026": {
-          "cash": 4.25,
-          "stock": 0.0,
-          "exPrevClose": 129.5,
-          "fillDays": null
-        },
         "2025": {
           "cash": 4.25,
           "stock": 0.0,
@@ -4233,6 +4227,19 @@
       ]
     },
     {
+      "title": "【公告】旭源受邀參加台中銀證券所舉辦之線上法說會",
+      "source": "Yahoo股市",
+      "published": "2026/12/07 17:17",
+      "timestamp": 1796635044,
+      "link": "https://news.google.com/rss/articles/CBMi5AJBVV95cUxQejNlWWZVNzl6Mkh3eDU0WmZzYXdvcUNOY2tXdTE2NmxHYUVEb0pBREk1X1NDMFBjZ0RJZ3VYeDJjSnp0MEJKVnFWRG80U250dklZMHd1c3VtY0FEcmFoNXVUVGpva3dQTkE4QzBwamd6MjZNdDBWeXBEVFA5RGoyUnk3RnZaUGVfcFEyWXJEMUl6RHBfbllhTU4tYTdTWVB5ZC1WVDNtMnlyeEtUcGFDaFZ0bzhwSnNRY1VZc0NLYlNDaGZQVkZ1LVc5ekc0Zzc0X1Z1T0phMmVYU08xczFBVlVJeDlsZUsySFBhdWhIN195ZUZib245a3ViOUxKaWVmeFpFblprcDRQclBGWjdZcGJBa3BUWTR0X0dIMlhhVU80VnJQNEdtZVhiUzJhWnJBd21wN2JTYTlxOTFWRUVvcnk3cTlyUmJzU2lubllIQTFuWFpJejZwVmstZUFxaEp4Qkk2aQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2812",
+          "name": "台中銀"
+        }
+      ]
+    },
+    {
       "title": "外資趁亂砍！台新新光金遭提款2.4萬張居冠　進出10大一次看",
       "source": "ETtoday財經雲",
       "published": "2026/12/07 17:11",
@@ -4273,7 +4280,7 @@
     },
     {
       "title": "凱基金：凱基期貨發行115年度第1次有擔保次順位普通公司債，計30億元(補充)",
-      "source": "台視全球資訊網",
+      "source": "證交所重訊",
       "published": "2026/12/07 17:02",
       "timestamp": 1796634143,
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNR21QTUV2dEZfbXBYTHc4RkZHYTBuY0tkenZSVzNDcG1rbUVNRUVMWHFMMXBuWkdBaDlTZmZXT3NONzVILU5sOXQ5R3JyOW55ZU9SNmFwRmtBTzk1Q2RuNVV5TEZUVC11NEtLN2tqZnU2YlU0SzF6RC1UazFmQ3FCWFcyWUhMVHdyc0xCUW9SV3Zadw?oc=5",
@@ -7459,8 +7466,8 @@
     },
     {
       "title": "元大金發行115年度第二次無擔保普通公司債，合計42億元(補充)",
-      "source": "台視全球資訊網",
-      "published": "2026-11-27 17:07",
+      "source": "證交所重訊",
+      "published": "2026/11/27 17:07",
       "timestamp": 1795770443,
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQN0t2VXI4dGhwTDdpY1BUeWZZMjlyMkpzRXlfQ0E2UEpYZW9XWm5rMTliaTNqX25Lbll0TmtsWFp1enViSmVCa2cwTW0yVmtfeTR3Yjlfc2lyaklQUkJJYzRCc2xfcUJMTHZtRlctNmpGaDhLSUtQQ1FsdXJKdFFDVzlsVXE3YTlwRVE3aS16WjJGUQ?oc=5",
       "affectedStocks": [
@@ -9196,6 +9203,19 @@
       ]
     },
     {
+      "title": "儲能併購帶入折舊，中租-KY(5871) 太陽能資產達 911 億元、台灣淨利季減 3%",
+      "source": "鉅亨網",
+      "published": "2026/11/13 16:00",
+      "timestamp": 1794556800,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5EUnlMb0hCaG5ZS2ZQWmJaXzFXVHpYYXRNSDNWRG5BdG9jTzJrdDRNZ1UwVll2Y1VlakJqLWloUGwyaTQ0TFFaMjRmbkdyemc?oc=5",
+      "affectedStocks": [
+        {
+          "code": "5871",
+          "name": "中租-KY"
+        }
+      ]
+    },
+    {
       "title": "華南金控獲運動企業認證肯定- 日報",
       "source": "工商時報",
       "published": "2026-11-13 03:00",
@@ -9551,6 +9571,19 @@
         {
           "code": "2891",
           "name": "中信金"
+        }
+      ]
+    },
+    {
+      "title": "玉山金:玉山金控代子公司玉山投顧公告董事長異動",
+      "source": "證交所重訊",
+      "published": "2026/11/04 16:00",
+      "timestamp": 1793779200,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1saEV1SDdIT3ZWTHl1MjBxbXFwZzIwekFvMVdUUXlUMU9NMFMxVEJ2LUxpQ0RZQUNkeVZGOGRFekU2d3d4djY5ZS1zTkh6VVU?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2884",
+          "name": "玉山金"
         }
       ]
     },
