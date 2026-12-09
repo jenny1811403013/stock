@@ -3001,6 +3001,292 @@
   },
   "news": [
     {
+      "source": "聚財網",
+      "title": "黃金下一波行情來了？富國銀行最新答案出爐 揭2027年目標價",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFA1X05jWkxfc0JtbTJuNG5uSnVFNTRiTDRwSmlpLVYyYUlHd2tCOEx3TFA0YzNnOVVvSzU2NjFRdFcyZFpSc1R6TThCOEs?oc=5",
+      "published": "2026/12/09 11:20",
+      "publishedAt": "Wed, 09 Dec 2026 03:20:13 GMT",
+      "timestamp": 1796786413.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "時報新聞",
+      "title": "《汽車股》華德動能完成19.5億元聯貸案簽約 擴大電動商用車布局",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBlZDBvTHNfbzFaZGtIcjZMOWtmOTRadkgxTG5LTFppLUZsOGFueVpta3VoQ2ZwYnlBWVQ2cHZPZUI2RTNGSkcwTGpScGlhYlgyN1h4UnN6Xzh1LUZCeXNRN3hfLV9nZmdWQ2RickdB?oc=5",
+      "published": "2026/12/09 11:19",
+      "publishedAt": "Wed, 09 Dec 2026 03:19:49 GMT",
+      "timestamp": 1796786389.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "00406A、00401A、00404A…都是掩護性買權ETF、為何抗震效果不同…，背後藏貓膩？",
+      "link": "https://tw.news.yahoo.com/00406a-00401a-00404a-%E9%83%BD%E6%98%AF%E6%8E%A9%E8%AD%B7%E6%80%A7%E8%B2%B7%E6%AC%8Aetf-%E7%82%BA%E4%BD%95%E6%8A%97%E9%9C%87%E6%95%88%E6%9E%9C%E4%B8%8D%E5%90%8C-031744016.html",
+      "published": "2026/12/09 11:17",
+      "publishedAt": "Wed, 09 Dec 2026 03:17:44 GMT",
+      "timestamp": 1796786264.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "Fed決策前夕！川普再喊降息「美國利率應全球最低」",
+      "link": "https://tw.stock.yahoo.com/news/fed%E6%B1%BA%E7%AD%96%E5%89%8D%E5%A4%95-%E5%B7%9D%E6%99%AE%E5%86%8D%E5%96%8A%E9%99%8D%E6%81%AF-%E7%BE%8E%E5%9C%8B%E5%88%A9%E7%8E%87%E6%87%89%E5%85%A8%E7%90%83%E6%9C%80%E4%BD%8E-031400153.html",
+      "published": "2026/12/09 11:14",
+      "publishedAt": "Wed, 09 Dec 2026 03:14:00 GMT",
+      "timestamp": 1796786040.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "美聯準會決策前夕觀望濃 台股盤中跌逾480點、塑膠股抗跌",
+      "link": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%81%AF%E6%BA%96%E6%9C%83%E6%B1%BA%E7%AD%96%E5%89%8D%E5%A4%95%E8%A7%80%E6%9C%9B%E6%BF%83-%E5%8F%B0%E8%82%A1%E7%9B%A4%E4%B8%AD%E8%B7%8C%E9%80%BE480%E9%BB%9E-%E5%A1%91%E8%86%A0%E8%82%A1%E6%8A%97%E8%B7%8C-030723137.html",
+      "published": "2026/12/09 11:07",
+      "publishedAt": "Wed, 09 Dec 2026 03:07:23 GMT",
+      "timestamp": 1796785643.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "日本旅遊信用卡推薦｜國泰世華【旅日好好刷】，藥妝、電器、百貨優惠券一次看！",
+      "link": "https://tw.news.yahoo.com/%E6%97%A5%E6%9C%AC%E6%97%85%E9%81%8A%E4%BF%A1%E7%94%A8%E5%8D%A1%E6%8E%A8%E8%96%A6-%E5%9C%8B%E6%B3%B0%E4%B8%96%E8%8F%AF-%E6%97%85%E6%97%A5%E5%A5%BD%E5%A5%BD%E5%88%B7-%E8%97%A5%E5%A6%9D-%E9%9B%BB%E5%99%A8-030419841.html",
+      "published": "2026/12/09 11:04",
+      "publishedAt": "Wed, 09 Dec 2026 03:04:19 GMT",
+      "timestamp": 1796785459.0,
+      "affectedStocks": [
+        {
+          "code": "2882",
+          "name": "國泰金"
+        }
+      ]
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "信用卡額度20萬突降至10萬！明明正常繳款卻被調降 專家解析銀行授信與消費者權益",
+      "link": "https://tw.stock.yahoo.com/news/%E4%BF%A1%E7%94%A8%E5%8D%A1%E9%A1%8D%E5%BA%A620%E8%90%AC%E7%AA%81%E9%99%8D%E8%87%B310%E8%90%AC%EF%BC%81%E6%98%8E%E6%98%8E%E6%AD%A3%E5%B8%B8%E7%B9%B3%E6%AC%BE%E5%8D%BB%E8%A2%AB%E8%AA%BF%E9%99%8D-%E5%B0%88%E5%AE%B6%E8%A7%A3%E6%9E%90%E9%8A%80%E8%A1%8C%E6%8E%88%E4%BF%A1%E8%88%87%E6%B6%88%E8%B2%BB%E8%80%85%E6%AC%8A%E7%9B%8A-030000172.html",
+      "published": "2026/12/09 11:00",
+      "publishedAt": "Wed, 09 Dec 2026 03:00:00 GMT",
+      "timestamp": 1796785200.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "台股跟進美國延長交易？ 金管會彭金隆：未取得社會共識前不會貿然實施",
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E8%B7%9F%E9%80%B2%E7%BE%8E%E5%9C%8B%E5%BB%B6%E9%95%B7%E4%BA%A4%E6%98%93-%E9%87%91%E7%AE%A1%E6%9C%83%E5%BD%AD%E9%87%91%E9%9A%86-%E6%9C%AA%E5%8F%96%E5%BE%97%E7%A4%BE%E6%9C%83%E5%85%B1%E8%AD%98%E5%89%8D%E4%B8%8D%E6%9C%83%E8%B2%BF%E7%84%B6%E5%AF%A6%E6%96%BD-025600521.html",
+      "published": "2026/12/09 10:56",
+      "publishedAt": "Wed, 09 Dec 2026 02:56:00 GMT",
+      "timestamp": 1796784960.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "冠星-KY前11月業績年增18%，明年業績續衝高",
+      "link": "https://tw.stock.yahoo.com/news/%E5%86%A0%E6%98%9F-ky%E5%89%8D11%E6%9C%88%E6%A5%AD%E7%B8%BE%E5%B9%B4%E5%A2%9E18-%E6%98%8E%E5%B9%B4%E6%A5%AD%E7%B8%BE%E7%BA%8C%E8%A1%9D%E9%AB%98-025145126.html",
+      "published": "2026/12/09 10:51",
+      "publishedAt": "Wed, 09 Dec 2026 02:51:45 GMT",
+      "timestamp": 1796784705.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "邁科11月營運回溫，因應AI需求擴大，越南廠增資金額增至1千萬美元",
+      "link": "https://tw.stock.yahoo.com/news/%E9%82%81%E7%A7%9111%E6%9C%88%E7%87%9F%E9%81%8B%E5%9B%9E%E6%BA%AB-%E5%9B%A0%E6%87%89ai%E9%9C%80%E6%B1%82%E6%93%B4%E5%A4%A7-%E8%B6%8A%E5%8D%97%E5%BB%A0%E5%A2%9E%E8%B3%87%E9%87%91%E9%A1%8D%E5%A2%9E%E8%87%B31%E5%8D%83%E8%90%AC%E7%BE%8E%E5%85%83-024115010.html",
+      "published": "2026/12/09 10:41",
+      "publishedAt": "Wed, 09 Dec 2026 02:41:15 GMT",
+      "timestamp": 1796784075.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "Meta取消技術長博斯沃思高階主管身分！但繼續擔任技術長",
+      "link": "https://tw.stock.yahoo.com/news/meta%E5%8F%96%E6%B6%88%E6%8A%80%E8%A1%93%E9%95%B7%E5%8D%9A%E6%96%AF%E6%B2%83%E6%80%9D%E9%AB%98%E9%9A%8E%E4%B8%BB%E7%AE%A1%E8%BA%AB%E5%88%86-%E4%BD%86%E7%B9%BC%E7%BA%8C%E6%93%94%E4%BB%BB%E6%8A%80%E8%A1%93%E9%95%B7-024005002.html",
+      "published": "2026/12/09 10:40",
+      "publishedAt": "Wed, 09 Dec 2026 02:40:05 GMT",
+      "timestamp": 1796784005.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "亞洲黃金現貨盤中下跌0.38%，市場聚焦聯準會利率路徑",
+      "link": "https://tw.stock.yahoo.com/news/%E4%BA%9E%E6%B4%B2%E9%BB%83%E9%87%91%E7%8F%BE%E8%B2%A8%E7%9B%A4%E4%B8%AD%E4%B8%8B%E8%B7%8C0-38-%E5%B8%82%E5%A0%B4%E8%81%9A%E7%84%A6%E8%81%AF%E6%BA%96%E6%9C%83%E5%88%A9%E7%8E%87%E8%B7%AF%E5%BE%91-023451596.html",
+      "published": "2026/12/09 10:34",
+      "publishedAt": "Wed, 09 Dec 2026 02:34:51 GMT",
+      "timestamp": 1796783691.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "Yahoo股市",
+      "title": "宸曜前三季大賺逾一股本，明年續拚雙位數成長",
+      "link": "https://tw.stock.yahoo.com/news/%E5%AE%B8%E6%9B%9C%E5%89%8D%E4%B8%89%E5%AD%A3%E5%A4%A7%E8%B3%BA%E9%80%BE-%E8%82%A1%E6%9C%AC-%E6%98%8E%E5%B9%B4%E7%BA%8C%E6%8B%9A%E9%9B%99%E4%BD%8D%E6%95%B8%E6%88%90%E9%95%B7-023331508.html",
+      "published": "2026/12/09 10:33",
+      "publishedAt": "Wed, 09 Dec 2026 02:33:31 GMT",
+      "timestamp": 1796783611.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "經濟日報",
+      "title": "華德動能獲19.5億銀行團聯貸 擴電動商用車海外市場",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNc3pvTXFoUWdWNEVPSVJSZV8zTnlCdG5iNmFxR3prZHRRSm5Nb1JUV1lSc2NZbURlWmJVV2tvNHFjZy1iTE9xMVNQUk1UZ1FZbmI4TEZIS0hLVUs3UkZtVlViclpFRnhBQ2ZsSGY2U0J6U0NlSnBUa3FDb244ZnpLY9IBX0FVX3lxTE5Ba1RQQ0lHQjBRcVJ1LXFFMzk3VnFTOVhpcEpnWk9xR0R6LUxGekVQWm5lQWJZNnFZbmZFMkdCWGdWQlhZcjZkbWVLekdFcldReUJ6Vl9qZHZMUk9zTXBB?oc=5",
+      "published": "2026/12/09 10:31",
+      "publishedAt": "Wed, 09 Dec 2026 02:31:07 GMT",
+      "timestamp": 1796783467.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "中央社",
+      "title": "美股23小時交易台股跟進？彭金隆：若無社會共識不會做",
+      "link": "https://www.cna.com.tw/news/afe/202612090045.aspx",
+      "published": "2026/12/09 10:23",
+      "publishedAt": "Wed, 09 Dec 2026 10:23:13 +0800",
+      "timestamp": 1796782993.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "經濟日報",
+      "title": "AIA 友邦人壽攜手華南銀行推出「華利雙享」退休與傳承同步布局 | 金融脈動 | 金融",
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQdEJPMWxRamR1cG1yYXpOZ2hkSHJHa0g5dlhLMXZSVUR4dG90NU10WHVrUy01WjJveUh2alEwb0xweDhwR0V1MENFTVRFSEthRXcwYUxLTFRRRXpMaVZuTUJ5VVFYNUtxUGJPZzYxTVB2Y2ZuSXJ5MS01X1dmekRTaw?oc=5",
+      "published": "2026/12/09 10:18",
+      "publishedAt": "Wed, 09 Dec 2026 02:18:12 GMT",
+      "timestamp": 1796782692.0,
+      "affectedStocks": [
+        {
+          "code": "2880",
+          "name": "華南金"
+        }
+      ]
+    },
+    {
+      "source": "經濟日報",
+      "title": "AIA 友邦人壽攜手華南銀行推出「華利雙享」退休與傳承同步布局",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNU2E0WTJZcUNTd2tOSzVmakFXT1pfM3pYSFd3d3VpWGE1cnpiZlh4czlzc3VCZ0RIclJPeXN0ZERYYmVoVnBNZEpsQkxQb09HTHVBOXZqV1JrQjBfWGVNNHUyN3psbjZkWVpsYWxnanFGRHI1cGNJSWNacFI5T1RsSFp3SC3SAV9BVV95cUxOaVBKVldWbHJoS3JQQlFOLVRDWWQ5LUdxNURNcVp2UHpweFpmd2hhZ2J3cHpQZjZsMzhvVW5fVXduSXhYMzJWSE13R3RMVW1OZTc3V1g5LUl0NWF5RWN2WQ?oc=5",
+      "published": "2026/12/09 10:18",
+      "publishedAt": "Wed, 09 Dec 2026 02:18:12 GMT",
+      "timestamp": 1796782692.0,
+      "affectedStocks": [
+        {
+          "code": "2880",
+          "name": "華南金"
+        }
+      ]
+    },
+    {
+      "source": "時報新聞",
+      "title": "《大陸金融》人民幣貶值0.19分 中間價6.7081元",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5jbnhOLURFcjlFVlRGUF9IQ2MybnhTdzJYSEtIc3lKTFBYelktRmcwc1hTYWhHdTVYbG5lMG92aVkwVDBWLUxITXJnSHIwbXJkdDNtVkFUcXE1OENoNDVMdndDWDhaZHRlN3c?oc=5",
+      "published": "2026/12/09 09:41",
+      "publishedAt": "Wed, 09 Dec 2026 01:41:12 GMT",
+      "timestamp": 1796780472.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "時報新聞",
+      "title": "《金融》高利率成新常態 中信銀：2027年聚焦AI、美日與優質新興市場",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE80blFybjhWY0R3dTR2Njdzb2p4WWVJOG5UY0kzMlRDVUUzNTZkWHpNS20yZ2JDQlVJU2N5MUpCRzYyX2R5QlhBWWZPeS1ubXdnLWMxSUFiY1M5SDN1c3J0OHQ1T3gzM1NVQmFJVEF3?oc=5",
+      "published": "2026/12/09 09:39",
+      "publishedAt": "Wed, 09 Dec 2026 01:39:24 GMT",
+      "timestamp": 1796780364.0,
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        }
+      ]
+    },
+    {
+      "source": "經濟日報",
+      "title": "歐洲投資銀行挹注9億元 助烏克蘭學校醫院建避難所",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBjVUU4OWFJa1RFdFlTa1J6akJ3cU5ZM1lwR3p0d2VIZFgtWGZFQUZELXJpTGJLeEZBR0dYcU5ON0haRE8wa3pNU0g5TllsQzNuR05vNXpwc2tBZ9IBX0FVX3lxTE1qNFU2aHJITDFHLWZyUUJ1RWpGeFNPU3UycUR0Sk1ZM1h5LTZ4SDdLanNYT0JucTlYNDd1NWtEc2RjRnN4VUJIZVlsNF90ZTA1NWp3WTRlZUxLOU9IR2FZ?oc=5",
+      "published": "2026/12/09 09:36",
+      "publishedAt": "Wed, 09 Dec 2026 01:36:25 GMT",
+      "timestamp": 1796780185.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "中央社",
+      "title": "台股早盤跌近400點 台積電最低2105元",
+      "link": "https://www.cna.com.tw/news/afe/202612090029.aspx",
+      "published": "2026/12/09 09:14",
+      "publishedAt": "Wed, 09 Dec 2026 09:14:39 +0800",
+      "timestamp": 1796778879.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "FTNN新聞網",
+      "title": "擁可成、華航、漢唐！00940月配0.06元維持新高今最後買進日 年化配息率逾6%股民再減2千人",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBmMVVEVkNSQno3aV96dWw2eGZVdlltMTZoTmNiVFVwb1hZc3g3TVpCeGVwb1hDRzhfRWl2N05haVFiMGgzVnZrOWh2NA?oc=5",
+      "published": "2026/12/09 08:50",
+      "publishedAt": "Wed, 09 Dec 2026 00:50:00 GMT",
+      "timestamp": 1796777400.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "FTNN新聞網",
+      "title": "台灣人壽54萬筆個資外洩怎麼辦？金管會揭「求償依據、賠償金額算法」 台壽公布2支諮詢專線",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFAwSXdsbjgtMlJKV1VhZU1Tb05JeU9nblVoazhiaGVvczFtbG93Zk83TW4yeEJvTGVGeTJTWDdXYWdEcllndnJVV0ZKMA?oc=5",
+      "published": "2026/12/09 08:16",
+      "publishedAt": "Wed, 09 Dec 2026 00:16:00 GMT",
+      "timestamp": 1796775360.0,
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        }
+      ]
+    },
+    {
+      "source": "中央社",
+      "title": "輝達連5黑 法人：台股成交量續減、回探支撐壓力仍在",
+      "link": "https://www.cna.com.tw/news/afe/202612090016.aspx",
+      "published": "2026/12/09 07:57",
+      "publishedAt": "Wed, 09 Dec 2026 07:57:11 +0800",
+      "timestamp": 1796774231.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "富聯網",
+      "title": "《台北股市》投信08日買超股：第一金、華航、永豐金",
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNN2ZTR1U5U1RVMElEbi1TaGFnSFd6MWhtemU0NlJyNHQ3aW1qRk5IUi1taERlUWNUSHd0MFFZVDR1VHZQZk5XWGl3T3JLelpOTEsyaGVkcXY2Umc5d0hJcEI2ajZ2NWxmWUVPV2pxUWxfcE1FNEZFamdsZGp4aGpCMHlwNjQ3cnFS?oc=5",
+      "published": "2026/12/09 07:31",
+      "publishedAt": "Tue, 08 Dec 2026 23:31:00 GMT",
+      "timestamp": 1796772660.0,
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        },
+        {
+          "code": "2892",
+          "name": "第一金"
+        }
+      ]
+    },
+    {
+      "source": "鉅亨網",
+      "title": "AI安全恐慌引爆！美股資安相關ETF單週飆18%創紀錄 將成股市新贏家？",
+      "link": "https://news.cnyes.com/news/id/6685152",
+      "published": "2026/12/09 07:30",
+      "publishedAt": "Wed, 09 Dec 2026 07:30:06 +0800",
+      "timestamp": 1796772606.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "聚財網",
+      "title": "USDC也能直接匯款！奧丁丁新平台上線 跨境支付打通83國銀行",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9WZmk0ekJzN0VTLUljVVo0WHYtMnU2dndVUUZ0NUFXZ3IzZmp2MW4xYm84Yl82Q05NRmdua1pId21pcWVVVmJJNUpLTGg?oc=5",
+      "published": "2026/12/09 06:31",
+      "publishedAt": "Tue, 08 Dec 2026 22:31:09 GMT",
+      "timestamp": 1796769069.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "時報新聞",
+      "title": "鴻海、廣達、緯創、緯穎、英業達…5檔老AI能衝破天花板？大咖法人選它看漲逾5成 - 上市櫃",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5fMnJMeWFXdVVlSXpDWHRiZWp4TDJwV3ZJdjliS2txS3FpZkdyZFVHcmRqM053ZEVSRW5uY3BkaHI5bHZYSUZzNE9jTXFUS1lFYTJFekJNVmlBM1lFOWxZaWw2MDRLNWRDUGc?oc=5",
+      "published": "2026/12/09 06:21",
+      "publishedAt": "Tue, 08 Dec 2026 22:21:56 GMT",
+      "timestamp": 1796768516.0,
+      "affectedStocks": []
+    },
+    {
       "source": "證交所重訊",
       "title": "【6024 群益期】公告本公司自行結算115年11月份獲利情形",
       "link": "https://mops.twse.com.tw/mops/web/t05st01?co_id=6024",
@@ -3113,6 +3399,15 @@
       ]
     },
     {
+      "source": "中央社",
+      "title": "聯準會公布利率決策前夕 美股多收高",
+      "link": "https://www.cna.com.tw/news/afe/202612090011.aspx",
+      "published": "2026/12/09 06:00",
+      "publishedAt": "Wed, 09 Dec 2026 06:00:57 +0800",
+      "timestamp": 1796767257.0,
+      "affectedStocks": []
+    },
+    {
       "source": "Yahoo股市",
       "title": "【美股盤後】多收高",
       "link": "https://tw.stock.yahoo.com/news/%E7%BE%8E%E8%82%A1%E7%9B%A4%E5%BE%8C-%E5%A4%9A%E6%94%B6%E9%AB%98-215700471.html",
@@ -3184,6 +3479,15 @@
       "source": "時報新聞",
       "title": "OTP驗證明年首季底退場- 財經要聞- 工商時報",
       "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13VnBZRUpwdXR2ZUk4d05SYi1nTktLNUNOaU56OEFQUGs1SXl6Vlo0VGtXLTl5SVNDcE1IWHlhVVpXUVJwc3JrYmlJXzdlejRrNGg1Y0hhbEJRc2hLSUFkM2dSU3ZDMVctNTlR?oc=5",
+      "published": "2026/12/09 04:10",
+      "publishedAt": "Tue, 08 Dec 2026 20:10:00 GMT",
+      "timestamp": 1796760600.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "時報新聞",
+      "title": "Q3壽險業CSM餘額 衝2.74兆",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5YV2RuYWppdEFSNTRxSHBNd21xVWtsd3VENHRDc0oxaEQ3cjNraFFaNVJ1VGhHdm9Ub0laeFVWWDF4Z3YxTUdqM21ZTmVodzREY1Awcm5KeEF5VkowUzhvNzd4SlFWSjZ2U09r?oc=5",
       "published": "2026/12/09 04:10",
       "publishedAt": "Tue, 08 Dec 2026 20:10:00 GMT",
       "timestamp": 1796760600.0,
@@ -4194,6 +4498,15 @@
     },
     {
       "source": "FTNN新聞網",
+      "title": "EPS預估13.9元衝31.5元！不是欣興、南電「這載板黑馬」目標價看630元美系GPU、輝達VR平台動能挹注",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBxdFU2dlQydURuRWVoUlB3TUFUMkNwUVJWdEV6ZjlCdHZqcEFCN0JkQUpscXBVM1VXOFdhTThSSFpEaFhyLTR1a3dFMA?oc=5",
+      "published": "2026/12/08 13:50",
+      "publishedAt": "Tue, 08 Dec 2026 05:50:00 GMT",
+      "timestamp": 1796709000.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "FTNN新聞網",
       "title": "14萬股民歡呼！00400A重倉聯發科、台光電、奇鋐「強漲1.37%」填息達陣 股息這天入帳",
       "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE02cmJqaU9xMmp2enV6UVFPVWh4Nm9QSU05el8wX0ZnZUltNGx2T283cTFQTnNIN2xuTm1EZU1xRmFXRjJXM0tLZXFIRQ?oc=5",
       "published": "2026/12/08 13:12",
@@ -4287,6 +4600,15 @@
       "affectedStocks": []
     },
     {
+      "source": "FTNN新聞網",
+      "title": "記憶體部分回神！華邦電跌逾3%、群聯失守1700元 模組、封測廠多走揚",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE90VWUwdXZKSldPTy0xM21oYWdGUXh6NmhwbkZ0SEJwNjZzQXExRlBMVnRwdEZpaURzeko3clVxOEIyUGo1dzM5X04yYw?oc=5",
+      "published": "2026/12/08 11:05",
+      "publishedAt": "Tue, 08 Dec 2026 03:05:00 GMT",
+      "timestamp": 1796699100.0,
+      "affectedStocks": []
+    },
+    {
       "source": "鉅亨網",
       "title": "美股不睡了！23小時新制引爆 法人點名台幣計價ETF免換匯與滑價風險",
       "link": "https://news.cnyes.com/news/id/6675681",
@@ -4320,6 +4642,15 @@
       "published": "2026/12/08 10:46",
       "publishedAt": "Tue, 08 Dec 2026 02:46:45 GMT",
       "timestamp": 1796698005.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "FTNN新聞網",
+      "title": "特斯拉SpaceX合併告吹！台廠低軌衛星逆勢升空「這檔」唯一漲停 昇達科噴8%、鷹家漲半根",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ES0FyRzZMRHpUUzZVRFB2NUY1ZEtQWVRRMmt5QmpKYTNwRHBsQ3pONExta0ZnUjA3QXI4YzJhVXNJNmVCZk8wcGNyOA?oc=5",
+      "published": "2026/12/08 10:43",
+      "publishedAt": "Tue, 08 Dec 2026 02:43:00 GMT",
+      "timestamp": 1796697780.0,
       "affectedStocks": []
     },
     {
@@ -4538,6 +4869,20 @@
       "affectedStocks": []
     },
     {
+      "source": "時報新聞",
+      "title": "華銀攜凱基人壽推華盈守富- 產業特刊- 工商時報",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9PMjVHelFrN21GOHllTUR2QmdEQmNDS01qRGtqU1ItWEhObmdFY1oyLS1iOEt4R3EwNkh4aFBlYjNPN2ctRG1heXBqMmdrTVIyeGU2dko3LWJMUHJJcGlWU2EwUXlmLTlzWFNB?oc=5",
+      "published": "2026/12/08 04:10",
+      "publishedAt": "Mon, 07 Dec 2026 20:10:00 GMT",
+      "timestamp": 1796674200.0,
+      "affectedStocks": [
+        {
+          "code": "2883",
+          "name": "凱基金"
+        }
+      ]
+    },
+    {
       "source": "經濟日報",
       "title": "13家金控明年現金總股息挑戰4,000億元新高 配息卻添兩大變數",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9STFZWUEFmSlV2UlcyVWRQWkdtaFR0N2MwNWFXcmZHbnFzSV9oUWwzYlFwdmlheTBOdzY0Vmo5ZXhsM1lNYVlzV2hFNGtFaW02SUNfeUNBcHhHUdIBX0FVX3lxTE02Rnd6ZDcxcmhQdkRGMnZjbUF1bk5ZV29GQzlhQXJQMDdQc25xZWNGTEIxVGstcy1IY3BWTmpRc1lSdUMxZnNMclFNZ1ZoSEQ3aEphLUt4YXRKcjYzbVRN?oc=5",
@@ -4604,6 +4949,15 @@
       "source": "經濟日報",
       "title": "獨家：沒有生物辨識也能讓OTP退場 銀行公會找到「手機搖一搖」解方 | 金融脈動 | 金融",
       "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9uSUJKdldGcElBU3ZwT0V2LVprd3RtSUgtc05aMkJpSXFSa0F0NEEzTnRhRnZhT1NrblJYeEk0NUx2eGZKZklKUHZxbkFIdUNmSHJPdmxmWE1aRkJQOGp5UUtIX2JGQmtFeWZEekVCLUNzN2tfbUV3?oc=5",
+      "published": "2026/12/07 23:49",
+      "publishedAt": "Mon, 07 Dec 2026 15:49:35 GMT",
+      "timestamp": 1796658575.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "經濟日報",
+      "title": "獨家：沒有生物辨識也能讓OTP退場 銀行公會找到「手機搖一搖」解方",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE12QndoeC05cVU2bU42Sm1aNlpyZ05hNUZxX2FIcnNfdnRlRzBZNGJTOXNtZWk5eFNJUTRtdVhUTXNLeDdmbVl1VERTRF9oNlVJelJDak13ZU1iUdIBX0FVX3lxTE5vMkxrTUVrNVRvSW5HYXc0MDh2Yk9WTGNLMTdmQnhtNFJibEpja2kyTXlieGRva1JOWmFVTGVEb1lSRWNJM2JCYXFTRWcyRldXemtqdkdQaGx1NS1JZ25r?oc=5",
       "published": "2026/12/07 23:49",
       "publishedAt": "Mon, 07 Dec 2026 15:49:35 GMT",
       "timestamp": 1796658575.0,
@@ -4844,6 +5198,20 @@
     },
     {
       "source": "經濟日報",
+      "title": "華南銀行攜手AIA友邦人壽推出「華利雙享」 退休與傳承同步布局 | 財富管理 | 商情",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1NSTdpbXJ1dElGazRnWVc0Ukd1aFU4RlFqN0xkVS1BLUNKREt5dUhMZUppTTFMTWtkQy1FTk5SWW5qQkhkcWRPUkY2Mkt5WnZTWDB5YmllZjNRdw?oc=5",
+      "published": "2026/12/07 16:01",
+      "publishedAt": "Mon, 07 Dec 2026 08:01:42 GMT",
+      "timestamp": 1796630502.0,
+      "affectedStocks": [
+        {
+          "code": "2880",
+          "name": "華南金"
+        }
+      ]
+    },
+    {
+      "source": "經濟日報",
       "title": "中信傳併購安泰銀？兩家銀行說話了",
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE84OTVUZXlTZng5WVgyQ0tqWGhMb1ZjNTZtQXZPWE95Q1VHT3hSZGRVZkViODJGSHpUMmg0V2JZNXJMYksxLXhaS1JjbGZ3VVZialRFM1NkTDYwQdIBX0FVX3lxTE9DSmRWSVlwUjE0bjRUWnBtUmsyTEp0ekd6NFhVdXExUUFNc09HMTdiM2pwdHRVdzZydVYyTEtDTXkxbmh5aHRlQ0E5dVVtZ0tzTGE5RkdGbW9OUk9wZkF3?oc=5",
       "published": "2026/12/07 16:00",
@@ -5003,6 +5371,20 @@
       ]
     },
     {
+      "source": "經濟日報",
+      "title": "保誠人壽攜彰銀首賣「美享相傳外幣終身壽險」兼顧財富傳承與資金運用",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xMGR5RFZWWGVrZnpxLWRzVnQ4bnRfaXFLbU1IUXd4TTdtLWVSQXRSYzhkaVVlY0tHak52MkRFVDBsY2x1Yzgzbm5ib1FtRW9QWWFreDNKeVhUZ9IBX0FVX3lxTE5aeDBjeUxoRmVpTTZpbHBvQzVUVmNxQmhiV3JhbmkwTVNyRGVkOGlFc0NfLXVyU1VjYnBWdDdoTnNFZ0tsTEo1ekctV2tNYlNKZGVWOHJCMzd0Nk11SDBV?oc=5",
+      "published": "2026/12/07 12:19",
+      "publishedAt": "Mon, 07 Dec 2026 04:19:22 GMT",
+      "timestamp": 1796617162.0,
+      "affectedStocks": [
+        {
+          "code": "2801",
+          "name": "彰銀"
+        }
+      ]
+    },
+    {
       "source": "時報新聞",
       "title": "《金融》銀行不能只認證不認人數位金融風險不應轉嫁全民- 其他",
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBCd2R5eXpSYkZSR0kycnNnaWlHQVlyZlhEenNyTTY0cll3bENDX0plU1JvYTJRTTBSUXIzRFpid1RkUk9Fckxvd1JqYU5OVXE1azh1cXowZVkwQ0ZxTFE3YXJ6ZzNHQ2ZoN3c?oc=5",
@@ -5119,6 +5501,15 @@
       "published": "2026/12/07 10:00",
       "publishedAt": "Mon, 07 Dec 2026 02:00:00 GMT",
       "timestamp": 1796608800.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "時報新聞",
+      "title": "勞保紓困貸款最高10萬來了！12／18開辦 申請資格、流程一次看",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rdjNCTDAwSUVwbC1BVW8tbE9RdFNPNlVnMk54dUU1R0FseUszeTlBQ2VnZm1Bd25DUUIyOUxIRV9wU1MzZm95dG5VRFVTMnNCX0ZhbTBDM05ybWp2a2o3ZjcxcFFnSnBXdEFEaXRR?oc=5",
+      "published": "2026/12/07 09:52",
+      "publishedAt": "Mon, 07 Dec 2026 01:52:21 GMT",
+      "timestamp": 1796608341.0,
       "affectedStocks": []
     },
     {
@@ -5499,6 +5890,15 @@
       "published": "2026/12/06 15:51",
       "publishedAt": "Sun, 06 Dec 2026 07:51:00 GMT",
       "timestamp": 1796543460.0,
+      "affectedStocks": []
+    },
+    {
+      "source": "FTNN新聞網",
+      "title": "輝達暴跌近8%、台股4萬點保衛戰開打！分析師揭12月盤勢觀察重點2大題材獲點名「資金避風港」",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE90VTMwMVZGakpSS2tfaExyQmg5RHlGbGc2MnBwVzNhcEVjVngxZHIxRnhsX1Q0SFlLeTY4b0IxWWhSZUxmbXU5OVVJaw?oc=5",
+      "published": "2026/12/06 15:34",
+      "publishedAt": "Sun, 06 Dec 2026 07:34:00 GMT",
+      "timestamp": 1796542440.0,
       "affectedStocks": []
     },
     {
@@ -7294,6 +7694,20 @@
         {
           "code": "2881",
           "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "source": "經濟日報",
+      "title": "國泰世華銀行首度囊括雙料國際大獎 獲評選「2026台灣最佳銀行」",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hYjJoNDk4UUgxcGJGNnFnMmp3VDNmYlVtbXJIVEw5eGNvN0lPYTdranE1ZUhJLVJsU2ZQU2toV1R3NUZJcGw2MnM4OUFMTmVqWUVYVndQZWthUdIBX0FVX3lxTFBGZmdSb0xUMDZSTFNoYy0zRGJ0X2dUMEZYczBhTTNFRmJMRVVWYl9YdkJXR1phZjI4UEdGZFp3WExiZzZNNF9aSEJhcENSUWZkdUtyWU5iZVBsOGZXckVB?oc=5",
+      "published": "2026/12/03 17:36",
+      "publishedAt": "Thu, 03 Dec 2026 09:36:27 GMT",
+      "timestamp": 1796290587.0,
+      "affectedStocks": [
+        {
+          "code": "2882",
+          "name": "國泰金"
         }
       ]
     },
@@ -9600,6 +10014,20 @@
       ]
     },
     {
+      "source": "Newtalk新聞",
+      "title": "明年股利有望創高？前10月調整後大賺2,457億國泰金：金額將充分反映獲利| 財經",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1tLW5vV3RZZnhzQ1ZrNTkxWllGbzlKYlhGd3RuVURuMWR0b1JUWEJ5eTFMdWdEMWEwUk5IWF80MlRNOW1sSUVjSjdjaEU2UXR1bzg1TW5qekdlVE0?oc=5",
+      "published": "2026/11/27 16:05",
+      "publishedAt": "Fri, 27 Nov 2026 08:05:58 GMT",
+      "timestamp": 1795766758.0,
+      "affectedStocks": [
+        {
+          "code": "2882",
+          "name": "國泰金"
+        }
+      ]
+    },
+    {
       "source": "Yahoo股市",
       "title": "國泰金法說會2》談明年股利 國泰金：配發率參考35% 法人估股利破6元",
       "link": "https://news.google.com/rss/articles/CBMiswNBVV95cUxNZmZKemZpTXRiNWJVZnhoVW1MUEl0R2ZrazYxY3VsWlNWWEhpUDZpR2lpd2cwWUhzOHV3RU9ibTVhdlZIaVFIT0lUbzl1VjJMM1NWeDZDbWkwYzBNYWUzTEZuOTZpT0lXRE9XZTJzbUlYWjVZVk9nbDA3TldCZ2pxVXZmYXJhRzY3Zkk2X0lXNG04V3d2UXRRSmpGeER4ZFNVc0MweHRYazNpRF9FVUJoa3EtckJfWDFaeEFWT0o1QXI1T2RKSVFGbDhRczBfTEN2WFJzWmxYMFlJVExhc2ttU0FwcUdRa1ZrVzdEYzRRWlVFOXQzS19Ra0t5bDJmb09SMURtSjB0RFJpQ0toemFiSHFWOVIyUWh4Q3FSY0Qzd1RiQnJxTHhjV3IzYTc0NGlPb0ZlS0NWaHhfNEg1amM2ajdlaWJ3N21RTTE4RlBhN3psZ2tzRDJXVk16d3ItdE1sX3UzbGpJbXhvM3ZrY3ZhN3RkcnNVU3pIcjNKMW5DaWVTcDJBLXBOX2hvODlCRWhDN0NOLXlBbHJTVk1BWGJycmhJSkFzOHltRXQyTnR0LUFjV1E?oc=5",
@@ -10562,6 +10990,20 @@
       "affectedStocks": []
     },
     {
+      "source": "品觀點",
+      "title": "永豐金法說記者會回應自家股價股利、台股展望 估台美均將升息！",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE92eXA0YktRNUs0TElUck5TZjBJMUFtWGtxZ0IybHpBeTJHU1RmUVVzeFNLMFBrbEplUWRPX2t2a2lNdjNWNHhLUURYZ0d1YnQ4M0kzbw?oc=5",
+      "published": "2026/11/23 14:48",
+      "publishedAt": "Mon, 23 Nov 2026 06:48:36 GMT",
+      "timestamp": 1795416516.0,
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
       "source": "FTNN新聞網",
       "title": "明年金控股利能領多少？6大金控明起接力開法說 國泰金前3季獲利居冠、EPS達6.94元",
       "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1xeWdFVzZidnQ0NDkyUjQ0d3VnV3l5NGpDc3Z6dmU4ZzZMNGRmeTFlb2ZUR3VucGE4OGZ4WGdlcWFJNlFvTjJGMmNGMA?oc=5",
@@ -10968,6 +11410,15 @@
           "name": "玉山金"
         }
       ]
+    },
+    {
+      "source": "PChome Online 新聞",
+      "title": "外資賣超381億 4金控進買超前10名",
+      "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPUnlpZEZQb1BNd2tQSU5YRkNLXzU2OHVnYXNmaUlqY280SWFGX3BCYWc3LW5vSnpCdTE4V1dWMU4tX2dnNUs3Z1JSVS1SZ2NoZVZ0NlBmQXJtcWk0MlZwVGVJR2FtNzVhbUotR0prODV0cVFqZlJlalNHUFEzVDBLcTk5SEVmekRfVFFv?oc=5",
+      "published": "2026/11/17 16:00",
+      "publishedAt": "Tue, 17 Nov 2026 08:00:00 GMT",
+      "timestamp": 1794902400.0,
+      "affectedStocks": []
     },
     {
       "source": "Yahoo股市",
