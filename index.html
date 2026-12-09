@@ -163,12 +163,12 @@
           <div style="overflow-x:auto;">
             <table>
               <thead>
-                <tr><th>發放年度</th><th>對應財報 EPS (元)</th><th>現金股利</th><th>股票股利</th><th>合計股利</th><th>除息前一日收盤價</th><th>殖利率</th><th>盈餘配息率</th><th>填息天數</th></tr>
+                <tr><th>盈餘年度</th><th>財報 EPS (元)</th><th>現金股利</th><th>股票股利</th><th>合計股利</th><th>除息前一日收盤價</th><th>殖利率</th><th>盈餘配息率</th><th>填息天數</th></tr>
               </thead>
               <tbody id="divTbody"></tbody>
             </table>
           </div>
-          <div style="font-size:11px;color:var(--text-3);margin-top:8px;">* 依實際除權息發放年度排列（例如 2026 發放年度之股利與填息天數，係配發 2025 年度財報盈餘）。</div>
+          <div style="font-size:11px;color:var(--text-3);margin-top:8px;">* 全部欄位均直接讀取官方財報與除權息紀錄（已結算未配息年度顯示 0.00，尚未召開股東會決議之當年度顯示 —）。</div>
 
           <div class="calc-wrap">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
@@ -384,20 +384,8 @@ function renderDivTable() {
   const banner = document.getElementById("epsBanner");
   const realEpsObj = curStock.latestEps;
   const annEpsMap = curStock.annualEps || {};
-  const rawDivs = curStock.divHistory || {};
+  const histDivs = curStock.divHistory || {};
   const currentYear = new Date().getFullYear();
-
-  // 方法 A：統一以「除權息發放年度 (2021~2026)」呈現
-  // 若該檔股票的 divHistory 尚未有 2026 key（舊腳本以盈餘年度存檔），自動將 key +1 對齊至發放年度
-  let histDivs = {};
-  if (rawDivs["2026"]) {
-    histDivs = rawDivs;
-  } else {
-    Object.keys(rawDivs).forEach(y => {
-      const payYr = Number(y) + 1;
-      if (!isNaN(payYr)) histDivs[String(payYr)] = rawDivs[y];
-    });
-  }
 
   const availEpsYears = Object.keys(annEpsMap).sort((a, b) => Number(b) - Number(a));
   if (availEpsYears.length > 0) {
@@ -410,22 +398,18 @@ function renderDivTable() {
     banner.textContent = "請執行 GitHub Actions 同步公開資訊觀測站財報 EPS 與除權息資料";
   }
 
-  const years = [2026, 2025, 2024, 2023, 2022, 2021];
+  const yearSet = new Set([2025, 2024, 2023, 2022, 2021]);
+  Object.keys(histDivs).forEach(y => yearSet.add(Number(y)));
+  Object.keys(annEpsMap).forEach(y => yearSet.add(Number(y)));
+  const years = Array.from(yearSet).filter(y => y >= 2021 && y <= 2026).sort((a, b) => b - a);
 
-  document.getElementById("divTbody").innerHTML = years.map(payYr => {
-    const h = histDivs[String(payYr)];
-    // 發放年度 payYr 對應前一年 (payYr - 1) 之財報盈餘 EPS
-    const earnYr = payYr - 1;
-    const hasEarnEps = annEpsMap[String(earnYr)] !== undefined && annEpsMap[String(earnYr)] !== null;
-    const hasSameYrEps = annEpsMap[String(payYr)] !== undefined && annEpsMap[String(payYr)] !== null;
-    const isLatestQ = !hasEarnEps && !hasSameYrEps && realEpsObj && Number(realEpsObj.year) === earnYr && realEpsObj.eps !== undefined;
+  document.getElementById("divTbody").innerHTML = years.map(yr => {
+    const h = histDivs[String(yr)];
+    const hasEps = annEpsMap[String(yr)] !== undefined && annEpsMap[String(yr)] !== null;
+    const isLatestQ = !hasEps && realEpsObj && Number(realEpsObj.year) === yr && realEpsObj.eps !== undefined;
+    const eps = hasEps ? Number(annEpsMap[String(yr)]) : (isLatestQ ? Number(realEpsObj.eps) : null);
 
-    const eps = hasEarnEps
-      ? Number(annEpsMap[String(earnYr)])
-      : (isLatestQ ? Number(realEpsObj.eps) : (hasSameYrEps ? Number(annEpsMap[String(payYr)]) : null));
-    const epsTag = hasEarnEps ? `${earnYr}財報` : (isLatestQ ? `${earnYr}累計` : '財報');
-
-    const isSettledNoDiv = (!h && payYr <= currentYear && eps !== null);
+    const isSettledNoDiv = (!h && yr < currentYear && eps !== null);
 
     const cash = h && h.cash !== undefined ? Number(h.cash) : (isSettledNoDiv ? 0.0 : null);
     const stk = h && h.stock !== undefined ? Number(h.stock) : (isSettledNoDiv ? 0.0 : null);
@@ -437,8 +421,8 @@ function renderDivTable() {
     const days = (h && typeof h.fillDays === "number" && h.fillDays > 0) ? h.fillDays + " 天" : "—";
 
     return `<tr>
-      <td><strong>${payYr}</strong></td>
-      <td class="mono" style="color:var(--blue);font-weight:700;">${eps !== null ? eps.toFixed(2) + '<span class="pill-real">' + epsTag + '</span>' : '—'}</td>
+      <td><strong>${yr}</strong></td>
+      <td class="mono" style="color:var(--blue);font-weight:700;">${eps !== null ? eps.toFixed(2) + '<span class="pill-real">' + (isLatestQ ? '累計' : '財報') + '</span>' : '—'}</td>
       <td class="mono">${cash !== null ? cash.toFixed(2) : '—'}</td>
       <td class="mono">${stk !== null ? stk.toFixed(2) : '—'}</td>
       <td class="mono"><strong>${tot !== null ? tot.toFixed(2) : '—'}</strong></td>
