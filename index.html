@@ -79,9 +79,9 @@
     .news-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border); }
     .news-link { text-decoration: none; color: inherit; }
     .news-link:hover .news-title { color: var(--blue); }
-    .news-top-line { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); margin-bottom: 5px; }
+    .news-top-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); margin-bottom: 5px; }
     .news-tag-blue { background: var(--blue-soft); color: var(--blue); padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; display: inline-block; }
-    .news-stocks-bottom { margin-top: 5px; font-size: 12px; color: var(--stock-gold); font-weight: 600; line-height: 1.5; }
+    .news-stocks-inline { color: var(--stock-gold); font-weight: 600; }
     .stock-inline-btn { background: none; border: none; padding: 0; font: inherit; color: var(--stock-gold); cursor: pointer; }
     .stock-inline-btn:hover { text-decoration: underline; }
     .acad-grid { display: grid; gap: 12px; }
@@ -390,7 +390,8 @@ function renderDivTable() {
   const availEpsYears = Object.keys(annEpsMap).sort((a, b) => Number(b) - Number(a));
   if (availEpsYears.length > 0) {
     const latestYr = availEpsYears[0];
-    banner.innerHTML = `公開資訊觀測站最新年度財報 EPS（${latestYr} 年度）：<strong style="color:var(--blue);">${Number(annEpsMap[latestYr]).toFixed(2)} 元</strong> <span class="pill-real">官方財報</span>`;
+    const displayYr = Number(latestYr) + 1;
+    banner.innerHTML = `公開資訊觀測站最新年度財報 EPS（${displayYr} 年度）：<strong style="color:var(--blue);">${Number(annEpsMap[latestYr]).toFixed(2)} 元</strong> <span class="pill-real">官方財報</span>`;
   } else if (realEpsObj && realEpsObj.eps !== undefined) {
     const qLabel = realEpsObj.quarter ? `第 ${realEpsObj.quarter} 季累積` : "最新財報";
     banner.innerHTML = `公開資訊觀測站最新財報 EPS：<strong style="color:var(--blue);">${realEpsObj.year} 年 ${qLabel} ${Number(realEpsObj.eps).toFixed(2)} 元</strong> <span class="pill-real">官方財報</span>`;
@@ -398,18 +399,18 @@ function renderDivTable() {
     banner.textContent = "請執行 GitHub Actions 同步公開資訊觀測站財報 EPS 與除權息資料";
   }
 
-  const yearSet = new Set([2025, 2024, 2023, 2022, 2021]);
-  Object.keys(histDivs).forEach(y => yearSet.add(Number(y)));
-  Object.keys(annEpsMap).forEach(y => yearSet.add(Number(y)));
-  const years = Array.from(yearSet).filter(y => y >= 2021 && y <= 2026).sort((a, b) => b - a);
+  const years = [2026, 2025, 2024, 2023, 2022, 2021];
 
-  document.getElementById("divTbody").innerHTML = years.map(yr => {
-    const h = histDivs[String(yr)];
-    const hasEps = annEpsMap[String(yr)] !== undefined && annEpsMap[String(yr)] !== null;
-    const isLatestQ = !hasEps && realEpsObj && Number(realEpsObj.year) === yr && realEpsObj.eps !== undefined;
-    const eps = hasEps ? Number(annEpsMap[String(yr)]) : (isLatestQ ? Number(realEpsObj.eps) : null);
+  document.getElementById("divTbody").innerHTML = years.map(y => {
+    const srcYr = y - 1;
+    const h = histDivs[String(srcYr)];
+    const hasAnnEps = annEpsMap[String(srcYr)] !== undefined && annEpsMap[String(srcYr)] !== null;
+    const isLatestQ = !hasAnnEps && realEpsObj && Number(realEpsObj.year) === srcYr && realEpsObj.eps !== undefined;
 
-    const isSettledNoDiv = (!h && yr < currentYear && eps !== null);
+    const eps = hasAnnEps ? Number(annEpsMap[String(srcYr)]) : (isLatestQ ? Number(realEpsObj.eps) : null);
+    const epsTag = hasAnnEps ? '財報' : '累計';
+
+    const isSettledNoDiv = (!h && srcYr <= currentYear && srcYr >= 2021 && eps !== null);
 
     const cash = h && h.cash !== undefined ? Number(h.cash) : (isSettledNoDiv ? 0.0 : null);
     const stk = h && h.stock !== undefined ? Number(h.stock) : (isSettledNoDiv ? 0.0 : null);
@@ -421,8 +422,8 @@ function renderDivTable() {
     const days = (h && typeof h.fillDays === "number" && h.fillDays > 0) ? h.fillDays + " 天" : "—";
 
     return `<tr>
-      <td><strong>${yr}</strong></td>
-      <td class="mono" style="color:var(--blue);font-weight:700;">${eps !== null ? eps.toFixed(2) + '<span class="pill-real">' + (isLatestQ ? '累計' : '財報') + '</span>' : '—'}</td>
+      <td><strong>${y}</strong></td>
+      <td class="mono" style="color:var(--blue);font-weight:700;">${eps !== null ? eps.toFixed(2) + '<span class="pill-real">' + epsTag + '</span>' : '—'}</td>
       <td class="mono">${cash !== null ? cash.toFixed(2) : '—'}</td>
       <td class="mono">${stk !== null ? stk.toFixed(2) : '—'}</td>
       <td class="mono"><strong>${tot !== null ? tot.toFixed(2) : '—'}</strong></td>
@@ -612,9 +613,9 @@ function getCleanPublisherAndTime(n) {
 }
 
 function mapNewsCategory(src) {
-  if (src === "證交所重訊" || src === "櫃買重訊") return "官方重訊";
+  if (src === "證交所重訊" || src === "櫃買重訊") return "證交所/櫃買重訊";
   if (["經濟日報", "工商時報", "中央社", "鉅亨網", "時報新聞", "FTNN新聞網", "Yahoo股市"].includes(src)) return src;
-  return "其他媒體";
+  return "其他財經媒體";
 }
 
 function renderNews() {
@@ -630,7 +631,7 @@ function renderNews() {
     return { ...n, _title: cleaned.title, _src: cleaned.src, _cat: mapNewsCategory(cleaned.src), _time: cleaned.timeStr };
   });
 
-  const catList = ["ALL", "官方重訊", "經濟日報", "工商時報", "中央社", "鉅亨網", "時報新聞", "FTNN新聞網", "Yahoo股市", "其他媒體"];
+  const catList = ["ALL", "證交所/櫃買重訊", "經濟日報", "工商時報", "中央社", "鉅亨網", "時報新聞", "FTNN新聞網", "Yahoo股市", "其他財經媒體"];
   const barEl = document.getElementById("newsSourceBar");
   if (barEl) {
     barEl.innerHTML = catList.map(cat => {
@@ -660,7 +661,7 @@ function renderNews() {
     ? filtered.map(n => {
         const affected = n.affectedStocks || [];
         const stocksHtml = affected.length > 0
-          ? `<div class="news-stocks-bottom">${affected.map(a => `<button type="button" class="stock-inline-btn" onclick="selectStock('${a.code}')">${a.name}</button>`).join(", ")}</div>`
+          ? `<span class="news-stocks-inline">${affected.map(a => `<button type="button" class="stock-inline-btn" onclick="selectStock('${a.code}')">${a.name}</button>`).join(", ")}</span>`
           : "";
 
         return `<div class="news-item">
@@ -668,11 +669,11 @@ function renderNews() {
             <div class="news-top-line">
               <span class="news-tag-blue">${n._src}</span>
               <span>${n._time}</span>
+              ${stocksHtml}
             </div>
             <a class="news-link" href="${n.link}" target="_blank" rel="noopener">
               <div class="news-title" style="font-size:14px;font-weight:600;line-height:1.45;">${n._title}</div>
             </a>
-            ${stocksHtml}
           </div>
           <a href="${n.link}" target="_blank" rel="noopener" style="font-size:12px;color:var(--blue);white-space:nowrap;text-decoration:none;">閱讀 ↗</a>
         </div>`;
