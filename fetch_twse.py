@@ -436,25 +436,28 @@ def sync_two_month_news(existing_news):
     全媒體來源聚合（官方 RSS + 網域定向檢索 when:60d）：
     - 中央社（CNA）：官方產經證券 RSS (https://feeds.feedburner.com/rsscna/finance)
     - FTNN新聞網、聚財網、時報新聞／工商時報、經濟日報、鉅亨網、Yahoo股市：標準 RSS 聚合端點針對近 60 日 (when:60d) 精準抓取
-    - 證交所／櫃買中心官方重訊：同步收錄 40 檔追蹤金融股的最新重大訊息公告
-    - 保留近 60 天完整新聞庫，單次最高 2,000 則完整收錄上限
+    - 證交所／櫃買中心官方重訊：當日 OpenAPI 快照 + 近 60 日重訊歷史紀錄補抓，保留完整 60 天不洗掉
+    - 保存視窗 60 天，單次最高 2,000 則完整收錄，僅標記受影響具體個股
     """
     sixty_days_ago = int((NOW_TW - timedelta(days=60)).timestamp())
     news_by_key = {}
 
+    # 1. 完整保留現有 market_data.json 中近 60 天的所有新聞與官方重訊
     for item in existing_news:
         ts = item.get("timestamp", 0)
         if ts == 0 or ts >= sixty_days_ago:
             key = item.get("title", "").strip()
             if key:
+                if item.get("source") == "官方重訊":
+                    item["source"] = "證交所重訊"
                 news_by_key[key] = item
 
-    # 1. 證交所／櫃買中心官方重訊
+    # 2. 證交所／櫃買中心當日重大訊息快照（t187ap04_L / mopsfin_t187ap04_O）
     mops_sources = [
-        ("證交所重訊", "https://openapi.twse.com.tw/v1/opendata/t187ap04_L", "https://mops.twse.com.tw/mops/web/t05st01?co_id="),
-        ("櫃買重訊", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O", "https://mops.twse.com.tw/mops/web/t05st01?co_id="),
+        ("證交所重訊", "https://openapi.twse.com.tw/v1/opendata/t187ap04_L"),
+        ("櫃買重訊", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O"),
     ]
-    for src_label, mops_url, link_prefix in mops_sources:
+    for src_label, mops_url in mops_sources:
         mops_news = fetch_json(mops_url) or []
         for r in mops_news:
             code = str(r.get("公司代號", "")).strip()
@@ -472,29 +475,56 @@ def sync_two_month_news(existing_news):
                         "source": src_label,
                         "published": f"{d_slash} {hhmm}",
                         "timestamp": ts,
-                        "link": f"{link_prefix}{code}",
+                        "link": f"https://mops.twse.com.tw/mops/web/t05st01?co_id={code}",
                         "affectedStocks": [{"code": code, "name": STOCK_MAP[code]["name"]}],
                     }
 
-    # 2. 官方 RSS + 網域定向檢索（when:60d）
+    # 3. 補抓近 60 日（when:60d）公開資訊觀測站／證交所重大訊息歷史紀錄
+    mops_hist_queries = [
+        f"https://news.google.com/rss/search?q={quote('site:mops.twse.com.tw (富邦金 OR 國泰金 OR 凱基金 OR 玉山金 OR 元大金 OR 兆豐金 OR 中信金 OR 第一金 OR 合庫金 OR 華南金 OR 永豐金 OR 台新新光金 OR 國票金) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        f"https://news.google.com/rss/search?q={quote('site:mops.twse.com.tw (彰銀 OR 台中銀 OR 臺企銀 OR 高雄銀 OR 聯邦銀 OR 遠東銀 OR 安泰銀 OR 王道銀行 OR 上海商銀 OR 旺旺保 OR 台產 OR 新產 OR 中再保 OR 第一保 OR 中租-KY) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+        f"https://news.google.com/rss/search?q={quote('\"重訊\" (金控 OR 銀行 OR 產險 OR 證券) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant",
+    ]
+    for mops_q_url in mops_hist_queries:
+        raw_xml = fetch_bytes(mops_q_url, timeout=18)
+        if raw_xml:
+            try:
+                root = ET.fromstring(raw_xml)
+                for item in root.findall(".//item"):
+                    raw_title = (item.findtext("title") or "").strip()
+                    link = (item.findtext("link") or "").strip()
+                    pub_date = (item.findtext("pubDate") or "").strip()
+                    clean_title = raw_title.rsplit(" - ", 1)[0].strip() if " - " in raw_title else raw_title
+                    ts, pub_fmt = parse_pub_datetime(pub_date)
+                    if ts < sixty_days_ago or not clean_title:
+                        continue
+                    affected = match_affected_stocks(clean_title)
+                    if not affected:
+                        continue
+                    src_tag = "櫃買重訊" if any(STOCK_MAP[a["code"]]["market"] == "TPEx" for a in affected) else "證交所重訊"
+                    news_by_key[clean_title] = {
+                        "title": clean_title,
+                        "source": src_tag,
+                        "published": pub_fmt,
+                        "timestamp": ts,
+                        "link": link,
+                        "affectedStocks": affected,
+                    }
+            except Exception as e:
+                print("MOPS history RSS error:", e)
+        time.sleep(0.25)
+
+    # 4. 全媒體來源聚合（官方 RSS + 網域定向檢索 when:60d）
     rss_sources = [
-        # 中央社官方產經證券 RSS
         ("中央社", "https://feeds.feedburner.com/rsscna/finance"),
         ("中央社", f"https://news.google.com/rss/search?q={quote('site:cna.com.tw (金控 OR 金融股 OR 銀行 OR 產險 OR 壽險 OR 股利 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        # FTNN 新聞網
         ("FTNN新聞網", f"https://news.google.com/rss/search?q={quote('site:ftnn.com.tw (金控 OR 金融股 OR 銀行 OR 產險 OR 股利 OR 配息 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        # 聚財網
         ("聚財網", f"https://news.google.com/rss/search?q={quote('site:wearn.com (金控 OR 金融股 OR 銀行 OR 股利 OR 配息 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        # 時報新聞／中時（含工商時報區分）
         ("時報新聞", f"https://news.google.com/rss/search?q={quote('site:chinatimes.com (金控 OR 金融股 OR 銀行 OR 產險 OR 股利 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        # 經濟日報
         ("經濟日報", f"https://news.google.com/rss/search?q={quote('site:money.udn.com (金控 OR 金融股 OR 銀行 OR 產險 OR 股利 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        # 鉅亨網
         ("鉅亨網", f"https://news.google.com/rss/search?q={quote('site:cnyes.com (金控 OR 金融股 OR 銀行 OR 產險 OR 股利 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        # Yahoo 股市
         ("Yahoo股市", "https://tw.stock.yahoo.com/rss?category=tw-market"),
         ("Yahoo股市", f"https://news.google.com/rss/search?q={quote('site:tw.stock.yahoo.com (金控 OR 金融股 OR 銀行 OR 產險 OR 股利 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        # 針對個別中小型銀行／產險／證券股補充檢索（when:60d）
         ("", f"https://news.google.com/rss/search?q={quote('(旺旺保 OR 台產 OR 新產 OR 中再保 OR 第一保 OR 台名 OR 華票 OR 統一證 OR 群益證 OR 元大期 OR 群益期 OR 中租-KY) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
     ]
 
@@ -517,7 +547,6 @@ def sync_two_month_news(existing_news):
                         if not raw_pub_name:
                             raw_pub_name = parts[1].strip()
 
-                    # 判斷標準媒體名稱，對齊前端核心分類
                     final_src = fixed_src
                     if fixed_src == "時報新聞" and "工商" in raw_pub_name:
                         final_src = "工商時報"
@@ -545,7 +574,6 @@ def sync_two_month_news(existing_news):
                     if ts < sixty_days_ago or not clean_title:
                         continue
 
-                    # 僅標記受影響具體個股，排除總經泛標籤
                     affected = match_affected_stocks(clean_title)
                     if not affected:
                         continue
