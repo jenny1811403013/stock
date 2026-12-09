@@ -191,9 +191,11 @@ def sync_finmind_history(stocks_data, kline_data):
         if price_bars:
             kline_data[code] = price_bars[-90:]
 
-        # 2. 歷年真實現金股利、股票股利、除息前一日收盤價與填息天數
+        # 2. 歷年真實現金股利、股票股利、除息前一日收盤價與填息天數（僅寫入已決議配發的 2021~2025 盈餘年度）
         divs = fetch_finmind("TaiwanStockDividend", code, start_date="2021-01-01", end_date=TODAY_STR)
         div_hist = sdata.setdefault("divHistory", {})
+        # 清除先前誤寫入的 2026 盈餘年度重複股利紀錄
+        div_hist.pop("2026", None)
 
         for d in divs:
             yr_raw = str(d.get("year", "")).strip()
@@ -207,7 +209,7 @@ def sync_finmind_history(stocks_data, kline_data):
             elif len(ex_date) >= 4 and ex_date[:4].isdigit():
                 earn_year = int(ex_date[:4]) - 1
 
-            if not earn_year or not (2021 <= earn_year <= 2026):
+            if not earn_year or not (2021 <= earn_year <= 2025):
                 continue
 
             cash = round(
@@ -541,7 +543,6 @@ def sync_two_month_news(existing_news):
                         if not raw_pub_name:
                             raw_pub_name = parts[1].strip()
 
-                    # 若已收錄為官方重訊則不覆蓋
                     if clean_title in news_by_key and news_by_key[clean_title].get("source") in ("證交所重訊", "櫃買重訊"):
                         continue
 
