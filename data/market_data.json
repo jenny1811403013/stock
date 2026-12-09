@@ -2439,9 +2439,9 @@
       "open": 20.4,
       "high": 21.15,
       "low": 20.25,
-      "close": 21.15,
-      "change": 0.6,
-      "changePct": 2.92,
+      "close": 20.45,
+      "change": -0.7,
+      "changePct": -3.31,
       "volumeLots": 1907,
       "institutional": {
         "foreign": 0,
@@ -2587,9 +2587,9 @@
       "open": 13.3,
       "high": 13.65,
       "low": 13.15,
-      "close": 13.6,
-      "change": 0.25,
-      "changePct": 1.87,
+      "close": 13.4,
+      "change": -0.2,
+      "changePct": -1.47,
       "volumeLots": 654,
       "institutional": {
         "foreign": 0,
@@ -2652,9 +2652,9 @@
       "open": 15.6,
       "high": 16.05,
       "low": 15.35,
-      "close": 15.8,
-      "change": 0.1,
-      "changePct": 0.64,
+      "close": 15.5,
+      "change": -0.3,
+      "changePct": -1.9,
       "volumeLots": 2456,
       "institutional": {
         "foreign": 0,
@@ -2717,9 +2717,9 @@
       "open": 18.3,
       "high": 18.8,
       "low": 18.3,
-      "close": 18.6,
-      "change": 0.5,
-      "changePct": 2.76,
+      "close": 18.5,
+      "change": -0.1,
+      "changePct": -0.54,
       "volumeLots": 13,
       "institutional": {
         "foreign": 0,
@@ -2782,9 +2782,9 @@
       "open": 41.0,
       "high": 41.5,
       "low": 40.05,
-      "close": 41.5,
-      "change": 1.5,
-      "changePct": 3.75,
+      "close": 41.0,
+      "change": -0.5,
+      "changePct": -1.2,
       "volumeLots": 23,
       "institutional": {
         "foreign": 0,
@@ -2847,9 +2847,9 @@
       "open": 81.9,
       "high": 82.5,
       "low": 81.3,
-      "close": 82.1,
-      "change": 0.4,
-      "changePct": 0.49,
+      "close": 83.7,
+      "change": 1.6,
+      "changePct": 1.95,
       "volumeLots": 106,
       "institutional": {
         "foreign": 0,
@@ -2923,9 +2923,9 @@
       "open": 13.95,
       "high": 14.3,
       "low": 13.85,
-      "close": 14.3,
-      "change": 0.35,
-      "changePct": 2.51,
+      "close": 14.2,
+      "change": -0.1,
+      "changePct": -0.7,
       "volumeLots": 400,
       "institutional": {
         "foreign": 0,
@@ -2994,6 +2994,136 @@
     }
   },
   "news": [
+    {
+      "title": "凱基金控集團奪Buying Power 5大獎",
+      "source": "中央社",
+      "published": "2026/12/09 16:04",
+      "timestamp": 1796803466,
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE04bnZqNWNnZE91MGZlR2c4aEZaNHZrNnIybnlHOER4ZHljNV9HRmh2VVg3b0IwR21yZExZWVN5cVdSUERvdlRzZGhYdm9odGd1SUhsVXVR?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2883",
+          "name": "凱基金"
+        }
+      ]
+    },
+    {
+      "title": "南亞12/10參加永豐金證舉辦之法說會",
+      "source": "Yahoo股市",
+      "published": "2026/12/09 15:57",
+      "timestamp": 1796803041,
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNekRmYnlvQ012TGdndXZXR0dRWTFNdW1vWklmajA4WTZRbXltWG56d1NmRlF1WVlCcFZzUUlOT0F5OUV6ZFBlQ1ZYOGRacjZmV05PSEh3UFVhWFF0UTh1eThBMkF5Q0JDZ0ZFOWRINmlPWW5zOG1SZldpbC1pOHloQ09DdlhQcVBWOWYydkg0WUljY2hsY1pTRzRjenBVYmYybFlDS0kzSE5hdDh5SjhIbEdNSmF5THlKRUs1ck5feEhUVDhKVHF6dzQ5eU5XcFlpTHZLZDhhRUJzN1lXZG16R2FkNjk5dlFFVW52RWwyUlhPZGdscU5vazdiMWw2R003enhrbkd2amNIZw?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
+      "title": "永豐金 永豐金控公告其與子公司115年11月合併自結損益",
+      "source": "Yahoo股市",
+      "published": "2026/12/09 15:54",
+      "timestamp": 1796802852,
+      "link": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxNVFJ2TFpUdjRYMFp6TFptc3Jnenh5UnZZdWxoZ3FVWUtWZ05iY0ZJWi14ZmRvWmFvNUhpZjI5eWFoMENBQURhcXNYekpCVjA1bFJEcFNMaE5EakFXUEF6MUktTkJCVVpVc3I5Wk05dGtfcE9OWVk1WXkxRzRBVzlXS0dsUnI2VmV0bHAtUkRUSFpzVHlsWElyWjRnckNvOThxb0JmQjFib2R0T2ZodzBBRE5VVXFUdTVHX1Y4WGdNQ0t1NjJNdVpmRGJjYjhoWFluYThpQmVRc0xvdmhUbUE2ZzNZWG9GNmlRXzJRbjZodWk5Mi1zeXJvQWM0SUMweXQ2TUNWOW5qM1NxSkFmMGxOejRVeG50Q0plME9uVDBBN2pIeDdLSzNiSzUxNWM3T2FqQ2l2Y1JBXzZSUjN0VW10X1ZpYTJVT3lqSjhkRkx1ejBGLU5jdHI1aGNQSndTeXVWVnVXUGgzWUFaa00?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
+      "title": "【公告】美好證 2026年11月合併營收-20131.6萬元 年增-10.27%",
+      "source": "櫃買重訊",
+      "published": "2026/12/09 15:47",
+      "timestamp": 1796802423,
+      "link": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E7%BE%8E%E5%A5%BD%E8%AD%89-2026%E5%B9%B411%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B6-20131-6%E8%90%AC%E5%85%83-074703048.html",
+      "affectedStocks": [
+        {
+          "code": "6021",
+          "name": "美好證"
+        }
+      ]
+    },
+    {
+      "title": "【公告】永豐金 2026年11月合併營收57.99億元 年增-7.03%",
+      "source": "證交所重訊",
+      "published": "2026/12/09 15:46",
+      "timestamp": 1796802409,
+      "link": "https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E6%B0%B8%E8%B1%90%E9%87%91-2026%E5%B9%B411%E6%9C%88%E5%90%88%E4%BD%B5%E7%87%9F%E6%94%B657-99%E5%84%84%E5%85%83-%E5%B9%B4%E5%A2%9E-074649106.html",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
+      "title": "避風港藏隱形風險？投信狂敲第一金1.9萬張、法人喊買3大金控 分析師示警「P／B飆破2倍」：小心估值補跌",
+      "source": "時報新聞",
+      "published": "2026/12/09 15:23",
+      "timestamp": 1796801018,
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5KS0NlVGtLcV8xcWs2S18wSllhTFJjQWF5VDNxbVpQcW1DMnNXb0k2VUNSazh6akFmQVBFMEhCYmNwVzlybURvMENJWWhFMF84MkpwenR6RDUtNWU5SWlFN2IxaFJGMUdhYWc?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2892",
+          "name": "第一金"
+        }
+      ]
+    },
+    {
+      "title": "【公告】永豐金控公告其與子公司115年11月合併自結損益",
+      "source": "Yahoo股市",
+      "published": "2026/12/09 15:19",
+      "timestamp": 1796800793,
+      "link": "https://news.google.com/rss/articles/CBMi3wJBVV95cUxOY0o5amJjdGtqd19jRTFtSk02dUJmWExOaDhrLUo3MUJWTm9YN05TN2VUWVp5MS1aZW9sMzRwZHN6V2pDNmkybkRqMDhxNzJCMWdiUmxmZzZoaUZvTDM4Q3hrLVlkdkI4RUJWRzNFT0xQM3FoODV0WklydTNPZW1lUmkwS3Z1QWtWNzZDYlBkYlpsc3kyaHNpWEtVUmdCbmdJVHdzNV9vMDVZeFViT2pqSGlIRGRjVXZHdnBpb1RyWXJvR0phaGhIbnAtY04xS3V2dlBwV0ZqQ3VkNmRMaWoxQUNza2FUOVl5alk0a21iSGxPSWl6eks1WDZvSXpzQ2VtTFF3RjF3a2h4QXE2RWNuVE11RjE4dm56TlNlQ19md1czTTEyb2JNeDhFSWFNQkhIMTY5R2ozZXBzZmkycW9tV3FxYkFKYlJQSlItblpxZjBPbnlVWERqUk9ISE9jRW8?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
+      "title": "聯邦銀行二度響應喜憨兒基金會「送愛到部落」",
+      "source": "聚財網",
+      "published": "2026/12/09 15:10",
+      "timestamp": 1796800209,
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE81TTdoRHlmMXZVZ1h2TU9TWTRlYy1RaU81OWtjQ18zLW11STNpNGZ4cjB0YTRhZjFPR24zM3BSUGRTc2tLVlpVOUExdWE?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2838",
+          "name": "聯邦銀"
+        }
+      ]
+    },
+    {
+      "title": "謚源:本公司受邀參加統一證券舉辦之線上法人說明會",
+      "source": "鉅亨網",
+      "published": "2026/12/09 13:52",
+      "timestamp": 1796795521,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9idEdrVEwwSTZxQlNuVWZELXhfUzZlSUpRbDVHZ3dZZTZkMjkwd0pkZklUMXdrSE1FLXgxWkhRSXhWdm9oMGRXcUxsY2Z3T3c?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2855",
+          "name": "統一證"
+        }
+      ]
+    },
+    {
+      "title": "【13:24 即時新聞】中再保(2851)盤中小漲，法人與主力買盤延續成焦點",
+      "source": "CMoney投資網誌",
+      "published": "2026/12/09 13:27",
+      "timestamp": 1796794044,
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQeEtITXNFdE8zM2N0QVpxUUduLURQQmJWSzNIem1xUHVSOTZxSmxRQ2NFNktQUUFtZFcwOWlrVzhRcHZfZk0tVDZaMW9OM0VkWnlVQjBuR0VzcW1KUUcydGhGV2wxeGU4NG0tdXItWEw2cTFvZUZkVVhud0NqZ0w0ZkpfZy1tNW5pcjRycXJn?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2851",
+          "name": "中再保"
+        }
+      ]
+    },
     {
       "title": "【即時新聞】永豐金(2890)重挫3%領跌金融，這「3檔概念股」爆量拉回還能接？",
       "source": "CMoney投資網誌",
@@ -3086,6 +3216,19 @@
         {
           "code": "2892",
           "name": "第一金"
+        }
+      ]
+    },
+    {
+      "title": "中租-KY(5871) 個股概覽 | 個股 - 股市",
+      "source": "CMoney",
+      "published": "2026/12/09 10:22",
+      "timestamp": 1796782935,
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBOcVhjYlhySDJIb0N6STV2Nm9Xc05CRXZYRDZIaXY0TTFlUEhrNWEzdFJyR0VIYWpySDhxWTBHenN0UE5CSFdyUUdjOG1HR1V1dGxF?oc=5",
+      "affectedStocks": [
+        {
+          "code": "5871",
+          "name": "中租-KY"
         }
       ]
     },
@@ -3878,19 +4021,6 @@
       ]
     },
     {
-      "title": "華南金聚焦企金/資管雙軸，明年銀行獲利續增",
-      "source": "台視全球資訊網",
-      "published": "2026/12/08 11:51",
-      "timestamp": 1796701917,
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbkVCeS1MZ2lZNjYwdkpQM0RWNC1hTFB4UUNXRzJyV3AtY1ZMQkROeXR5QlNkakt6ODBjYXBuUGkyNjY1WGljRFlCNURoSEtiZE5yRWFzS01JN0VQel9VMGNFVUg4RUZ4bnpOSEtwUFRWVHpoamtqQ1hyazFGNGJKZTRxd2ZYeWlBejBBd2NRZV9aUQ?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2880",
-          "name": "華南金"
-        }
-      ]
-    },
-    {
       "title": "地緣政治、AI與利率牽動2027投資布局，富邦金控解析全球經濟與台股新契機| 唐可欣 | 品味生活",
       "source": "風傳媒",
       "published": "2026/12/08 11:36",
@@ -3900,6 +4030,19 @@
         {
           "code": "2881",
           "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "華南金聚焦企金/資管雙軸，明年銀行獲利續增",
+      "source": "Yahoo股市",
+      "published": "2026/12/08 11:34",
+      "timestamp": 1796700851,
+      "link": "https://news.google.com/rss/articles/CBMiwgJBVV95cUxNWWdUZFc4eTNPM2phcHpPRnRPXzFBVkRMeUVrcDhMMWhIN3RGdGhLQUJUak1sOVZpb3dCR0c5dlZJOHBhc2FZa3NSWnBDSjExNzYxOV9zX2JUcThNcXk0dWZRX2U2UHdDQVB0endSTUV1OFpSMTdBSm1pQ3I3b0pQOGs1YVZvN0xCMFZJSE82N3Z2Y2t0R3dUX0VISERLN3VRZWI4d1JKempiZ3dOakJzdGNOZDNfV1dXUHlaamNWTmxDb2Y3QVB3dHJWWjBXenRwLW1INmp6UHloNmFUbEphb0tzVm02d004dVpJNjVlamNQYTdwUlg5QkduU2lnQmtacFQ5R1NqY1RhNU9Ec3VvM0JpaHl2aVJONWs4T2lIelRQMzl1SGxOcjVENHh6QjhSenJLS0dHX1kyUjRPQnhzSF9n?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2880",
+          "name": "華南金"
         }
       ]
     },
@@ -7223,6 +7366,19 @@
       ]
     },
     {
+      "title": "富邦金 富邦金控代子公司富邦銀行(香港)公告董事增派",
+      "source": "證交所重訊",
+      "published": "2026/11/30 17:48",
+      "timestamp": 1796032109,
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBHRGQ1bWg4a2hQUkhkTUtjWnVXbUZGdXEzS29sVGtpSEJlcUZJMHJ6aXBSblY0VndQOUlCQTJDSHVZcEc4M3lWUGdxelZMWEhRTjU4VF9MZFk?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
       "title": "元大金:元大金控代子公司元大亞金公告向關係人取得使用權資產",
       "source": "證交所重訊",
       "published": "2026/11/30 17:42",
@@ -8209,7 +8365,7 @@
     },
     {
       "title": "新產前三季 EPS 達18.01元 早盤股價逆勢抗跌",
-      "source": "UDN",
+      "source": "udn",
       "published": "2026/11/25 16:00",
       "timestamp": 1795593600,
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5uOVh4dG1SVmgzbERFd1ZCODFpbVJ0aWtpNThRamc3Qm1YTFh4UkFNRVo1SkhQRS13UjNfR1BMUTY1YWcyQ1dVS0pNNF9leWtx0gFWQVVfeXFMTnpScGhDZ2tyUHVjaE1ITFpycV9qRU5PWjZobWRnRVZpai1oR2lZU3BYbndKYlpvbUJFclk2UDdqamRMUm5MeWU4Uk9GQUl6S3BBYmg2ekE?oc=5",
@@ -9415,6 +9571,19 @@
       ]
     },
     {
+      "title": "統一證 2026-11-11 法說會",
+      "source": "BigGo 財經",
+      "published": "2026/11/11 16:00",
+      "timestamp": 1794384000,
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQMmtVQ1dOeUlNQ2ktSTdxU0wzQklxajRKZ01DdWhzNjBDRm5TU25yMEFyUmswcmc2WGR6ME5Gb3d2Rzh3Tl9yWGc3OHZ5T25ZOTY2NEV6T0RTMTJKSm1FT0V6MU1RNWRDaVQwWURWTzZtU1ZfR0F5S0pUTk5WS3ktaHRmZjY?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2855",
+          "name": "統一證"
+        }
+      ]
+    },
+    {
       "title": "【即時新聞】今日群益證前十月狂賺105億創新高，股價與財報表現成焦點！",
       "source": "CMoney投資網誌",
       "published": "2026/11/10 16:00",
@@ -9718,6 +9887,19 @@
       ]
     },
     {
+      "title": "富邦金：富邦證券股東會決議辦理私募1.25億股、每股80元",
+      "source": "證交所重訊",
+      "published": "2026/10/27 15:00",
+      "timestamp": 1793084400,
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOeEZseGhiMDFHS0k0VjFURHNBZFRKNGZtU2xrRVF3NGdNRVd4WU0xOTNCNVUwXzlJcWpQZmxDZDNoT1RwYkwyTE5Ibm9BM1gzemdpUGRRZDl3bjNuN0pYNmpNZ0dMME41b2RnM2dIMXJWNWI2N3BCdlREbDZzbG12czJRNkN5Y2xsMGlISmVoU1c3dw?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
       "title": "金融類股前三季獲利動能強勁！壽險證券雙引擎發威，富邦金每股賺8.8元-財經焦點情報站",
       "source": "CMoney投資網誌",
       "published": "2026-10-23 15:00",
@@ -9779,6 +9961,32 @@
         {
           "code": "2892",
           "name": "第一金"
+        }
+      ]
+    },
+    {
+      "title": "富邦金 富邦金控代子公司富邦科技保代公告取得「富邦人壽保險股份有限公司」使用權資產",
+      "source": "證交所重訊",
+      "published": "2026/10/21 15:00",
+      "timestamp": 1792566000,
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE91ajhMMkpqZm12eUlDTGJCemJnc0ZqbFBoUTNuNUFINE9GSzUxWUdrdnBONkJYSHVDX0N1RWdoX0lDZnBBcVlBNldPb3dySXFSdmx1bXRXdWQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "群益證 TISA 開戶數突破1.5萬 推永續投資家庭存摺",
+      "source": "經濟日報",
+      "published": "2026/10/21 15:00",
+      "timestamp": 1792566000,
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qT1d0NE9fZE5QR1Z6QXMxOFFFR3hMcjNwcGNlVng1ZnJVLWh5TlVMMmZyLVpmRFZDd3JWU0lJbkRHb1R2ZWVLN2IxU05rdE1JQWJnb2ZVODVoZ9IBX0FVX3lxTE8tMDBsZmVKSmVval90bjdfTlB2ZTZ5ZzdUY2F6XzVDRGpaVkFselA5SUZhZUgwTEZieWZ6YUlzR19NckpqWHVuRUJNblhMOWpzM05ocDdLNW5UQkp1VldV?oc=5",
+      "affectedStocks": [
+        {
+          "code": "6005",
+          "name": "群益證"
         }
       ]
     },
@@ -9914,10 +10122,10 @@
     },
     {
       "title": "【11:21 即時新聞】中再保(2851)盤中走強，金融防禦族群買盤續聚焦",
-      "source": "CMoney投資網誌",
+      "source": "CMoney",
       "published": "2026/10/15 15:00",
       "timestamp": 1792047600,
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUVF3U0VFRDdsb0I4ajJ5ZU4xWmVvRlJ6ZUk4blFQTmpLdjdjUmpNM0VXb1VidE9sb0t5ajRDOGFERWtYeVFFVGFxSHpIU1hyTEFnbExjazhzWjhyOEhNYmNOQ2lrZmpvbWJWb0JxZDd2SjhPZkJEV2JkeE5DSHJhNW5pVXByb3J1TktYSXd3?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1zaDNvR3pNNldvVlhkc1RMcVRiZTJYeGdkMlFrVTBONlBabjNQQnhnQ3FmSzZXWkxvXzJwdkxacGRlTjJ2aUVZS1lnRF9ldGl5bE1hd0VFYko?oc=5",
       "affectedStocks": [
         {
           "code": "2851",
