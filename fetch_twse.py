@@ -69,7 +69,7 @@ NAME_ALIASES = {
 
 HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36",
-    "Accept": "application/json, text/plain, */*",
+    "Accept": "application/json, application/xml, text/xml, text/plain, */*",
 }
 
 SSL_CTX = ssl.create_default_context()
@@ -172,6 +172,7 @@ def sync_finmind_history(stocks_data, kline_data):
         sdata = stocks_data[code]
         print(f"[{idx}/{len(STOCKS)}] FinMind syncing {code} {s['name']}...")
 
+        # 1. 歷史每日價格與 K 線
         prices = fetch_finmind("TaiwanStockPrice", code, start_date="2021-01-01", end_date=TODAY_STR)
         price_bars = []
         for p in prices:
@@ -190,6 +191,7 @@ def sync_finmind_history(stocks_data, kline_data):
         if price_bars:
             kline_data[code] = price_bars[-90:]
 
+        # 2. 歷年真實現金股利、股票股利、除息前一日收盤價與填息天數
         divs = fetch_finmind("TaiwanStockDividend", code, start_date="2021-01-01", end_date=TODAY_STR)
         div_hist = sdata.setdefault("divHistory", {})
 
@@ -253,6 +255,7 @@ def sync_finmind_history(stocks_data, kline_data):
         if fill_list:
             sdata["fillDays"] = round(sum(fill_list) / len(fill_list))
 
+        # 3. 歷年每季財報 EPS 加總
         stmts = fetch_finmind("TaiwanStockFinancialStatements", code, start_date="2021-01-01", end_date=TODAY_STR)
         q_eps_by_year = {}
         for st in stmts:
@@ -403,27 +406,39 @@ def match_affected_stocks(text):
     return matched
 
 
-def normalize_publisher(raw_src, link=""):
-    s = (raw_src or "").strip()
-    lk = (link or "").lower()
-    if "yahoo" in lk or "Yahoo" in s:
-        return "Yahoo股市"
-    if "ftnn" in lk or "FTNN" in s or "鋒面" in s:
-        return "FTNN新聞網"
-    if "wearn" in lk or "聚財" in s:
-        return "聚財網"
-    if "chinatimes" in lk or "時報" in s or "工商" in s:
-        return "工商時報" if "工商" in s else "時報新聞"
-    if "cna.com" in lk or "中央社" in s:
-        return "中央社"
-    if "udn.com" in lk or "經濟日報" in s:
-        return "經濟日報"
-    if "cnyes" in lk or "鉅亨" in s:
-        return "鉅亨網"
-    return s or "財經新聞網"
+def parse_pub_datetime(pub_str):
+    pub_str = (pub_str or "").strip()
+    if not pub_str:
+        return int(NOW_TW.timestamp()), NOW_TW.strftime("%Y/%m/%d %H:%M")
+    try:
+        dt = datetime.strptime(pub_str, "%a, %d %b %Y %H:%M:%S %Z").replace(tzinfo=timezone.utc).astimezone(TZ_TW)
+        return int(dt.timestamp()), dt.strftime("%Y/%m/%d %H:%M")
+    except Exception:
+        pass
+    try:
+        m = re.search(r"([+-]\d{2}):?(\d{2})$", pub_str)
+        if m:
+            clean = re.sub(r"([+-]\d{2}):(\d{2})$", r"\1\2", pub_str)
+            dt = datetime.strptime(clean, "%a, %d %b %Y %H:%M:%S %z").astimezone(TZ_TW)
+            return int(dt.timestamp()), dt.strftime("%Y/%m/%d %H:%M")
+    except Exception:
+        pass
+    try:
+        dt = datetime.fromisoformat(pub_str.replace("Z", "+00:00")).astimezone(TZ_TW)
+        return int(dt.timestamp()), dt.strftime("%Y/%m/%d %H:%M")
+    except Exception:
+        pass
+    return int(NOW_TW.timestamp()), NOW_TW.strftime("%Y/%m/%d %H:%M")
 
 
 def sync_two_month_news(existing_news):
+    """
+    全媒體來源聚合（官方 RSS + 網域定向檢索 when:60d）：
+    - 中央社（CNA）：官方產經證券 RSS (https://feeds.feedburner.com/rsscna/finance)
+    - FTNN新聞網、聚財網、時報新聞／工商時報、經濟日報、鉅亨網、Yahoo股市：標準 RSS 聚合端點針對近 60 日 (when:60d) 精準抓取
+    - 證交所／櫃買中心官方重訊：同步收錄 40 檔追蹤金融股的最新重大訊息公告
+    - 保留近 60 天完整新聞庫，單次最高 2,000 則完整收錄上限
+    """
     sixty_days_ago = int((NOW_TW - timedelta(days=60)).timestamp())
     news_by_key = {}
 
@@ -434,42 +449,57 @@ def sync_two_month_news(existing_news):
             if key:
                 news_by_key[key] = item
 
-    # 1. 證交所重大訊息
-    mops_news = fetch_json("https://openapi.twse.com.tw/v1/opendata/t187ap04_L") or []
-    for r in mops_news:
-        code = str(r.get("公司代號", "")).strip()
-        if code in STOCK_MAP:
-            subj = str(r.get("主旨", "")).strip()
-            d_str = parse_roc_date(r.get("發言日期", "")) or TODAY_STR
-            t_raw = str(r.get("發言時間", "")).strip()
-            hhmm = f"{t_raw[:2]}:{t_raw[2:4]}" if len(t_raw) >= 4 and t_raw[:4].isdigit() else "00:00"
-            d_slash = d_str.replace("-", "/")
-            ts = int(datetime.strptime(f"{d_str} {hhmm}", "%Y-%m-%d %H:%M").replace(tzinfo=TZ_TW).timestamp())
-            if ts >= sixty_days_ago and subj:
-                title = f"[{STOCK_MAP[code]['name']}] {subj}"
-                news_by_key[title] = {
-                    "title": title,
-                    "source": "證交所重訊",
-                    "published": f"{d_slash} {hhmm}",
-                    "timestamp": ts,
-                    "link": f"https://mops.twse.com.tw/mops/web/t05st01?co_id={code}",
-                    "affectedStocks": [{"code": code, "name": STOCK_MAP[code]["name"]}],
-                }
+    # 1. 證交所／櫃買中心官方重訊
+    mops_sources = [
+        ("證交所重訊", "https://openapi.twse.com.tw/v1/opendata/t187ap04_L", "https://mops.twse.com.tw/mops/web/t05st01?co_id="),
+        ("櫃買重訊", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap04_O", "https://mops.twse.com.tw/mops/web/t05st01?co_id="),
+    ]
+    for src_label, mops_url, link_prefix in mops_sources:
+        mops_news = fetch_json(mops_url) or []
+        for r in mops_news:
+            code = str(r.get("公司代號", "")).strip()
+            if code in STOCK_MAP:
+                subj = str(r.get("主旨", "")).strip()
+                d_str = parse_roc_date(r.get("發言日期", "")) or TODAY_STR
+                t_raw = str(r.get("發言時間", "")).strip()
+                hhmm = f"{t_raw[:2]}:{t_raw[2:4]}" if len(t_raw) >= 4 and t_raw[:4].isdigit() else "00:00"
+                d_slash = d_str.replace("-", "/")
+                ts = int(datetime.strptime(f"{d_str} {hhmm}", "%Y-%m-%d %H:%M").replace(tzinfo=TZ_TW).timestamp())
+                if ts >= sixty_days_ago and subj:
+                    title = f"[{STOCK_MAP[code]['name']}] {subj}"
+                    news_by_key[title] = {
+                        "title": title,
+                        "source": src_label,
+                        "published": f"{d_slash} {hhmm}",
+                        "timestamp": ts,
+                        "link": f"{link_prefix}{code}",
+                        "affectedStocks": [{"code": code, "name": STOCK_MAP[code]["name"]}],
+                    }
 
-    # 2. 針對指定媒體來源（Yahoo、FTNN新聞、聚財網、時報新聞、中央社、經濟日報）與金融股主題進行 60 天滾動蒐集
-    rss_feeds = [
+    # 2. 官方 RSS + 網域定向檢索（when:60d）
+    rss_sources = [
+        # 中央社官方產經證券 RSS
+        ("中央社", "https://feeds.feedburner.com/rsscna/finance"),
+        ("中央社", f"https://news.google.com/rss/search?q={quote('site:cna.com.tw (金控 OR 金融股 OR 銀行 OR 產險 OR 壽險 OR 股利 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
+        # FTNN 新聞網
+        ("FTNN新聞網", f"https://news.google.com/rss/search?q={quote('site:ftnn.com.tw (金控 OR 金融股 OR 銀行 OR 產險 OR 股利 OR 配息 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
+        # 聚財網
+        ("聚財網", f"https://news.google.com/rss/search?q={quote('site:wearn.com (金控 OR 金融股 OR 銀行 OR 股利 OR 配息 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
+        # 時報新聞／中時（含工商時報區分）
+        ("時報新聞", f"https://news.google.com/rss/search?q={quote('site:chinatimes.com (金控 OR 金融股 OR 銀行 OR 產險 OR 股利 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
+        # 經濟日報
+        ("經濟日報", f"https://news.google.com/rss/search?q={quote('site:money.udn.com (金控 OR 金融股 OR 銀行 OR 產險 OR 股利 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
+        # 鉅亨網
+        ("鉅亨網", f"https://news.google.com/rss/search?q={quote('site:cnyes.com (金控 OR 金融股 OR 銀行 OR 產險 OR 股利 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
+        # Yahoo 股市
         ("Yahoo股市", "https://tw.stock.yahoo.com/rss?category=tw-market"),
-        ("經濟日報", f"https://news.google.com/rss/search?q={quote('site:money.udn.com 金融股 OR 金控 OR 銀行 OR 產險')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        ("中央社", f"https://news.google.com/rss/search?q={quote('site:cna.com.tw 金控 OR 銀行 OR 保險')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        ("時報新聞", f"https://news.google.com/rss/search?q={quote('site:chinatimes.com 金控 OR 金融股 OR 銀行')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        ("FTNN新聞網", f"https://news.google.com/rss/search?q={quote('site:ftnn.com.tw 金融股 OR 金控 OR 配息')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        ("聚財網", f"https://news.google.com/rss/search?q={quote('site:wearn.com 金融 OR 金控 OR 銀行')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        ("", f"https://news.google.com/rss/search?q={quote('富邦金 OR 國泰金 OR 中信金 OR 兆豐金 OR 玉山金 OR 凱基金')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-        ("", f"https://news.google.com/rss/search?q={quote('第一金 OR 合庫金 OR 華南金 OR 元大金 OR 永豐金 OR 台新新光金')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
+        ("Yahoo股市", f"https://news.google.com/rss/search?q={quote('site:tw.stock.yahoo.com (金控 OR 金融股 OR 銀行 OR 產險 OR 股利 OR 法說會 OR 金管會) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
+        # 針對個別中小型銀行／產險／證券股補充檢索（when:60d）
+        ("", f"https://news.google.com/rss/search?q={quote('(旺旺保 OR 台產 OR 新產 OR 中再保 OR 第一保 OR 台名 OR 華票 OR 統一證 OR 群益證 OR 元大期 OR 群益期 OR 中租-KY) when:60d')}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
     ]
 
-    for fixed_src, rss_url in rss_feeds:
-        raw_xml = fetch_bytes(rss_url, timeout=15)
+    for fixed_src, rss_url in rss_sources:
+        raw_xml = fetch_bytes(rss_url, timeout=18)
         if raw_xml:
             try:
                 root = ET.fromstring(raw_xml)
@@ -478,33 +508,44 @@ def sync_two_month_news(existing_news):
                     link = (item.findtext("link") or "").strip()
                     pub_date = (item.findtext("pubDate") or "").strip()
                     src_el = item.find("source")
-                    src_name = (src_el.text or "").strip() if src_el is not None else ""
+                    raw_pub_name = (src_el.text or "").strip() if src_el is not None else ""
 
                     clean_title = raw_title
                     if " - " in raw_title:
                         parts = raw_title.rsplit(" - ", 1)
                         clean_title = parts[0].strip()
-                        if not src_name:
-                            src_name = parts[1].strip()
+                        if not raw_pub_name:
+                            raw_pub_name = parts[1].strip()
 
-                    final_src = fixed_src or normalize_publisher(src_name, link)
+                    # 判斷標準媒體名稱，對齊前端核心分類
+                    final_src = fixed_src
+                    if fixed_src == "時報新聞" and "工商" in raw_pub_name:
+                        final_src = "工商時報"
+                    elif not final_src:
+                        if "經濟日報" in raw_pub_name or "money.udn" in link:
+                            final_src = "經濟日報"
+                        elif "工商時報" in raw_pub_name:
+                            final_src = "工商時報"
+                        elif "中央社" in raw_pub_name or "cna.com" in link:
+                            final_src = "中央社"
+                        elif "鉅亨" in raw_pub_name or "cnyes.com" in link:
+                            final_src = "鉅亨網"
+                        elif "時報" in raw_pub_name or "chinatimes.com" in link:
+                            final_src = "時報新聞"
+                        elif "FTNN" in raw_pub_name or "ftnn.com" in link:
+                            final_src = "FTNN新聞網"
+                        elif "Yahoo" in raw_pub_name or "yahoo.com" in link:
+                            final_src = "Yahoo股市"
+                        elif "聚財" in raw_pub_name or "wearn.com" in link:
+                            final_src = "聚財網"
+                        else:
+                            final_src = raw_pub_name or "財經新聞網"
 
-                    try:
-                        dt = datetime.strptime(pub_date, "%a, %d %b %Y %H:%M:%S %Z").replace(tzinfo=timezone.utc).astimezone(TZ_TW)
-                        ts = int(dt.timestamp())
-                        pub_fmt = dt.strftime("%Y/%m/%d %H:%M")
-                    except Exception:
-                        try:
-                            dt = datetime.fromisoformat(pub_date.replace("Z", "+00:00")).astimezone(TZ_TW)
-                            ts = int(dt.timestamp())
-                            pub_fmt = dt.strftime("%Y/%m/%d %H:%M")
-                        except Exception:
-                            ts = int(NOW_TW.timestamp())
-                            pub_fmt = NOW_TW.strftime("%Y/%m/%d %H:%M")
-
+                    ts, pub_fmt = parse_pub_datetime(pub_date)
                     if ts < sixty_days_ago or not clean_title:
                         continue
 
+                    # 僅標記受影響具體個股，排除總經泛標籤
                     affected = match_affected_stocks(clean_title)
                     if not affected:
                         continue
@@ -518,11 +559,11 @@ def sync_two_month_news(existing_news):
                         "affectedStocks": affected,
                     }
             except Exception as e:
-                print("RSS parse error:", e)
+                print(f"RSS parse error [{fixed_src or 'general'}]:", e)
         time.sleep(0.25)
 
     merged = sorted(news_by_key.values(), key=lambda x: x.get("timestamp", 0), reverse=True)
-    return merged[:500]
+    return merged[:2000]
 
 
 def sync_openalex_literature(existing_lit):
