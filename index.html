@@ -257,6 +257,8 @@
   </div>
 
 <script>
+const WORKER_URL = "https://twse-realtime.jenny90100304.workers.dev";
+
 const STOCKS = [
   { code:"2880",name:"華南金",sector:"金控",market:"TWSE",desc:"公股金控代表，銀行獲利穩健。" },
   { code:"2881",name:"富邦金",sector:"金控",market:"TWSE",desc:"台灣壽險與金控龍頭，具高度資本市場敏感度。" },
@@ -695,6 +697,61 @@ function renderLiterature() {
   </a>`).join("");
 }
 
+function isTwseTradingTime() {
+  const nowTw = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
+  const day = nowTw.getDay();
+  if (day === 0 || day === 6) return false;
+  const mins = nowTw.getHours() * 60 + nowTw.getMinutes();
+  return mins >= 9 * 60 && mins <= 13 * 60 + 35;
+}
+
+async function fetchRealtimeQuotes() {
+  if (!WORKER_URL) return;
+  const exChList = STOCKS.map(s => `${s.market === "TWSE" ? "tse" : "otc"}_${s.code}.tw`).join("|");
+  try {
+    const res = await fetch(`${WORKER_URL}?ex_ch=${encodeURIComponent(exChList)}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!Array.isArray(data.msgArray)) return;
+
+    let updated = false;
+    data.msgArray.forEach(item => {
+      const code = (item.c || "").trim();
+      const s = STOCKS.find(x => x.code === code);
+      if (!s) return;
+      const yesterday = parseFloat(item.y);
+      let price = parseFloat(item.z);
+      if (isNaN(price) || price <= 0) {
+        const bestBid = (item.b || "").split("_")[0];
+        const bestAsk = (item.a || "").split("_")[0];
+        price = parseFloat(bestBid) || parseFloat(bestAsk) || yesterday;
+      }
+      if (!isNaN(price) && price > 0 && !isNaN(yesterday) && yesterday > 0) {
+        s.price = price;
+        s.change = +(price - yesterday).toFixed(2);
+        s.changePct = +(((price - yesterday) / yesterday) * 100).toFixed(2);
+        updated = true;
+      }
+    });
+
+    if (updated) {
+      const tStr = new Date().toLocaleTimeString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
+      document.getElementById("syncDot").classList.add("online");
+      document.getElementById("syncText").textContent = isTwseTradingTime()
+        ? `盤中即時報價 · ${tStr}`
+        : `證交所最新揭示 · ${tStr}`;
+      renderStockList();
+      selectStock(curStock.code);
+    }
+  } catch (e) {
+    console.error("Realtime quote error:", e);
+  }
+}
+
+setInterval(() => {
+  if (isTwseTradingTime()) fetchRealtimeQuotes();
+}, 10000);
+
 async function syncData() {
   try {
     const res = await fetch("./data/market_data.json?t=" + Date.now());
@@ -722,6 +779,7 @@ async function syncData() {
     document.getElementById("syncDot").classList.add("online");
     document.getElementById("syncText").textContent = "已連線證交所／公開資訊觀測站 · " + p.tradeDate;
     barsCache = []; renderStockList(); selectStock(curStock.code); renderNews(); renderLiterature();
+    fetchRealtimeQuotes();
   } catch (e) { console.error("Sync error:", e); }
 }
 
