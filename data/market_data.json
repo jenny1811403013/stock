@@ -2995,6 +2995,32 @@
   },
   "news": [
     {
+      "title": "【統一證券晨訊】台股挑戰重返4萬",
+      "source": "證交所重訊",
+      "published": "2026/12/10 08:26",
+      "timestamp": 1796862365,
+      "link": "https://tw.stock.yahoo.com/news/%E7%B5%B1-%E8%AD%89%E5%88%B8%E6%99%A8%E8%A8%8A-%E5%8F%B0%E8%82%A1%E6%8C%91%E6%88%B0%E9%87%8D%E8%BF%944%E8%90%AC-002605099.html",
+      "affectedStocks": [
+        {
+          "code": "2855",
+          "name": "統一證"
+        }
+      ]
+    },
+    {
+      "title": "《金融股》永豐金前11月賺389.98億元 獲利創歷史新高",
+      "source": "時報新聞",
+      "published": "2026/12/10 07:57",
+      "timestamp": 1796860678,
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1pc0RFb1JGS2xuTlNRWTZjOVVvZHh5dmVHMlVJYS1kSWpuY21OdHhhM2RtZHlOWW1rdlRJOVh5ZmJOMkZBbzRLMElOdWtJQlB2WVNVUklKbTNvRkdwblkzQjA2Zi13N21pNjhBYXln?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
       "title": "國泰金控、國泰投信挺社創 雙獲Buying Power肯定",
       "source": "聚財網",
       "published": "2026/12/10 05:38",
@@ -6380,6 +6406,19 @@
       ]
     },
     {
+      "title": "富邦金:金控代富邦產險公告危老重建顧問工程契約累積達五億元以上(補充110/4/23、115/4/15、115/7/27、115/11/5公告)",
+      "source": "鉅亨網",
+      "published": "2026/12/04 16:09",
+      "timestamp": 1796371783,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE05eGhXQ0VPSG1xeXcxamxTMnpmcHNFRGNvSWVnaEZBWnNTR09HY1d3RjhBeTV3Y3BCbzNNTHJHamZnLWFtNWJwM0ZVWmZseDQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
       "title": "2887 台新新光金- 新光銀行編年史，史記⋯⋯新光列傳😎 - 股市爆料同學會",
       "source": "CMoney",
       "published": "2026-12-04 16:04",
@@ -6926,6 +6965,19 @@
       ]
     },
     {
+      "title": "統一證看2027年台股上看54000點 全年走勢先蹲後跳",
+      "source": "經濟日報",
+      "published": "2026/12/03 18:36",
+      "timestamp": 1796294184,
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1aVGlGUXRvc2tCVzRfdlFFVmlPOTJBd3hoZ3cxMlRSQi1maENCeUg5ckxKYmZ1azFHRUc1Ykd5dHB5ZF9rcE1RbW15Tkl1OGJ6ODRHQzdzTXR0Z9IBX0FVX3lxTE5ZOVhvTWpsYVhrSGNzcklTV09Uam9PUmd3UEVEZHNGY3FpVWxYVzRjQkNuUWxqNERWWmE0bFE2eEEwZFdFNUlJYXVuS1N3Smg2RVNsamZuY0ZzclBaZ3RF?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2855",
+          "name": "統一證"
+        }
+      ]
+    },
+    {
       "title": "凱基金前3季獲利超越去年　明年股利反映營運成長",
       "source": "ETtoday財經雲",
       "published": "2026-12-03 18:29",
@@ -6935,19 +6987,6 @@
         {
           "code": "2883",
           "name": "凱基金"
-        }
-      ]
-    },
-    {
-      "title": "統一證看2027年台股上看54000點 全年走勢先蹲後跳",
-      "source": "經濟日報",
-      "published": "2026/12/03 18:16",
-      "timestamp": 1796293006,
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1aVGlGUXRvc2tCVzRfdlFFVmlPOTJBd3hoZ3cxMlRSQi1maENCeUg5ckxKYmZ1azFHRUc1Ykd5dHB5ZF9rcE1RbW15Tkl1OGJ6ODRHQzdzTXR0Z9IBX0FVX3lxTE5ZOVhvTWpsYVhrSGNzcklTV09Uam9PUmd3UEVEZHNGY3FpVWxYVzRjQkNuUWxqNERWWmE0bFE2eEEwZFdFNUlJYXVuS1N3Smg2RVNsamZuY0ZzclBaZ3RF?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2855",
-          "name": "統一證"
         }
       ]
     },
@@ -8823,6 +8862,19 @@
       ]
     },
     {
+      "title": "【12:21 即時新聞】華票(2820)小跌整理，法說獲利成長成盤中焦點",
+      "source": "CMoney投資網誌",
+      "published": "2026/11/25 12:22",
+      "timestamp": 1795580549,
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQMDd1b3llTEJ5VUowYTZ5LUNhVm9SR0lQeG5DRVEwamdQSFgzZzlkOXlzOXZVQThXX09zNHdka3FWMlIybHVSdWpIdE1mWVdZbklqaWtiWDYxb1BJTjIwN3pRdU1vb1VQTlRwZVBaZzNhVWxOQVhrRzQ2TzE5a3Z6OFBibEJNOXRGM3dBNTlR?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2820",
+          "name": "華票"
+        }
+      ]
+    },
+    {
       "title": "【即時新聞】旺旺保前三季EPS達10.12元！投資收益年增997.6%挹注獲利",
       "source": "CMoney投資網誌",
       "published": "2026/11/25 11:53",
@@ -9632,6 +9684,19 @@
       ]
     },
     {
+      "title": "旺旺保 兩大引擎發威",
+      "source": "中時新聞網",
+      "published": "2026/11/15 16:00",
+      "timestamp": 1794729600,
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBMVjQ2NUp4dldyWEVvNHhjWUVMQmpWQXhuOVA1S3plYVF4cG9KYXBQWUZkV1BiUHpsNi1hV0VBdHczdE85V2h4UzZkLU1nTVowajl6c0tjTXNTZHlOejRRbS1oZzMzN2VNZnZv?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2816",
+          "name": "旺旺保"
+        }
+      ]
+    },
+    {
       "title": "中信金(2891)前十月獲利年增逾倍，現金股息能否達3元以上？-Momentum 動能沈沈",
       "source": "CMoney投資網誌",
       "published": "2026-11-14 16:00",
@@ -9822,7 +9887,7 @@
       "source": "證交所重訊",
       "published": "2026/11/13 16:00",
       "timestamp": 1794556800,
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBQbmtQbmtqbnEzNVZ0b19CQktkZ1FPTHE1MFIzUXVkRkRoYkZncklBVHRQLWJUUVFOX0NPLXpjN09ILXFUdVZRY1BFMGhmRGll0gFWQVVfeXFMT2JEQkZSZnhZa3I2VlN5a2lFRXQxYXZZOVVYVVhnWTM1aWtHNTNXMFVvZkdmdTNiQTJDYXM0NGJway1oX1ZmdWxhczk4a29hQ3FzdmRuZ1E?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8wME53OVRhXzM1bnc4dGZubmxBXzd0S1FlRkZmWU5EbmF0ay1WMVY0ZGRmYWRCeTlPZlh5QklkZTBRUTFMOHhWZDREMmpUZ1pOMWVjWFBTTThtZ9IBX0FVX3lxTE1rOHBiVVgxLUlIZUsxMFZNREdCU3paQWF4SVFjaHd6aE5JS05TdkFLbDFtSFlQcHZqUk9Xa2tBMUZjVlRxMFZFOGlTMTdTZDFENUptdldtbmZxeHhGWGw4?oc=5",
       "affectedStocks": [
         {
           "code": "2882",
@@ -9835,7 +9900,7 @@
       "source": "證交所重訊",
       "published": "2026/11/13 16:00",
       "timestamp": 1794556800,
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16b0FEWVdmWHZneWJCVUJGcVBmQUR6YXNydzkxb1p6bUZXeVJjcWR1MXVsZkY1TUZERWd6MWc3NlphNVI5eW93SkpzZldpX3BzVTdMOGVYeUR0QdIBX0FVX3lxTE94Q0pjTHZMTlNFWTNTaXpMd01scFRpeC05VHFpTDJfTzFtNnNnMUhMWERJWFZiQjNRRlFxSWlHX1Qwb2RnMy1fSFJOOThzUTJOTHdzY2s2Sk5iakowMFVn?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1wejJRM2pzRzd6TGt2YllIX0dFcHFaT1FLV0ZQWENsd2RaT0JWTTVCUmdTdkw5U19GVkkyZzNOdXVOdlVuQTN5Z1IxSFg1cEZl0gFWQVVfeXFMTWY4enZfa0V5U3FnQ1pBT1k0TVU3QVZsQWR3dlJNTll1Tlk0akZrWUg5VTk2NWhSUnQ1SzM5NlExUkNUM3JpX0VzTVBjWFdTbk1GTDZYU2c?oc=5",
       "affectedStocks": [
         {
           "code": "2882",
@@ -9879,6 +9944,19 @@
         {
           "code": "5871",
           "name": "中租-KY"
+        }
+      ]
+    },
+    {
+      "title": "【即時新聞】最新輝達利空牽動資金避險，旺旺保今日盤中大漲逾6%！",
+      "source": "CMoney投資網誌",
+      "published": "2026/11/13 16:00",
+      "timestamp": 1794556800,
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOenlrM1J2Y2hFQ0lsX2E5QU5nazVhZk9wMjJPMk0xV2NtRHlOcGZfZU1RdzdkWm0tS1hXdmdOQ1dqSXBsc0dfeF84b0ZEUUVQUzdFZTQyeUxHTjNsSlJuUFdGVWdZWW9zb0NkWTVJd1RxY001UFpPWlpoNGwwSk1NOFBtR2ExekVBdEp5dFNrYzg?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2816",
+          "name": "旺旺保"
         }
       ]
     },
@@ -10065,6 +10143,19 @@
         {
           "code": "2855",
           "name": "統一證"
+        }
+      ]
+    },
+    {
+      "title": "兆豐金發行115年度第一期無擔保普通公司債，計36.5億元(補充)",
+      "source": "證交所重訊",
+      "published": "2026/11/11 16:00",
+      "timestamp": 1794384000,
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNeW5XM0tyY2NRVHVpcjlnWXpkWFl6ajk2TGE4WkpsOHNKODBIeG5sR0dNMGtMenZwdkxCQU03RkJ3b0RuOHhUUGFnRHp1LXpGeTNhdm9sNlFVQk44NUxkMkludk1fVnBraWhhajREcjhlV0RyeTJ3QjRfZU5CcWtzSDk4MjJfQTkwNVVWSy1ScW5fQQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2886",
+          "name": "兆豐金"
         }
       ]
     },
@@ -10303,6 +10394,19 @@
         {
           "code": "6023",
           "name": "元大期"
+        }
+      ]
+    },
+    {
+      "title": "【13:00 即時新聞】中再保(2851)盤中微跌守高檔，法人買盤成焦點",
+      "source": "CMoney投資網誌",
+      "published": "2026/11/03 16:00",
+      "timestamp": 1793692800,
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTkE1aTRiOW56S1dLdWVqSUhLdUlwMmtleVo2eHppZWZlQWY4Vktsam1GbnFIbDRwZWowdU5BWmVQQ0IyVlZNczg4Ykpva2xHa2l0WjZOREIzMVc2UEtyXy1SZXBlckRKVFBVQ0p5T2M5cHgzWEVETmVYRzhFMTlNQUc0MXhCcEw3TUE1QnRB?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2851",
+          "name": "中再保"
         }
       ]
     },
