@@ -6,16 +6,18 @@
   <title>Financial Stock Lab · 金融股戰情實驗室</title>
   <style>
     :root, [data-theme="light"] {
-      --bg-app: #f1f5f9; --bg-panel: #ffffff; --bg-card: #f8fafc; --bg-hover: #e2e8f0;
-      --border: #cbd5e1; --text-1: #0f172a; --text-2: #475569; --text-3: #64748b;
-      --blue: #2563eb; --blue-soft: #eff6ff; --up: #dc2626; --down: #16a34a;
-      --grid: #e2e8f0; --chart-bg: #ffffff; --stock-gold: #b45309;
+      --bg-app: #f5f1ea; --bg-panel: #fdfbf7; --bg-card: #efe9df; --bg-hover: #e5ddd0;
+      --border: #d6cbbd; --text-1: #2c241e; --text-2: #5c4f44; --text-3: #857567;
+      --blue: #a16207; --blue-soft: rgba(161, 98, 7, 0.12); --up: #c2410c; --down: #3f6212;
+      --grid: #e4dcd0; --chart-bg: #faf7f2; --stock-gold: #9a3412;
+      --logo-grad: linear-gradient(135deg, #92400e, #78350f);
     }
     [data-theme="dark"] {
-      --bg-app: #090e1a; --bg-panel: #111827; --bg-card: #1a2333; --bg-hover: #283548;
-      --border: #263244; --text-1: #f8fafc; --text-2: #cbd5e1; --text-3: #94a3b8;
-      --blue: #3b82f6; --blue-soft: rgba(59,130,246,0.18); --up: #ef4444; --down: #22c55e;
-      --grid: #1e293b; --chart-bg: #0d1424; --stock-gold: #eab308;
+      --bg-app: #15120f; --bg-panel: #1e1915; --bg-card: #28221c; --bg-hover: #352d25;
+      --border: #3d342b; --text-1: #f5f0e8; --text-2: #d6ccc0; --text-3: #a39585;
+      --blue: #d97706; --blue-soft: rgba(217, 119, 6, 0.18); --up: #ea580c; --down: #65a30d;
+      --grid: #2e2720; --chart-bg: #181410; --stock-gold: #f59e0b;
+      --logo-grad: linear-gradient(135deg, #b45309, #78350f);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg-app); color: var(--text-1); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
@@ -23,17 +25,19 @@
     /* Top Header */
     header { background: var(--bg-panel); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 30; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; }
+    .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--logo-grad); color: #fef3c7; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
     .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
     .view-switcher { display: inline-flex; background: var(--bg-app); padding: 3px; border-radius: 9px; border: 1px solid var(--border); gap: 4px; }
     .view-btn { padding: 6px 13px; border-radius: 7px; font-size: 12px; font-weight: 600; border: none; background: transparent; color: var(--text-2); cursor: pointer; transition: 0.15s; }
     .view-btn.active { background: var(--blue); color: #fff; }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .badge, .btn { padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-1); display: inline-flex; align-items: center; gap: 6px; }
+    .badge, .btn { padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-1); display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
     .btn { background: var(--bg-panel); cursor: pointer; }
     .btn:hover { background: var(--bg-hover); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
-    .dot.online { background: #10b981; }
+    .btn-3d { border-color: var(--blue); color: var(--blue); font-weight: 700; background: var(--blue-soft); }
+    .btn-3d:hover { background: var(--blue); color: #fff; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #d97706; }
+    .dot.online { background: #65a30d; }
 
     /* Main Layout */
     .layout { display: flex; flex: 1; flex-direction: column; }
@@ -45,6 +49,7 @@
     aside { background: var(--bg-panel); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; }
     .aside-top { padding: 12px; border-bottom: 1px solid var(--border); }
     .search-box { width: 100%; padding: 8px 10px; border-radius: 8px; font-size: 13px; border: 1px solid var(--border); background: var(--bg-app); color: var(--text-1); }
+    .search-box:focus { outline: none; border-color: var(--blue); }
     .sector-bar { display: flex; gap: 5px; margin-top: 9px; overflow-x: auto; padding-bottom: 2px; }
     .sector-btn { padding: 4px 8px; border-radius: 6px; font-size: 11px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-1); cursor: pointer; white-space: nowrap; }
     .sector-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
@@ -79,10 +84,13 @@
     .bento-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 15px; display: flex; flex-direction: column; gap: 12px; }
     .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 9px; }
     .card-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
-    .pill-real { background: rgba(16,185,129,0.18); color: #34d399; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
-    .pill-warn { background: rgba(245,158,11,0.2); color: #fbbf24; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
-    .pill-good { background: rgba(16,185,129,0.2); color: #34d399; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
-    .pill-bad { background: rgba(239,68,68,0.2); color: #f87171; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    .pill-real { background: rgba(101, 163, 13, 0.2); color: #84cc16; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    .pill-warn { background: rgba(217, 119, 6, 0.22); color: #f59e0b; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    .pill-good { background: rgba(101, 163, 13, 0.22); color: #84cc16; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    .pill-bad { background: rgba(220, 38, 38, 0.22); color: #f87171; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    [data-theme="light"] .pill-real, [data-theme="light"] .pill-good { color: #3f6212; }
+    [data-theme="light"] .pill-warn { color: #92400e; }
+    [data-theme="light"] .pill-bad { color: #b91c1c; }
 
     /* Chart & Chips */
     .canvas-wrap { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--chart-bg); }
@@ -110,6 +118,7 @@
     .calc-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; padding: 12px; display: grid; gap: 10px; }
     @media (min-width: 768px) { .calc-box { grid-template-columns: 1fr 1fr 0.9fr; align-items: center; } }
     .num-input { padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text-1); font-family: monospace; font-weight: 700; text-align: right; font-size: 12.5px; }
+    input[type="range"] { accent-color: var(--blue); }
 
     .stack-bar { display: flex; width: 100%; height: 18px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
     .risk-trio { display: grid; grid-template-columns: 1fr; gap: 8px; }
@@ -142,8 +151,9 @@
     </div>
 
     <div class="header-actions">
+      <a href="./finance_3d_islands.html" class="btn btn-3d" title="進入 3D 金融生態群島與總經壓力測試模擬器">🏝️ 3D 金融城市群島</a>
       <div class="badge"><span id="syncDot" class="dot"></span><span id="syncText">等待連線證交所盤後 JSON</span></div>
-      <button class="btn" onclick="toggleTheme()"><span id="themeIcon">☀️</span><span id="themeLabel">明亮模式</span></button>
+      <button class="btn" onclick="toggleTheme()"><span id="themeIcon">☀️</span><span id="themeLabel">燕麥淺色</span></button>
     </div>
   </header>
 
@@ -196,7 +206,7 @@
         <!-- 區塊 A：日 K 線與三大法人籌碼 -->
         <section class="bento-card">
           <div class="card-head">
-            <div class="card-title">📈 技術走勢與三大法人籌碼 <span style="font-size:11px;color:var(--text-3);font-weight:400;">(MA5 黃 / MA20 藍)</span></div>
+            <div class="card-title">📈 技術走勢與三大法人籌碼 <span style="font-size:11px;color:var(--text-3);font-weight:400;">(MA5 琥珀 / MA20 陶棕)</span></div>
             <div id="kHover" class="mono" style="font-size:11px;color:var(--text-2);">滑鼠移至 K 線查看明細</div>
           </div>
           <div class="canvas-wrap"><canvas id="kCanvas"></canvas></div>
@@ -303,7 +313,7 @@
           <div id="sub-risk" class="hidden">
             <div class="risk-trio">
               <div class="risk-box"><strong style="font-size:12px;color:var(--blue);">一、核心經營與業務特性</strong><p id="pTrait" style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.55;">--</p></div>
-              <div class="risk-box"><strong style="font-size:12px;color:#f59e0b;">二、宏觀突發因子（Macro Shocks）</strong><p id="pMacro" style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.55;">--</p></div>
+              <div class="risk-box"><strong style="font-size:12px;color:#d97706;">二、宏觀突發因子（Macro Shocks）</strong><p id="pMacro" style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.55;">--</p></div>
               <div class="risk-box"><strong style="font-size:12px;color:var(--up);">三、核心風險因子（Company Risks）</strong><p id="pRisk" style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.55;">--</p></div>
             </div>
           </div>
@@ -312,7 +322,7 @@
           <div id="sub-diff" class="hidden">
             <div class="risk-trio">
               <div class="risk-box"><strong style="font-size:12px;color:var(--blue);">沒保險（純銀行／純銀行金控）</strong><p style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.5;">主力為<strong>利息淨收益（50%～70%）</strong>＋財管手續費，靠存放利差賺取穩定現金流，受股債波動影響最小。</p></div>
-              <div class="risk-box"><strong style="font-size:12px;color:#a78bfa;">有壽險（壽險型金控：富邦/國泰/凱基/台新新光）</strong><p style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.5;">主力為<strong>壽險投資及保費淨收益（45%～55%）</strong>，高度取決於美債殖利率、台美利差避險成本與股債資本利得。</p></div>
+              <div class="risk-box"><strong style="font-size:12px;color:#b45309;">有壽險（壽險型金控：富邦/國泰/凱基/台新新光）</strong><p style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.5;">主力為<strong>壽險投資及保費淨收益（45%～55%）</strong>，高度取決於美債殖利率、台美利差避險成本與股債資本利得。</p></div>
               <div class="risk-box"><strong style="font-size:12px;color:var(--down);">有產險（新產/台產/旺旺保/第一保）＆金控差異</strong><p style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.5;">產險為一年期短天期保單，<strong>自留滿期保費占 80%～85%</strong>，關鍵在核保綜合率；金控（13檔）具多引擎跨售與 DLR≤125% 資本調度優勢。</p></div>
             </div>
           </div>
@@ -587,7 +597,7 @@ function toggleTheme() {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
   document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
-  document.getElementById("themeLabel").textContent = next === "dark" ? "明亮模式" : "深色模式";
+  document.getElementById("themeLabel").textContent = next === "dark" ? "燕麥淺色" : "咖啡深色";
   drawKline(-1);
 }
 
@@ -620,7 +630,7 @@ function renderStockList() {
     const cls = chg > 0 ? "up" : (chg < 0 ? "down" : "");
     const priceStr = s.price ? s.price.toFixed(2) : "--";
     const yldStr = s.yield ? s.yield.toFixed(2) + "%" : "--";
-    return `<div class="stock-item ${s.code === curStock.code ? "active" : ""}" onclick="selectStock('${s.code}', true)">
+    return `<div class="stock-item ${s.code === curStock.code ? "active" : ""}" data-code="${s.code}" onclick="selectStock('${s.code}', true)">
       <div><div><span class="mono" style="color:var(--blue);font-weight:700;font-size:12px;">${s.code}</span> <strong style="font-size:13.5px;">${s.name}</strong></div>
       <div style="font-size:11px;color:var(--text-3);margin-top:2px;">${s.sector} · 殖利率 ${yldStr}</div></div>
       <div style="text-align:right;"><div class="mono ${cls}" style="font-weight:700;font-size:13.5px;">${priceStr}</div>
@@ -736,7 +746,7 @@ function getMixDriverNote(n) {
 
 function renderMixRegionRisk() {
   const monthlyRev = curStock.revenue ? Number(curStock.revenue.monthlyBillion) : null;
-  const palette = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899"];
+  const palette = ["#b45309", "#65a30d", "#d97706", "#78716c", "#9a3412"];
 
   const mix = curStock.revenueMix || DEFAULT_REVENUE_MIX[curStock.code] || { fhcType: curStock.sector, insType: "一般", primary: "核心淨收益", items: [{ name: "核心淨收益", pct: 100.0 }] };
   document.getElementById("mixPrimaryBadge").textContent = `主力引擎：${mix.primary}`;
@@ -1043,7 +1053,7 @@ function drawKline(hoverIdx = -1) {
     const top = yOf(Math.max(b.open, b.close)), bot = yOf(Math.min(b.open, b.close));
     ctx.fillStyle = col; ctx.fillRect(x - cw / 2, top, cw, Math.max(1.5, bot - top));
   });
-  [[5,"#f59e0b"],[20,"#3b82f6"]].forEach(([per, col]) => {
+  [[5,"#f59e0b"],[20,"#9a3412"]].forEach(([per, col]) => {
     ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.beginPath(); let ok = false;
     bars.forEach((_, idx) => {
       if (idx < per - 1) return;
@@ -1238,7 +1248,20 @@ async function syncData() {
 }
 
 window.addEventListener("resize", () => drawKline(-1));
-renderStockList(); selectStock("2881", false); renderNews(); syncData();
+
+// 支援從 finance_3d_islands.html 透過 ?stock=代號 跳轉帶入指定個股
+const urlStockCode = (new URLSearchParams(window.location.search).get("stock") || "").trim();
+const initialCode = STOCKS.some(x => x.code === urlStockCode) ? urlStockCode : "2881";
+
+renderStockList();
+selectStock(initialCode, false);
+renderNews();
+syncData();
+
+if (urlStockCode && STOCKS.some(x => x.code === urlStockCode)) {
+  const targetRow = document.querySelector(`.stock-item[data-code="${urlStockCode}"]`);
+  if (targetRow) targetRow.scrollIntoView({ behavior: "smooth", block: "center" });
+}
 </script>
 </body>
 </html>
