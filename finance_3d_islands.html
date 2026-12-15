@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINANCIAL STOCK LAB｜3D 精緻金融城市群島</title>
+  <style>
+    :root {
+      --bg-app: #070b14;
+      --bg-panel: rgba(15, 23, 42, 0.86);
+      --bg-card: rgba(30, 41, 59, 0.74);
+      --border: rgba(56, 189, 248, 0.28);
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --text-1: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-3: #94a3b8;
+      --accent: #38bdf8;
+      --up: #ef4444;
+      --down: #22c55e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-app);
+      color: var(--text-1);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+
+    /* Top Left HUD */
+    .hud-top-left {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .hud-top-left > * { pointer-events: auto; }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 15px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #070b14;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+    }
+
+    .brand-title h1 {
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .brand-title p {
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      backdrop-filter: blur(10px);
+      transition: all 0.18s ease;
+    }
+    .back-btn:hover {
+      background: var(--accent);
+      color: #070b14;
+      transform: translateY(-1px);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      font-size: 11.5px;
+      color: var(--text-2);
+      backdrop-filter: blur(10px);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+    .status-dot.live {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    /* Top Right Legend & Camera Controls */
+    .hud-top-right {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .legend-card {
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 13px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      color: var(--text-2);
+      flex-wrap: wrap;
+    }
+
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; }
+
+    .cam-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-2);
+      font-size: 11.5px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: 0.15s;
+    }
+    .cam-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Floating HTML Labels */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .island-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      background: rgba(11, 17, 30, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 8px;
+      padding: 4px 9px;
+      text-align: center;
+      white-space: nowrap;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      transition: border-color 0.2s, transform 0.15s;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+    .island-label:hover, .island-label.selected {
+      border-color: var(--accent);
+      background: rgba(15, 23, 42, 0.98);
+      transform: translate(-50%, -105%) scale(1.05);
+      z-index: 15;
+    }
+
+    .lbl-top {
+      font-size: 11px;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .lbl-code { color: var(--accent); font-family: monospace; font-size: 10.5px; }
+    .lbl-price { font-family: monospace; font-size: 10.5px; font-weight: 700; margin-top: 1px; }
+
+    .up { color: var(--up); }
+    .down { color: var(--down); }
+    .flat { color: var(--text-3); }
+
+    /* Right Detail Drawer */
+    .detail-drawer {
+      position: fixed;
+      top: 96px;
+      right: 16px;
+      width: 345px;
+      max-width: calc(100vw - 32px);
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      z-index: 25;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      user-select: text;
+    }
+    .detail-drawer.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(24px);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+    }
+    .drawer-code {
+      background: var(--accent);
+      color: #070b14;
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .drawer-sector {
+      font-size: 11px;
+      color: var(--text-2);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+    .close-drawer {
+      background: none;
+      border: none;
+      color: var(--text-3);
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .close-drawer:hover { color: var(--text-1); }
+
+    .drawer-price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 12px 0;
+      background: var(--bg-card);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+    .drawer-price { font-size: 24px; font-weight: 800; font-family: monospace; }
+    .drawer-chg { font-size: 12.5px; font-weight: 700; font-family: monospace; }
+
+    .drawer-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .metric-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .metric-lbl { font-size: 10.5px; color: var(--text-3); }
+    .metric-val { font-size: 12.5px; font-weight: 700; margin-top: 2px; color: var(--text-1); }
+
+    .drawer-section { margin-bottom: 10px; }
+    .drawer-section-title { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
+    .drawer-section p { font-size: 12px; color: var(--text-2); line-height: 1.55; }
+
+    .jump-main-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #070b14;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: filter 0.15s, transform 0.15s;
+    }
+    .jump-main-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    /* Bottom Scenario Controls & Terminal Log */
+    .hud-bottom {
+      position: fixed;
+      bottom: 14px;
+      left: 16px;
+      right: 16px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .hud-bottom > * { pointer-events: auto; }
+
+    .scenario-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      background: var(--bg-panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 12px;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .scenario-title { font-size: 11.5px; font-weight: 700; color: var(--accent); margin-right: 4px; white-space: nowrap; }
+
+    .sim-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-1);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .sim-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .sim-btn.active {
+      background: var(--accent);
+      color: #070b14;
+      border-color: var(--accent);
+      font-weight: 800;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+    }
+
+    .terminal-log {
+      background: rgba(9, 13, 24, 0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      max-height: 90px;
+      overflow-y: auto;
+      user-select: text;
+    }
+    .terminal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 11px;
+      margin-bottom: 4px;
+    }
+    .log-line { color: var(--text-2); line-height: 1.5; margin-top: 2px; }
+    .log-time { color: var(--text-3); margin-right: 6px; }
+    .log-tag { color: #38bdf8; font-weight: 700; margin-right: 6px; }
+    .log-warn { color: #fbbf24; }
+    .log-good { color: #34d399; }
+    .log-risk { color: #f87171; }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="labels-layer"></div>
+
+  <!-- Top Left HUD -->
+  <div class="hud-top-left">
+    <div class="brand-bar">
+      <div class="brand-logo">金</div>
+      <div class="brand-title">
+        <h1>FINANCIAL STOCK LAB｜3D 精緻金融城市群島</h1>
+        <p>自然地貌島嶼 × 專屬金融地標建築 × 動態行員與跨海資金流</p>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="./index.html" class="back-btn">← 返回個股研究儀表板</a>
+      <div class="status-pill">
+        <span id="quoteDot" class="status-dot"></span>
+        <span id="quoteStatus">連線即時報價代理中...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Right HUD -->
+  <div class="hud-top-right">
+    <div class="legend-card">
+      <div class="legend-item"><span class="swatch" style="background:#0ea5e9;"></span>摩天雙塔金控</div>
+      <div class="legend-item"><span class="swatch" style="background:#eab308;"></span>羅馬柱官股殿堂</div>
+      <div class="legend-item"><span class="swatch" style="background:#10b981;"></span>流線數位民營銀</div>
+      <div class="legend-item"><span class="swatch" style="background:#c084fc;"></span>水晶穹頂產險堡壘</div>
+    </div>
+    <button class="cam-btn" id="resetCamBtn">🎥 重設全覽視角</button>
+  </div>
+
+  <!-- Right Stock Detail Card -->
+  <aside id="detailDrawer" class="detail-drawer hidden">
+    <div class="drawer-head">
+      <div>
+        <div style="display:flex;align-items:center;gap:7px;">
+          <span id="cardCode" class="drawer-code">2881</span>
+          <h2 id="cardName" style="font-size:18px;font-weight:800;">富邦金</h2>
+          <span id="cardSector" class="drawer-sector">大型金控</span>
+        </div>
+      </div>
+      <button id="closeDrawerBtn" class="close-drawer" title="關閉">×</button>
+    </div>
+
+    <div class="drawer-price-row">
+      <div>
+        <div style="font-size:10.5px;color:var(--text-3);">即時揭示 / 基準價</div>
+        <div id="cardPrice" class="drawer-price">--</div>
+      </div>
+      <div style="text-align:right;">
+        <div id="cardChg" class="drawer-chg">--</div>
+        <div id="cardSourceTag" style="font-size:10px;color:var(--text-3);margin-top:2px;">基準收盤價</div>
+      </div>
+    </div>
+
+    <div class="drawer-metrics">
+      <div class="metric-box">
+        <div class="metric-lbl">近年平均現金殖利率特性</div>
+        <div id="cardYield" class="metric-val" style="color:var(--accent);">--</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-lbl">核心獲利引擎</div>
+        <div id="cardEngine" class="metric-val">--</div>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-title">島嶼地標與核心業務屬性</div>
+      <p id="cardBusiness">--</p>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-section-title">受總經變數影響說明</div>
+      <p id="cardMacro">--</p>
+    </div>
+
+    <a id="cardMainLink" href="./index.html?stock=2881" class="jump-main-btn">
+      前往主站查看 2881 完整財報與 K 線 ➔
+    </a>
+  </aside>
+
+  <!-- Bottom Scenario Controls & Terminal Log -->
+  <div class="hud-bottom">
+    <div class="scenario-bar">
+      <span class="scenario-title">⚡ 總經壓力測試：</span>
+      <button class="sim-btn" data-mode="rate_hike">1. 央行升息 1 碼</button>
+      <button class="sim-btn" data-mode="twd_surge">2. 台幣急升 5%</button>
+      <button class="sim-btn" data-mode="systemic_drop">3. 股債雙跌系統風險</button>
+      <button class="sim-btn" data-mode="typhoon_claims">4. 強颱天災出險潮</button>
+      <button class="sim-btn" data-mode="ma_expansion">5. 金融併購與資本擴張</button>
+      <button class="sim-btn active" data-mode="normal">6. 恢復常態</button>
+    </div>
+
+    <div class="terminal-log">
+      <div class="terminal-header">
+        <span>FINANCE CITY CHAIN LOG // 台灣金融城市群島與資金鏈結監控終端</span>
+        <span id="activeModeBadge" style="color:#94a3b8;">MODE: NORMAL</span>
+      </div>
+      <div id="logContainer">
+        <div class="log-line"><span class="log-time">[SYSTEM]</span><span class="log-tag">CITY READY</span>已建置 17 座自然地貌金融城市島嶼、動態行員與跨海運鈔船隊。點擊任意島嶼可飛往檢視細節。</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const WORKER_URL = "https://twse-realtime.jenny90100304.workers.dev/";
+
+    // 每座島嶼具備專屬品牌配色（brandColor）、地貌草地色（turfColor）、建築風格（archType）與島嶼種子（seed）
+    const ISLAND_NODES = [
+      // 1. 大型金控（中央金融特區：玻璃帷幕雙子星摩天大樓＋空中連廊）
+      {
+        code: "2881", name: "富邦金", group: "大型金控", market: "TWSE",
+        archType: "twin_tower", brandColor: 0x0ea5e9, accentColor: 0x38bdf8, turfColor: 0x134e4a,
+        pos: [-3.5, 0.35, -2.4], scale: 1.26, seed: 1.1,
+        basePrice: 91.50, price: 91.50, change: 0.80, changePct: 0.88,
+        yieldFeature: "約 3.5%~4.5%（含股票股利彈性）",
+        engine: "壽險投資＋北富銀財管",
+        business: "【富邦金融雙子星特區】台灣金控獲利龍頭，富邦人壽龐大資產搭配台北富邦銀行消金財管雙引擎，島上設有空中金融連廊與停機坪。",
+        macro: "聯準會降息有利美債資本利得，但新台幣急升會推高外匯避險成本；台股多空直接牽動投資評價損益。"
+      },
+      {
+        code: "2882", name: "國泰金", group: "大型金控", market: "TWSE",
+        archType: "twin_tower", brandColor: 0x10b981, accentColor: 0x34d399, turfColor: 0x14532d,
+        pos: [3.5, 0.35, -2.4], scale: 1.26, seed: 2.3,
+        basePrice: 68.40, price: 68.40, change: 0.50, changePct: 0.74,
+        yieldFeature: "約 3.4%~4.6%（視壽險未實現損益）",
+        engine: "國泰人壽＋國泰世華銀",
+        business: "【國泰綠能金融總部島】國內資產規模第一大金控（逾14兆元），國泰人壽經常性收益搭配國泰世華消金與信用卡生態圈。",
+        macro: "美債長端殖利率走勢、台美利差變化與新台幣匯率波動為核心敏感因子；降息有助債券淨值回升。"
+      },
+      {
+        code: "2891", name: "中信金", group: "大型金控", market: "TWSE",
+        archType: "twin_tower", brandColor: 0x14b8a6, accentColor: 0x2dd4bf, turfColor: 0x115e59,
+        pos: [0.0, 0.35, 1.5], scale: 1.22, seed: 3.7,
+        basePrice: 38.65, price: 38.65, change: -0.25, changePct: -0.64,
+        yieldFeature: "約 4.5%~5.3%（純現金高配息代表）",
+        engine: "中信銀消金＋台灣人壽",
+        business: "【中信南港金融園區島】民營銀行獲利王，中信銀獲利佔比逾七成，信用卡與財管手續費領先，輔以台灣人壽雙引擎。",
+        macro: "聯準會利率路徑影響外幣放款與SWAP收益；台灣內需消費與跨境旅遊熱度帶動信用卡與財管動能。"
+      },
+      {
+        code: "2883", name: "凱基金", group: "大型金控", market: "TWSE",
+        archType: "twin_tower", brandColor: 0x3b82f6, accentColor: 0x60a5fa, turfColor: 0x1e3a8a,
+        pos: [-6.2, 0.22, 2.4], scale: 1.12, seed: 4.5,
+        basePrice: 17.45, price: 17.45, change: 0.15, changePct: 0.87,
+        yieldFeature: "約 4.0%~5.0%（配息逐步回穩）",
+        engine: "凱基人壽＋凱基證券",
+        business: "【凱基資本市場與壽險島】結合凱基人壽龐大投資部位、凱基證券經紀承銷龍頭與凱基銀行利基消金的多元金融集團。",
+        macro: "台股日均成交量直接影響凱基證券經紀收益；美債殖利率與台股波動牽動凱基人壽未實現損益與股息上繳能力。"
+      },
+      {
+        code: "2887", name: "台新金", group: "大型金控", market: "TWSE",
+        archType: "twin_tower", brandColor: 0xf43f5e, accentColor: 0xfb7185, turfColor: 0x3b1d2a,
+        pos: [6.2, 0.22, 2.4], scale: 1.12, seed: 5.9,
+        basePrice: 17.80, price: 17.80, change: 0.10, changePct: 0.56,
+        yieldFeature: "約 4.2%~5.2%（現金＋股票搭配）",
+        engine: "台新銀消金＋併購綜效",
+        business: "【台新緋紅金融整合島】深耕消金財管與數位銀行 Richart，透過金控整併擴大銀行、壽險與證券通路規模。",
+        macro: "央行升降息影響台幣存放款利差；資本擴張與併購整併進度牽動綜效發揮與股本稀釋後 ROE 表現。"
+      },
+
+      // 2. 官股行庫（北岸古典金融殿堂帶：羅馬柱廊＋金庫圓頂＋山牆建築）
+      {
+        code: "2886", name: "兆豐金", group: "官股行庫", market: "TWSE",
+        archType: "classical_bank", brandColor: 0xd97706, accentColor: 0xfbbf24, turfColor: 0x365314,
+        pos: [-9.0, 0.25, -5.6], scale: 1.16, seed: 6.2,
+        basePrice: 40.20, price: 40.20, change: 0.30, changePct: 0.75,
+        yieldFeature: "約 4.4%~5.0%（官股配息標竿）",
+        engine: "美元企金放款＋外匯業務",
+        business: "【兆豐外匯古典總行島】公股外匯與企業金融龍頭，美元放款與貿易融資市占領先，兼具兆豐證券與兆豐產險。",
+        macro: "央行升息擴大台幣利差，但聯準會大幅降息會壓縮美元放款淨利差（NIM）；全球貿易與出口景氣影響企金動能。"
+      },
+      {
+        code: "2892", name: "第一金", group: "官股行庫", market: "TWSE",
+        archType: "classical_bank", brandColor: 0x65a30d, accentColor: 0xa3e635, turfColor: 0x1a2e05,
+        pos: [-4.5, 0.22, -8.2], scale: 1.08, seed: 7.4,
+        basePrice: 27.60, price: 27.60, change: 0.05, changePct: 0.18,
+        yieldFeature: "約 4.3%~4.9%（現金＋微幅配股）",
+        engine: "中小企業放款＋房貸利差",
+        business: "【第一百年金庫殿堂島】公股大型金控代表，第一銀行中小企業放款市占率長期居冠，海外據點遍布歐美與東協。",
+        macro: "台灣央行利率決策直接傳導至存放款利差；國內中小企業出口景氣循環與房市信用管制影響放款成長。"
+      },
+      {
+        code: "5880", name: "合庫金", group: "官股行庫", market: "TWSE",
+        archType: "classical_bank", brandColor: 0x059669, accentColor: 0x34d399, turfColor: 0x064e3b,
+        pos: [0.0, 0.22, -9.2], scale: 1.08, seed: 8.1,
+        basePrice: 25.40, price: 25.40, change: -0.10, changePct: -0.39,
+        yieldFeature: "約 4.2%~4.8%（存股族長青標的）",
+        engine: "龐大活存基礎＋房貸企金",
+        business: "【合庫全台通路堡壘島】全台實體分行據點最多（逾260家）之公股金控，存款基礎極為龐大且資金成本低廉。",
+        macro: "央行升息時龐大活存結構有利利差擴大；央行房市選擇性信用管制與《銀行法》72-2條上限影響房貸擴張速度。"
+      },
+      {
+        code: "2880", name: "華南金", group: "官股行庫", market: "TWSE",
+        archType: "classical_bank", brandColor: 0xe11d48, accentColor: 0xfb7185, turfColor: 0x3f2e3e,
+        pos: [4.5, 0.22, -8.2], scale: 1.06, seed: 9.3,
+        basePrice: 26.85, price: 26.85, change: 0.15, changePct: 0.56,
+        yieldFeature: "約 4.4%~5.0%（獲利穩健配息穩）",
+        engine: "華南銀存貸利差＋財管",
+        business: "【華南百年商銀殿堂島】公股銀行獲利佔比逾85%，活存比（CASA）結構穩固，外幣SWAP與財富管理手續費為成長動能。",
+        macro: "台美利差收斂影響外幣SWAP換匯收益；央行升息有助核心台幣淨利息收益（NII）提升。"
+      },
+      {
+        code: "2834", name: "臺企銀", group: "官股行庫", market: "TWSE",
+        archType: "classical_bank", brandColor: 0xea580c, accentColor: 0xfb923c, turfColor: 0x431407,
+        pos: [9.0, 0.18, -5.6], scale: 0.98, seed: 10.6,
+        basePrice: 15.60, price: 15.60, change: 0.00, changePct: 0.00,
+        yieldFeature: "約 4.5%~5.5%（股票股利比例高）",
+        engine: "中小企業專案融資",
+        business: "【臺企銀中小企業金融島】國內唯一公股中小企業專業銀行，政策性專案貸款比重高，備抵呆帳覆蓋率顯著提升。",
+        macro: "台灣中小企業景氣循環與央行貨幣政策變化；為強化資本適足率（BIS），配息政策傾向高比例股票股利。"
+      },
+
+      // 3. 民營銀行（西南數位創新港灣：流線曲面塔＋太陽能綠能屋頂）
+      {
+        code: "2884", name: "玉山金", group: "民營銀行", market: "TWSE",
+        archType: "modern_bank", brandColor: 0x10b981, accentColor: 0x6ee7b7, turfColor: 0x065f46,
+        pos: [-9.6, 0.22, 0.6], scale: 1.12, seed: 11.4,
+        basePrice: 28.90, price: 28.90, change: 0.20, changePct: 0.70,
+        yieldFeature: "約 4.0%~4.8%（純銀行金控高透明度）",
+        engine: "財富管理＋信用卡手續費",
+        business: "【玉山數位財管綠洲島】無壽險子公司之純銀行金控標竿，信用卡發卡與高資產財管手續費強勁，布局東協與日本。",
+        macro: "央行升息擴大放款利差，且無壽險匯兌避險包袱；台灣民間消費動能與企業跨境融資需求直接挹注手續費。"
+      },
+      {
+        code: "2890", name: "永豐金", group: "民營銀行", market: "TWSE",
+        archType: "modern_bank", brandColor: 0x84cc16, accentColor: 0xbef264, turfColor: 0x365314,
+        pos: [-8.4, 0.2, 6.5], scale: 1.08, seed: 12.8,
+        basePrice: 23.45, price: 23.45, change: 0.25, changePct: 1.08,
+        yieldFeature: "約 4.3%~5.0%（ROE 表現優異）",
+        engine: "永豐銀綠能融資＋永豐金證",
+        business: "【永豐綠能與證券雙引擎島】屋頂設有太陽能光電板，太陽能融資市占第一，銀行與證券雙引擎並進。",
+        macro: "台股成交量牽動永豐金證券獲利；央行利率政策與企業資本支出放緩影響法金放款利差。"
+      },
+      {
+        code: "2812", name: "台中銀", group: "民營銀行", market: "TWSE",
+        archType: "modern_bank", brandColor: 0x06b6d4, accentColor: 0x67e8f9, turfColor: 0x164e63,
+        pos: [-3.9, 0.18, 8.0], scale: 0.98, seed: 13.5,
+        basePrice: 18.95, price: 18.95, change: -0.05, changePct: -0.26,
+        yieldFeature: "約 4.8%~5.6%（長期穩定配股配息）",
+        engine: "中部中小企業高利差放款",
+        business: "【台中銀中台灣產業聚落島】深耕大台中地區中小企業與自營商金融，放款利差高於大型行庫，業務集中台灣內需。",
+        macro: "受台幣匯率波動影響極小；台灣央行升息直接推升存放利差，中部精密機械與傳產景氣影響逾放比。"
+      },
+
+      // 4. 產險與再保（東南水晶穹頂護盾群島）
+      {
+        code: "2850", name: "新產", group: "產險公司", market: "TWSE",
+        archType: "insurance_dome", brandColor: 0xa855f7, accentColor: 0xd8b4fe, turfColor: 0x3b0764,
+        pos: [3.9, 0.24, 8.0], scale: 1.06, seed: 14.2,
+        basePrice: 108.50, price: 108.50, change: 1.50, changePct: 1.40,
+        yieldFeature: "約 5.2%~6.2%（產險獲利與配息績優生）",
+        engine: "車險與任意險核保利潤",
+        business: "【新產水晶核保堡壘島】產險業獲利績優生，車險市占居前，核保紀律嚴謹，綜合率長期低於 90%。",
+        macro: "純內需短天期保單不受美債利率倒掛與台幣升值衝擊；主要風險為強颱地震等巨災理賠，災後通常帶動保費調漲。"
+      },
+      {
+        code: "2832", name: "台產", group: "產險公司", market: "TWSE",
+        archType: "insurance_dome", brandColor: 0x8b5cf6, accentColor: 0xc4b5fd, turfColor: 0x2e1065,
+        pos: [8.4, 0.2, 6.5], scale: 0.98, seed: 15.7,
+        basePrice: 31.80, price: 31.80, change: 0.20, changePct: 0.63,
+        yieldFeature: "約 5.0%~6.0%（無防疫險包袱、配息穩）",
+        engine: "商業火險＋工程險核保",
+        business: "【台產商業火險護盾島】核保紀律嚴謹之老牌產險公司，商業火險與公共工程險專業度高，財務流動性極佳。",
+        macro: "內需型保單受匯率與海外債波動影響低；大型天災或單一商業火險理賠事件可能影響短期賠付率，具再保分攤機制。"
+      },
+      {
+        code: "2851", name: "中再保", group: "產險公司", market: "TWSE",
+        archType: "insurance_dome", brandColor: 0x6366f1, accentColor: 0xa5b4fc, turfColor: 0x1e1b4b,
+        pos: [9.8, 0.2, 0.8], scale: 1.02, seed: 16.9,
+        basePrice: 27.95, price: 27.95, change: -0.15, changePct: -0.53,
+        yieldFeature: "約 4.8%~5.8%（再保費率硬化受惠）",
+        engine: "國內外產壽險再保分入",
+        business: "【中再保國際風險樞紐島】台灣唯一本土專業再保險公司，承接國內外產壽險分出業務，具備分散全球風險特性。",
+        macro: "全球與亞太區重大天災理賠頻率影響短期核保損益；全球再保市場費率硬化（Hard Market）有助續約保費調升。"
+      },
+      {
+        code: "2852", name: "第一保", group: "產險公司", market: "TWSE",
+        archType: "insurance_dome", brandColor: 0xd946ef, accentColor: 0xf0abfc, turfColor: 0x4a044e,
+        pos: [6.6, 0.18, 10.2], scale: 0.95, seed: 18.1,
+        basePrice: 28.40, price: 28.40, change: 0.10, changePct: 0.35,
+        yieldFeature: "約 5.2%~6.5%（高現金股息防禦股）",
+        engine: "個人車險＋中小企業商業險",
+        business: "【第一保穩健防禦島】老牌產物保險公司，財務結構穩健且可運用資金充裕，專注個人車險與中小企業商業火險。",
+        macro: "幾乎 100% 台灣內需營收，不受台幣急升匯損影響；極端氣候豪雨颱風理賠與台股股利收益為主要波動來源。"
+      }
+    ];
+
+    // 資金流向管線
+    const FLOW_LINKS = [
+      ["2881", "2882", 0x38bdf8], ["2881", "2891", 0x38bdf8], ["2882", "2891", 0x38bdf8],
+      ["2891", "2883", 0x38bdf8], ["2891", "2887", 0x38bdf8],
+      ["2881", "2886", 0xf59e0b], ["2881", "2892", 0xf59e0b], ["2882", "5880", 0xf59e0b],
+      ["2882", "2880", 0xf59e0b], ["2886", "2892", 0xf59e0b], ["2892", "5880", 0xf59e0b],
+      ["5880", "2880", 0xf59e0b], ["2880", "2834", 0xf59e0b],
+      ["2891", "2884", 0x10b981], ["2883", "2884", 0x10b981], ["2883", "2890", 0x10b981],
+      ["2884", "2890", 0x10b981], ["2890", "2812", 0x10b981], ["2891", "2812", 0x10b981],
+      ["2881", "2851", 0xc084fc], ["2882", "2851", 0xc084fc], ["2887", "2851", 0xc084fc],
+      ["2851", "2850", 0xc084fc], ["2851", "2832", 0xc084fc], ["2850", "2832", 0xc084fc],
+      ["2850", "2852", 0xc084fc], ["2832", "2852", 0xc084fc]
+    ];
+
+    // Scene & Camera Setup
+    const container = document.getElementById("canvas-container");
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x070b14);
+    scene.fog = new THREE.FogExp2(0x070b14, 0.019);
+
+    const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 220);
+    const defaultCamPos = new THREE.Vector3(0, 15.0, 21.8);
+    const defaultTarget = new THREE.Vector3(0, 0.3, 0.6);
+    camera.position.copy(defaultCamPos);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.45;
+    controls.minDistance = 5.5;
+    controls.maxDistance = 42;
+    controls.target.copy(defaultTarget);
+
+    // Rich Atmospheric Lighting
+    const ambientLight = new THREE.AmbientLight(0x94a3b8, 1.4);
+    scene.add(ambientLight);
+
+    const hemiLight = new THREE.HemisphereLight(0x38bdf8, 0x0f172a, 1.0);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.85);
+    dirLight.position.set(14, 24, 15);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.width = 2048;
+    dirLight.shadow.mapSize.height = 2048;
+    scene.add(dirLight);
+
+    // Dynamic Ocean Surface with Subtle Wave Vertices
+    const seaGeo = new THREE.PlaneGeometry(140, 140, 64, 64);
+    seaGeo.rotateX(-Math.PI / 2);
+    const seaPosAttr = seaGeo.attributes.position;
+    const seaBaseY = new Float32Array(seaPosAttr.count);
+    for (let i = 0; i < seaPosAttr.count; i++) {
+      seaBaseY[i] = seaPosAttr.getY(i);
+    }
+    const seaMat = new THREE.MeshStandardMaterial({
+      color: 0x091326,
+      roughness: 0.25,
+      metalness: 0.78,
+      flatShading: true
+    });
+    const seaMesh = new THREE.Mesh(seaGeo, seaMat);
+    seaMesh.position.y = -0.62;
+    seaMesh.receiveShadow = true;
+    scene.add(seaMesh);
+
+    const gridHelper = new THREE.GridHelper(56, 56, 0x1e293b, 0x0f172a);
+    gridHelper.position.y = -0.58;
+    scene.add(gridHelper);
+
+    // Helper: Create Organic Sculpted Island Terrain (No Hexagons!)
+    function createOrganicIslandTerrain(radius, seed, turfHex) {
+      const terrainGroup = new THREE.Group();
+
+      // 1. Sculpted Rocky Cliff Underside (Organic noise-deformed cone)
+      const cliffGeo = new THREE.CylinderGeometry(radius * 0.96, radius * 0.35, 0.95, 28, 4);
+      const pos = cliffGeo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const x = pos.getX(i);
+        const y = pos.getY(i);
+        const z = pos.getZ(i);
+        const angle = Math.atan2(z, x);
+        const wobble = 1 + 0.14 * Math.sin(angle * 3 + seed) + 0.08 * Math.cos(angle * 5 - seed * 1.7);
+        pos.setX(i, x * wobble);
+        pos.setZ(i, z * wobble);
+        if (y < 0) {
+          pos.setY(i, y + 0.1 * Math.sin(angle * 4 + seed));
+        }
+      }
+      cliffGeo.computeVertexNormals();
+      const cliffMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        roughness: 0.88,
+        metalness: 0.12,
+        flatShading: true
+      });
+      const cliffMesh = new THREE.Mesh(cliffGeo, cliffMat);
+      cliffMesh.position.y = -0.42;
+      cliffMesh.castShadow = true;
+      cliffMesh.receiveShadow = true;
+      terrainGroup.add(cliffMesh);
+
+      // 2. Golden Sand / Harbor Rim Layer
+      const beachGeo = new THREE.CylinderGeometry(radius * 1.02, radius * 0.98, 0.14, 28);
+      const bPos = beachGeo.attributes.position;
+      for (let i = 0; i < bPos.count; i++) {
+        const x = bPos.getX(i);
+        const z = bPos.getZ(i);
+        const angle = Math.atan2(z, x);
+        const wobble = 1 + 0.14 * Math.sin(angle * 3 + seed) + 0.08 * Math.cos(angle * 5 - seed * 1.7);
+        bPos.setX(i, x * wobble);
+        bPos.setZ(i, z * wobble);
+      }
+      beachGeo.computeVertexNormals();
+      const beachMat = new THREE.MeshStandardMaterial({
+        color: 0x334155,
+        roughness: 0.7,
+        metalness: 0.25
+      });
+      const beachMesh = new THREE.Mesh(beachGeo, beachMat);
+      beachMesh.position.y = 0.06;
+      beachMesh.receiveShadow = true;
+      terrainGroup.add(beachMesh);
+
+      // 3. Lush Park Turf / Plaza Top Layer
+      const turfGeo = new THREE.CylinderGeometry(radius * 0.88, radius * 0.92, 0.12, 28);
+      const tPos = turfGeo.attributes.position;
+      for (let i = 0; i < tPos.count; i++) {
+        const x = tPos.getX(i);
+        const z = tPos.getZ(i);
+        const angle = Math.atan2(z, x);
+        const wobble = 1 + 0.12 * Math.sin(angle * 3 + seed) + 0.07 * Math.cos(angle * 5 - seed * 1.7);
+        tPos.setX(i, x * wobble);
+        tPos.setZ(i, z * wobble);
+      }
+      turfGeo.computeVertexNormals();
+      const turfMat = new THREE.MeshStandardMaterial({
+        color: turfHex,
+        roughness: 0.65,
+        metalness: 0.15
+      });
+      const turfMesh = new THREE.Mesh(turfGeo, turfMat);
+      turfMesh.position.y = 0.15;
+      turfMesh.receiveShadow = true;
+      terrainGroup.add(turfMesh);
+
+      // 4. Decorative Stylized Trees & Harbor Bollards around Island Perimeter
+      const treeCount = 4;
+      for (let t = 0; t < treeCount; t++) {
+        const ang = (t / treeCount) * Math.PI * 2 + seed;
+        const dist = radius * 0.72;
+        const tx = Math.cos(ang) * dist;
+        const tz = Math.sin(ang) * dist;
+
+        const trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.03, 0.045, 0.18, 6),
+          new THREE.MeshStandardMaterial({ color: 0x78350f })
+        );
+        trunk.position.set(tx, 0.28, tz);
+
+        const crown = new THREE.Mesh(
+          new THREE.DodecahedronGeometry(0.14, 1),
+          new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.6 })
+        );
+        crown.position.set(tx, 0.42, tz);
+        terrainGroup.add(trunk, crown);
+      }
+
+      // 5. Harbor Pier Dock & Glowing Beacon
+      const pier = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.06, 0.42),
+        new THREE.MeshStandardMaterial({ color: 0x475569 })
+      );
+      pier.position.set(0, 0.08, radius * 0.96);
+      const beacon = new THREE.Mesh(
+        new THREE.SphereGeometry(0.055, 8, 8),
+        new THREE.MeshBasicMaterial({ color: 0x38bdf8 })
+      );
+      beacon.position.set(0.11, 0.18, radius * 1.12);
+      terrainGroup.add(pier, beacon);
+
+      return terrainGroup;
+    }
+
+    // Helper: Create Animated Walking Bankers / Citizens on each Island
+    function createWalkingCitizen(suitColor) {
+      const person = new THREE.Group();
+
+      // Body (Suit)
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.045, 0.055, 0.16, 8),
+        new THREE.MeshStandardMaterial({ color: suitColor, roughness: 0.4 })
+      );
+      body.position.y = 0.14;
+
+      // Head
+      const head = new THREE.Mesh(
+        new THREE.SphereGeometry(0.042, 10, 10),
+        new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 })
+      );
+      head.position.y = 0.26;
+
+      // Left & Right Legs for walking swing
+      const legMat = new THREE.MeshStandardMaterial({ color: 0x0f172a });
+      const legL = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.09, 0.032), legMat);
+      legL.position.set(-0.022, 0.045, 0);
+      const legR = new THREE.Mesh(new THREE.BoxGeometry(0.028, 0.09, 0.032), legMat);
+      legR.position.set(0.022, 0.045, 0);
+
+      // Briefcase
+      const bag = new THREE.Mesh(
+        new THREE.BoxGeometry(0.025, 0.055, 0.07),
+        new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.4 })
+      );
+      bag.position.set(0.065, 0.11, 0.02);
+
+      person.add(body, head, legL, legR, bag);
+      person.userData = { legL, legR };
+      return person;
+    }
+
+    // Helper: Create Detailed Architectural Landmarks by Financial Sector
+    function createFinancialArchitecture(node) {
+      const arch = new THREE.Group();
+      const s = node.scale;
+
+      const glassMat = new THREE.MeshStandardMaterial({
+        color: 0x1e293b,
+        emissive: node.brandColor,
+        emissiveIntensity: 0.28,
+        roughness: 0.18,
+        metalness: 0.85
+      });
+
+      const neonMat = new THREE.MeshBasicMaterial({ color: node.accentColor });
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.35, metalness: 0.6 });
+
+      if (node.archType === "twin_tower") {
+        // 大型金控：玻璃帷幕雙子摩天大樓 ＋ 空中連廊 ＋ 屋頂停機坪
+        const t1H = 1.85 * s;
+        const t1 = new THREE.Mesh(new THREE.BoxGeometry(0.46 * s, t1H, 0.46 * s), glassMat);
+        t1.position.set(-0.26 * s, 0.21 + t1H / 2, -0.08 * s);
+        t1.castShadow = true;
+
+        // Glowing horizontal window bands on Tower 1
+        for (let b = 0; b < 4; b++) {
+          const band = new THREE.Mesh(new THREE.BoxGeometry(0.48 * s, 0.03, 0.48 * s), neonMat);
+          band.position.set(-0.26 * s, 0.48 + b * 0.38 * s, -0.08 * s);
+          arch.add(band);
+        }
+
+        const t2H = 1.42 * s;
+        const t2 = new THREE.Mesh(new THREE.BoxGeometry(0.42 * s, t2H, 0.42 * s), glassMat);
+        t2.position.set(0.28 * s, 0.21 + t2H / 2, 0.16 * s);
+        t2.castShadow = true;
+
+        // Skybridge connecting Twin Towers
+        const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.45 * s, 0.12 * s, 0.16 * s), neonMat);
+        bridge.position.set(0.01 * s, 0.21 + 0.95 * s, 0.04 * s);
+        bridge.rotation.y = -0.35;
+
+        // Helipad & Spire
+        const helipad = new THREE.Mesh(new THREE.CylinderGeometry(0.18 * s, 0.18 * s, 0.03, 16), trimMat);
+        helipad.position.set(0.28 * s, 0.21 + t2H + 0.015, 0.16 * s);
+
+        const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.045, 0.48 * s, 8), neonMat);
+        spire.position.set(-0.26 * s, 0.21 + t1H + 0.24 * s, -0.08 * s);
+
+        arch.add(t1, t2, bridge, helipad, spire);
+
+      } else if (node.archType === "classical_bank") {
+        // 官股行庫：新古典羅馬柱式總行殿堂 ＋ 三角山牆 ＋ 黃金金庫圓頂
+        const podium = new THREE.Mesh(new THREE.BoxGeometry(1.08 * s, 0.14 * s, 0.84 * s), trimMat);
+        podium.position.set(0, 0.21 + 0.07 * s, 0);
+
+        const hall = new THREE.Mesh(new THREE.BoxGeometry(0.92 * s, 0.68 * s, 0.68 * s), glassMat);
+        hall.position.set(0, 0.21 + 0.48 * s, 0);
+        hall.castShadow = true;
+
+        // 6 Classical Front Pillars
+        for (let c = -2; c <= 2; c++) {
+          const col = new THREE.Mesh(new THREE.CylinderGeometry(0.032 * s, 0.038 * s, 0.66 * s, 10), trimMat);
+          col.position.set(c * 0.18 * s, 0.21 + 0.47 * s, 0.37 * s);
+          arch.add(col);
+        }
+
+        // Classical Pediment Roof + Golden Vault Dome
+        const pediment = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.74 * s, 0.28 * s, 4), trimMat);
+        pediment.rotation.y = Math.PI / 4;
+        pediment.position.set(0, 0.21 + 0.96 * s, 0);
+
+        const vaultDome = new THREE.Mesh(
+          new THREE.SphereGeometry(0.26 * s, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.4, metalness: 0.85, roughness: 0.2 })
+        );
+        vaultDome.position.set(0, 0.21 + 1.05 * s, 0);
+
+        arch.add(podium, hall, pediment, vaultDome);
+
+      } else if (node.archType === "modern_bank") {
+        // 民營銀行：現代流線曲面金融塔 ＋ 綠能太陽能光電翼樓
+        const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.32 * s, 0.38 * s, 1.38 * s, 20), glassMat);
+        tower.position.set(-0.15 * s, 0.21 + 0.69 * s, -0.05 * s);
+        tower.castShadow = true;
+
+        const haloBand = new THREE.Mesh(new THREE.TorusGeometry(0.36 * s, 0.025, 8, 24), neonMat);
+        haloBand.rotation.x = Math.PI / 2;
+        haloBand.position.set(-0.15 * s, 0.21 + 1.12 * s, -0.05 * s);
+
+        const wing = new THREE.Mesh(new THREE.BoxGeometry(0.62 * s, 0.58 * s, 0.48 * s), glassMat);
+        wing.position.set(0.26 * s, 0.21 + 0.29 * s, 0.14 * s);
+
+        // Solar Panel Roof on Wing
+        const solar = new THREE.Mesh(
+          new THREE.BoxGeometry(0.56 * s, 0.04, 0.42 * s),
+          new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x0369a1, emissiveIntensity: 0.45, metalness: 0.9, roughness: 0.15 })
+        );
+        solar.position.set(0.26 * s, 0.21 + 0.60 * s, 0.14 * s);
+        solar.rotation.z = -0.15;
+
+        arch.add(tower, haloBand, wing, solar);
+
+      } else {
+        // 產險與再保：八角水晶防禦堡壘 ＋ 半透明能量穹頂 ＋ 守護燈塔
+        const fortress = new THREE.Mesh(new THREE.CylinderGeometry(0.54 * s, 0.62 * s, 0.48 * s, 12), glassMat);
+        fortress.position.set(0, 0.21 + 0.24 * s, 0);
+        fortress.castShadow = true;
+
+        const crystalDome = new THREE.Mesh(
+          new THREE.SphereGeometry(0.48 * s, 18, 14, 0, Math.PI * 2, 0, Math.PI / 2),
+          new THREE.MeshStandardMaterial({
+            color: node.accentColor,
+            emissive: node.brandColor,
+            emissiveIntensity: 0.35,
+            transparent: true,
+            opacity: 0.78,
+            roughness: 0.15,
+            metalness: 0.7
+          })
+        );
+        crystalDome.position.set(0, 0.21 + 0.48 * s, 0);
+
+        const shieldRing = new THREE.Mesh(new THREE.TorusGeometry(0.58 * s, 0.022, 8, 28), neonMat);
+        shieldRing.rotation.x = Math.PI / 2;
+        shieldRing.position.set(0, 0.21 + 0.48 * s, 0);
+
+        arch.add(fortress, crystalDome, shieldRing);
+      }
+
+      return arch;
+    }
+
+    function createCloudCluster() {
+      const group = new THREE.Group();
+      const cloudMat = new THREE.MeshStandardMaterial({
+        color: 0x334155,
+        emissive: 0x0f172a,
+        roughness: 0.92,
+        transparent: true,
+        opacity: 0.9
+      });
+      [
+        [0, 0, 0, 0.54],
+        [-0.44, -0.05, 0.14, 0.40],
+        [0.46, -0.04, -0.1, 0.42],
+        [0.14, 0.14, 0.26, 0.36],
+        [-0.2, 0.1, -0.24, 0.35]
+      ].forEach(([x, y, z, r]) => {
+        const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), cloudMat);
+        m.position.set(x, y, z);
+        group.add(m);
+      });
+      group.visible = false;
+      return group;
+    }
+
+    function createSpotlightCone(colorHex) {
+      const geo = new THREE.ConeGeometry(1.55, 5.0, 28, 1, true);
+      const mat = new THREE.MeshBasicMaterial({
+        color: colorHex,
+        transparent: true,
+        opacity: 0.22,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.y = 2.5;
+      mesh.visible = false;
+      return mesh;
+    }
+
+    // Build All 17 Islands + Walking Citizens + Vehicles
+    const islandMeshes = [];
+    const nodeMap = {};
+    const animatedCitizens = [];
+    const animatedShuttles = [];
+    const labelsLayer = document.getElementById("labels-layer");
+
+    ISLAND_NODES.forEach((node, idx) => {
+      const group = new THREE.Group();
+      group.position.set(node.pos[0], node.pos[1], node.pos[2]);
+      group.userData = { node, phase: idx * 0.55 };
+
+      const s = node.scale;
+
+      // 1. Organic Island Terrain (No Hexagons!)
+      const terrain = createOrganicIslandTerrain(1.25 * s, node.seed, node.turfColor);
+      group.add(terrain);
+
+      // 2. Smooth Circular Glowing Sea Ripple Ring (Red = Up, Green = Down)
+      const ringGeo = new THREE.RingGeometry(1.36 * s, 1.52 * s, 48);
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: node.change > 0 ? 0xef4444 : (node.change < 0 ? 0x22c55e : 0x38bdf8),
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.72
+      });
+      const glowRing = new THREE.Mesh(ringGeo, ringMat);
+      glowRing.rotation.x = -Math.PI / 2;
+      glowRing.position.y = -0.52 - node.pos[1]; // sits right on sea surface
+      group.add(glowRing);
+
+      // 3. Scenario Defensive / Spotlight Aura Ring
+      const auraGeo = new THREE.RingGeometry(1.56 * s, 1.72 * s, 48);
+      const auraMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.0
+      });
+      const auraRing = new THREE.Mesh(auraGeo, auraMat);
+      auraRing.rotation.x = -Math.PI / 2;
+      auraRing.position.y = -0.50 - node.pos[1];
+      group.add(auraRing);
+
+      // 4. Custom Financial Landmark Architecture
+      const arch = createFinancialArchitecture(node);
+      group.add(arch);
+
+      // 5. Walking Bankers / Citizens patrolling the Island Plaza
+      const suitColors = [0x1e293b, 0x0f172a, 0x334155];
+      for (let p = 0; p < 2; p++) {
+        const citizen = createWalkingCitizen(suitColors[(idx + p) % suitColors.length]);
+        citizen.position.y = 0.21;
+        group.add(citizen);
+        animatedCitizens.push({
+          mesh: citizen,
+          orbitRadius: (0.62 + p * 0.16) * s,
+          angle: idx * 1.1 + p * Math.PI,
+          speed: (p === 0 ? 0.65 : -0.55)
+        });
+      }
+
+      // 6. Autonomous Financial Shuttle / Armored Van circling Island Road
+      const shuttle = new THREE.Group();
+      const vanBody = new THREE.Mesh(
+        new THREE.BoxGeometry(0.11, 0.08, 0.20),
+        new THREE.MeshStandardMaterial({ color: node.accentColor, emissive: node.brandColor, emissiveIntensity: 0.5 })
+      );
+      vanBody.position.y = 0.25;
+      shuttle.add(vanBody);
+      group.add(shuttle);
+      animatedShuttles.push({
+        mesh: shuttle,
+        orbitRadius: 0.88 * s,
+        angle: idx * 0.8,
+        speed: 0.85
+      });
+
+      // 7. Weather FX
+      const cloud = createCloudCluster();
+      cloud.position.y = 2.55 * s;
+      group.add(cloud);
+
+      const spotlight = createSpotlightCone(0xfbbf24);
+      group.add(spotlight);
+
+      scene.add(group);
+      islandMeshes.push(group);
+
+      // Floating HTML Label
+      const labelEl = document.createElement("div");
+      labelEl.className = "island-label";
+      labelEl.innerHTML = `
+        <div class="lbl-top"><span class="lbl-code">${node.code}</span><span>${node.name}</span></div>
+        <div class="lbl-price">--</div>
+      `;
+      labelEl.addEventListener("click", () => focusOnNode(node.code));
+      labelsLayer.appendChild(labelEl);
+
+      nodeMap[node.code] = {
+        data: node,
+        group,
+        glowRing,
+        auraRing,
+        cloud,
+        spotlight,
+        labelEl,
+        priceEl: labelEl.querySelector(".lbl-price")
+      };
+    });
+
+    // Build Capital Flow Pipelines & Armored Sea Boats
+    const flowParticles = [];
+    const seaBoats = [];
+
+    FLOW_LINKS.forEach(([fromCode, toCode, hexCol], linkIdx) => {
+      const a = nodeMap[fromCode];
+      const b = nodeMap[toCode];
+      if (!a || !b) return;
+
+      const p1 = new THREE.Vector3(a.data.pos[0], -0.45, a.data.pos[2]);
+      const p2 = new THREE.Vector3(b.data.pos[0], -0.45, b.data.pos[2]);
+      const mid = p1.clone().add(p2).multiplyScalar(0.5);
+      mid.y += 0.22; // gentle arched light bridge over water
+
+      const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
+      const tubeGeo = new THREE.TubeGeometry(curve, 24, 0.024, 6, false);
+      const tubeMat = new THREE.MeshBasicMaterial({
+        color: hexCol,
+        transparent: true,
+        opacity: 0.32
+      });
+      const tube = new THREE.Mesh(tubeGeo, tubeMat);
+      scene.add(tube);
+
+      // Glowing Capital Orbs
+      for (let i = 0; i < 2; i++) {
+        const orb = new THREE.Mesh(
+          new THREE.SphereGeometry(0.068, 8, 8),
+          new THREE.MeshBasicMaterial({ color: hexCol })
+        );
+        scene.add(orb);
+        flowParticles.push({
+          mesh: orb,
+          curve,
+          t: i * 0.5 + Math.random() * 0.2,
+          baseSpeed: 0.18 + Math.random() * 0.08
+        });
+      }
+
+      // Add a moving Financial Transport Boat on major inter-sector routes
+      if (linkIdx % 4 === 0) {
+        const boat = new THREE.Group();
+        const hull = new THREE.Mesh(
+          new THREE.BoxGeometry(0.16, 0.08, 0.34),
+          new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.6, roughness: 0.3 })
+        );
+        const cabin = new THREE.Mesh(
+          new THREE.BoxGeometry(0.11, 0.08, 0.14),
+          new THREE.MeshBasicMaterial({ color: hexCol })
+        );
+        cabin.position.set(0, 0.07, -0.03);
+        boat.add(hull, cabin);
+        scene.add(boat);
+
+        const seaCurve = new THREE.LineCurve3(
+          new THREE.Vector3(a.data.pos[0], -0.58, a.data.pos[2]),
+          new THREE.Vector3(b.data.pos[0], -0.58, b.data.pos[2])
+        );
+        seaBoats.push({
+          mesh: boat,
+          curve: seaCurve,
+          t: Math.random(),
+          speed: 0.06 + Math.random() * 0.03
+        });
+      }
+    });
+
+    // Update Visuals on Quote Change
+    function refreshQuoteVisuals(isLive = false) {
+      Object.values(nodeMap).forEach(entry => {
+        const n = entry.data;
+        const chg = n.change || 0;
+        const pct = n.changePct || 0;
+        const cls = chg > 0 ? "up" : (chg < 0 ? "down" : "flat");
+        const arrow = chg > 0 ? "▲" : (chg < 0 ? "▼" : "—");
+        entry.priceEl.className = `lbl-price ${cls}`;
+        entry.priceEl.textContent = `${n.price.toFixed(2)} ${arrow}${Math.abs(pct).toFixed(2)}%`;
+
+        if (chg > 0) entry.glowRing.material.color.setHex(0xef4444);
+        else if (chg < 0) entry.glowRing.material.color.setHex(0x22c55e);
+        else entry.glowRing.material.color.setHex(0x38bdf8);
+      });
+
+      if (selectedCode && nodeMap[selectedCode]) {
+        renderDrawer(nodeMap[selectedCode].data, isLive);
+      }
+    }
+
+    // Fetch Realtime Quotes from Cloudflare Worker Proxy
+    let isLiveQuote = false;
+    async function loadRealtimeQuotes() {
+      const dot = document.getElementById("quoteDot");
+      const status = document.getElementById("quoteStatus");
+      const exCh = ISLAND_NODES.map(n => `${n.market === "TWSE" ? "tse" : "otc"}_${n.code}.tw`).join("|");
+
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6500);
+        const res = await fetch(`${WORKER_URL}?ex_ch=${encodeURIComponent(exCh)}`, { signal: controller.signal });
+        clearTimeout(timer);
+
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+        if (!Array.isArray(json.msgArray) || json.msgArray.length === 0) throw new Error("Empty quote array");
+
+        let updatedCount = 0;
+        json.msgArray.forEach(item => {
+          const code = (item.c || "").trim();
+          const entry = nodeMap[code];
+          if (!entry) return;
+
+          const yest = parseFloat(item.y);
+          let cur = parseFloat(item.z);
+          if (isNaN(cur) || cur <= 0) {
+            const bid = (item.b || "").split("_")[0];
+            const ask = (item.a || "").split("_")[0];
+            cur = parseFloat(bid) || parseFloat(ask) || yest;
+          }
+
+          if (!isNaN(cur) && cur > 0 && !isNaN(yest) && yest > 0) {
+            entry.data.price = cur;
+            entry.data.change = +(cur - yest).toFixed(2);
+            entry.data.changePct = +(((cur - yest) / yest) * 100).toFixed(2);
+            updatedCount++;
+          }
+        });
+
+        if (updatedCount > 0) {
+          isLiveQuote = true;
+          const timeStr = new Date().toLocaleTimeString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
+          dot.classList.add("live");
+          status.textContent = `證交所即時報價已同步 (${updatedCount} 檔 · ${timeStr})`;
+          refreshQuoteVisuals(true);
+          appendLog("QUOTE", `成功連線即時報價代理端點，已更新 ${updatedCount} 座金融島嶼股價與海面漲跌光環。`, "log-good");
+        } else {
+          throw new Error("No valid prices");
+        }
+      } catch (err) {
+        isLiveQuote = false;
+        dot.classList.remove("live");
+        status.textContent = "非交易時段 / 離線模式（顯示基準收盤價）";
+        refreshQuoteVisuals(false);
+        appendLog("FALLBACK", "目前為非交易時段或無法直連代理伺服器，已自動降級套用內建基準收盤價。", "log-warn");
+      }
+    }
+
+    // Camera Smooth Flight & Detail Drawer
+    let selectedCode = null;
+    let camTargetPos = null;
+    let controlsTargetGoal = null;
+
+    function renderDrawer(node, liveFlag) {
+      const chg = node.change || 0;
+      const pct = node.changePct || 0;
+      const cls = chg > 0 ? "up" : (chg < 0 ? "down" : "flat");
+      const sign = chg > 0 ? "▲ +" : (chg < 0 ? "▼ " : "— ");
+
+      document.getElementById("cardCode").textContent = node.code;
+      document.getElementById("cardName").textContent = node.name;
+      document.getElementById("cardSector").textContent = node.group;
+
+      const pEl = document.getElementById("cardPrice");
+      pEl.textContent = node.price.toFixed(2);
+      pEl.className = `drawer-price ${cls}`;
+
+      const cEl = document.getElementById("cardChg");
+      cEl.textContent = `${sign}${chg.toFixed(2)} (${chg > 0 ? "+" : ""}${pct.toFixed(2)}%)`;
+      cEl.className = `drawer-chg ${cls}`;
+
+      document.getElementById("cardSourceTag").textContent = liveFlag ? "證交所即時揭示價" : "內建基準收盤價";
+      document.getElementById("cardYield").textContent = node.yieldFeature;
+      document.getElementById("cardEngine").textContent = node.engine;
+      document.getElementById("cardBusiness").textContent = node.business;
+      document.getElementById("cardMacro").textContent = node.macro;
+
+      const linkEl = document.getElementById("cardMainLink");
+      linkEl.href = `./index.html?stock=${node.code}`;
+      linkEl.textContent = `前往主站查看 ${node.code} ${node.name} 完整財報與 K 線 ➔`;
+    }
+
+    function focusOnNode(code) {
+      const entry = nodeMap[code];
+      if (!entry) return;
+      selectedCode = code;
+
+      Object.values(nodeMap).forEach(e => {
+        e.labelEl.classList.toggle("selected", e.data.code === code);
+      });
+
+      const p = entry.group.position;
+      controlsTargetGoal = new THREE.Vector3(p.x, p.y + 0.65, p.z);
+      camTargetPos = new THREE.Vector3(p.x + 3.2, p.y + 4.4, p.z + 5.8);
+
+      renderDrawer(entry.data, isLiveQuote);
+      document.getElementById("detailDrawer").classList.remove("hidden");
+      appendLog("SELECT", `飛往【${entry.data.code} ${entry.data.name}】（${entry.data.group}），主力獲利引擎：${entry.data.engine}。`);
+    }
+
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => {
+      document.getElementById("detailDrawer").classList.add("hidden");
+      selectedCode = null;
+      Object.values(nodeMap).forEach(e => e.labelEl.classList.remove("selected"));
+    });
+
+    document.getElementById("resetCamBtn").addEventListener("click", () => {
+      camTargetPos = defaultCamPos.clone();
+      controlsTargetGoal = defaultTarget.clone();
+      document.getElementById("detailDrawer").classList.add("hidden");
+      selectedCode = null;
+      Object.values(nodeMap).forEach(e => e.labelEl.classList.remove("selected"));
+    });
+
+    // Raycaster for 3D Island Clicks
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+    let downPos = { x: 0, y: 0 };
+
+    renderer.domElement.addEventListener("pointerdown", e => {
+      downPos = { x: e.clientX, y: e.clientY };
+    });
+
+    renderer.domElement.addEventListener("pointerup", e => {
+      const dist = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      if (dist > 6) return;
+
+      pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      raycaster.setFromCamera(pointer, camera);
+
+      const hits = raycaster.intersectObjects(islandMeshes, true);
+      if (hits.length > 0) {
+        let obj = hits[0].object;
+        while (obj && !obj.userData?.node) {
+          obj = obj.parent;
+        }
+        if (obj && obj.userData?.node) {
+          focusOnNode(obj.userData.node.code);
+        }
+      }
+    });
+
+    // Terminal Log Helper
+    const logContainer = document.getElementById("logContainer");
+    function appendLog(tag, msg, extraClass = "") {
+      const t = new Date().toLocaleTimeString("zh-TW", { hour12: false });
+      const line = document.createElement("div");
+      line.className = "log-line";
+      line.innerHTML = `<span class="log-time">[${t}]</span><span class="log-tag">${tag}</span><span class="${extraClass}">${msg}</span>`;
+      logContainer.prepend(line);
+      while (logContainer.children.length > 18) {
+        logContainer.removeChild(logContainer.lastChild);
+      }
+    }
+
+    // 6 Macro Stress Test Scenarios
+    let flowSpeedMultiplier = 1.0;
+
+    function clearAllEffects() {
+      scene.background.setHex(0x070b14);
+      scene.fog.color.setHex(0x070b14);
+      ambientLight.color.setHex(0x94a3b8);
+      ambientLight.intensity = 1.4;
+      dirLight.color.setHex(0xfffbeb);
+      dirLight.intensity = 1.85;
+      flowSpeedMultiplier = 1.0;
+
+      Object.values(nodeMap).forEach(entry => {
+        entry.cloud.visible = false;
+        entry.cloud.scale.set(1, 1, 1);
+        entry.spotlight.visible = false;
+        entry.auraRing.material.opacity = 0.0;
+      });
+    }
+
+    function applyScenario(mode) {
+      clearAllEffects();
+      document.querySelectorAll(".sim-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      document.getElementById("activeModeBadge").textContent = `MODE: ${mode.toUpperCase()}`;
+
+      if (mode === "rate_hike") {
+        flowSpeedMultiplier = 1.6;
+        ["2886", "2892", "5880", "2880", "2834", "2884", "2890", "2812", "2891"].forEach(code => {
+          const e = nodeMap[code];
+          if (e) {
+            e.spotlight.visible = true;
+            e.spotlight.material.color.setHex(0xfbbf24);
+            e.auraRing.material.color.setHex(0xfbbf24);
+            e.auraRing.material.opacity = 0.85;
+          }
+        });
+        ["2881", "2882", "2883"].forEach(code => {
+          const e = nodeMap[code];
+          if (e) {
+            e.cloud.visible = true;
+            e.cloud.scale.set(0.82, 0.82, 0.82);
+          }
+        });
+        appendLog("RATE HIKE", "【央行升息 1 碼】官股行庫與民營銀行（兆豐金、玉山金、第一金等）亮起金色聚光燈，存放利差（NIM）擴大；壽險金控上方浮現輕微雲霧（債券評價減損壓力）。", "log-good");
+      } else if (mode === "twd_surge") {
+        flowSpeedMultiplier = 1.3;
+        ["2881", "2882", "2883"].forEach(code => {
+          const e = nodeMap[code];
+          if (e) {
+            e.cloud.visible = true;
+            e.cloud.scale.set(1.22, 1.22, 1.22);
+          }
+        });
+        ["2850", "2832", "2852", "2812", "5880", "2884"].forEach(code => {
+          const e = nodeMap[code];
+          if (e) {
+            e.spotlight.visible = true;
+            e.spotlight.material.color.setHex(0x38bdf8);
+          }
+        });
+        appendLog("FX SHOCK", "【台幣急升 5%】海外投資部位高之壽險金控（富邦金、國泰金）聚集深色烏雲，外匯避險成本飆升與匯損承壓；純內需產險（新產、台產）與內需銀行維持晴朗。", "log-risk");
+      } else if (mode === "systemic_drop") {
+        scene.background.setHex(0x160e1c);
+        scene.fog.color.setHex(0x160e1c);
+        ambientLight.color.setHex(0xfb7185);
+        ambientLight.intensity = 1.05;
+        dirLight.color.setHex(0xfdba74);
+        dirLight.intensity = 1.25;
+        flowSpeedMultiplier = 0.65;
+
+        ["2881", "2882", "2883", "2887"].forEach(code => {
+          const e = nodeMap[code];
+          if (e) {
+            e.cloud.visible = true;
+            e.cloud.scale.set(1.25, 1.25, 1.25);
+          }
+        });
+        ["2850", "2832", "2852", "2886", "2892", "5880", "2880"].forEach(code => {
+          const e = nodeMap[code];
+          if (e) {
+            e.auraRing.material.color.setHex(0x38bdf8);
+            e.auraRing.material.opacity = 0.92;
+          }
+        });
+        appendLog("SYSTEMIC RISK", "【股債雙跌系統風險】全場轉為黃昏警戒光影！投資部位比重高之金控烏雲籠罩；高股息防禦型產險與官股行庫亮起藍色防禦光圈。", "log-warn");
+      } else if (mode === "typhoon_claims") {
+        flowSpeedMultiplier = 1.45;
+        ["2850", "2832", "2852", "2851"].forEach(code => {
+          const e = nodeMap[code];
+          if (e) {
+            e.cloud.visible = true;
+            e.cloud.scale.set(1.15, 1.15, 1.15);
+            e.auraRing.material.color.setHex(0xc084fc);
+            e.auraRing.material.opacity = 0.85;
+          }
+        });
+        appendLog("CAT CLAIMS", "【強颱天災出險潮】產險群島（新產、台產、第一保、中再保）上方出現烏雲（短期理賠案件與賠付率上升）；【遞延效應】後續商業火險與車險費率調漲（Hard Market），有利隔年核保利潤回升。", "log-warn");
+      } else if (mode === "ma_expansion") {
+        flowSpeedMultiplier = 2.8;
+        ["2883", "2887", "2890", "2884", "2891"].forEach(code => {
+          const e = nodeMap[code];
+          if (e) {
+            e.spotlight.visible = true;
+            e.spotlight.material.color.setHex(0xd946ef);
+            e.auraRing.material.color.setHex(0xfbbf24);
+            e.auraRing.material.opacity = 0.92;
+          }
+        });
+        appendLog("M&A EXPANSION", "【金融併購與資本擴張】凱基金、台新金、永豐金等併購與跨售題材股亮起紫金色聚光燈，跨業別資金管線與運鈔船隊流速加速 2.8 倍。", "log-good");
+      } else {
+        appendLog("NORMAL", "【恢復常態】已清除所有天氣特效，台灣金融城市群島恢復日常平穩運作。", "log-good");
+      }
+    }
+
+    document.querySelectorAll(".sim-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyScenario(btn.dataset.mode));
+    });
+
+    // Animation Loop
+    const clock = new THREE.Clock();
+    const tempVec = new THREE.Vector3();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      const elapsed = clock.getElapsedTime();
+
+      // Gentle Ocean Wave Undulation
+      for (let i = 0; i < seaPosAttr.count; i++) {
+        const x = seaPosAttr.getX(i);
+        const z = seaPosAttr.getZ(i);
+        const wave = Math.sin(x * 0.28 + elapsed * 1.4) * 0.045 + Math.cos(z * 0.25 + elapsed * 1.1) * 0.045;
+        seaPosAttr.setY(i, seaBaseY[i] + wave);
+      }
+      seaPosAttr.needsUpdate = true;
+
+      // Smooth Camera Flight
+      if (camTargetPos && controlsTargetGoal) {
+        camera.position.lerp(camTargetPos, 0.07);
+        controls.target.lerp(controlsTargetGoal, 0.08);
+        if (camera.position.distanceTo(camTargetPos) < 0.08) {
+          camTargetPos = null;
+          controlsTargetGoal = null;
+        }
+      }
+
+      // Island Bobbing & FX
+      Object.values(nodeMap).forEach(entry => {
+        const { group, data, cloud, spotlight, auraRing } = entry;
+        const phase = group.userData.phase;
+        group.position.y = data.pos[1] + Math.sin(elapsed * 1.35 + phase) * 0.07;
+
+        if (cloud.visible) {
+          cloud.rotation.y += dt * 0.35;
+          cloud.position.y = 2.55 * data.scale + Math.sin(elapsed * 2.2 + phase) * 0.06;
+        }
+        if (spotlight.visible) {
+          spotlight.material.opacity = 0.16 + Math.sin(elapsed * 3.5 + phase) * 0.07;
+        }
+        if (auraRing.material.opacity > 0.01) {
+          const pulse = 1 + Math.sin(elapsed * 3.0 + phase) * 0.05;
+          auraRing.scale.set(pulse, pulse, 1);
+        }
+
+        // Project 3D position above building to 2D Screen Label
+        tempVec.set(group.position.x, group.position.y + 1.95 * data.scale, group.position.z);
+        tempVec.project(camera);
+
+        if (tempVec.z > 1) {
+          entry.labelEl.style.display = "none";
+        } else {
+          entry.labelEl.style.display = "block";
+          const x = (tempVec.x * 0.5 + 0.5) * window.innerWidth;
+          const y = (-tempVec.y * 0.5 + 0.5) * window.innerHeight;
+          entry.labelEl.style.left = `${x}px`;
+          entry.labelEl.style.top = `${y}px`;
+        }
+      });
+
+      // Animate Walking Citizens on Each Island
+      animatedCitizens.forEach((c, i) => {
+        c.angle += dt * c.speed;
+        const x = Math.cos(c.angle) * c.orbitRadius;
+        const z = Math.sin(c.angle) * c.orbitRadius;
+        c.mesh.position.x = x;
+        c.mesh.position.z = z;
+        c.mesh.rotation.y = -c.angle + (c.speed > 0 ? 0 : Math.PI);
+
+        // Leg walking swing
+        const stride = Math.sin(elapsed * 11 + i) * 0.45;
+        c.mesh.userData.legL.rotation.x = stride;
+        c.mesh.userData.legR.rotation.x = -stride;
+      });
+
+      // Animate Island Shuttles
+      animatedShuttles.forEach(sh => {
+        sh.angle += dt * sh.speed * (0.7 + flowSpeedMultiplier * 0.3);
+        sh.mesh.position.x = Math.cos(sh.angle) * sh.orbitRadius;
+        sh.mesh.position.z = Math.sin(sh.angle) * sh.orbitRadius;
+        sh.mesh.rotation.y = -sh.angle;
+      });
+
+      // Animate Capital Flow Orbs
+      flowParticles.forEach(p => {
+        p.t = (p.t + dt * p.baseSpeed * flowSpeedMultiplier) % 1;
+        p.mesh.position.copy(p.curve.getPointAt(p.t));
+      });
+
+      // Animate Inter-Island Sea Boats
+      seaBoats.forEach(b => {
+        b.t = (b.t + dt * b.speed * flowSpeedMultiplier) % 1;
+        const pos = b.curve.getPointAt(b.t);
+        const tangent = b.curve.getTangentAt(b.t);
+        b.mesh.position.copy(pos);
+        b.mesh.lookAt(pos.clone().add(tangent));
+      });
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    refreshQuoteVisuals(false);
+    loadRealtimeQuotes();
+    animate();
+
+    setInterval(() => {
+      const nowTw = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
+      const day = nowTw.getDay();
+      const mins = nowTw.getHours() * 60 + nowTw.getMinutes();
+      if (day >= 1 && day <= 5 && mins >= 540 && mins <= 815) {
+        loadRealtimeQuotes();
+      }
+    }, 15000);
+  </script>
+</body>
+</html>
