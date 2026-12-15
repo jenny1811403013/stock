@@ -3,106 +3,147 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Financial Stock Lab</title>
+  <title>Financial Stock Lab · 金融股戰情實驗室</title>
   <style>
     :root, [data-theme="light"] {
-      --bg-app: #f8fafc; --bg-panel: #ffffff; --bg-card: #f1f5f9; --bg-hover: #e2e8f0;
+      --bg-app: #f1f5f9; --bg-panel: #ffffff; --bg-card: #f8fafc; --bg-hover: #e2e8f0;
       --border: #cbd5e1; --text-1: #0f172a; --text-2: #475569; --text-3: #64748b;
       --blue: #2563eb; --blue-soft: #eff6ff; --up: #dc2626; --down: #16a34a;
       --grid: #e2e8f0; --chart-bg: #ffffff; --stock-gold: #b45309;
     }
     [data-theme="dark"] {
-      --bg-app: #0b1120; --bg-panel: #111827; --bg-card: #1e293b; --bg-hover: #334155;
-      --border: #334155; --text-1: #f8fafc; --text-2: #cbd5e1; --text-3: #94a3b8;
+      --bg-app: #090e1a; --bg-panel: #111827; --bg-card: #1a2333; --bg-hover: #283548;
+      --border: #263244; --text-1: #f8fafc; --text-2: #cbd5e1; --text-3: #94a3b8;
       --blue: #3b82f6; --blue-soft: rgba(59,130,246,0.18); --up: #ef4444; --down: #22c55e;
-      --grid: #1e293b; --chart-bg: #0f172a; --stock-gold: #eab308;
+      --grid: #1e293b; --chart-bg: #0d1424; --stock-gold: #eab308;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--bg-app); color: var(--text-1); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
-    header { background: var(--bg-panel); border-bottom: 1px solid var(--border); padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 20; }
+
+    /* Top Header */
+    header { background: var(--bg-panel); border-bottom: 1px solid var(--border); padding: 10px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; z-index: 30; }
     .brand { display: flex; align-items: center; gap: 10px; }
-    .logo { width: 34px; height: 34px; border-radius: 8px; background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; }
-    .brand h1 { font-size: 17px; font-weight: 700; }
-    .header-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .badge, .btn { padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-1); display: inline-flex; align-items: center; gap: 6px; }
+    .logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; }
+    .brand h1 { font-size: 16px; font-weight: 700; letter-spacing: 0.3px; }
+    .view-switcher { display: inline-flex; background: var(--bg-app); padding: 3px; border-radius: 9px; border: 1px solid var(--border); gap: 4px; }
+    .view-btn { padding: 6px 13px; border-radius: 7px; font-size: 12px; font-weight: 600; border: none; background: transparent; color: var(--text-2); cursor: pointer; transition: 0.15s; }
+    .view-btn.active { background: var(--blue); color: #fff; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .badge, .btn { padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 500; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-1); display: inline-flex; align-items: center; gap: 6px; }
     .btn { background: var(--bg-panel); cursor: pointer; }
+    .btn:hover { background: var(--bg-hover); }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
     .dot.online { background: #10b981; }
+
+    /* Main Layout */
     .layout { display: flex; flex: 1; flex-direction: column; }
-    @media (min-width: 960px) {
-      .layout { flex-direction: row; height: calc(100vh - 59px); overflow: hidden; }
-      aside { width: 310px; height: 100%; border-right: 1px solid var(--border); border-bottom: none; }
+    @media (min-width: 1024px) {
+      .layout { flex-direction: row; height: calc(100vh - 57px); overflow: hidden; }
+      aside { width: 295px; height: 100%; border-right: 1px solid var(--border); border-bottom: none; }
       main { flex: 1; height: 100%; overflow-y: auto; }
     }
     aside { background: var(--bg-panel); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; }
     .aside-top { padding: 12px; border-bottom: 1px solid var(--border); }
     .search-box { width: 100%; padding: 8px 10px; border-radius: 8px; font-size: 13px; border: 1px solid var(--border); background: var(--bg-app); color: var(--text-1); }
-    .sector-bar { display: flex; gap: 6px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; }
-    .sector-btn { padding: 4px 9px; border-radius: 6px; font-size: 12px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-1); cursor: pointer; white-space: nowrap; }
+    .sector-bar { display: flex; gap: 5px; margin-top: 9px; overflow-x: auto; padding-bottom: 2px; }
+    .sector-btn { padding: 4px 8px; border-radius: 6px; font-size: 11px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-1); cursor: pointer; white-space: nowrap; }
     .sector-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
-    .stock-list { flex: 1; overflow-y: auto; max-height: 260px; }
-    @media (min-width: 960px) { .stock-list { max-height: none; } }
-    .stock-item { padding: 10px 14px; border-bottom: 1px solid var(--border); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+    .stock-list { flex: 1; overflow-y: auto; max-height: 240px; }
+    @media (min-width: 1024px) { .stock-list { max-height: none; } }
+    .stock-item { padding: 9px 13px; border-bottom: 1px solid var(--border); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
     .stock-item:hover { background: var(--bg-hover); }
     .stock-item.active { background: var(--blue-soft); border-left: 4px solid var(--blue); }
-    main { padding: 18px; display: flex; flex-direction: column; gap: 16px; }
-    .panel { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-    .tag-code { background: var(--blue); color: #fff; padding: 2px 8px; border-radius: 5px; font-size: 12px; font-weight: 700; }
-    .tag-sec { background: var(--bg-card); border: 1px solid var(--border); padding: 2px 9px; border-radius: 99px; font-size: 12px; }
-    .desc { font-size: 12px; color: var(--text-3); margin-top: 6px; }
-    .price-big { font-size: 28px; font-weight: 800; text-align: right; }
-    .chg-big { font-size: 13px; font-weight: 600; text-align: right; }
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
-    @media (min-width: 768px) { .stats-grid { grid-template-columns: repeat(7, 1fr); } }
-    .stat-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
-    .stat-label { font-size: 11px; color: var(--text-3); }
-    .stat-val { font-size: 15px; font-weight: 700; margin-top: 3px; }
-    .tabs-panel { padding: 0; overflow: hidden; }
-    .tab-bar { display: flex; overflow-x: auto; border-bottom: 1px solid var(--border); padding: 0 8px; }
-    .tab-btn { padding: 12px 14px; font-size: 13px; background: none; border: none; border-bottom: 2px solid transparent; color: var(--text-2); cursor: pointer; white-space: nowrap; }
-    .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); font-weight: 600; }
-    .tab-body { padding: 16px; }
-    .hidden { display: none; }
-    .chart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: 10px; font-size: 12px; }
+
+    main { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .hidden { display: none !important; }
+
+    /* Hero Strip */
+    .hero-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .tag-code { background: var(--blue); color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 13px; font-weight: 800; }
+    .tag-sec { background: var(--bg-card); border: 1px solid var(--border); padding: 2px 9px; border-radius: 99px; font-size: 12px; color: var(--text-2); }
+    .price-big { font-size: 28px; font-weight: 800; line-height: 1.1; }
+    .chg-big { font-size: 13px; font-weight: 600; margin-top: 2px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    @media (min-width: 768px) { .kpi-strip { grid-template-columns: repeat(7, 1fr); } }
+    .kpi-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .kpi-lbl { font-size: 11px; color: var(--text-3); }
+    .kpi-val { font-size: 14px; font-weight: 700; margin-top: 2px; }
+
+    /* Bento Grid */
+    .bento-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 1200px) {
+      .bento-grid { grid-template-columns: 1.05fr 0.95fr; }
+      .span-full { grid-column: 1 / -1; }
+    }
+    .bento-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; padding: 15px; display: flex; flex-direction: column; gap: 12px; }
+    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 9px; }
+    .card-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+    .pill-real { background: rgba(16,185,129,0.18); color: #34d399; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    .pill-warn { background: rgba(245,158,11,0.2); color: #fbbf24; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    .pill-good { background: rgba(16,185,129,0.2); color: #34d399; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+    .pill-bad { background: rgba(239,68,68,0.2); color: #f87171; padding: 2px 7px; border-radius: 5px; font-size: 11px; font-weight: 700; }
+
+    /* Chart & Chips */
     .canvas-wrap { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--chart-bg); }
-    canvas { width: 100%; height: 310px; display: block; cursor: crosshair; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
-    th { font-size: 12px; color: var(--text-3); }
-    .wrap-cell { white-space: normal; min-width: 200px; line-height: 1.45; }
-    .calc-wrap { margin-top: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .calc-grid { display: grid; gap: 14px; }
-    @media (min-width: 768px) { .calc-grid { grid-template-columns: repeat(3, 1fr); align-items: center; } }
-    .num-input { padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text-1); font-family: monospace; font-weight: 700; text-align: right; font-size: 13px; }
-    .chips-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    @media (min-width: 768px) { .chips-grid { grid-template-columns: repeat(4, 1fr); } }
-    .news-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 4px; border-bottom: 1px solid var(--border); }
+    canvas { width: 100%; height: 250px; display: block; cursor: crosshair; }
+    .chips-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .chip-mini { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+
+    /* Diagnostics Grid inside Bento */
+    .diag-list { display: grid; grid-template-columns: 1fr; gap: 8px; max-height: 410px; overflow-y: auto; padding-right: 4px; }
+    @media (min-width: 768px) { .diag-list { grid-template-columns: repeat(2, 1fr); } }
+    .diag-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+    .diag-item-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .diag-item p { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+
+    /* Tables & Sub-sections */
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; text-align: left; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { font-size: 11.5px; color: var(--text-3); background: var(--bg-card); }
+    .wrap-cell { white-space: normal; min-width: 180px; line-height: 1.45; }
+
+    .sub-pills { display: inline-flex; gap: 5px; }
+    .sub-pill-btn { padding: 4px 10px; border-radius: 6px; font-size: 11.5px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-2); cursor: pointer; }
+    .sub-pill-btn.active { background: var(--blue-soft); color: var(--blue); border-color: var(--blue); font-weight: 600; }
+
+    .calc-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 9px; padding: 12px; display: grid; gap: 10px; }
+    @media (min-width: 768px) { .calc-box { grid-template-columns: 1fr 1fr 0.9fr; align-items: center; } }
+    .num-input { padding: 3px 7px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-panel); color: var(--text-1); font-family: monospace; font-weight: 700; text-align: right; font-size: 12.5px; }
+
+    .stack-bar { display: flex; width: 100%; height: 18px; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+    .risk-trio { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .risk-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+
+    /* News */
+    .news-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 4px; border-bottom: 1px solid var(--border); }
     .news-link { text-decoration: none; color: inherit; }
     .news-link:hover .news-title { color: var(--blue); }
-    .news-top-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3); margin-bottom: 5px; }
-    .news-tag-blue { background: var(--blue-soft); color: var(--blue); padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; display: inline-block; }
-    .news-stocks-inline { color: var(--stock-gold); font-weight: 600; }
-    .stock-inline-btn { background: none; border: none; padding: 0; font: inherit; color: var(--stock-gold); cursor: pointer; }
+    .news-top-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 11.5px; color: var(--text-3); margin-bottom: 4px; }
+    .news-tag-blue { background: var(--blue-soft); color: var(--blue); padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+    .stock-inline-btn { background: none; border: none; padding: 0; font: inherit; color: var(--stock-gold); font-weight: 600; cursor: pointer; }
     .stock-inline-btn:hover { text-decoration: underline; }
-    .acad-grid { display: grid; gap: 12px; }
-    @media (min-width: 768px) { .acad-grid { grid-template-columns: repeat(2, 1fr); } }
-    .risk-grid { display: grid; gap: 12px; }
-    @media (min-width: 768px) { .risk-grid { grid-template-columns: repeat(3, 1fr); } }
-    .acad-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
-    .pill-real { background: rgba(16,185,129,0.18); color: #34d399; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-left: 4px; }
-    .region-stack-bar { display: flex; width: 100%; height: 22px; border-radius: 8px; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border); margin: 12px 0 16px; }
-    .region-bar-track { width: 100%; height: 10px; border-radius: 99px; background: var(--bg-card); overflow: hidden; }
-    .region-bar-fill { height: 100%; border-radius: 99px; }
+
     .up { color: var(--up); } .down { color: var(--down); } .mono { font-family: monospace; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand"><div class="logo">金</div><h1>Financial Stock Lab</h1></div>
+    <div class="brand">
+      <div class="logo">金</div>
+      <div>
+        <h1>Financial Stock Lab</h1>
+      </div>
+    </div>
+
+    <div class="view-switcher">
+      <button id="btnViewDash" class="view-btn active" onclick="switchWorkspace('dashboard')">個股戰情儀表板</button>
+      <button id="btnViewMatrix" class="view-btn" onclick="switchWorkspace('matrix')">全部 40 檔 12 維度總覽表 (①～⑫)</button>
+    </div>
+
     <div class="header-actions">
       <div class="badge"><span id="syncDot" class="dot"></span><span id="syncText">等待連線證交所盤後 JSON</span></div>
-      <button class="btn" onclick="toggleTheme()"><span id="themeIcon">☀️</span><span id="themeLabel">切換明亮模式</span></button>
+      <button class="btn" onclick="toggleTheme()"><span id="themeIcon">☀️</span><span id="themeLabel">明亮模式</span></button>
     </div>
   </header>
 
@@ -111,228 +152,222 @@
       <div class="aside-top">
         <input id="searchInput" class="search-box" type="text" placeholder="搜尋代號或名稱（如 2881、富邦金）" oninput="renderStockList()" />
         <div class="sector-bar">
-          <button class="sector-btn active" data-sector="ALL" onclick="setSector('ALL')">全部 (40)</button>
-          <button class="sector-btn" data-sector="金控" onclick="setSector('金控')">金控 (13)</button>
-          <button class="sector-btn" data-sector="銀行" onclick="setSector('銀行')">銀行 (9)</button>
-          <button class="sector-btn" data-sector="保險" onclick="setSector('保險')">保險/保經 (6)</button>
-          <button class="sector-btn" data-sector="證券期貨" onclick="setSector('證券期貨')">證券/租賃 (12)</button>
+          <button class="sector-btn active" data-sector="ALL" onclick="setSector('ALL')">全部(40)</button>
+          <button class="sector-btn" data-sector="金控" onclick="setSector('金控')">金控(13)</button>
+          <button class="sector-btn" data-sector="銀行" onclick="setSector('銀行')">銀行(9)</button>
+          <button class="sector-btn" data-sector="保險" onclick="setSector('保險')">保險(6)</button>
+          <button class="sector-btn" data-sector="證券期貨" onclick="setSector('證券期貨')">證券租賃(12)</button>
         </div>
       </div>
       <div id="stockList" class="stock-list"></div>
     </aside>
 
     <main>
-      <section class="panel">
-        <div class="detail-head">
+      <!-- 頂部個股即時摘要列 -->
+      <section class="hero-card">
+        <div class="hero-top">
           <div>
-            <div style="display:flex;align-items:center;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span id="dCode" class="tag-code">2881</span>
-              <h2 id="dName" style="font-size:22px;font-weight:700;">富邦金</h2>
+              <h2 id="dName" style="font-size:21px;font-weight:800;">富邦金</h2>
               <span id="dSec" class="tag-sec">金控 · 上市</span>
+              <span id="dDesc" style="font-size:12px;color:var(--text-3);"></span>
             </div>
-            <p id="dDesc" class="desc"></p>
           </div>
-          <div>
+          <div style="text-align:right;">
             <div id="dPrice" class="price-big">--</div>
             <div id="dChg" class="chg-big">--</div>
           </div>
         </div>
-        <div class="stats-grid">
-          <div class="stat-card"><div id="sEpsLbl" class="stat-label">最新財報 EPS</div><div id="sEps" class="stat-val" style="color:var(--blue);">--</div></div>
-          <div class="stat-card"><div class="stat-label">現金殖利率</div><div id="sYield" class="stat-val">--</div></div>
-          <div class="stat-card"><div class="stat-label">本益比 (PE)</div><div id="sPE" class="stat-val">--</div></div>
-          <div class="stat-card"><div class="stat-label">股價淨值比 (PB)</div><div id="sPB" class="stat-val">--</div></div>
-          <div class="stat-card"><div class="stat-label">平均填息天數</div><div id="sFill" class="stat-val">--</div></div>
-          <div class="stat-card"><div class="stat-label">最新單月營收 (億)</div><div id="sRev" class="stat-val">--</div></div>
-          <div class="stat-card"><div class="stat-label">營收年增率 (YoY)</div><div id="sYoy" class="stat-val">--</div></div>
+        <div class="kpi-strip">
+          <div class="kpi-box"><div id="sEpsLbl" class="kpi-lbl">最新財報 EPS</div><div id="sEps" class="kpi-val" style="color:var(--blue);">--</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">現金殖利率</div><div id="sYield" class="kpi-val">--</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">本益比 (PE)</div><div id="sPE" class="kpi-val">--</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">股價淨值比 (PB)</div><div id="sPB" class="kpi-val">--</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">平均填息天數</div><div id="sFill" class="kpi-val">--</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">最新單月營收</div><div id="sRev" class="kpi-val">--</div></div>
+          <div class="kpi-box"><div class="kpi-lbl">單月營收 YoY</div><div id="sYoy" class="kpi-val">--</div></div>
         </div>
       </section>
 
-      <section class="panel tabs-panel">
-        <div class="tab-bar">
-          <button class="tab-btn active" data-tab="chart" onclick="switchTab('chart')">1. 行情與 K 線圖</button>
-          <button class="tab-btn" data-tab="div" onclick="switchTab('div')">2. 歷年殖利率 / EPS / 填息</button>
-          <button class="tab-btn" data-tab="chips" onclick="switchTab('chips')">3. 三大法人籌碼</button>
-          <button class="tab-btn" data-tab="news" onclick="switchTab('news')">4. 近兩個月財經新聞</button>
-          <button class="tab-btn" data-tab="acad" onclick="switchTab('acad')">5. 學術期刊投資視角</button>
-          <button class="tab-btn" data-tab="region" onclick="switchTab('region')">6. 銷售區域營收占比</button>
-          <button class="tab-btn" data-tab="risk" onclick="switchTab('risk')">7. 銀行特性與宏觀風險因子</button>
-        </div>
+      <!-- 視圖一：Bento 戰情儀表板（無須切換 7 個分頁，全資訊同屏呈現） -->
+      <div id="workspace-dashboard" class="bento-grid">
 
-        <div id="tab-chart" class="tab-body">
-          <div class="chart-head">
-            <div><strong>證交所／櫃買中心真實日 K 線（紅漲綠跌）</strong> · <span style="color:#f59e0b;font-weight:600;">MA5</span> · <span style="color:#3b82f6;font-weight:600;">MA20</span></div>
-            <div id="kHover" class="mono" style="color:var(--text-2);">移動滑鼠至 K 線查看開高低收與成交量</div>
+        <!-- 區塊 A：日 K 線與三大法人籌碼 -->
+        <section class="bento-card">
+          <div class="card-head">
+            <div class="card-title">📈 技術走勢與三大法人籌碼 <span style="font-size:11px;color:var(--text-3);font-weight:400;">(MA5 黃 / MA20 藍)</span></div>
+            <div id="kHover" class="mono" style="font-size:11px;color:var(--text-2);">滑鼠移至 K 線查看明細</div>
           </div>
           <div class="canvas-wrap"><canvas id="kCanvas"></canvas></div>
-        </div>
+          <div class="chips-row">
+            <div class="chip-mini"><div class="kpi-lbl">外資買賣超</div><div id="iForeign" class="kpi-val">--</div></div>
+            <div class="chip-mini"><div class="kpi-lbl">投信買賣超</div><div id="iTrust" class="kpi-val">--</div></div>
+            <div class="chip-mini"><div class="kpi-lbl">自營商買賣超</div><div id="iDealer" class="kpi-val">--</div></div>
+            <div class="chip-mini"><div class="kpi-lbl">三大法人合計</div><div id="iTotal" class="kpi-val">--</div></div>
+          </div>
+        </section>
 
-        <div id="tab-div" class="tab-body hidden">
-          <div id="epsBanner" style="font-size:12px;color:var(--text-2);margin-bottom:10px;"></div>
+        <!-- 區塊 B：12 維度全自動投資診斷 (①～⑫) -->
+        <section class="bento-card">
+          <div class="card-head">
+            <div class="card-title">🧭 12 維度自動體質診斷 (①～⑫) <span class="pill-real">自動運算</span></div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn" style="padding:4px 9px;font-size:11px;" onclick="copyCurrentDiagReport()">📋 複製本股報告</button>
+              <button class="btn" style="padding:4px 9px;font-size:11px;" onclick="switchWorkspace('matrix')">展開 40 檔總表 ↗</button>
+            </div>
+          </div>
+          <div id="diagCardsGrid" class="diag-list"></div>
+        </section>
+
+        <!-- 區塊 C：歷年 EPS、殖利率與存股試算 -->
+        <section class="bento-card">
+          <div class="card-head">
+            <div class="card-title">💰 歷年財報 EPS、配息與填息紀錄</div>
+            <div id="epsBanner" style="font-size:11.5px;color:var(--text-2);"></div>
+          </div>
           <div style="overflow-x:auto;">
             <table>
               <thead>
-                <tr><th>盈餘年度</th><th>財報 EPS (元)</th><th>現金股利</th><th>股票股利</th><th>合計股利</th><th>除息前一日收盤價</th><th>殖利率</th><th>盈餘配息率</th><th>填息天數</th></tr>
+                <tr><th>年度</th><th>財報 EPS</th><th>現金股利</th><th>股票股利</th><th>合計股利</th><th>除息前收盤</th><th>殖利率</th><th>配息率</th><th>填息</th></tr>
               </thead>
               <tbody id="divTbody"></tbody>
             </table>
           </div>
-          <div style="font-size:11px;color:var(--text-3);margin-top:8px;">* 全部欄位均直接讀取官方財報與除權息紀錄（已結算未配息年度顯示 0.00，尚未召開股東會決議之當年度顯示 —）。</div>
-
-          <div class="calc-wrap">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-              <strong style="font-size:13px;">存股複利與領息試算器（拉桿與手動輸入雙向同步）</strong>
-              <div style="display:flex;gap:6px;">
-                <button id="modeLotsBtn" onclick="setCalcMode('lots')" class="sector-btn active" style="font-size:11px;">依持有張數</button>
-                <button id="modeAmtBtn" onclick="setCalcMode('amount')" class="sector-btn" style="font-size:11px;">依投入金額 (元)</button>
-              </div>
-            </div>
-
-            <div class="calc-grid">
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <label id="cInputTitle" style="font-size:12px;">持有張數：</label>
-                  <div style="display:flex;align-items:center;gap:4px;">
-                    <input id="cNumInput" class="num-input" type="number" min="1" step="1" value="10" style="width:110px;" oninput="syncFromInput()" />
-                    <span id="cUnitLbl" style="font-size:12px;font-weight:600;">張</span>
-                  </div>
-                </div>
-                <input id="cRangeSlider" type="range" min="1" max="100" step="1" value="10" style="width:100%;" oninput="syncFromSlider()" />
-                <div id="cSubHint" style="font-size:11px;color:var(--text-3);margin-top:4px;">--</div>
-              </div>
-
-              <div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <label style="font-size:12px;">投資年數：</label>
-                  <div style="display:flex;align-items:center;gap:4px;">
-                    <input id="cYrsInput" class="num-input" type="number" min="1" max="50" step="1" value="10" style="width:70px;" oninput="syncYearsFromInput()" />
-                    <span style="font-size:12px;font-weight:600;">年</span>
-                  </div>
-                </div>
-                <input id="cYrsSlider" type="range" min="1" max="30" step="1" value="10" style="width:100%;" oninput="syncYearsFromSlider()" />
-                <div style="font-size:11px;color:var(--text-3);margin-top:4px;">套用官方殖利率：<span id="cRateHint">--</span>（股息全數再投入）</div>
-              </div>
-
-              <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:10px;text-align:center;">
-                <div style="font-size:11px;color:var(--text-3);">股息再投入預估總資產</div>
-                <div id="cResult" style="font-size:18px;font-weight:800;color:var(--blue);margin-top:2px;">--</div>
-                <div id="cGainHint" style="font-size:11px;color:var(--up);margin-top:2px;font-weight:600;">--</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="tab-chips" class="tab-body hidden">
-          <div class="chips-grid">
-            <div class="stat-card"><div class="stat-label">外資買賣超</div><div id="iForeign" class="stat-val">--</div></div>
-            <div class="stat-card"><div class="stat-label">投信買賣超</div><div id="iTrust" class="stat-val">--</div></div>
-            <div class="stat-card"><div class="stat-label">自營商買賣超</div><div id="iDealer" class="stat-val">--</div></div>
-            <div class="stat-card"><div class="stat-label">三大法人合計</div><div id="iTotal" class="stat-val">--</div></div>
-          </div>
-          <p style="font-size:12px;color:var(--text-3);margin-top:10px;">* 資料來源：證交所（T86）與櫃買中心每日盤後三大法人買賣超統計。</p>
-        </div>
-
-        <div id="tab-news" class="tab-body hidden">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
-            <input id="newsSearchInput" class="search-box" type="text" style="max-width:340px;" placeholder="搜尋新聞關鍵字（如 富邦金、配息、法說、FTNN、經濟日報）" oninput="renderNews()" />
-            <div style="display:flex;align-items:center;gap:8px;">
-              <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
-                <input id="onlyCurStockChk" type="checkbox" onchange="renderNews()" /> 只看目前個股（<span id="curStockNewsLbl">富邦金</span>）
-              </label>
-              <span id="newsCountBadge" style="font-size:11px;color:var(--text-3);">近兩個月新聞動態</span>
-            </div>
-          </div>
-          <div id="newsSourceBar" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;"></div>
-          <div id="newsBox"></div>
-        </div>
-
-        <div id="tab-acad" class="tab-body hidden">
-          <div style="font-size:13px;font-weight:700;margin-bottom:10px;">經典金融實證理論框架</div>
-          <div class="acad-grid">
-            <div class="acad-card"><strong style="font-size:13px;color:var(--blue);">視角一：利率週期與淨利差敏感度</strong><p style="font-size:12px;color:var(--text-2);margin:6px 0;line-height:1.5;">高活存比（CASA）銀行在升息週期中存款定價具黏性，淨利差擴大；壽險型金控則受美債殖利率與避險成本主導。</p><div class="mono" style="font-size:11px;color:var(--text-3);">Drechsler, Savov, & Schnabl (2017), QJE.</div></div>
-            <div class="acad-card"><strong style="font-size:13px;color:var(--down);">視角二：資本緩衝（CET1）與配息續航力</strong><p style="font-size:12px;color:var(--text-2);margin:6px 0;line-height:1.5;">受巴塞爾協定監管，當資本適足率貼近法定下限時，即便當期 EPS 成長仍可能受限於保留盈餘規定而縮減現金股利。</p><div class="mono" style="font-size:11px;color:var(--text-3);">Acharya et al. (2011), JFE.</div></div>
-            <div class="acad-card"><strong style="font-size:13px;color:#a78bfa;">視角三：金融消費申訴與理賠訴訟治理風險</strong><p style="font-size:12px;color:var(--text-2);margin:6px 0;line-height:1.5;">產壽險公司的評議申訴率與理賠訴訟率反映核保與理賠治理品質，高爭議率會透過聲譽折價反映於股價淨值比。</p><div class="mono" style="font-size:11px;color:var(--text-3);">Cummins & Weiss (2014), JRI.</div></div>
-            <div class="acad-card"><strong style="font-size:13px;color:#fbbf24;">視角四：高股息 ETF 換股資金流與均值回歸</strong><p style="font-size:12px;color:var(--text-2);margin:6px 0;line-height:1.5;">被動式高股息 ETF 成分股調整期間常推升中大型金融股短期價格壓力，生效後易出現均值回歸，宜避免追高。</p><div class="mono" style="font-size:11px;color:var(--text-3);">Lou (2012), RFS.</div></div>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px;">
-            <strong style="font-size:13px;">最新頂尖期刊實證動態（OpenAlex 同儕審查期刊自動同步）</strong>
-            <span id="litBadge" style="font-size:11px;color:var(--text-3);">連線更新中...</span>
-          </div>
-          <div id="litBox"></div>
-        </div>
-
-        <div id="tab-region" class="tab-body hidden">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+          <div class="calc-box">
             <div>
-              <strong style="font-size:14px;">銷售區域營收占比分解（依營運服務地區別）</strong>
-              <span class="pill-real">年報地區別附註</span>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span style="font-size:11.5px;font-weight:600;">存股複利試算：</span>
+                <div style="display:flex;gap:4px;">
+                  <button id="modeLotsBtn" onclick="setCalcMode('lots')" class="sector-btn active" style="padding:2px 6px;">張數</button>
+                  <button id="modeAmtBtn" onclick="setCalcMode('amount')" class="sector-btn" style="padding:2px 6px;">金額</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <input id="cRangeSlider" type="range" min="1" max="100" step="1" value="10" style="flex:1;" oninput="syncFromSlider()" />
+                <input id="cNumInput" class="num-input" type="number" min="1" step="1" value="10" style="width:76px;" oninput="syncFromInput()" />
+                <span id="cUnitLbl" style="font-size:11.5px;">張</span>
+              </div>
+              <div id="cSubHint" style="font-size:11px;color:var(--text-3);margin-top:3px;">--</div>
             </div>
-            <div id="regionRevHint" class="mono" style="font-size:12px;color:var(--text-2);">--</div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <span style="font-size:11.5px;">投資年數（殖利率 <span id="cRateHint">--</span>）</span>
+                <span style="font-size:11.5px;"><input id="cYrsInput" class="num-input" type="number" min="1" max="50" value="10" style="width:52px;" oninput="syncYearsFromInput()" /> 年</span>
+              </div>
+              <input id="cYrsSlider" type="range" min="1" max="30" step="1" value="10" style="width:100%;" oninput="syncYearsFromSlider()" />
+            </div>
+            <div style="background:var(--bg-panel);border:1px solid var(--border);border-radius:8px;padding:8px;text-align:center;">
+              <div style="font-size:10.5px;color:var(--text-3);">股息再投入預估總資產</div>
+              <div id="cResult" style="font-size:16px;font-weight:800;color:var(--blue);">--</div>
+              <div id="cGainHint" style="font-size:10.5px;color:var(--up);font-weight:600;">--</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 D：營收來源、區域結構與風險特性（內建小切換鈕，不佔主分頁） -->
+        <section class="bento-card">
+          <div class="card-head">
+            <div class="card-title">🏛️ 獲利引擎、區域結構與風險剖析</div>
+            <div class="sub-pills">
+              <button id="subBtnMix" class="sub-pill-btn active" onclick="switchSubCard('mix')">營收與區域占比</button>
+              <button id="subBtnRisk" class="sub-pill-btn" onclick="switchSubCard('risk')">宏觀與風險因子</button>
+              <button id="subBtnDiff" class="sub-pill-btn" onclick="switchSubCard('diff')">金控/保險差異</button>
+            </div>
           </div>
 
-          <div id="regionStackBar" class="region-stack-bar"></div>
+          <!-- 子面板 1：營收來源與銷售區域 -->
+          <div id="sub-mix">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:12px;margin-bottom:6px;">
+              <strong id="mixPrimaryBadge" style="color:var(--blue);">--</strong>
+              <span id="mixFhcTag" style="color:var(--text-3);">--</span>
+            </div>
+            <div id="mixStackBar" class="stack-bar" style="margin-bottom:8px;"></div>
+            <table style="margin-bottom:12px;">
+              <thead><tr><th>淨收益項目</th><th>占比</th><th>推估單月</th><th>驅動機制</th></tr></thead>
+              <tbody id="mixTbody"></tbody>
+            </table>
 
-          <div style="overflow-x:auto;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+              <strong>銷售區域營收占比</strong>
+              <span id="regionRevHint" class="mono" style="color:var(--text-3);">--</span>
+            </div>
+            <div id="regionStackBar" class="stack-bar" style="margin-bottom:8px;"></div>
             <table>
-              <thead>
-                <tr><th>銷售區域</th><th>營收占比 (%)</th><th>視覺比例</th><th>推估單月對應營收 (億)</th><th>區域市場特性說明</th></tr>
-              </thead>
+              <thead><tr><th>銷售區域</th><th>占比</th><th>推估單月</th><th>市場說明</th></tr></thead>
               <tbody id="regionTbody"></tbody>
             </table>
           </div>
-          <div style="font-size:11px;color:var(--text-3);margin-top:8px;">* 區域占比依據公開資訊觀測站合併財務報告「地區別資訊」附註整理，推估金額係以最新單月合併營收按比例拆算。</div>
+
+          <!-- 子面板 2：宏觀突發因子與核心風險 -->
+          <div id="sub-risk" class="hidden">
+            <div class="risk-trio">
+              <div class="risk-box"><strong style="font-size:12px;color:var(--blue);">一、核心經營與業務特性</strong><p id="pTrait" style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.55;">--</p></div>
+              <div class="risk-box"><strong style="font-size:12px;color:#f59e0b;">二、宏觀突發因子（Macro Shocks）</strong><p id="pMacro" style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.55;">--</p></div>
+              <div class="risk-box"><strong style="font-size:12px;color:var(--up);">三、核心風險因子（Company Risks）</strong><p id="pRisk" style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.55;">--</p></div>
+            </div>
+          </div>
+
+          <!-- 子面板 3：有保險 vs 沒保險 / 金控 vs 非金控 -->
+          <div id="sub-diff" class="hidden">
+            <div class="risk-trio">
+              <div class="risk-box"><strong style="font-size:12px;color:var(--blue);">沒保險（純銀行／純銀行金控）</strong><p style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.5;">主力為<strong>利息淨收益（50%～70%）</strong>＋財管手續費，靠存放利差賺取穩定現金流，受股債波動影響最小。</p></div>
+              <div class="risk-box"><strong style="font-size:12px;color:#a78bfa;">有壽險（壽險型金控：富邦/國泰/凱基/台新新光）</strong><p style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.5;">主力為<strong>壽險投資及保費淨收益（45%～55%）</strong>，高度取決於美債殖利率、台美利差避險成本與股債資本利得。</p></div>
+              <div class="risk-box"><strong style="font-size:12px;color:var(--down);">有產險（新產/台產/旺旺保/第一保）＆金控差異</strong><p style="font-size:12px;color:var(--text-2);margin-top:4px;line-height:1.5;">產險為一年期短天期保單，<strong>自留滿期保費占 80%～85%</strong>，關鍵在核保綜合率；金控（13檔）具多引擎跨售與 DLR≤125% 資本調度優勢。</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 區塊 E：近兩個月財經新聞（底部全寬） -->
+        <section class="bento-card span-full">
+          <div class="card-head">
+            <div class="card-title">📰 近兩個月財經新聞與證交所重訊 <span id="newsCountBadge" style="font-size:11.5px;color:var(--text-3);font-weight:400;"></span></div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <input id="newsSearchInput" class="search-box" type="text" style="width:240px;padding:5px 9px;" placeholder="搜尋新聞關鍵字或媒體..." oninput="renderNews()" />
+              <label style="font-size:12px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+                <input id="onlyCurStockChk" type="checkbox" onchange="renderNews()" /> 只看目前個股（<span id="curStockNewsLbl">富邦金</span>）
+              </label>
+            </div>
+          </div>
+          <div id="newsSourceBar" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          <div id="newsBox"></div>
+        </section>
+
+      </div>
+
+      <!-- 視圖二：全部 40 檔 12 維度自動診斷總覽表 -->
+      <section id="workspace-matrix" class="bento-card hidden">
+        <div class="card-head">
+          <div class="card-title">📊 全部 40 檔金融股 12 維度自動診斷總覽表 (①～⑫) <span style="font-size:12px;color:var(--text-3);font-weight:400;">（點擊任一列可切回該股戰情儀表板）</span></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="diagSecALL" class="sector-btn active" onclick="setDiagFilter('ALL')">全部 (40)</button>
+            <button id="diagSec金控" class="sector-btn" onclick="setDiagFilter('金控')">金控 (13)</button>
+            <button id="diagSec銀行" class="sector-btn" onclick="setDiagFilter('銀行')">銀行 (9)</button>
+            <button id="diagSec保險" class="sector-btn" onclick="setDiagFilter('保險')">保險 (6)</button>
+            <button id="diagSec證券期貨" class="sector-btn" onclick="setDiagFilter('證券期貨')">證券/租賃 (12)</button>
+            <button class="btn" style="padding:4px 10px;font-size:11.5px;" onclick="copyAll40DiagCsv()">📋 一鍵匯出 40 檔總表 (Excel/Word)</button>
+          </div>
         </div>
-
-        <div id="tab-risk" class="tab-body hidden">
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
-            <div>
-              <strong id="riskTitle" style="font-size:14px;">富邦金 (2881) · 經營特性、宏觀突發因子與風險因子</strong>
-              <span class="pill-real">個股基本面與風險剖析</span>
-            </div>
-            <div id="riskEpsBadge" class="mono" style="font-size:12px;color:var(--blue);font-weight:700;">--</div>
-          </div>
-
-          <div class="risk-grid">
-            <div class="acad-card">
-              <strong style="font-size:13px;color:var(--blue);">一、核心經營與業務特性</strong>
-              <p id="pTrait" style="font-size:12px;color:var(--text-2);margin-top:8px;line-height:1.6;">--</p>
-            </div>
-            <div class="acad-card">
-              <strong style="font-size:13px;color:#f59e0b;">二、宏觀突發因子（Macro Shocks）</strong>
-              <p id="pMacro" style="font-size:12px;color:var(--text-2);margin-top:8px;line-height:1.6;">--</p>
-            </div>
-            <div class="acad-card">
-              <strong style="font-size:13px;color:var(--up);">三、核心風險因子（Company Risks）</strong>
-              <p id="pRisk" style="font-size:12px;color:var(--text-2);margin-top:8px;line-height:1.6;">--</p>
-            </div>
-          </div>
-
-          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:18px 0 10px;">
-            <strong style="font-size:13px;">銀行與金控 EPS、經營特性與風險因子橫向總覽表（點擊列可切換個股）</strong>
-            <div style="display:flex;gap:6px;">
-              <button id="riskFilterBankBtn" class="sector-btn active" style="font-size:11px;" onclick="setRiskTableFilter('BANK_FHC')">銀行 + 金控 (22)</button>
-              <button id="riskFilterPureBankBtn" class="sector-btn" style="font-size:11px;" onclick="setRiskTableFilter('BANK')">純銀行股 (9)</button>
-              <button id="riskFilterAllBtn" class="sector-btn" style="font-size:11px;" onclick="setRiskTableFilter('ALL')">全部金融股 (40)</button>
-            </div>
-          </div>
-
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>代號 / 名稱</th>
-                  <th>類別</th>
-                  <th>最新 EPS</th>
-                  <th>現金殖利率</th>
-                  <th>核心經營特性</th>
-                  <th>宏觀突發因子</th>
-                  <th>核心風險因子</th>
-                </tr>
-              </thead>
-              <tbody id="riskMatrixTbody"></tbody>
-            </table>
-          </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>代號 / 名稱</th>
+                <th>板塊</th>
+                <th>① 獲利體質</th>
+                <th>② 配息健康</th>
+                <th>③ 資本負債</th>
+                <th>④ 六指標</th>
+                <th>⑤ 護城河</th>
+                <th>⑥ 同業比較</th>
+                <th>⑦ 估值進場</th>
+                <th>⑨ 每週巡檢</th>
+                <th>⑩ 每季體檢</th>
+                <th>⑫ 新聞情緒</th>
+              </tr>
+            </thead>
+            <tbody id="diagMatrixTbody"></tbody>
+          </table>
         </div>
       </section>
     </main>
@@ -373,7 +408,7 @@ const STOCKS = [
   { code:"2820",name:"華票",sector:"證券期貨",market:"TWSE",desc:"台灣票券金融公司。" },
   { code:"2855",name:"統一證",sector:"證券期貨",market:"TWSE",desc:"獨立大型綜合券商。" },
   { code:"5864",name:"致和證",sector:"證券期貨",market:"TPEx",desc:"南部起家之上櫃綜合券商。" },
-  { code:"6005",name:"群益證",sector:"證券期貨",market:"TWSE",desc:"大型獨立券商，經紀市占前五大。" },
+  { code:"6005",name:"群益證",sector:"證券期貨",market:"TWSE",desc:"大型獨立綜合券商，經紀市占前五大。" },
   { code:"6015",name:"宏遠證",sector:"證券期貨",market:"TPEx",desc:"上櫃綜合證券商。" },
   { code:"6016",name:"康和證",sector:"證券期貨",market:"TPEx",desc:"上櫃綜合證券商。" },
   { code:"6020",name:"大展證",sector:"證券期貨",market:"TPEx",desc:"專業中型上櫃券商。" },
@@ -427,246 +462,132 @@ const DEFAULT_REGION_REVENUE = {
   "5871": [{region:"台灣",pct:52.4},{region:"中國大陸",pct:30.8},{region:"東協（泰國、越南、馬來西亞等）",pct:16.8}]
 };
 
-const DEFAULT_STOCK_PROFILES = {
-  "2880": {
-    trait: "公股銀行獲利佔比逾85%，活存比（CASA）結構穩固，外幣SWAP與財管手續費為主要成長動能。",
-    macroShock: "央行貨幣政策轉向（降息壓縮台幣利差）、美台利差收斂影響外幣SWAP收益、台股波動牽動證券與自營損益。",
-    riskFactor: "公股政策性配合放款比重高、國內房市信用管制對土建融與房貸成長放緩壓力。"
-  },
-  "2881": {
-    trait: "台灣壽險與金控獲利龍頭，資產規模逾14兆元，壽險投資操盤與北富銀財管手續費雙引擎驅動。",
-    macroShock: "美國聯準會利率路徑與美債殖利率波動、新台幣兌美元急升引發外匯避險成本飆升、台股多空反轉。",
-    riskFactor: "IFRS 17與TW-ICS新制接軌下的資本適足率（RBC）與淨值波動風險、海外債券信用利差擴大。"
-  },
-  "2882": {
-    trait: "國內資產規模第一大金控（逾14.9兆元），國泰人壽龐大經常性收益搭配國泰世華消金與信用卡優勢。",
-    macroShock: "美債殖利率倒掛或長端利率驟變、新台幣匯率大幅波動影響避險比率、全球股債市系統性回檔。",
-    riskFactor: "高利率保單歷史負債結構調整、ICS新制過渡期資本緩衝管理、東南亞子行地緣信用風險。"
-  },
-  "2883": {
-    trait: "以凱基人壽為資產核心，結合凱基證券經紀/承銷與凱基銀行利基型消金的多元金融集團。",
-    macroShock: "台股日均成交量萎縮影響券商經紀收益、美債與台股波動牽動壽險未實現損益與股息發放能力。",
-    riskFactor: "壽險子公司資本適足率對金控配息能力的約束、股本較大導致EPS稀釋與股價淨值比折價。"
-  },
-  "2884": {
-    trait: "民營消金與財富管理標竿，信用卡發卡與數位金融滲透率高，海外布局聚焦東協與日本據點。",
-    macroShock: "台灣內需消費與跨境旅遊景氣變化、聯準會降息對外幣放款利差之影響、亞洲區域匯率波動。",
-    riskFactor: "併購與海外擴張初期的營業費用率（CIR）攀升、無擔保消金與信用卡循環信用逾放比波動。"
-  },
-  "2885": {
-    trait: "證券經紀與ETF發行絕對龍頭，受惠主被動ETF規模擴張帶動投信管理費與券商手續費高成長。",
-    macroShock: "台股大盤成交量急凍或AI科技股劇烈修正、市場融資餘額大減影響利息收入。",
-    riskFactor: "營收高度集中於資本市場景氣循環（貝他值較高）、ETF同業費率競爭壓縮管理費率。"
-  },
-  "2886": {
-    trait: "公股外匯與企業金融龍頭，美元放款與貿易融資市占領先，長期配息穩定度居公股之冠。",
-    macroShock: "美國聯準會大幅降息直接壓縮美元放款淨利差（NIM）、全球供應鏈重組與出口貿易量萎縮。",
-    riskFactor: "海外分行（歐美、東南亞）大型企業聯貸與商業不動產（CRE）呆帳提存風險。"
-  },
-  "2887": {
-    trait: "完成合併後躍升大型金控，整合銀行消金財管、大型壽險資產與證券通路三大引擎。",
-    macroShock: "美債殖利率與新台幣匯率雙重波動對新光人壽部位的損益衝擊、台股成交量變化。",
-    riskFactor: "合併後系統整合與組織磨合成本、壽險子公司資本強化需求對金控整體配息率之限制。"
-  },
-  "2889": {
-    trait: "以國際票券為核心之利基型金控，專注貨幣市場票債券交易、企業短票保證與純網銀投資。",
-    macroShock: "央行升息導致短端附買回（RP）融資成本快速墊高、債券殖利率急彈造成養券利差縮水。",
-    riskFactor: "利差型養券業務對利率反轉高度敏感、純網銀（樂天國際銀行）累積虧損收斂進度。"
-  },
-  "2890": {
-    trait: "銀行與證券雙引擎均衡發展，綠能融資市占第一，並積極併購強化消金與海外版圖。",
-    macroShock: "台股成交量波動影響永豐金證券獲利、央行利率政策與企業資本支出放緩。",
-    riskFactor: "太陽能與離岸風電等綠能專案融資的長期履約與政策變動風險、併購整合費用。"
-  },
-  "2891": {
-    trait: "民營銀行獲利王，中信銀獲利佔比逾七成，信用卡與財富管理手續費強勁，兼具台灣人壽引擎。",
-    macroShock: "台美利差變化與新台幣匯率波動、全球消費景氣與企業跨境融資需求消長。",
-    riskFactor: "海外子行（美國、日本東京之星、東南亞）商用不動產與區域信用風險、壽險避險成本。"
-  },
-  "2892": {
-    trait: "公股大型金控代表，第一銀行中小企業放款市占居冠，海外分行據點遍布歐美與東協。",
-    macroShock: "台灣出口與中小企業景氣循環、央行升降息節奏與外幣資金成本變動。",
-    riskFactor: "中小企業景氣下行時的逾放比（NPL）攀升、海外不動產聯貸案件提存壓力。"
-  },
-  "5880": {
-    trait: "全台實體分行據點最多（逾260家）之公股金控，存款基礎極為龐大且穩定，房貸與企金並重。",
-    macroShock: "國內房市交易量急凍與央行選擇性信用管制加嚴、台幣利率變動影響存放利差。",
-    riskFactor: "不動產放款集中度接近《銀行法》第72條之2上限警戒線、龐大實體通路的營業費用剛性。"
-  },
-  "2801": {
-    trait: "百年公股商業銀行，存放款業務結構純粹，中小企業授信與外匯業務穩定貢獻獲利。",
-    macroShock: "央行利率調整對台幣存放利差的直接傳導、台股波動影響財務操作與股利收益。",
-    riskFactor: "缺乏金控旗下壽險或大型券商多元化支撐、公股行庫在數位轉型與人員退休成本上的負擔。"
-  },
-  "2812": {
-    trait: "深耕大台中地區中小企業與自營商金融，放款利差高於大型行庫，長期配發股票股利擴張股本。",
-    macroShock: "中部精密機械與傳產製造業出口景氣波動、台灣央行利率與房市管制政策。",
-    riskFactor: "區域型中小企業授信集中度較高、持續配股導致股本膨脹後對未來EPS的稀釋壓力。"
-  },
-  "2834": {
-    trait: "國內唯一公股中小企業專業銀行，政策性專案貸款比重高，近年資產品質與備抵呆帳覆蓋率大幅改善。",
-    macroShock: "台灣中小企業景氣循環與政策性優惠貸款補貼結束時點、央行貨幣政策變化。",
-    riskFactor: "中小企業抗景氣波動能力較弱、資本適足率（BIS）相對大型金控偏緊需保留盈餘。"
-  },
-  "2836": {
-    trait: "高雄市政府為最大股東之區域商業銀行，深耕南台灣公共工程與在地企業金融。",
-    macroShock: "南部半導體S廊帶投資進度與區域房市景氣、國內利率水準變化。",
-    riskFactor: "業務高度集中於南部單一區域、放款規模較小導致經濟規模受限與費用率偏高。"
-  },
-  "2838": {
-    trait: "消費金融與信用卡發卡活躍之民營銀行，高利差消金與財富管理手續費為主要獲利來源。",
-    macroShock: "國內民間消費力道與旅遊刷卡動能、台股震盪影響自營投資部位損益。",
-    riskFactor: "無擔保消金與信用卡呆帳提存波動、金融投資部位（FVOCI）未實現評價損益對淨值之影響。"
-  },
-  "2845": {
-    trait: "遠東集團旗下商業銀行，結合集團零售百貨生態圈發展消金、信用卡與法金聯貸業務。",
-    macroShock: "台灣內需消費與跨境貿易融資需求、美台利差變化影響外幣資金操作收益。",
-    riskFactor: "中小型民營銀行面臨大型金控的利差與財管通路競爭、集團關係人授信限額規範。"
-  },
-  "2849": {
-    trait: "聚焦利基型企業聯貸、財務顧問與高資產財富管理之中型商業銀行，私募基金股東結構具併購題材。",
-    macroShock: "聯準會利率變動影響外幣聯貸收益率、國內外企業併購與籌資市場熱度。",
-    riskFactor: "單一大型企業聯貸案違約對當期提存的衝擊較大、存款市占率小導致資金成本較高。"
-  },
-  "2897": {
-    trait: "台灣首家原生數位銀行，企業金融與租賃子公司（中華票券、美國華美銀行轉投資）貢獻核心獲利。",
-    macroShock: "美國聯準會利率與美國區域銀行景氣循環（透過轉投資華美銀行連動）、國內短率波動。",
-    riskFactor: "無實體分行限制大型財管客戶拓展、數位存款高利活存補貼對資金成本的壓力。"
-  },
-  "5876": {
-    trait: "兩岸三地（台灣、香港上海商業銀行、大陸）布局最完整之老牌民營銀行，外幣放款比重高。",
-    macroShock: "香港與中國大陸房地產及經濟景氣下行、聯準會降息影響港元與美元淨利差。",
-    riskFactor: "香港子行商用不動產授信逾放與預期信用損失（ECL）提存增加，直接拖累母行合併獲利。"
-  },
-  "2816": {
-    trait: "旺旺集團旗下主要產物保險公司，車險與火險市占穩固，核保利潤隨費率調升逐步回穩。",
-    macroShock: "極端氣候（颱風、豪雨、地震）引發巨災理賠、台股與債市波動影響資金運用報酬率。",
-    riskFactor: "天災再保合約續約成本上升、電動車與高價車維修通膨推升車險賠款率。"
-  },
-  "2832": {
-    trait: "核保紀律嚴謹之老牌產險公司，商業火險與工程險專業度高，無防疫險包袱且配息紀錄穩健。",
-    macroShock: "地震與颱風等巨災事件、國內公共工程與離岸風電保險市場費率循環。",
-    riskFactor: "大型商業火險單一巨額理賠事件對自留損失率的短期衝擊、再保市場費率硬化。"
-  },
-  "2850": {
-    trait: "產險業獲利績優生，車險市占居前，核保利潤率（綜合率低於90%）長期領先同業。",
-    macroShock: "國內新車銷售掛牌數與車險保費費率調整、股債市系統性波動影響投資收益。",
-    riskFactor: "第三人責任險體傷理賠金額通膨、金融消費評議與理賠訴訟治理風險。"
-  },
-  "2851": {
-    trait: "台灣唯一本土專業再保險公司，承接國內外產壽險分出業務，具備分散全球風險特性。",
-    macroShock: "全球與亞太區重大天災（地震、颱風、洪水）理賠、全球再保市場費率循環與匯率波動。",
-    riskFactor: "巨災累積風險集中度管理、海外再保分入業務的資訊不對稱與理賠準備金提存精準度。"
-  },
-  "2852": {
-    trait: "老牌產物保險公司，財務結構穩健且流動資產充裕，專注個人車險與中小企業商業險。",
-    macroShock: "極端氣候巨災損失、國內利率與股市波動影響可運用資金投資報酬。",
-    riskFactor: "業務規模較中小型產險集中於台灣本地、巨災再保自留額度受損風險。"
-  },
-  "5878": {
-    trait: "上櫃保險經紀人龍頭，輕資產營運模式，代理多家壽險與產險商品賺取佣金與續期服務費。",
-    macroShock: "金管會調整保單責任準備金利率或分紅保單規範、市場升息導致儲蓄型保單買氣降溫。",
-    riskFactor: "高度依賴合作保險公司佣金率政策、業務員登錄人數與招攬品質合規風險。"
-  },
-  "2820": {
-    trait: "台灣票券金融龍頭之一，核心業務為商業本票保證發行、票債券買賣與短率利差操作。",
-    macroShock: "台灣央行升息導致短端附買回（RP）資金成本飆升、債券殖利率彈升產生評價減損。",
-    riskFactor: "商業本票保證客戶信用違約風險、不動產開發商短票保證集中度控管。"
-  },
-  "2855": {
-    trait: "獨立大型綜合券商，自營操盤績效彈性高，且為統一投信大股東，受惠主動與被動ETF規模爆發。",
-    macroShock: "台股大盤多空反轉對自營部位（Prop Trading）損益的劇烈放大效應、市場成交量變化。",
-    riskFactor: "自營業務佔比高導致單月EPS波動度顯著大於純經紀型券商。"
-  },
-  "5864": {
-    trait: "南部起家之上櫃綜合券商，自營投資部位佔淨值比重高，獲利與台股指數表現高度連動。",
-    macroShock: "台股大盤與中小型電子股劇烈修正、利率變動影響債券與融資部位成本。",
-    riskFactor: "自營投資部位集中度風險極高，空頭市場易出現單季虧損。"
-  },
-  "6005": {
-    trait: "大型獨立綜合券商，經紀市占率穩居前五大，複委託、財富管理與期貨轉投資均衡發展。",
-    macroShock: "台股與美股複委託成交量波動、融資融券餘額隨股市熱度消長。",
-    riskFactor: "電子下單手續費折讓價格戰壓縮純經紀利潤率、系統資安與交易中斷合規風險。"
-  },
-  "6015": {
-    trait: "中小型上櫃綜合證券商，以傳統經紀業務與自營操作為主。",
-    macroShock: "台股大盤成交量萎縮、中小型股流動性緊縮。",
-    riskFactor: "缺乏大型投信或壽險金控奧援，經濟規模較小導致固定營運費用率較高。"
-  },
-  "6016": {
-    trait: "上櫃綜合證券商，積極發展權證造市、債券承銷與財富管理業務。",
-    macroShock: "台股波動率變化影響權證避險成本、市場成交量與利率走勢。",
-    riskFactor: "權證與衍生性商品造市避險模型誤差風險、自營部位市場波動。"
-  },
-  "6020": {
-    trait: "專業中型上櫃券商，股本精簡，營運聚焦經紀與自有資金穩健投資。",
-    macroShock: "台股成交量能變化與成分股股利發放季節性波動。",
-    riskFactor: "業務線較單一，受台灣本土股市交易熱度影響大。"
-  },
-  "6021": {
-    trait: "聚焦高資產客戶財富管理、海外債券與家族辦公室服務之特色上櫃券商。",
-    macroShock: "美債殖利率波動影響高資產客戶海外債券交易與申購意願、匯率變動。",
-    riskFactor: "高資產財管業務受全球金融市場波動與金融商品銷售適合度監理規範影響。"
-  },
-  "6023": {
-    trait: "台灣期貨商絕對龍頭，市占率領先，受惠期貨夜盤交易量成長與客戶保證金利息收入。",
-    macroShock: "美國聯準會降息直接減少龐大客戶保證金專戶的利息收入、全球金融市場波動率（VIX）變化。",
-    riskFactor: "保證金利息收益佔稅前獲利比重高，降息循環對獲利具直接壓抑效果。"
-  },
-  "6024": {
-    trait: "國內前二大期貨商，海外期貨（CME、SGX等）經紀市占高，槓桿交易商業務成長迅速。",
-    macroShock: "國際期貨市場（美股指數、原物料、外匯）波動度與成交量變化、美台利率變動。",
-    riskFactor: "海外期貨保證金利息收益受降息影響、極端行情下客戶超額損失（Overloss）追償風險。"
-  },
-  "6026": {
-    trait: "以IPO/SPO承銷、興櫃輔導與創投（VC）投資見長之上櫃特色券商。",
-    macroShock: "台灣資本市場IPO掛牌熱度、生技與科技新創產業估值波動。",
-    riskFactor: "創投未上市櫃持股的公允價值評價波動大，獲利具高度專案認列週期性。"
-  },
-  "5871": {
-    trait: "台灣與東協中小企業融資租賃龍頭，營運橫跨台灣（52%）、中國大陸（31%）與東協（17%）。",
-    macroShock: "中國大陸宏觀經濟與中小企業還款能力惡化、台灣與東協央行升息墊高資金拆借成本。",
-    riskFactor: "中國大陸地區延滯率攀升與預期信用損失（ECL）大幅提存、台灣BNPL與中古車融資監理趨嚴。"
-  }
+const DEFAULT_REVENUE_MIX = {
+  "2880": {fhcType:"金控（銀行為主體）",insType:"含產險（華南產險，無壽險）",primary:"利息淨收益（存貸利差）",items:[{name:"利息淨收益",pct:54.0},{name:"手續費淨收益（財管/聯貸）",pct:24.5},{name:"投資及SWAP交易淨收益",pct:15.0},{name:"產險核保及其他淨收益",pct:6.5}]},
+  "2881": {fhcType:"金控（壽險＋銀行雙引擎）",insType:"含壽險＋產險（富邦人壽、富邦產險）",primary:"壽險投資與經常性收益＋銀行利差",items:[{name:"壽險投資及保費淨收益",pct:49.5},{name:"銀行利息淨收益",pct:26.0},{name:"財管/證券手續費淨收益",pct:18.5},{name:"產險及其他淨收益",pct:6.0}]},
+  "2882": {fhcType:"金控（壽險＋銀行雙引擎）",insType:"含壽險＋產險（國泰人壽、國泰產險）",primary:"壽險投資收益＋銀行消金利差",items:[{name:"壽險投資及保費淨收益",pct:48.0},{name:"銀行利息淨收益",pct:28.5},{name:"信用卡/財管/投信手續費",pct:18.0},{name:"產險及其他淨收益",pct:5.5}]},
+  "2883": {fhcType:"金控（壽險＋證券＋銀行）",insType:"含壽險（凱基人壽，無產險）",primary:"壽險投資收益＋證券經紀手續費",items:[{name:"壽險投資及保費淨收益",pct:46.0},{name:"證券經紀及承銷手續費",pct:24.0},{name:"銀行利息淨收益",pct:21.5},{name:"直接投資及交易損益",pct:8.5}]},
+  "2884": {fhcType:"金控（銀行為主體）",insType:"無保險子公司（純銀行＋證券）",primary:"利息淨收益＋財管/信用卡手續費",items:[{name:"利息淨收益",pct:48.5},{name:"財富管理及信用卡手續費",pct:36.5},{name:"金融交易及SWAP淨收益",pct:15.0}]},
+  "2885": {fhcType:"金控（證券＋投信為主體）",insType:"含壽險（元大人壽，無產險）",primary:"證券經紀/ETF管理費＋融資利息",items:[{name:"證券經紀及投信管理費",pct:46.5},{name:"銀行及融資利息淨收益",pct:27.0},{name:"自營交易及承銷淨收益",pct:16.5},{name:"壽險淨收益",pct:10.0}]},
+  "2886": {fhcType:"金控（銀行為主體）",insType:"含產險（兆豐產險，無壽險）",primary:"外幣及台幣放款利息淨收益",items:[{name:"利息淨收益（企金/外匯）",pct:56.5},{name:"手續費淨收益（聯貸/財管/證券）",pct:21.0},{name:"外匯SWAP及金融交易收益",pct:17.5},{name:"產險及其他淨收益",pct:5.0}]},
+  "2887": {fhcType:"金控（銀行＋壽險＋證券）",insType:"含壽險（新光人壽，無產險）",primary:"銀行消金利差＋壽險投資收益",items:[{name:"銀行利息淨收益",pct:38.0},{name:"壽險投資及保費淨收益",pct:35.5},{name:"財管/信用卡/證券手續費",pct:19.5},{name:"金融交易及其他淨收益",pct:7.0}]},
+  "2889": {fhcType:"金控（票券＋證券為主體）",insType:"無保險子公司",primary:"票債券養券利差及交易損益",items:[{name:"票債券投資及交易淨收益",pct:44.0},{name:"利息淨收益",pct:31.0},{name:"商業本票保證及經紀手續費",pct:25.0}]},
+  "2890": {fhcType:"金控（銀行＋證券雙引擎）",insType:"無保險子公司",primary:"銀行利息淨收益＋財管/證券手續費",items:[{name:"利息淨收益",pct:47.0},{name:"財管及證券經紀手續費",pct:35.0},{name:"金融交易及SWAP淨收益",pct:18.0}]},
+  "2891": {fhcType:"金控（銀行為主體＋壽險）",insType:"含壽險（台灣人壽，無產險）",primary:"銀行消金利差＋信用卡/財管手續費",items:[{name:"銀行利息淨收益",pct:45.0},{name:"信用卡及財管手續費淨收益",pct:28.5},{name:"壽險投資及保費淨收益",pct:19.0},{name:"金融交易及其他淨收益",pct:7.5}]},
+  "2892": {fhcType:"金控（銀行為主體）",insType:"含壽險（第一金人壽，規模小）",primary:"中小企業及房貸利息淨收益",items:[{name:"利息淨收益",pct:57.5},{name:"手續費淨收益（財管/企金）",pct:22.0},{name:"金融交易及SWAP淨收益",pct:17.5},{name:"人壽及其他淨收益",pct:3.0}]},
+  "5880": {fhcType:"金控（銀行為主體）",insType:"含壽險（合庫人壽，規模小）",primary:"房貸與企金存放款利息淨收益",items:[{name:"利息淨收益",pct:60.5},{name:"手續費淨收益（財管/放款）",pct:20.5},{name:"金融交易及SWAP淨收益",pct:15.5},{name:"人壽及其他淨收益",pct:3.5}]},
+  "2801": {fhcType:"非金控（獨立商業銀行）",insType:"無保險子公司",primary:"存放款利息淨收益",items:[{name:"利息淨收益",pct:62.0},{name:"手續費淨收益（財管/外匯）",pct:21.5},{name:"金融交易及SWAP淨收益",pct:16.5}]},
+  "2812": {fhcType:"非金控（獨立商業銀行）",insType:"無保險子公司（僅保代部門）",primary:"中小企業放款利息淨收益",items:[{name:"利息淨收益",pct:68.5},{name:"手續費淨收益（保代/財管）",pct:21.0},{name:"金融資產投資淨收益",pct:10.5}]},
+  "2834": {fhcType:"非金控（獨立專業銀行）",insType:"無保險子公司",primary:"中小企業專案放款利息淨收益",items:[{name:"利息淨收益",pct:65.0},{name:"手續費淨收益（財管/聯貸）",pct:20.0},{name:"金融交易及SWAP淨收益",pct:15.0}]},
+  "2836": {fhcType:"非金控（獨立區域銀行）",insType:"無保險子公司",primary:"區域企金與房貸利息淨收益",items:[{name:"利息淨收益",pct:69.0},{name:"手續費淨收益",pct:17.5},{name:"金融交易淨收益",pct:13.5}]},
+  "2838": {fhcType:"非金控（獨立商業銀行）",insType:"無保險子公司",primary:"消金與信用卡利息＋手續費",items:[{name:"利息淨收益（含循環信用）",pct:54.5},{name:"信用卡及財管手續費淨收益",pct:28.0},{name:"金融投資及交易損益",pct:17.5}]},
+  "2845": {fhcType:"非金控（獨立商業銀行）",insType:"無保險子公司",primary:"消金與法金聯貸利息淨收益",items:[{name:"利息淨收益",pct:56.0},{name:"財管及信用卡手續費淨收益",pct:27.5},{name:"金融交易及SWAP淨收益",pct:16.5}]},
+  "2849": {fhcType:"非金控（獨立商業銀行）",insType:"無保險子公司",primary:"企業聯貸利息與財管手續費",items:[{name:"利息淨收益",pct:61.5},{name:"聯貸及財管手續費淨收益",pct:26.5},{name:"金融交易淨收益",pct:12.0}]},
+  "2897": {fhcType:"非金控（獨立數位銀行）",insType:"無保險子公司",primary:"企金放款與轉投資收益",items:[{name:"利息淨收益",pct:55.0},{name:"轉投資（華美銀/中票）及交易收益",pct:29.0},{name:"手續費淨收益",pct:16.0}]},
+  "5876": {fhcType:"非金控（獨立商業銀行）",insType:"無保險子公司",primary:"兩岸三地外幣與企金利息淨收益",items:[{name:"利息淨收益",pct:66.5},{name:"手續費淨收益（貿易融資/財管）",pct:20.5},{name:"金融交易淨收益",pct:13.0}]},
+  "2816": {fhcType:"非金控（獨立產險公司）",insType:"純產險（無壽險、無銀行）",primary:"車險與火險自留滿期保費",items:[{name:"自留滿期保費（核保收入）",pct:84.0},{name:"資金運用投資收益（股債/定存）",pct:16.0}]},
+  "2832": {fhcType:"非金控（獨立產險公司）",insType:"純產險（無壽險、無銀行）",primary:"商業火險/工程險/車險保費",items:[{name:"自留滿期保費（核保收入）",pct:81.5},{name:"資金運用投資收益",pct:18.5}]},
+  "2850": {fhcType:"非金控（獨立產險公司）",insType:"純產險（無壽險、無銀行）",primary:"車險與任意險核保利潤",items:[{name:"自留滿期保費（核保收入）",pct:83.0},{name:"資金運用投資收益",pct:17.0}]},
+  "2851": {fhcType:"非金控（獨立再保險公司）",insType:"純再保（承接產壽險分出業務）",primary:"國內外再保費收入",items:[{name:"再保費淨收入",pct:82.5},{name:"可運用資金投資收益",pct:17.5}]},
+  "2852": {fhcType:"非金控（獨立產險公司）",insType:"純產險（無壽險、無銀行）",primary:"個人車險與商業險保費",items:[{name:"自留滿期保費（核保收入）",pct:84.5},{name:"資金運用投資收益",pct:15.5}]},
+  "5878": {fhcType:"非金控（獨立保險經紀人）",insType:"保經通路（代理產壽險商品）",primary:"首年及續期保險佣金手續費",items:[{name:"保險招攬及續期佣金收入",pct:96.0},{name:"其他服務及利息收入",pct:4.0}]},
+  "2820": {fhcType:"非金控（獨立票券公司）",insType:"無保險子公司",primary:"票債券養券利差及交易收益",items:[{name:"票債券投資及交易淨收益",pct:52.0},{name:"商業本票保證手續費",pct:33.0},{name:"利息淨收益",pct:15.0}]},
+  "2855": {fhcType:"非金控（獨立綜合券商）",insType:"無保險子公司",primary:"經紀手續費＋自營操作損益",items:[{name:"經紀手續費收入",pct:44.0},{name:"自營交易及衍生商品損益",pct:38.0},{name:"融資融券利息及承銷收入",pct:18.0}]},
+  "5864": {fhcType:"非金控（獨立綜合券商）",insType:"無保險子公司",primary:"自營投資損益＋經紀手續費",items:[{name:"自營投資損益",pct:58.0},{name:"經紀手續費收入",pct:30.0},{name:"融資利息及其他收入",pct:12.0}]},
+  "6005": {fhcType:"非金控（獨立綜合券商）",insType:"無保險子公司",primary:"台美股經紀手續費＋融資利息",items:[{name:"經紀及複委託手續費",pct:54.0},{name:"自營及衍生商品損益",pct:25.0},{name:"融資融券利息及承銷收入",pct:21.0}]},
+  "6015": {fhcType:"非金控（獨立綜合券商）",insType:"無保險子公司",primary:"經紀手續費收入",items:[{name:"經紀手續費收入",pct:62.0},{name:"自營交易損益",pct:23.0},{name:"融資利息收入",pct:15.0}]},
+  "6016": {fhcType:"非金控（獨立綜合券商）",insType:"無保險子公司",primary:"經紀手續費＋權證造市收益",items:[{name:"經紀手續費收入",pct:52.0},{name:"權證造市及自營損益",pct:31.0},{name:"融資利息及承銷收入",pct:17.0}]},
+  "6020": {fhcType:"非金控（獨立綜合券商）",insType:"無保險子公司",primary:"經紀手續費＋自有資金投資",items:[{name:"經紀手續費收入",pct:58.0},{name:"自營及股利投資收益",pct:28.0},{name:"融資利息收入",pct:14.0}]},
+  "6021": {fhcType:"非金控（獨立特色券商）",insType:"無保險子公司",primary:"高資產財管及海外債手續費",items:[{name:"財管及經紀手續費",pct:60.0},{name:"債券及自營交易損益",pct:26.0},{name:"融資利息收入",pct:14.0}]},
+  "6023": {fhcType:"非金控（獨立期貨商）",insType:"無保險子公司",primary:"期貨經紀手續費＋保證金利息",items:[{name:"期貨經紀手續費收入",pct:55.0},{name:"客戶保證金專戶利息收入",pct:36.0},{name:"自營及槓桿交易損益",pct:9.0}]},
+  "6024": {fhcType:"非金控（獨立期貨商）",insType:"無保險子公司",primary:"海內外期貨手續費＋槓桿交易",items:[{name:"期貨經紀手續費收入",pct:54.0},{name:"客戶保證金專戶利息收入",pct:31.0},{name:"槓桿交易商及自營損益",pct:15.0}]},
+  "6026": {fhcType:"非金控（獨立承銷/創投券商）",insType:"無保險子公司",primary:"IPO承銷顧問費＋創投評價收益",items:[{name:"創投及自營投資損益",pct:46.0},{name:"承銷及財務顧問手續費",pct:32.0},{name:"經紀手續費收入",pct:22.0}]},
+  "5871": {fhcType:"非金控（跨國融資租賃）",insType:"無保險子公司",primary:"設備融資租賃與分期付款利息",items:[{name:"融資租賃及分期利息收入",pct:78.0},{name:"手續費及顧問服務收入",pct:16.0},{name:"售電及其他營運收入",pct:6.0}]}
 };
 
-let curSector = "ALL", curStock = STOCKS[1], curNewsCat = "ALL", curRiskFilter = "BANK_FHC", realKline = {}, realNews = [], realLiterature = [], barsCache = [], metaCache = null, calcMode = "lots";
+const DEFAULT_STOCK_PROFILES = {
+  "2880": { trait: "公股銀行獲利佔比逾85%，活存比（CASA）結構穩固，外幣SWAP與財管手續費為主要成長動能。", macroShock: "央行貨幣政策轉向（降息壓縮台幣利差）、美台利差收斂影響外幣SWAP收益、台股波動牽動證券與自營損益。", riskFactor: "公股政策性配合放款比重高、國內房市信用管制對土建融與房貸成長放緩壓力。" },
+  "2881": { trait: "台灣壽險與金控獲利龍頭，資產規模逾14兆元，壽險投資操盤與北富銀財管手續費雙引擎驅動。", macroShock: "美國聯準會利率路徑與美債殖利率波動、新台幣兌美元急升引發外匯避險成本飆升、台股多空反轉。", riskFactor: "IFRS 17與TW-ICS新制接軌下的資本適足率（RBC）與淨值波動風險、海外債券信用利差擴大。" },
+  "2882": { trait: "國內資產規模第一大金控（逾14.9兆元），國泰人壽龐大經常性收益搭配國泰世華消金與信用卡優勢。", macroShock: "美債殖利率倒掛或長端利率驟變、新台幣匯率大幅波動影響避險比率、全球股債市系統性回檔。", riskFactor: "高利率保單歷史負債結構調整、ICS新制過渡期資本緩衝管理、東南亞子行地緣信用風險。" },
+  "2883": { trait: "以凱基人壽為資產核心，結合凱基證券經紀/承銷與凱基銀行利基型消金的多元金融集團。", macroShock: "台股日均成交量萎縮影響券商經紀收益、美債與台股波動牽動壽險未實現損益與股息發放能力。", riskFactor: "壽險子公司資本適足率對金控配息能力的約束、股本較大導致EPS稀釋與股價淨值比折價。" },
+  "2884": { trait: "民營消金與財富管理標竿，信用卡發卡與數位金融滲透率高，海外布局聚焦東協與日本據點。", macroShock: "台灣內需消費與跨境旅遊景氣變化、聯準會降息對外幣放款利差之影響、亞洲區域匯率波動。", riskFactor: "併購與海外擴張初期的營業費用率（CIR）攀升、無擔保消金與信用卡循環信用逾放比波動。" },
+  "2885": { trait: "證券經紀與ETF發行絕對龍頭，受惠主被動ETF規模擴張帶動投信管理費與券商手續費高成長。", macroShock: "台股大盤成交量急凍或AI科技股劇烈修正、市場融資餘額大減影響利息收入。", riskFactor: "營收高度集中於資本市場景氣循環（貝他值較高）、ETF同業費率競爭壓縮管理費率。" },
+  "2886": { trait: "公股外匯與企業金融龍頭，美元放款與貿易融資市占領先，長期配息穩定度居公股之冠。", macroShock: "美國聯準會大幅降息直接壓縮美元放款淨利差（NIM）、全球供應鏈重組與出口貿易量萎縮。", riskFactor: "海外分行（歐美、東南亞）大型企業聯貸與商業不動產（CRE）呆帳提存風險。" },
+  "2887": { trait: "完成合併後躍升大型金控，整合銀行消金財管、大型壽險資產與證券通路三大引擎。", macroShock: "美債殖利率與新台幣匯率雙重波動對新光人壽部位的損益衝擊、台股成交量變化。", riskFactor: "合併後系統整合與組織磨合成本、壽險子公司資本強化需求對金控整體配息率之限制。" },
+  "2889": { trait: "以國際票券為核心之利基型金控，專注貨幣市場票債券交易、企業短票保證與純網銀投資。", macroShock: "央行升息導致短端附買回（RP）融資成本快速墊高、債券殖利率急彈造成養券利差縮水。", riskFactor: "利差型養券業務對利率反轉高度敏感、純網銀（樂天國際銀行）累積虧損收斂進度。" },
+  "2890": { trait: "銀行與證券雙引擎均衡發展，綠能融資市占第一，並積極併購強化消金與海外版圖。", macroShock: "台股成交量波動影響永豐金證券獲利、央行利率政策與企業資本支出放緩。", riskFactor: "太陽能與離岸風電等綠能專案融資的長期履約與政策變動風險、併購整合費用。" },
+  "2891": { trait: "民營銀行獲利王，中信銀獲利佔比逾七成，信用卡與財富管理手續費強勁，兼具台灣人壽引擎。", macroShock: "台美利差變化與新台幣匯率波動、全球消費景氣與企業跨境融資需求消長。", riskFactor: "海外子行（美國、日本東京之星、東南亞）商用不動產與區域信用風險、壽險避險成本。" },
+  "2892": { trait: "公股大型金控代表，第一銀行中小企業放款市占居冠，海外分行據點遍布歐美與東協。", macroShock: "台灣出口與中小企業景氣循環、央行升降息節奏與外幣資金成本變動。", riskFactor: "中小企業景氣下行時的逾放比（NPL）攀升、海外不動產聯貸案件提存壓力。" },
+  "5880": { trait: "全台實體分行據點最多（逾260家）之公股金控，存款基礎極為龐大且穩定，房貸與企金並重。", macroShock: "國內房市交易量急凍與央行選擇性信用管制加嚴、台幣利率變動影響存放利差。", riskFactor: "不動產放款集中度接近《銀行法》第72條之2上限警戒線、龐大實體通路的營業費用剛性。" },
+  "2801": { trait: "百年公股商業銀行，存放款業務結構純粹，中小企業授信與外匯業務穩定貢獻獲利。", macroShock: "央行利率調整對台幣存放利差的直接傳導、台股波動影響財務操作與股利收益。", riskFactor: "缺乏金控旗下壽險或大型券商多元化支撐、公股行庫在數位轉型與人員退休成本上的負擔。" },
+  "2812": { trait: "深耕大台中地區中小企業與自營商金融，放款利差高於大型行庫，長期配發股票股利擴張股本。", macroShock: "中部精密機械與傳產製造業出口景氣波動、台灣央行利率與房市管制政策。", riskFactor: "區域型中小企業授信集中度較高、持續配股導致股本膨脹後對未來EPS的稀釋壓力。" },
+  "2834": { trait: "國內唯一公股中小企業專業銀行，政策性專案貸款比重高，近年資產品質與備抵呆帳覆蓋率大幅改善。", macroShock: "台灣中小企業景氣循環與政策性優惠貸款補貼結束時點、央行貨幣政策變化。", riskFactor: "中小企業抗景氣波動能力較弱、資本適足率（BIS）相對大型金控偏緊需保留盈餘。" },
+  "2836": { trait: "高雄市政府為最大股東之區域商業銀行，深耕南台灣公共工程與在地企業金融。", macroShock: "南部半導體S廊帶投資進度與區域房市景氣、國內利率水準變化。", riskFactor: "業務高度集中於南部單一區域、放款規模較小導致經濟規模受限與費用率偏高。" },
+  "2838": { trait: "消費金融與信用卡發卡活躍之民營銀行，高利差消金與財富管理手續費為主要獲利來源。", macroShock: "國內民間消費力道與旅遊刷卡動能、台股震盪影響自營投資部位損益。", riskFactor: "無擔保消金與信用卡呆帳提存波動、金融投資部位（FVOCI）未實現評價損益對淨值之影響。" },
+  "2845": { trait: "遠東集團旗下商業銀行，結合集團零售百貨生態圈發展消金、信用卡與法金聯貸業務。", macroShock: "台灣內需消費與跨境貿易融資需求、美台利差變化影響外幣資金操作收益。", riskFactor: "中小型民營銀行面臨大型金控的利差與財管通路競爭、集團關係人授信限額規範。" },
+  "2849": { trait: "聚焦利基型企業聯貸、財務顧問與高資產財富管理之中型商業銀行，私募基金股東結構具併購題材。", macroShock: "聯準會利率變動影響外幣聯貸收益率、國內外企業併購與籌資市場熱度。", riskFactor: "單一大型企業聯貸案違約對當期提存的衝擊較大、存款市占率小導致資金成本較高。" },
+  "2897": { trait: "台灣首家原生數位銀行，企業金融與租賃子公司（中華票券、美國華美銀行轉投資）貢獻核心獲利。", macroShock: "美國聯準會利率與美國區域銀行景氣循環（透過轉投資華美銀行連動）、國內短率波動。", riskFactor: "無實體分行限制大型財管客戶拓展、數位存款高利活存補貼對資金成本的壓力。" },
+  "5876": { trait: "兩岸三地（台灣、香港上海商業銀行、大陸）布局最完整之老牌民營銀行，外幣放款比重高。", macroShock: "香港與中國大陸房地產及經濟景氣下行、聯準會降息影響港元與美元淨利差。", riskFactor: "香港子行商用不動產授信逾放與預期信用損失（ECL）提存增加，直接拖累母行合併獲利。" },
+  "2816": { trait: "旺旺集團旗下主要產物保險公司，車險與火險市占穩固，核保利潤隨費率調升逐步回穩。", macroShock: "極端氣候（颱風、豪雨、地震）引發巨災理賠、台股與債市波動影響資金運用報酬率。", riskFactor: "天災再保合約續約成本上升、電動車與高價車維修通膨推升車險賠款率。" },
+  "2832": { trait: "核保紀律嚴謹之老牌產險公司，商業火險與工程險專業度高，無防疫險包袱且配息紀錄穩健。", macroShock: "地震與颱風等巨災事件、國內公共工程與離岸風電保險市場費率循環。", riskFactor: "大型商業火險單一巨額理賠事件對自留損失率的短期衝擊、再保市場費率硬化。" },
+  "2850": { trait: "產險業獲利績優生，車險市占居前，核保利潤率（綜合率低於90%）長期領先同業。", macroShock: "國內新車銷售掛牌數與車險保費費率調整、股債市系統性波動影響投資收益。", riskFactor: "第三人責任險體傷理賠金額通膨、金融消費評議與理賠訴訟治理風險。" },
+  "2851": { trait: "台灣唯一本土專業再保險公司，承接國內外產壽險分出業務，具備分散全球風險特性。", macroShock: "全球與亞太區重大天災（地震、颱風、洪水）理賠、全球再保市場費率循環與匯率波動。", riskFactor: "巨災累積風險集中度管理、海外再保分入業務的資訊不對稱與理賠準備金提存精準度。" },
+  "2852": { trait: "老牌產物保險公司，財務結構穩健且流動資產充裕，專注個人車險與中小企業商業險。", macroShock: "極端氣候巨災損失、國內利率與股市波動影響可運用資金投資報酬。", riskFactor: "業務規模較中小型產險集中於台灣本地、巨災再保自留額度受損風險。" },
+  "5878": { trait: "上櫃保險經紀人龍頭，輕資產營運模式，代理多家壽險與產險商品賺取佣金與續期服務費。", macroShock: "金管會調整保單責任準備金利率或分紅保單規範、市場升息導致儲蓄型保單買氣降溫。", riskFactor: "高度依賴合作保險公司佣金率政策、業務員登錄人數與招攬品質合規風險。" },
+  "2820": { trait: "台灣票券金融龍頭之一，核心業務為商業本票保證發行、票債券買賣與短率利差操作。", macroShock: "台灣央行升息導致短端附買回（RP）資金成本飆升、債券殖利率彈升產生評價減損。", riskFactor: "商業本票保證客戶信用違約風險、不動產開發商短票保證集中度控管。" },
+  "2855": { trait: "獨立大型綜合券商，自營操盤績效彈性高，且為統一投信大股東，受惠主動與被動ETF規模爆發。", macroShock: "台股大盤多空反轉對自營部位（Prop Trading）損益的劇烈放大效應、市場成交量變化。", riskFactor: "自營業務佔比高導致單月EPS波動度顯著大於純經紀型券商。" },
+  "5864": { trait: "南部起家之上櫃綜合券商，自營投資部位佔淨值比重高，獲利與台股指數表現高度連動。", macroShock: "台股大盤與中小型電子股劇烈修正、利率變動影響債券與融資部位成本。", riskFactor: "自營投資部位集中度風險極高，空頭市場易出現單季虧損。" },
+  "6005": { trait: "大型獨立綜合券商，經紀市占率穩居前五大，複委託、財富管理與期貨轉投資均衡發展。", macroShock: "台股與美股複委託成交量波動、融資融券餘額隨股市熱度消長。", riskFactor: "電子下單手續費折讓價格戰壓縮純經紀利潤率、系統資安與交易中斷合規風險。" },
+  "6015": { trait: "中小型上櫃綜合證券商，以傳統經紀業務與自營操作為主。", macroShock: "台股大盤成交量萎縮、中小型股流動性緊縮。", riskFactor: "缺乏大型投信或壽險金控奧援，經濟規模較小導致固定營運費用率較高。" },
+  "6016": { trait: "上櫃綜合證券商，積極發展權證造市、債券承銷與財富管理業務。", macroShock: "台股波動率變化影響權證避險成本、市場成交量與利率走勢。", riskFactor: "權證與衍生性商品造市避險模型誤差風險、自營部位市場波動。" },
+  "6020": { trait: "專業中型上櫃券商，股本精簡，營運聚焦經紀與自有資金穩健投資。", macroShock: "台股成交量能變化與成分股股利發放季節性波動。", riskFactor: "業務線較單一，受台灣本土股市交易熱度影響大。" },
+  "6021": { trait: "聚焦高資產客戶財富管理、海外債券與家族辦公室服務之特色上櫃券商。", macroShock: "美債殖利率波動影響高資產客戶海外債券交易與申購意願、匯率變動。", riskFactor: "高資產財管業務受全球金融市場波動與金融商品銷售適合度監理規範影響。" },
+  "6023": { trait: "台灣期貨商絕對龍頭，市占率領先，受惠期貨夜盤交易量成長與客戶保證金利息收入。", macroShock: "美國聯準會降息直接減少龐大客戶保證金專戶的利息收入、全球金融市場波動率（VIX）變化。", riskFactor: "保證金利息收益佔稅前獲利比重高，降息循環對獲利具直接壓抑效果。" },
+  "6024": { trait: "國內前二大期貨商，海外期貨（CME、SGX等）經紀市占高，槓桿交易商業務成長迅速。", macroShock: "國際期貨市場（美股指數、原物料、外匯）波動度與成交量變化、美台利率變動。", riskFactor: "海外期貨保證金利息收益受降息影響、極端行情下客戶超額損失（Overloss）追償風險。" },
+  "6026": { trait: "以IPO/SPO承銷、興櫃輔導與創投（VC）投資見長之上櫃特色券商。", macroShock: "台灣資本市場IPO掛牌熱度、生技與科技新創產業估值波動。", riskFactor: "創投未上市櫃持股的公允價值評價波動大，獲利具高度專案認列週期性。" },
+  "5871": { trait: "台灣與東協中小企業融資租賃龍頭，營運橫跨台灣（52%）、中國大陸（31%）與東協（17%）。", macroShock: "中國大陸宏觀經濟與中小企業還款能力惡化、台灣與東協央行升息墊高資金拆借成本。", riskFactor: "中國大陸地區延滯率攀升與預期信用損失（ECL）大幅提存、台灣BNPL與中古車融資監理趨嚴。" }
+};
+
+let curSector = "ALL", curStock = STOCKS[1], curNewsCat = "ALL", curDiagFilter = "ALL";
+let realKline = {}, realNews = [], barsCache = [], metaCache = null, calcMode = "lots";
+
+function switchWorkspace(view) {
+  document.getElementById("btnViewDash").classList.toggle("active", view === "dashboard");
+  document.getElementById("btnViewMatrix").classList.toggle("active", view === "matrix");
+  document.getElementById("workspace-dashboard").classList.toggle("hidden", view !== "dashboard");
+  document.getElementById("workspace-matrix").classList.toggle("hidden", view !== "matrix");
+  if (view === "dashboard") drawKline(-1);
+}
+
+function switchSubCard(sub) {
+  ["mix", "risk", "diff"].forEach(k => {
+    document.getElementById("subBtn" + k.charAt(0).toUpperCase() + k.slice(1)).classList.toggle("active", k === sub);
+    document.getElementById("sub-" + k).classList.toggle("hidden", k !== sub);
+  });
+}
 
 function getLatestEpsDisplay(s) {
   const ann = s.annualEps || {};
   const yrs = Object.keys(ann).sort((a, b) => Number(b) - Number(a));
   if (s.latestEps && s.latestEps.eps !== undefined) {
     const qText = s.latestEps.quarter ? `Q1~Q${s.latestEps.quarter}` : "累計";
-    return {
-      text: `${Number(s.latestEps.eps).toFixed(2)} 元`,
-      label: `${s.latestEps.year} ${qText} EPS`,
-      short: `${Number(s.latestEps.eps).toFixed(2)} 元 (${s.latestEps.year} ${qText})`
-    };
+    return { text: `${Number(s.latestEps.eps).toFixed(2)} 元`, label: `${s.latestEps.year} ${qText} EPS` };
   }
   if (yrs.length > 0) {
     const y = yrs[0];
-    return {
-      text: `${Number(ann[y]).toFixed(2)} 元`,
-      label: `${y} 年度財報 EPS`,
-      short: `${Number(ann[y]).toFixed(2)} 元 (${y}年報)`
-    };
+    return { text: `${Number(ann[y]).toFixed(2)} 元`, label: `${y} 年度財報 EPS` };
   }
   if (s.price && s.pe && s.pe > 0) {
-    const est = s.price / s.pe;
-    return {
-      text: `${est.toFixed(2)} 元`,
-      label: "近四季推估 EPS",
-      short: `${est.toFixed(2)} 元 (近四季)`
-    };
+    return { text: `${(s.price / s.pe).toFixed(2)} 元`, label: "近四季推估 EPS" };
   }
-  return { text: "--", label: "最新財報 EPS", short: "待同步" };
+  return { text: "--", label: "最新財報 EPS" };
 }
 
 function toggleTheme() {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
   document.documentElement.setAttribute("data-theme", next);
   document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
-  document.getElementById("themeLabel").textContent = next === "dark" ? "切換明亮模式" : "切換深色模式";
+  document.getElementById("themeLabel").textContent = next === "dark" ? "明亮模式" : "深色模式";
   drawKline(-1);
 }
 
@@ -681,12 +602,13 @@ function setNewsCat(cat) {
   renderNews();
 }
 
-function setRiskTableFilter(mode) {
-  curRiskFilter = mode;
-  document.getElementById("riskFilterBankBtn").classList.toggle("active", mode === "BANK_FHC");
-  document.getElementById("riskFilterPureBankBtn").classList.toggle("active", mode === "BANK");
-  document.getElementById("riskFilterAllBtn").classList.toggle("active", mode === "ALL");
-  renderRiskAndTraits();
+function setDiagFilter(sec) {
+  curDiagFilter = sec;
+  ["ALL", "金控", "銀行", "保險", "證券期貨"].forEach(k => {
+    const el = document.getElementById("diagSec" + k);
+    if (el) el.classList.toggle("active", k === sec);
+  });
+  renderDiagAll();
 }
 
 function renderStockList() {
@@ -698,21 +620,21 @@ function renderStockList() {
     const cls = chg > 0 ? "up" : (chg < 0 ? "down" : "");
     const priceStr = s.price ? s.price.toFixed(2) : "--";
     const yldStr = s.yield ? s.yield.toFixed(2) + "%" : "--";
-    const epsInfo = getLatestEpsDisplay(s);
-    const epsTag = epsInfo.text !== "--" ? ` · EPS ${epsInfo.text.replace(" 元", "")}` : "";
-    return `<div class="stock-item ${s.code === curStock.code ? "active" : ""}" onclick="selectStock('${s.code}')">
-      <div><div><span class="mono" style="color:var(--blue);font-weight:700;font-size:12px;">${s.code}</span> <strong style="font-size:14px;">${s.name}</strong></div>
-      <div style="font-size:11px;color:var(--text-3);margin-top:2px;">${s.sector} · 殖利率 ${yldStr}${epsTag}</div></div>
-      <div style="text-align:right;"><div class="mono ${cls}" style="font-weight:700;font-size:14px;">${priceStr}</div>
+    return `<div class="stock-item ${s.code === curStock.code ? "active" : ""}" onclick="selectStock('${s.code}', true)">
+      <div><div><span class="mono" style="color:var(--blue);font-weight:700;font-size:12px;">${s.code}</span> <strong style="font-size:13.5px;">${s.name}</strong></div>
+      <div style="font-size:11px;color:var(--text-3);margin-top:2px;">${s.sector} · 殖利率 ${yldStr}</div></div>
+      <div style="text-align:right;"><div class="mono ${cls}" style="font-weight:700;font-size:13.5px;">${priceStr}</div>
       <div class="mono ${cls}" style="font-size:11px;">${s.price ? ((chg > 0 ? "+" : "") + chgPct.toFixed(2) + "%") : "--"}</div></div>
     </div>`;
   }).join("");
 }
 
-function selectStock(code) {
+function selectStock(code, switchToDash = false) {
   const s = STOCKS.find(x => x.code === code);
   if (!s) return;
   curStock = s; barsCache = []; renderStockList();
+  if (switchToDash) switchWorkspace("dashboard");
+
   document.getElementById("dCode").textContent = s.code;
   document.getElementById("dName").textContent = s.name;
   document.getElementById("dSec").textContent = `${s.sector} · ${s.market === "TWSE" ? "上市" : "上櫃"}`;
@@ -742,15 +664,10 @@ function selectStock(code) {
   [["iForeign",inst.foreign],["iTrust",inst.trust],["iDealer",inst.dealer],["iTotal",inst.total]].forEach(([id,v]) => {
     const el = document.getElementById(id);
     el.textContent = `${v > 0 ? "+" : ""}${v.toLocaleString()} 張`;
-    el.className = `stat-val ${v > 0 ? "up" : (v < 0 ? "down" : "")}`;
+    el.className = `kpi-val ${v > 0 ? "up" : (v < 0 ? "down" : "")}`;
   });
-  renderDivTable(); updateCalc(); drawKline(-1); renderNews(); renderRegionRevenue(); renderRiskAndTraits();
-}
 
-function switchTab(name) {
-  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-  document.querySelectorAll(".tab-body").forEach(c => c.classList.toggle("hidden", c.id !== "tab-" + name));
-  if (name === "chart") drawKline(-1);
+  renderDivTable(); updateCalc(); drawKline(-1); renderNews(); renderMixRegionRisk(); renderDiagAll();
 }
 
 function renderDivTable() {
@@ -763,26 +680,20 @@ function renderDivTable() {
   const availEpsYears = Object.keys(annEpsMap).sort((a, b) => Number(b) - Number(a));
   if (availEpsYears.length > 0) {
     const latestYr = availEpsYears[0];
-    const displayYr = Number(latestYr) + 1;
-    banner.innerHTML = `公開資訊觀測站最新年度財報 EPS（${displayYr} 年度）：<strong style="color:var(--blue);">${Number(annEpsMap[latestYr]).toFixed(2)} 元</strong> <span class="pill-real">官方財報</span>`;
+    banner.innerHTML = `最新年報 EPS：<strong style="color:var(--blue);">${Number(annEpsMap[latestYr]).toFixed(2)} 元</strong> <span class="pill-real">官方財報</span>`;
   } else if (realEpsObj && realEpsObj.eps !== undefined) {
-    const qLabel = realEpsObj.quarter ? `第 ${realEpsObj.quarter} 季累積` : "最新財報";
-    banner.innerHTML = `公開資訊觀測站最新財報 EPS：<strong style="color:var(--blue);">${realEpsObj.year} 年 ${qLabel} ${Number(realEpsObj.eps).toFixed(2)} 元</strong> <span class="pill-real">官方財報</span>`;
+    banner.innerHTML = `最新財報 EPS：<strong style="color:var(--blue);">${Number(realEpsObj.eps).toFixed(2)} 元</strong> <span class="pill-real">官方財報</span>`;
   } else {
-    banner.textContent = "請執行 GitHub Actions 同步公開資訊觀測站財報 EPS 與除權息資料";
+    banner.textContent = "等待同步官方財報 EPS";
   }
 
   const years = [2026, 2025, 2024, 2023, 2022];
-
   document.getElementById("divTbody").innerHTML = years.map(y => {
     const srcYr = y - 1;
     const h = histDivs[String(srcYr)];
     const hasAnnEps = annEpsMap[String(srcYr)] !== undefined && annEpsMap[String(srcYr)] !== null;
     const isLatestQ = !hasAnnEps && realEpsObj && Number(realEpsObj.year) === srcYr && realEpsObj.eps !== undefined;
-
     const eps = hasAnnEps ? Number(annEpsMap[String(srcYr)]) : (isLatestQ ? Number(realEpsObj.eps) : null);
-    const epsTag = hasAnnEps ? '財報' : '累計';
-
     const isSettledNoDiv = (!h && srcYr <= currentYear && srcYr >= 2021 && eps !== null);
 
     const cash = h && h.cash !== undefined ? Number(h.cash) : (isSettledNoDiv ? 0.0 : null);
@@ -796,7 +707,7 @@ function renderDivTable() {
 
     return `<tr>
       <td><strong>${y}</strong></td>
-      <td class="mono" style="color:var(--blue);font-weight:700;">${eps !== null ? eps.toFixed(2) + '<span class="pill-real">' + epsTag + '</span>' : '—'}</td>
+      <td class="mono" style="color:var(--blue);font-weight:700;">${eps !== null ? eps.toFixed(2) : '—'}</td>
       <td class="mono">${cash !== null ? cash.toFixed(2) : '—'}</td>
       <td class="mono">${stk !== null ? stk.toFixed(2) : '—'}</td>
       <td class="mono"><strong>${tot !== null ? tot.toFixed(2) : '—'}</strong></td>
@@ -808,112 +719,231 @@ function renderDivTable() {
   }).join("");
 }
 
-function getRegionNote(regionName) {
-  if (regionName.includes("台灣")) return "國內核心營運與主要利差／保費／經紀手續費來源";
-  if (regionName.includes("中國") || regionName.includes("香港")) return "大中華區跨境金融、企金放款與資本市場業務";
-  if (regionName.includes("東協") || regionName.includes("東南亞") || regionName.includes("越南") || regionName.includes("泰國")) return "新南向與東協高成長利差及租賃業務據點";
-  if (regionName.includes("北美") || regionName.includes("美洲") || regionName.includes("歐洲")) return "海外分行聯貸、外幣資金拆借與國際投資收益";
-  return "海外分子行營運與國際再保／投資收益";
+function getRegionNote(r) {
+  if (r.includes("台灣")) return "國內核心利差／保費／經紀手續費";
+  if (r.includes("中國") || r.includes("香港")) return "大中華跨境企金與資本市場";
+  if (r.includes("東協") || r.includes("東南亞")) return "東協高成長利差與租賃據點";
+  return "海外分行聯貸與國際投資";
 }
 
-function renderRegionRevenue() {
-  const stackEl = document.getElementById("regionStackBar");
-  const tbodyEl = document.getElementById("regionTbody");
-  const hintEl = document.getElementById("regionRevHint");
-  if (!stackEl || !tbodyEl) return;
+function getMixDriverNote(n) {
+  if (n.includes("利息")) return "存放利差（NIM）與央行升降息主導";
+  if (n.includes("壽險")) return "可運用資金股債息、資本利得與避險";
+  if (n.includes("產險") || n.includes("滿期保費") || n.includes("再保")) return "自留滿期保費與核保綜合率利潤";
+  if (n.includes("手續費") || n.includes("佣金") || n.includes("管理費")) return "財管、信用卡、證券與ETF管理費";
+  return "股債資本利得與外幣SWAP交易損益";
+}
 
-  const list = curStock.regionRevenue || DEFAULT_REGION_REVENUE[curStock.code] || [{ region: "台灣", pct: 100.0 }];
+function renderMixRegionRisk() {
   const monthlyRev = curStock.revenue ? Number(curStock.revenue.monthlyBillion) : null;
   const palette = ["#3b82f6", "#10b981", "#f59e0b", "#8b5cf6", "#ec4899"];
 
-  hintEl.textContent = monthlyRev
-    ? `基準：最新單月合併營收 ${monthlyRev.toFixed(2)} 億元`
-    : "基準：最新合併財報地區別附註";
+  const mix = curStock.revenueMix || DEFAULT_REVENUE_MIX[curStock.code] || { fhcType: curStock.sector, insType: "一般", primary: "核心淨收益", items: [{ name: "核心淨收益", pct: 100.0 }] };
+  document.getElementById("mixPrimaryBadge").textContent = `主力引擎：${mix.primary}`;
+  document.getElementById("mixFhcTag").textContent = `${mix.fhcType} · ${mix.insType}`;
 
-  stackEl.innerHTML = list.map((item, idx) => {
-    const col = palette[idx % palette.length];
-    return `<div title="${item.region} ${item.pct.toFixed(1)}%" style="width:${item.pct}%;background:${col};height:100%;"></div>`;
-  }).join("");
-
-  tbodyEl.innerHTML = list.map((item, idx) => {
+  document.getElementById("mixStackBar").innerHTML = mix.items.map((item, idx) => `<div title="${item.name} ${item.pct}%" style="width:${item.pct}%;background:${palette[idx % palette.length]};height:100%;"></div>`).join("");
+  document.getElementById("mixTbody").innerHTML = mix.items.map((item, idx) => {
     const col = palette[idx % palette.length];
     const estAmt = monthlyRev ? ((monthlyRev * item.pct) / 100).toFixed(2) + " 億" : "—";
     return `<tr>
-      <td><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${col};margin-right:8px;"></span><strong>${item.region}</strong></td>
+      <td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${col};margin-right:6px;"></span><strong>${item.name}</strong></td>
       <td class="mono" style="font-weight:700;color:${col};">${item.pct.toFixed(1)}%</td>
-      <td style="min-width:140px;"><div class="region-bar-track"><div class="region-bar-fill" style="width:${item.pct}%;background:${col};"></div></div></td>
       <td class="mono">${estAmt}</td>
-      <td style="font-size:12px;color:var(--text-2);">${getRegionNote(item.region)}</td>
+      <td class="wrap-cell" style="font-size:11.5px;color:var(--text-2);">${getMixDriverNote(item.name)}</td>
+    </tr>`;
+  }).join("");
+
+  const list = curStock.regionRevenue || DEFAULT_REGION_REVENUE[curStock.code] || [{ region: "台灣", pct: 100.0 }];
+  document.getElementById("regionRevHint").textContent = monthlyRev ? `最新單月 ${monthlyRev.toFixed(2)} 億` : "合併財報附註";
+  document.getElementById("regionStackBar").innerHTML = list.map((item, idx) => `<div title="${item.region} ${item.pct}%" style="width:${item.pct}%;background:${palette[idx % palette.length]};height:100%;"></div>`).join("");
+  document.getElementById("regionTbody").innerHTML = list.map((item, idx) => {
+    const col = palette[idx % palette.length];
+    const estAmt = monthlyRev ? ((monthlyRev * item.pct) / 100).toFixed(2) + " 億" : "—";
+    return `<tr>
+      <td><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${col};margin-right:6px;"></span><strong>${item.region}</strong></td>
+      <td class="mono" style="font-weight:700;color:${col};">${item.pct.toFixed(1)}%</td>
+      <td class="mono">${estAmt}</td>
+      <td style="font-size:11.5px;color:var(--text-2);">${getRegionNote(item.region)}</td>
+    </tr>`;
+  }).join("");
+
+  const prof = curStock.profile || DEFAULT_STOCK_PROFILES[curStock.code] || { trait: curStock.desc, macroShock: "利率與市場波動", riskFactor: "景氣循環信用風險" };
+  document.getElementById("pTrait").textContent = prof.trait;
+  document.getElementById("pMacro").textContent = prof.macroShock;
+  document.getElementById("pRisk").textContent = prof.riskFactor;
+}
+
+function getTagClass(tag) {
+  if (/穩定|健康|安全|強|勝出|偏便宜|觸發分批進場|可續抱/.test(tag)) return "pill-good";
+  if (/惡化|高風險|脆弱|偏貴|高估|乖離過大|建議退出/.test(tag)) return "pill-bad";
+  if (/公司摘要/.test(tag)) return "pill-real";
+  if (/正(\d+)\/負(\d+)/.test(tag)) {
+    const m = tag.match(/正(\d+)\/負(\d+)/);
+    return Number(m[1]) >= Number(m[2]) ? "pill-good" : "pill-bad";
+  }
+  return "pill-warn";
+}
+
+function getStockDiagnostics(s) {
+  if (Array.isArray(s.diagnostics) && s.diagnostics.length === 12) {
+    return s.diagnostics.map(it => ({ ...it, cls: getTagClass(it.tag) }));
+  }
+
+  const ann = s.annualEps || {};
+  const eps25 = ann["2024"], eps24 = ann["2023"], eps23 = ann["2022"];
+  const epsVals = [eps23, eps24, eps25].filter(v => typeof v === "number");
+  const yoy = s.revenue ? Number(s.revenue.yoyPct) : 0;
+  const yld = s.yield || 0;
+  const pe = s.pe || 0;
+  const pb = s.pb || 0;
+  const price = s.price || 0;
+  const roeEst = (pe > 0 && pb > 0) ? ((pb / pe) * 100) : null;
+  const mix = s.revenueMix || DEFAULT_REVENUE_MIX[s.code] || { fhcType: s.sector, insType: "一般", primary: "核心淨收益", items: [] };
+  const prof = s.profile || DEFAULT_STOCK_PROFILES[s.code] || { trait: s.desc, macroShock: "利率與市場波動", riskFactor: "景氣循環信用風險" };
+  const regs = s.regionRevenue || DEFAULT_REGION_REVENUE[s.code] || [{ region: "台灣", pct: 100 }];
+
+  const c1 = (epsVals.length >= 2 && epsVals.some(v => v <= 0)) ? "惡化" : ((yoy < -10 || (eps25 && eps24 && eps25 < eps24 * 0.85)) ? "警戒" : "穩定");
+  const hist = s.divHistory || {};
+  const divYears = ["2024", "2023", "2022"].filter(y => hist[y] && (hist[y].cash > 0 || hist[y].stock > 0)).length;
+  const c2 = divYears >= 3 ? "健康" : (divYears >= 1 ? "警戒" : "高風險");
+  const c3 = (pb > 0 && pb <= 2.2) ? "安全" : "警戒";
+  const c4 = (roeEst && roeEst >= 8 && yld >= 3.5) ? "健康" : ((roeEst && roeEst >= 4) ? "警戒" : "高風險");
+  const topMixPct = mix.items && mix.items[0] ? mix.items[0].pct : 50;
+  const c5 = (roeEst && roeEst >= 10 && topMixPct >= 45) ? "強" : ((roeEst && roeEst >= 6) ? "普通" : "脆弱");
+
+  const peers = STOCKS.filter(x => x.sector === s.sector && x.price > 0);
+  const avgYld = peers.length ? peers.reduce((a, b) => a + (b.yield || 0), 0) / peers.length : 0;
+  const avgPb = peers.length ? peers.reduce((a, b) => a + (b.pb || 0), 0) / peers.length : 0;
+  const avgPe = peers.length ? peers.reduce((a, b) => a + (b.pe || 0), 0) / peers.length : 0;
+  const avgYoy = peers.length ? peers.reduce((a, b) => a + (b.revenue ? b.revenue.yoyPct : 0), 0) / peers.length : 0;
+  let wins = 0;
+  if (yld > avgYld) wins++;
+  if (pb > 0 && pb < avgPb) wins++;
+  if (pe > 0 && pe < avgPe) wins++;
+  if (yoy > avgYoy) wins++;
+  const c6 = wins >= 2 ? `勝出 (${wins}/4項)` : `落後 (${wins}/4項)`;
+
+  let c7 = "合理";
+  if (pb > 0 && pb <= 1.05 && yld >= 4.5) c7 = "偏便宜";
+  else if ((pb > 1.65 && yld < 3.5) || pe > 22) c7 = "偏貴";
+  else if (pe > 28) c7 = "高估";
+  const targetBuy = (price > 0 && yld > 0) ? (price * (yld / 5.0)).toFixed(2) : "—";
+
+  const bars = (realKline[s.code] || []).slice(-20);
+  const ma20 = bars.length >= 20 ? bars.reduce((a, b) => a + b.close, 0) / 20 : null;
+  let c9 = "本週無動作";
+  if (price > 0 && ma20 && price < ma20 * 0.96 && yld >= 4.8) c9 = "觸發分批進場";
+  else if (price > 0 && ma20 && price > ma20 * 1.12) c9 = "乖離過大勿追高";
+
+  const c10 = (yoy >= -5 && epsVals.every(v => v > 0)) ? "可續抱" : (yoy >= -15 ? "需觀察" : "建議退出");
+
+  const stockNews = realNews.filter(n => (n.affectedStocks || []).some(a => a.code === s.code));
+  let pos = 0, neg = 0, neu = 0;
+  stockNews.forEach(n => {
+    const t = n.title || "";
+    if (/成長|創高|大賺|配息|加碼|買超|獲利|調升|受惠|突破|盈餘/.test(t)) pos++;
+    else if (/衰退|虧損|罰鍰|裁罰|下滑|賣超|減損|違約|爭議|重挫|警訊/.test(t)) neg++;
+    else neu++;
+  });
+  const totN = stockNews.length;
+  const c12 = totN > 0 ? `正${pos}/負${neg}/中${neu} (共${totN}則)` : "近60日無新聞";
+  let contra = "新聞情緒與財報營收趨勢一致。";
+  if (pos > neg && yoy < -5) contra = `⚠️ 矛盾點：新聞偏正面，但最新單月營收 YoY 為 ${yoy}%。`;
+  else if (neg > pos && yoy > 10) contra = `⚠️ 矛盾點：新聞雜音較多，但最新單月營收 YoY 達 +${yoy}%。`;
+
+  const rawItems = [
+    { id: "① 獲利體質", tag: c1, text: `近三年 EPS：${eps23 ?? "—"} → ${eps24 ?? "—"} → ${eps25 ?? "—"} 元；主力來自「${mix.primary}」。` },
+    { id: "② 現金流與配息健康", tag: c2, text: `近三年連續配息 ${divYears}/3 年，殖利率 ${yld ? yld.toFixed(2) + "%" : "—"}，平均填息 ${s.fillDays > 0 ? s.fillDays + " 天" : "—"}。` },
+    { id: "③ 負債與資本檢查", tag: c3, text: `股價淨值比 ${pb ? pb.toFixed(2) + "x" : "—"}，緊縮時首當其衝為「${prof.macroShock.split("、")[0]}」。` },
+    { id: "④ 六指標檢核表", tag: c4, text: `推估ROE ${roeEst ? roeEst.toFixed(1) + "%" : "缺資料"}｜殖利率 ${yld ? yld.toFixed(2) + "%" : "—"}｜PB ${pb ? pb.toFixed(2) + "x" : "—"}｜PE ${pe ? pe.toFixed(1) + "x" : "—"}｜營收YoY ${yoy}%。` },
+    { id: "⑤ 商業模式與護城河", tag: c5, text: `${mix.fhcType}（${mix.insType}），主力「${mix.primary}」占 ${topMixPct}%，最大區域為${regs[0].region}（${regs[0].pct}%）。` },
+    { id: "⑥ 同業競爭力比較", tag: c6, text: `對照「${s.sector}」同業均值（殖利率 ${avgYld.toFixed(2)}%、PB ${avgPb.toFixed(2)}x、PE ${avgPe.toFixed(1)}x、YoY ${avgYoy.toFixed(1)}%），優於同業 ${wins} 項。` },
+    { id: "⑦ 估值與進場區", tag: c7, text: `現行 PE ${pe ? pe.toFixed(1) + "x" : "—"}、PB ${pb ? pb.toFixed(2) + "x" : "—"}；以殖利率 5.0% 回推合理進場價約 ${targetBuy} 元以下。` },
+    { id: "⑧ 風險與情境分析", tag: "壓力測試", text: `若遇宏觀逆風（${prof.macroShock}）致淨收益減 20%，預估 EPS 下修 20%～25%；最大雷點為「${prof.riskFactor}」。` },
+    { id: "⑨ 每週巡檢", tag: c9, text: `最新收盤 ${price ? price.toFixed(2) + " 元" : "—"}，20日均線 ${ma20 ? ma20.toFixed(2) + " 元" : "—"}；${c9}。` },
+    { id: "⑩ 每季體檢", tag: c10, text: `最新單月營收 YoY ${yoy}%，三大法人買賣超 ${s.latestInst ? s.latestInst.total + " 張" : "—"}。` },
+    { id: "⑪ 股票資訊摘要", tag: "公司摘要", text: `【${s.code} ${s.name}】${s.market}（${s.sector}）｜${mix.fhcType}｜營收：${mix.items.map(i => `${i.name}${i.pct}%`).join("、")}。` },
+    { id: "⑫ 新聞情緒分析", tag: c12, text: `近60日關聯新聞 ${totN} 則（正 ${pos}、負 ${neg}、中 ${neu}）。${contra}` },
+  ];
+  return rawItems.map(it => ({ ...it, cls: getTagClass(it.tag) }));
+}
+
+function renderDiagAll() {
+  const cardsEl = document.getElementById("diagCardsGrid");
+  const tbodyEl = document.getElementById("diagMatrixTbody");
+  if (!cardsEl || !tbodyEl) return;
+
+  const items = getStockDiagnostics(curStock);
+  cardsEl.innerHTML = items.map(it => `
+    <div class="diag-item">
+      <div class="diag-item-top">
+        <strong style="font-size:12.5px;color:var(--blue);">${it.id}</strong>
+        <span class="${it.cls}">${it.tag}</span>
+      </div>
+      <p>${it.text}</p>
+    </div>
+  `).join("");
+
+  const list = STOCKS.filter(s => curDiagFilter === "ALL" || s.sector === curDiagFilter);
+  tbodyEl.innerHTML = list.map(s => {
+    const dItems = getStockDiagnostics(s);
+    const isActive = s.code === curStock.code ? 'style="background:var(--blue-soft);cursor:pointer;"' : 'style="cursor:pointer;"';
+    const badge = idx => `<span class="${dItems[idx].cls}">${dItems[idx].tag}</span>`;
+    return `<tr ${isActive} onclick="selectStock('${s.code}', true)">
+      <td><span class="mono" style="color:var(--blue);font-weight:700;">${s.code}</span> <strong>${s.name}</strong></td>
+      <td><span class="tag-sec">${s.sector}</span></td>
+      <td>${badge(0)}</td>
+      <td>${badge(1)}</td>
+      <td>${badge(2)}</td>
+      <td>${badge(3)}</td>
+      <td>${badge(4)}</td>
+      <td>${badge(5)}</td>
+      <td>${badge(6)}</td>
+      <td>${badge(8)}</td>
+      <td>${badge(9)}</td>
+      <td>${badge(11)}</td>
     </tr>`;
   }).join("");
 }
 
-function renderRiskAndTraits() {
-  const titleEl = document.getElementById("riskTitle");
-  const badgeEl = document.getElementById("riskEpsBadge");
-  const traitEl = document.getElementById("pTrait");
-  const macroEl = document.getElementById("pMacro");
-  const riskEl = document.getElementById("pRisk");
-  const tbodyEl = document.getElementById("riskMatrixTbody");
-  if (!traitEl || !tbodyEl) return;
+function copyCurrentDiagReport() {
+  const items = getStockDiagnostics(curStock);
+  const lines = [`【${curStock.code} ${curStock.name}（${curStock.sector}）12維度投資體質診斷報告】`, ""];
+  items.forEach(it => lines.push(`${it.id}｜結論：【${it.tag}】\n${it.text}\n`));
+  navigator.clipboard.writeText(lines.join("\n")).then(() => alert(`已複製 ${curStock.code} ${curStock.name} 的 ①～⑫ 完整診斷報告！`));
+}
 
-  const prof = curStock.profile || DEFAULT_STOCK_PROFILES[curStock.code] || {
-    trait: curStock.desc,
-    macroShock: "台灣央行與美國聯準會利率路徑變動、台股成交量波動。",
-    riskFactor: "景氣下行循環之信用逾放風險與金融市場評價波動。"
-  };
-  const epsInfo = getLatestEpsDisplay(curStock);
-
-  titleEl.textContent = `${curStock.name} (${curStock.code}) · 經營特性、宏觀突發因子與風險因子`;
-  badgeEl.textContent = `最新 EPS：${epsInfo.short}`;
-  traitEl.textContent = prof.trait;
-  macroEl.textContent = prof.macroShock;
-  riskEl.textContent = prof.riskFactor;
-
-  const rows = STOCKS.filter(s => {
-    if (curRiskFilter === "BANK") return s.sector === "銀行";
-    if (curRiskFilter === "BANK_FHC") return s.sector === "銀行" || s.sector === "金控";
-    return true;
+function copyAll40DiagCsv() {
+  const header = ["代號", "名稱", "板塊", "①獲利體質", "②配息健康", "③資本負債", "④六指標", "⑤護城河", "⑥同業比較", "⑦估值進場", "⑨每週巡檢", "⑩每季體檢", "⑫新聞情緒"].join("\t");
+  const rows = STOCKS.map(s => {
+    const items = getStockDiagnostics(s);
+    return [
+      s.code, s.name, s.sector,
+      items[0].tag, items[1].tag, items[2].tag, items[3].tag,
+      items[4].tag, items[5].tag, items[6].tag, items[8].tag,
+      items[9].tag, items[11].tag
+    ].join("\t");
   });
-
-  tbodyEl.innerHTML = rows.map(s => {
-    const p = s.profile || DEFAULT_STOCK_PROFILES[s.code] || { trait: s.desc, macroShock: "—", riskFactor: "—" };
-    const e = getLatestEpsDisplay(s);
-    const yldStr = s.yield ? s.yield.toFixed(2) + "%" : "—";
-    const isActive = s.code === curStock.code ? 'style="background:var(--blue-soft);cursor:pointer;"' : 'style="cursor:pointer;"';
-    return `<tr ${isActive} onclick="selectStock('${s.code}')">
-      <td><span class="mono" style="color:var(--blue);font-weight:700;">${s.code}</span> <strong>${s.name}</strong></td>
-      <td><span class="tag-sec">${s.sector}</span></td>
-      <td class="mono" style="color:var(--blue);font-weight:700;">${e.text}</td>
-      <td class="mono up">${yldStr}</td>
-      <td class="wrap-cell" style="font-size:12px;">${p.trait}</td>
-      <td class="wrap-cell" style="font-size:12px;color:var(--text-2);">${p.macroShock}</td>
-      <td class="wrap-cell" style="font-size:12px;color:var(--text-2);">${p.riskFactor}</td>
-    </tr>`;
-  }).join("");
+  navigator.clipboard.writeText([header, ...rows].join("\n")).then(() => alert("已複製全部 40 檔金融股的 ①～⑫ 診斷總表（可直接貼入 Excel / Word）！"));
 }
 
 function setCalcMode(mode) {
   calcMode = mode;
   document.getElementById("modeLotsBtn").classList.toggle("active", mode === "lots");
   document.getElementById("modeAmtBtn").classList.toggle("active", mode === "amount");
-  const titleEl = document.getElementById("cInputTitle");
   const unitEl = document.getElementById("cUnitLbl");
   const numEl = document.getElementById("cNumInput");
   const sliderEl = document.getElementById("cRangeSlider");
 
   if (mode === "lots") {
-    titleEl.textContent = "持有張數：";
     unitEl.textContent = "張";
     sliderEl.min = 1; sliderEl.max = 100; sliderEl.step = 1;
-    numEl.min = 1; numEl.step = 1;
-    numEl.value = 10; sliderEl.value = 10;
+    numEl.min = 1; numEl.step = 1; numEl.value = 10; sliderEl.value = 10;
   } else {
-    titleEl.textContent = "投入金額：";
     unitEl.textContent = "元";
     sliderEl.min = 50000; sliderEl.max = 5000000; sliderEl.step = 50000;
-    numEl.min = 1000; numEl.step = 10000;
-    numEl.value = 1000000; sliderEl.value = 1000000;
+    numEl.min = 1000; numEl.step = 10000; numEl.value = 1000000; sliderEl.value = 1000000;
   }
   updateCalc();
 }
@@ -959,19 +989,18 @@ function updateCalc() {
   let principal = 0;
   if (calcMode === "lots") {
     principal = rawVal * 1000 * price;
-    document.getElementById("cSubHint").textContent = `以最新收盤價 ${price.toFixed(2)} 元換算本金 NT$ ${Math.round(principal).toLocaleString()}`;
+    document.getElementById("cSubHint").textContent = `收盤 ${price.toFixed(2)} 元換算本金 NT$ ${Math.round(principal).toLocaleString()}`;
   } else {
     principal = rawVal;
     const eqLots = (principal / (price * 1000)).toFixed(2);
-    document.getElementById("cSubHint").textContent = `以最新收盤價 ${price.toFixed(2)} 元換算約 ${eqLots} 張`;
+    document.getElementById("cSubHint").textContent = `收盤 ${price.toFixed(2)} 元換算約 ${eqLots} 張`;
   }
 
   const futureVal = principal * Math.pow(1 + r, yrs);
   const totalGain = futureVal - principal;
-
   document.getElementById("cRateHint").textContent = `${yld.toFixed(2)}%`;
   document.getElementById("cResult").textContent = `NT$ ${Math.round(futureVal).toLocaleString()}`;
-  document.getElementById("cGainHint").textContent = `累計股息複利收益 +NT$ ${Math.round(totalGain).toLocaleString()}`;
+  document.getElementById("cGainHint").textContent = `複利收益 +NT$ ${Math.round(totalGain).toLocaleString()}`;
 }
 
 function drawKline(hoverIdx = -1) {
@@ -980,33 +1009,31 @@ function drawKline(hoverIdx = -1) {
   const rect = canvas.getBoundingClientRect();
   if (rect.width === 0) return;
   const dpr = window.devicePixelRatio || 1;
-  canvas.width = rect.width * dpr; canvas.height = 310 * dpr;
+  canvas.width = rect.width * dpr; canvas.height = 250 * dpr;
   const ctx = canvas.getContext("2d"); ctx.scale(dpr, dpr);
-  const w = rect.width, h = 310, st = getComputedStyle(document.documentElement);
+  const w = rect.width, h = 250, st = getComputedStyle(document.documentElement);
   const grid = st.getPropertyValue("--grid").trim(), axis = st.getPropertyValue("--text-3").trim();
   const up = st.getPropertyValue("--up").trim(), down = st.getPropertyValue("--down").trim();
   ctx.clearRect(0, 0, w, h);
 
   const real = realKline[curStock.code];
   if (!real || real.length === 0) {
-    ctx.fillStyle = axis;
-    ctx.font = "13px sans-serif";
-    ctx.textAlign = "center";
-    ctx.fillText("請先執行 GitHub Actions 同步證交所／櫃買中心真實日 K 線資料", w / 2, h / 2);
+    ctx.fillStyle = axis; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("等待同步證交所／櫃買中心日 K 線資料", w / 2, h / 2);
     return;
   }
 
   barsCache = real.slice(-45);
-  const bars = barsCache, padL = 14, padR = 54, padT = 18, padB = 24, pW = w - padL - padR, pH = h - padT - padB;
+  const bars = barsCache, padL = 12, padR = 50, padT = 14, padB = 20, pW = w - padL - padR, pH = h - padT - padB;
   let maxP = -Infinity, minP = Infinity;
   bars.forEach(b => { if (b.high > maxP) maxP = b.high; if (b.low < minP) minP = b.low; });
   const rng = (maxP - minP) || 1, yOf = p => padT + ((maxP - p) / rng) * pH;
 
-  ctx.strokeStyle = grid; ctx.fillStyle = axis; ctx.font = "11px monospace";
+  ctx.strokeStyle = grid; ctx.fillStyle = axis; ctx.font = "10.5px monospace";
   for (let i = 0; i <= 4; i++) {
     const val = minP + (rng * i) / 4, y = yOf(val);
     ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
-    ctx.fillText(val.toFixed(2), w - padR + 6, y + 4);
+    ctx.fillText(val.toFixed(2), w - padR + 5, y + 3);
   }
   const step = pW / bars.length, cw = Math.max(3, step * 0.62);
   metaCache = { padL, step, bars };
@@ -1033,9 +1060,9 @@ function drawKline(hoverIdx = -1) {
     ctx.save(); ctx.strokeStyle = axis; ctx.setLineDash([4,4]);
     ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, h - padB); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(padL, hy); ctx.lineTo(w - padR, hy); ctx.stroke(); ctx.restore();
-    info.innerHTML = `日期:<strong>${b.date}</strong> · 開:<strong class="${c}">${b.open.toFixed(2)}</strong> · 高:<strong class="${c}">${b.high.toFixed(2)}</strong> · 低:<strong class="${c}">${b.low.toFixed(2)}</strong> · 收:<strong class="${c}">${b.close.toFixed(2)}</strong> · 量:<strong>${(b.volume||0).toLocaleString()}張</strong>`;
+    info.innerHTML = `${b.date} · 開:<strong class="${c}">${b.open.toFixed(2)}</strong> 高:<strong class="${c}">${b.high.toFixed(2)}</strong> 低:<strong class="${c}">${b.low.toFixed(2)}</strong> 收:<strong class="${c}">${b.close.toFixed(2)}</strong>`;
   } else {
-    info.textContent = "移動滑鼠至 K 線查看開高低收與成交量";
+    info.textContent = "滑鼠移至 K 線查看明細";
   }
 }
 
@@ -1054,19 +1081,12 @@ function getCleanPublisherAndTime(n) {
     const tail = parts[parts.length - 1].trim();
     if (tail.length >= 2 && tail.length <= 18) {
       title = parts.slice(0, -1).join(" - ").trim();
-      if (!src || ["金融專題", "台股快訊", "綜合財經", "財經快訊", "Google新聞"].includes(src)) {
-        src = tail;
-      }
+      if (!src || ["金融專題", "台股快訊", "綜合財經", "財經快訊", "Google新聞"].includes(src)) src = tail;
     }
   }
-  if (!src || ["金融專題", "台股快訊", "綜合財經", "財經快訊", "Google新聞"].includes(src)) {
-    src = "財經新聞網";
-  }
-
+  if (!src || ["金融專題", "台股快訊", "綜合財經", "財經快訊", "Google新聞"].includes(src)) src = "財經新聞網";
   let timeStr = (n.published || "").trim();
-  if (timeStr.includes("·")) {
-    timeStr = timeStr.split("·").pop().trim();
-  }
+  if (timeStr.includes("·")) timeStr = timeStr.split("·").pop().trim();
   return { title, src, timeStr };
 }
 
@@ -1092,11 +1112,7 @@ function renderNews() {
   const catList = ["ALL", "證交所/櫃買重訊", "經濟日報", "工商時報", "中央社", "鉅亨網", "時報新聞", "FTNN新聞網", "Yahoo股市", "其他財經媒體"];
   const barEl = document.getElementById("newsSourceBar");
   if (barEl) {
-    barEl.innerHTML = catList.map(cat => {
-      const label = cat === "ALL" ? "全部" : cat;
-      const active = curNewsCat === cat ? "active" : "";
-      return `<button class="sector-btn ${active}" onclick="setNewsCat('${cat}')">${label}</button>`;
-    }).join("");
+    barEl.innerHTML = catList.map(cat => `<button class="sector-btn ${curNewsCat === cat ? "active" : ""}" onclick="setNewsCat('${cat}')">${cat === "ALL" ? "全部" : cat}</button>`).join("");
   }
 
   const filtered = baseList.filter(n => {
@@ -1105,23 +1121,18 @@ function renderNews() {
     if (onlyCur && !affected.some(a => a.code === curStock.code)) return false;
     if (kw) {
       const affectedText = affected.map(a => `${a.code} ${a.name}`).join(" ");
-      const blob = `${n._title} ${n._src} ${affectedText}`.toLowerCase();
-      if (!blob.includes(kw)) return false;
+      if (!`${n._title} ${n._src} ${affectedText}`.toLowerCase().includes(kw)) return false;
     }
     return true;
   });
 
-  document.getElementById("newsCountBadge").textContent = baseList.length > 0
-    ? `近兩個月保存庫（顯示 ${filtered.length} / 共 ${baseList.length} 則）`
-    : "等待執行 GitHub Actions 同步近兩個月新聞";
-
+  document.getElementById("newsCountBadge").textContent = baseList.length > 0 ? `(顯示 ${filtered.length} / 共 ${baseList.length} 則)` : "";
   document.getElementById("newsBox").innerHTML = filtered.length > 0
-    ? filtered.map(n => {
+    ? filtered.slice(0, 40).map(n => {
         const affected = n.affectedStocks || [];
         const stocksHtml = affected.length > 0
-          ? `<span class="news-stocks-inline">${affected.map(a => `<button type="button" class="stock-inline-btn" onclick="selectStock('${a.code}')">${a.name}</button>`).join(", ")}</span>`
+          ? `<span>${affected.map(a => `<button type="button" class="stock-inline-btn" onclick="selectStock('${a.code}', true)">${a.name}</button>`).join(", ")}</span>`
           : "";
-
         return `<div class="news-item">
           <div style="flex:1;">
             <div class="news-top-line">
@@ -1130,27 +1141,13 @@ function renderNews() {
               ${stocksHtml}
             </div>
             <a class="news-link" href="${n.link}" target="_blank" rel="noopener">
-              <div class="news-title" style="font-size:14px;font-weight:600;line-height:1.45;">${n._title}</div>
+              <div class="news-title" style="font-size:13.5px;font-weight:600;line-height:1.45;">${n._title}</div>
             </a>
           </div>
           <a href="${n.link}" target="_blank" rel="noopener" style="font-size:12px;color:var(--blue);white-space:nowrap;text-decoration:none;">閱讀 ↗</a>
         </div>`;
       }).join("")
-    : `<div style="padding:18px 0;font-size:13px;color:var(--text-3);text-align:center;">查無符合條件的近兩個月新聞資料。</div>`;
-}
-
-function renderLiterature() {
-  document.getElementById("litBadge").textContent = realLiterature.length > 0
-    ? `已同步 ${realLiterature.length} 篇最新頂尖期刊論文`
-    : "等待執行 GitHub Actions 同步 OpenAlex 期刊";
-  document.getElementById("litBox").innerHTML = realLiterature.map(a => `<a class="news-item news-link" href="${a.url}" target="_blank" rel="noopener">
-    <div>
-      <div style="font-size:11px;color:var(--blue);font-weight:600;">${a.topic} · <span style="color:var(--text-3);">${a.journal} (${a.year})</span></div>
-      <div class="news-title" style="font-size:13px;font-weight:600;margin-top:3px;">${a.title}</div>
-      <div class="mono" style="font-size:11px;color:var(--text-3);margin-top:2px;">${a.authors}</div>
-    </div>
-    <span style="font-size:12px;color:var(--blue);white-space:nowrap;">DOI 原文 ↗</span>
-  </a>`).join("");
+    : `<div style="padding:16px 0;font-size:12.5px;color:var(--text-3);text-align:center;">查無符合條件的近兩個月新聞資料。</div>`;
 }
 
 function isTwseTradingTime() {
@@ -1193,11 +1190,9 @@ async function fetchRealtimeQuotes() {
     if (updated) {
       const tStr = new Date().toLocaleTimeString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
       document.getElementById("syncDot").classList.add("online");
-      document.getElementById("syncText").textContent = isTwseTradingTime()
-        ? `盤中即時報價 · ${tStr}`
-        : `證交所最新揭示 · ${tStr}`;
+      document.getElementById("syncText").textContent = isTwseTradingTime() ? `盤中即時報價 · ${tStr}` : `證交所最新揭示 · ${tStr}`;
       renderStockList();
-      selectStock(curStock.code);
+      selectStock(curStock.code, false);
     }
   } catch (e) {
     console.error("Realtime quote error:", e);
@@ -1227,22 +1222,23 @@ async function syncData() {
         if (l.annualEps) s.annualEps = l.annualEps;
         if (l.divHistory) s.divHistory = l.divHistory;
         if (l.regionRevenue) s.regionRevenue = l.regionRevenue;
+        if (l.revenueMix) s.revenueMix = l.revenueMix;
         if (l.profile) s.profile = l.profile;
+        if (l.diagnostics) s.diagnostics = l.diagnostics;
       }
     });
     if (Array.isArray(p.news)) realNews = p.news;
-    if (Array.isArray(p.literature)) realLiterature = p.literature;
     const kr = await fetch("./data/history_kline.json?t=" + Date.now());
     if (kr.ok) realKline = await kr.json();
     document.getElementById("syncDot").classList.add("online");
     document.getElementById("syncText").textContent = "已連線證交所／公開資訊觀測站 · " + p.tradeDate;
-    barsCache = []; renderStockList(); selectStock(curStock.code); renderNews(); renderLiterature();
+    barsCache = []; renderStockList(); selectStock(curStock.code, false); renderNews();
     fetchRealtimeQuotes();
   } catch (e) { console.error("Sync error:", e); }
 }
 
 window.addEventListener("resize", () => drawKline(-1));
-renderStockList(); selectStock("2881"); renderNews(); renderLiterature(); syncData();
+renderStockList(); selectStock("2881", false); renderNews(); syncData();
 </script>
 </body>
 </html>
