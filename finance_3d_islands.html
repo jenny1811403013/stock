@@ -4,11 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>3D 金融城市群島 · 40 檔精緻地標、跨海大橋與天然災害模擬器</title>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <style>
     :root {
-      --bg-ui: rgba(253, 250, 244, 0.93);
+      --bg-ui: rgba(253, 250, 244, 0.94);
       --bg-card: #f5efe4;
       --border: #d6c8b4;
       --text-1: #2c221a;
@@ -28,7 +26,20 @@
       color: var(--text-1);
       user-select: none;
     }
-    #canvas-container { position: fixed; inset: 0; z-index: 1; }
+    #canvas-container { position: fixed; inset: 0; z-index: 1; background: radial-gradient(circle at 50% 45%, #f5efe2 0%, #dfd6c3 100%); }
+
+    /* 載入提示框 */
+    #loadingOverlay {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(233, 226, 208, 0.92);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      font-size: 15px; font-weight: 700; color: var(--text-1);
+    }
+    .spinner {
+      width: 36px; height: 36px; border: 4px solid #d6c8b4; border-top-color: #b45309;
+      border-radius: 50%; animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* 頂部懸浮導覽列 */
     .top-bar {
@@ -142,6 +153,11 @@
   </style>
 </head>
 <body>
+  <div id="loadingOverlay">
+    <div class="spinner"></div>
+    <div id="loadingMsg">正在建構 40 座 3D 金融城市群島與跨海大橋...</div>
+  </div>
+
   <div id="canvas-container"></div>
   <div id="labels-layer"></div>
 
@@ -241,9 +257,7 @@
 <script>
 const WORKER_URL = "https://twse-realtime.jenny90100304.workers.dev";
 
-// 完整 40 檔台股金融機構（與主站 100% 一致）
 const STOCKS = [
-  // 金控群島 (13檔) - 西北金控都會群
   { code:"2881",name:"富邦金",sector:"金控",market:"TWSE",landmark:"富邦摩天雙塔",height:8.2,desc:"台灣壽險與金控獲利龍頭，壽險投資操盤與北富銀財管雙引擎驅動。" },
   { code:"2882",name:"國泰金",sector:"金控",market:"TWSE",landmark:"國泰置地雙子塔",height:8.0,desc:"國內最大資產管理與壽險金控，國泰人壽搭配國泰世華消金優勢。" },
   { code:"2891",name:"中信金",sector:"金控",market:"TWSE",landmark:"南港金融園區",height:7.3,desc:"民營銀行獲利王，信用卡與財富管理手續費強勁，兼具台灣人壽。" },
@@ -258,7 +272,6 @@ const STOCKS = [
   { code:"2890",name:"永豐金",sector:"金控",market:"TWSE",landmark:"綠能金融雙塔",height:5.8,desc:"銀行與證券雙引擎均衡發展，綠能融資市占領先。" },
   { code:"2889",name:"國票金",sector:"金控",market:"TWSE",landmark:"貨幣票券中心",height:5.0,desc:"以國際票券為核心之利基型金控，專注票債券交易與短票保證。" },
 
-  // 銀行群島 (9檔) - 東北商業銀行島群
   { code:"5876",name:"上海商銀",sector:"銀行",market:"TWSE",landmark:"兩岸三地金庫",height:6.0,desc:"兩岸三地布局完整之老牌民營銀行，外幣放款比重高。" },
   { code:"2801",name:"彰銀",sector:"銀行",market:"TWSE",landmark:"百年公股圓頂行",height:5.6,desc:"百年公股商業銀行，存放款業務結構純粹，利差穩定。" },
   { code:"2812",name:"台中銀",sector:"銀行",market:"TWSE",landmark:"中台灣企金堡",height:5.3,desc:"深耕大台中地區中小企業與自營商金融，放款利差穩健。" },
@@ -269,7 +282,6 @@ const STOCKS = [
   { code:"2836",name:"高雄銀",sector:"銀行",market:"TWSE",landmark:"南台灣港都行",height:4.6,desc:"高雄市政府為最大股東之區域商業銀行，深耕南台灣公共工程。" },
   { code:"2849",name:"安泰銀",sector:"銀行",market:"TWSE",landmark:"企業聯貸中心",height:4.5,desc:"聚焦利基型企業聯貸、財務顧問與高資產財管之中型商銀。" },
 
-  // 保險群島 (6檔) - 東南產再保燈塔群
   { code:"2850",name:"新產",sector:"保險",market:"TWSE",landmark:"新光產險燈塔",height:5.8,desc:"產險業獲利績優生，車險市占居前，核保綜合率長期領先同業。" },
   { code:"2851",name:"中再保",sector:"保險",market:"TWSE",landmark:"亞太再保要塞",height:5.5,desc:"台灣唯一本土專業再保險公司，承接國內外產壽險分出業務。" },
   { code:"2832",name:"台產",sector:"保險",market:"TWSE",landmark:"核保紀律燈塔",height:5.2,desc:"核保紀律嚴謹之老牌產險公司，商業火險與工程險專業度高。" },
@@ -277,7 +289,6 @@ const STOCKS = [
   { code:"2852",name:"第一保",sector:"保險",market:"TWSE",landmark:"老牌產險燈塔",height:4.9,desc:"老牌產物保險公司，財務結構穩健且流動資產充裕。" },
   { code:"5878",name:"台名",sector:"保險",market:"TPEx",landmark:"保經通路燈塔",height:4.4,desc:"上櫃保險經紀人龍頭，輕資產營運模式，賺取首年與續期佣金。" },
 
-  // 證券期貨租賃群島 (12檔) - 西南資本交易島群
   { code:"5871",name:"中租-KY",sector:"證券期貨",market:"TWSE",landmark:"東協租賃巨塔",height:7.0,desc:"台灣與東協中小企業融資租賃龍頭，橫跨台灣、中國大陸與東協。" },
   { code:"6005",name:"群益證",sector:"證券期貨",market:"TWSE",landmark:"複委託交易塔",height:5.7,desc:"大型獨立綜合券商，經紀市占穩居前五大，複委託與財管均衡。" },
   { code:"2855",name:"統一證",sector:"證券期貨",market:"TWSE",landmark:"自營操盤中心",height:5.5,desc:"獨立大型綜合券商，自營操盤績效彈性高，且為統一投信大股東。" },
@@ -292,606 +303,13 @@ const STOCKS = [
   { code:"5864",name:"致和證",sector:"證券期貨",market:"TPEx",landmark:"南台灣自營塔",height:4.2,desc:"南部起家之上櫃綜合券商，自營投資部位佔淨值比重高。" }
 ];
 
-// 明亮溫暖大地城市建築配色
-const SECTOR_PALETTE = {
-  "金控": { wall: 0xb45309, roof: 0xf59e0b, glass: 0x38bdf8, sub: 0xd6c7b2 },      // 暖金琥珀＋天藍玻璃帷幕
-  "銀行": { wall: 0x3f6212, roof: 0x84cc16, glass: 0xbef264, sub: 0xcbd5c0 },      // 橄欖翠綠＋古典圓頂
-  "保險": { wall: 0x9a3412, roof: 0xf97316, glass: 0xfed7aa, sub: 0xdccbc0 },      // 赤陶磚紅＋燈塔光室
-  "證券期貨": { wall: 0x78552b, roof: 0xd97706, glass: 0xfde68a, sub: 0xd5cbb8 }   // 胡桃焦糖＋交易所玻璃
-};
-
-// 計算 40 座城市群島座標（兼顧有機錯落與橋梁跨距美感）
-function computeCityArchipelago() {
-  const clusters = {
-    "金控": { cx: -29, cz: -22, cols: 4, sx: 13.5, sz: 12.5 },
-    "銀行": { cx:  28, cz: -20, cols: 3, sx: 13.8, sz: 12.8 },
-    "保險": { cx:  27, cz:  20, cols: 3, sx: 13.8, sz: 12.8 },
-    "證券期貨": { cx: -29, cz: 21, cols: 4, sx: 13.5, sz: 12.5 }
-  };
-  const counters = { "金控": 0, "銀行": 0, "保險": 0, "證券期貨": 0 };
-
-  STOCKS.forEach((s, idx) => {
-    const c = clusters[s.sector];
-    const i = counters[s.sector]++;
-    const row = Math.floor(i / c.cols);
-    const col = i % c.cols;
-    const totalRows = Math.ceil(STOCKS.filter(x => x.sector === s.sector).length / c.cols);
-    const jitterX = Math.sin(idx * 1.6) * 1.1;
-    const jitterZ = Math.cos(idx * 2.0) * 1.1;
-    s.x = c.cx + (col - (c.cols - 1) / 2) * c.sx + ((row % 2) * 2.2 - 1.1) + jitterX;
-    s.z = c.cz + (row - (totalRows - 1) / 2) * c.sz + jitterZ;
-    s.seed = idx * 0.79;
-  });
-}
-computeCityArchipelago();
-
-// Three.js 場景初始化（明亮晴空晨光海灣）
-const container = document.getElementById("canvas-container");
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xeae3d2);
-scene.fog = new THREE.FogExp2(0xeae3d2, 0.0042);
-
-const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 550);
-camera.position.set(0, 56, 86);
-
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-container.appendChild(renderer.domElement);
-
-const controls = new THREE.OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.06;
-controls.maxPolarAngle = Math.PI / 2.12;
-controls.minDistance = 12;
-controls.maxDistance = 165;
-controls.autoRotate = true;
-controls.autoRotateSpeed = 0.35;
-
-// 光照系統（預設晴空晨光）
-const ambientLight = new THREE.AmbientLight(0xfffaf0, 0.85);
-scene.add(ambientLight);
-
-const sunLight = new THREE.DirectionalLight(0xfff2d6, 1.05);
-sunLight.position.set(55, 85, 48);
-sunLight.castShadow = true;
-sunLight.shadow.mapSize.width = 2048;
-sunLight.shadow.mapSize.height = 2048;
-sunLight.shadow.camera.near = 10;
-sunLight.shadow.camera.far = 230;
-const sb = 80;
-sunLight.shadow.camera.left = -sb;
-sunLight.shadow.camera.right = sb;
-sunLight.shadow.camera.top = sb;
-sunLight.shadow.camera.bottom = -sb;
-scene.add(sunLight);
-
-const hemiLight = new THREE.HemisphereLight(0xfffbeb, 0xc7bba4, 0.5);
-scene.add(hemiLight);
-
-// 動態波光海面
-const seaGeo = new THREE.PlaneGeometry(400, 400, 72, 72);
-seaGeo.rotateX(-Math.PI / 2);
-const seaBaseY = new Float32Array(seaGeo.attributes.position.count);
-for (let i = 0; i < seaGeo.attributes.position.count; i++) {
-  seaBaseY[i] = seaGeo.attributes.position.getY(i);
-}
-const seaMat = new THREE.MeshStandardMaterial({
-  color: 0x93c5be,
-  roughness: 0.32,
-  metalness: 0.14,
-  flatShading: true
-});
-const seaMesh = new THREE.Mesh(seaGeo, seaMat);
-seaMesh.position.y = -0.4;
-seaMesh.receiveShadow = true;
-scene.add(seaMesh);
-
-// 中央個人特色地標：「金融消費評議與產險理賠監理燈塔島 (FOI Research Hub)」
-const centerHub = new THREE.Group();
-const hubRock = new THREE.Mesh(
-  new THREE.CylinderGeometry(5.6, 6.8, 0.9, 8),
-  new THREE.MeshStandardMaterial({ color: 0x8c7b65, roughness: 0.9, flatShading: true })
-);
-hubRock.position.y = -0.15;
-hubRock.receiveShadow = true;
-centerHub.add(hubRock);
-
-const hubLawn = new THREE.Mesh(
-  new THREE.CylinderGeometry(4.6, 5.2, 0.4, 8),
-  new THREE.MeshStandardMaterial({ color: 0x8ea66b, roughness: 0.85 })
-);
-hubLawn.position.y = 0.45;
-centerHub.add(hubLawn);
-
-const hubHexNode = new THREE.Mesh(
-  new THREE.RingGeometry(4.9, 5.45, 6),
-  new THREE.MeshBasicMaterial({ color: 0xd97706, side: THREE.DoubleSide })
-);
-hubHexNode.rotation.x = -Math.PI / 2;
-hubHexNode.position.y = 0.32;
-centerHub.add(hubHexNode);
-
-// 中央燈塔建築（象徵金融消費評議中心監理視野）
-const lighthouseBase = new THREE.Mesh(
-  new THREE.CylinderGeometry(1.1, 1.65, 5.5, 10),
-  new THREE.MeshStandardMaterial({ color: 0xfdfbf7, roughness: 0.4 })
-);
-lighthouseBase.position.y = 3.3;
-lighthouseBase.castShadow = true;
-centerHub.add(lighthouseBase);
-
-const lighthouseStripe = new THREE.Mesh(
-  new THREE.CylinderGeometry(1.28, 1.45, 1.4, 10),
-  new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.4 })
-);
-lighthouseStripe.position.y = 3.3;
-centerHub.add(lighthouseStripe);
-
-const lighthouseDome = new THREE.Mesh(
-  new THREE.ConeGeometry(1.25, 1.2, 10),
-  new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: 0.35 })
-);
-lighthouseDome.position.y = 6.6;
-centerHub.add(lighthouseDome);
-
-// 旋轉探照燈光束
-const beaconBeamGroup = new THREE.Group();
-beaconBeamGroup.position.y = 5.8;
-const beamGeo = new THREE.ConeGeometry(2.2, 16, 16, 1, true);
-beamGeo.translate(0, -8, 0);
-beamGeo.rotateX(Math.PI / 2);
-const beamMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false });
-const beamMesh1 = new THREE.Mesh(beamGeo, beamMat);
-const beamMesh2 = new THREE.Mesh(beamGeo, beamMat);
-beamMesh2.rotation.y = Math.PI;
-beaconBeamGroup.add(beamMesh1, beamMesh2);
-centerHub.add(beaconBeamGroup);
-scene.add(centerHub);
-
-const hubLbl = document.createElement("div");
-hubLbl.className = "label-3d";
-hubLbl.style.background = "#78350f";
-hubLbl.style.color = "#fef3c7";
-hubLbl.textContent = "⚖️ 金融評議與風險燈塔";
-labelsLayer.appendChild(hubLbl);
-
-// 建立多層次城市島嶼（岩石基座 + 沙灘 + 綠地 + 城市副樓群 + 玻璃帷幕主地標）
-const clickableMeshes = [];
-const stockVisuals = {};
-
-function createCityTree(x, y, z, s = 1) {
-  const g = new THREE.Group();
-  const trunk = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.1 * s, 0.16 * s, 0.5 * s, 5),
-    new THREE.MeshStandardMaterial({ color: 0x78552b, roughness: 0.9 })
-  );
-  trunk.position.y = 0.25 * s;
-  const leaves = new THREE.Mesh(
-    new THREE.DodecahedronGeometry(0.48 * s, 0),
-    new THREE.MeshStandardMaterial({ color: 0x5f7d40, roughness: 0.85, flatShading: true })
-  );
-  leaves.position.y = 0.72 * s;
-  leaves.castShadow = true;
-  g.add(trunk, leaves);
-  g.position.set(x, y, z);
-  return g;
-}
-
-STOCKS.forEach(s => {
-  const pal = SECTOR_PALETTE[s.sector];
-  const group = new THREE.Group();
-  group.position.set(s.x, 0, s.z);
-
-  // 1. 海底礁岩基座層
-  const rockMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(4.1, 4.8, 0.65, 9),
-    new THREE.MeshStandardMaterial({ color: 0x8f816c, roughness: 0.92, flatShading: true })
-  );
-  rockMesh.position.y = -0.22;
-  rockMesh.rotation.y = s.seed;
-  rockMesh.receiveShadow = true;
-  rockMesh.userData = { stock: s };
-  group.add(rockMesh);
-  clickableMeshes.push(rockMesh);
-
-  // 2. 暖沙海灘層
-  const sandMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(3.65, 4.15, 0.45, 9),
-    new THREE.MeshStandardMaterial({ color: 0xe6d7b9, roughness: 0.88, flatShading: true })
-  );
-  sandMesh.position.y = 0.15;
-  sandMesh.rotation.y = s.seed * 1.3;
-  sandMesh.receiveShadow = true;
-  sandMesh.castShadow = true;
-  sandMesh.userData = { stock: s };
-  group.add(sandMesh);
-  clickableMeshes.push(sandMesh);
-
-  // 3. 城市公園綠地層 + 發光六角節點邊框
-  const parkMesh = new THREE.Mesh(
-    new THREE.CylinderGeometry(3.15, 3.55, 0.35, 8),
-    new THREE.MeshStandardMaterial({ color: 0x96ad74, roughness: 0.85, flatShading: true })
-  );
-  parkMesh.position.y = 0.45;
-  parkMesh.receiveShadow = true;
-  parkMesh.userData = { stock: s };
-  group.add(parkMesh);
-  clickableMeshes.push(parkMesh);
-
-  const hexNode = new THREE.Mesh(
-    new THREE.RingGeometry(3.25, 3.5, 6),
-    new THREE.MeshBasicMaterial({ color: pal.roof, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
-  );
-  hexNode.rotation.x = -Math.PI / 2;
-  hexNode.position.y = 0.39;
-  group.add(hexNode);
-
-  // 4. 城市副樓群（營造金融特區天際線層次感）
-  const subMat = new THREE.MeshStandardMaterial({ color: pal.sub, roughness: 0.55 });
-  const sub1 = new THREE.Mesh(new THREE.BoxGeometry(1.15, s.height * 0.42, 1.15), subMat);
-  sub1.position.set(-1.75, 0.6 + (s.height * 0.42) / 2, -1.1);
-  sub1.castShadow = true;
-  group.add(sub1);
-
-  const sub2 = new THREE.Mesh(new THREE.BoxGeometry(1.0, s.height * 0.34, 1.25), subMat);
-  sub2.position.set(1.85, 0.6 + (s.height * 0.34) / 2, 1.25);
-  sub2.castShadow = true;
-  group.add(sub2);
-
-  // 城市行道樹
-  group.add(createCityTree(-2.1, 0.6, 1.45, 0.9));
-  group.add(createCityTree(2.0, 0.6, -1.5, 0.85));
-
-  // 5. 專屬客製主地標建築（含玻璃帷幕層與頂部結構）
-  const wallMat = new THREE.MeshStandardMaterial({ color: pal.wall, roughness: 0.35, metalness: 0.22 });
-  const roofMat = new THREE.MeshStandardMaterial({ color: pal.roof, roughness: 0.28, metalness: 0.28 });
-  const glassMat = new THREE.MeshStandardMaterial({ color: pal.glass, roughness: 0.15, metalness: 0.45 });
-
-  if (s.sector === "金控") {
-    // 金控：玻璃帷幕摩天雙塔＋空中天橋＋塔頂天線
-    const h1 = s.height;
-    const t1 = new THREE.Mesh(new THREE.BoxGeometry(1.5, h1, 1.5), wallMat);
-    t1.position.set(-0.55, 0.6 + h1 / 2, -0.15);
-    t1.castShadow = true;
-    t1.userData = { stock: s };
-    group.add(t1);
-    clickableMeshes.push(t1);
-
-    // 玻璃帷幕外框帶
-    const glassBelt = new THREE.Mesh(new THREE.BoxGeometry(1.56, h1 * 0.68, 1.56), glassMat);
-    glassBelt.position.set(-0.55, 0.6 + h1 * 0.52, -0.15);
-    group.add(glassBelt);
-
-    const h2 = s.height * 0.76;
-    const t2 = new THREE.Mesh(new THREE.BoxGeometry(1.25, h2, 1.25), roofMat);
-    t2.position.set(0.95, 0.6 + h2 / 2, 0.45);
-    t2.castShadow = true;
-    t2.userData = { stock: s };
-    group.add(t2);
-    clickableMeshes.push(t2);
-
-    const skyBridge = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.32, 0.55), glassMat);
-    skyBridge.position.set(0.2, 0.6 + h2 * 0.68, 0.15);
-    group.add(skyBridge);
-
-    const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.1, 1.2, 6), roofMat);
-    antenna.position.set(-0.55, 0.6 + h1 + 0.6, -0.15);
-    group.add(antenna);
-  } else if (s.sector === "銀行") {
-    // 銀行：古典八角柱金庫＋玻璃穹頂
-    const h = s.height;
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.7, h, 8), wallMat);
-    body.position.set(0, 0.6 + h / 2, 0);
-    body.castShadow = true;
-    body.userData = { stock: s };
-    group.add(body);
-    clickableMeshes.push(body);
-
-    const glassBand = new THREE.Mesh(new THREE.CylinderGeometry(1.52, 1.58, h * 0.55, 8), glassMat);
-    glassBand.position.set(0, 0.6 + h * 0.52, 0);
-    group.add(glassBand);
-
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(1.3, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), roofMat);
-    dome.position.set(0, 0.6 + h, 0);
-    group.add(dome);
-  } else if (s.sector === "保險") {
-    // 保險：海灣守護燈塔＋發光玻璃燈室
-    const h = s.height;
-    const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.55, h, 8), wallMat);
-    tower.position.set(0, 0.6 + h / 2, 0);
-    tower.castShadow = true;
-    tower.userData = { stock: s };
-    group.add(tower);
-    clickableMeshes.push(tower);
-
-    const lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.85, 8), glassMat);
-    lantern.position.set(0, 0.6 + h + 0.4, 0);
-    group.add(lantern);
-
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(1.1, 0.85, 8), roofMat);
-    cap.position.set(0, 0.6 + h + 1.2, 0);
-    group.add(cap);
-  } else {
-    // 證券期貨租賃：階梯交易總部＋頂部交易所光環
-    const h = s.height;
-    const lower = new THREE.Mesh(new THREE.BoxGeometry(2.05, h * 0.58, 2.05), wallMat);
-    lower.position.set(0, 0.6 + (h * 0.58) / 2, 0);
-    lower.castShadow = true;
-    lower.userData = { stock: s };
-    group.add(lower);
-    clickableMeshes.push(lower);
-
-    const midGlass = new THREE.Mesh(new THREE.BoxGeometry(1.65, h * 0.25, 1.65), glassMat);
-    midGlass.position.set(0, 0.6 + h * 0.58 + (h * 0.25) / 2, 0);
-    group.add(midGlass);
-
-    const topBox = new THREE.Mesh(new THREE.BoxGeometry(1.25, h * 0.28, 1.25), roofMat);
-    topBox.position.set(0, 0.6 + h * 0.83 + (h * 0.28) / 2, 0);
-    topBox.castShadow = true;
-    topBox.userData = { stock: s };
-    group.add(topBox);
-    clickableMeshes.push(topBox);
-  }
-
-  // 6. 選中與情境光環
-  const auraRing = new THREE.Mesh(
-    new THREE.RingGeometry(4.45, 5.05, 24),
-    new THREE.MeshBasicMaterial({ color: 0xb45309, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
-  );
-  auraRing.rotation.x = -Math.PI / 2;
-  auraRing.position.y = -0.1;
-  auraRing.visible = false;
-  group.add(auraRing);
-
-  // 7. 降息暖陽情境專屬：金色資金噴泉光柱（預設隱藏）
-  const fountainGeo = new THREE.CylinderGeometry(0.4, 1.8, 9, 12, 1, true);
-  const fountainMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false });
-  const fountainMesh = new THREE.Mesh(fountainGeo, fountainMat);
-  fountainMesh.position.y = 5.0;
-  fountainMesh.visible = false;
-  group.add(fountainMesh);
-
-  scene.add(group);
-
-  // 8. 2D 浮動島嶼招牌
-  const lbl = document.createElement("div");
-  lbl.className = "label-3d";
-  lbl.textContent = `${s.code} ${s.name}`;
-  labelsLayer.appendChild(lbl);
-
-  stockVisuals[s.code] = {
-    group, wallMat, roofMat, auraRing, fountainMesh, lbl,
-    origWall: pal.wall, origRoof: pal.roof, shockLevel: 0
-  };
-});
-
-// ==========================================
-// 3. 跨海大橋、石砌橋墩、六角航道節點與橋上走動行人
-// ==========================================
-const bridgePairs = [
-  ["2881", "2882"], // 富邦金 ↔ 國泰金（壽險雙雄跨海大橋）
-  ["2881", "2891"], // 富邦金 ↔ 中信金
-  ["2882", "2884"], // 國泰金 ↔ 玉山金
-  ["2886", "2892"], // 兆豐金 ↔ 第一金（公股金融走廊）
-  ["2886", "5880"], // 兆豐金 ↔ 合庫金
-  ["2886", "2880"], // 兆豐金 ↔ 華南金
-  ["2885", "6023"], // 元大金 ↔ 元大期（母子證券期貨大橋）
-  ["6005", "6024"], // 群益證 ↔ 群益期（母子證券期貨大橋）
-  ["2850", "2851"], // 新產 ↔ 中再保（產險再保分保大橋）
-  ["2832", "2851"], // 台產 ↔ 中再保
-  ["2801", "2812"], // 彰銀 ↔ 台中銀
-  ["5871", "2897"]  // 中租-KY ↔ 王道銀行
-];
-
-const bridgeWalkers = [];
-const flowParticles = [];
-const pierMat = new THREE.MeshStandardMaterial({ color: 0x9c8c74, roughness: 0.85 });
-const deckMat = new THREE.MeshStandardMaterial({ color: 0xd6c7b2, roughness: 0.7 });
-const railMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.5 });
-
-function createPedestrianMesh(shirtColor) {
-  const walker = new THREE.Group();
-  // 身體
-  const body = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.14, 0.16, 0.42, 6),
-    new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.6 })
-  );
-  body.position.y = 0.38;
-  walker.add(body);
-  // 頭部
-  const head = new THREE.Mesh(
-    new THREE.SphereGeometry(0.12, 8, 8),
-    new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 })
-  );
-  head.position.y = 0.68;
-  walker.add(head);
-  // 左右腳（動畫擺動用）
-  const legGeo = new THREE.BoxGeometry(0.08, 0.22, 0.08);
-  const legMat = new THREE.MeshStandardMaterial({ color: 0x334155 });
-  const leftLeg = new THREE.Mesh(legGeo, legMat);
-  leftLeg.position.set(-0.06, 0.11, 0);
-  const rightLeg = new THREE.Mesh(legGeo, legMat);
-  rightLeg.position.set(0.06, 0.11, 0);
-  walker.add(leftLeg, rightLeg);
-
-  walker.userData = { leftLeg, rightLeg };
-  return walker;
-}
-
-bridgePairs.forEach(([c1, c2], bIdx) => {
-  const s1 = STOCKS.find(x => x.code === c1);
-  const s2 = STOCKS.find(x => x.code === c2);
-  if (!s1 || !s2) return;
-
-  const pStart = new THREE.Vector3(s1.x, 0.65, s1.z);
-  const pEnd = new THREE.Vector3(s2.x, 0.65, s2.z);
-  const dist = pStart.distanceTo(pEnd);
-  const mid = new THREE.Vector3().addVectors(pStart, pEnd).multiplyScalar(0.5);
-  mid.y = 1.65; // 拱橋中段微拱高度
-
-  const bridgeCurve = new THREE.QuadraticBezierCurve3(pStart, mid, pEnd);
-
-  // 1. 橋面分段鋪設與兩側金色欄杆
-  const segs = Math.max(10, Math.floor(dist * 1.4));
-  for (let i = 1; i < segs; i++) {
-    const t = i / segs;
-    const pt = bridgeCurve.getPoint(t);
-    const tangent = bridgeCurve.getTangent(t);
-    const angle = Math.atan2(tangent.x, tangent.z);
-
-    const plank = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.16, dist / segs + 0.12), deckMat);
-    plank.position.copy(pt);
-    plank.rotation.y = angle;
-    plank.receiveShadow = true;
-    plank.castShadow = true;
-    scene.add(plank);
-
-    // 兩側欄杆柱
-    if (i % 2 === 0) {
-      const sideVec = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize().multiplyScalar(0.48);
-      const postL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.35, 0.08), railMat);
-      postL.position.copy(pt).add(sideVec).add(new THREE.Vector3(0, 0.2, 0));
-      const postR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.35, 0.08), railMat);
-      postR.position.copy(pt).sub(sideVec).add(new THREE.Vector3(0, 0.2, 0));
-      scene.add(postL, postR);
-    }
-  }
-
-  // 2. 水中石砌橋墩（含發光六角航道節點底座）
-  [0.28, 0.5, 0.72].forEach(tPier => {
-    const pt = bridgeCurve.getPoint(tPier);
-    const pierH = pt.y + 0.5;
-    const pier = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.48, pierH, 6), pierMat);
-    pier.position.set(pt.x, pt.y - pierH / 2, pt.z);
-    pier.castShadow = true;
-    scene.add(pier);
-
-    // 橋墩水面六角航道發光節點
-    const hexWaterNode = new THREE.Mesh(
-      new THREE.RingGeometry(0.55, 0.78, 6),
-      new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide })
-    );
-    hexWaterNode.rotation.x = -Math.PI / 2;
-    hexWaterNode.position.set(pt.x, -0.22, pt.z);
-    scene.add(hexWaterNode);
-  });
-
-  // 3. 在每座橋上放置 2 位來回走動的金融從業行人
-  const shirtColors = [0xb45309, 0x1d4ed8, 0x3f6212, 0x9a3412];
-  for (let w = 0; w < 2; w++) {
-    const walker = createPedestrianMesh(shirtColors[(bIdx + w) % shirtColors.length]);
-    scene.add(walker);
-    bridgeWalkers.push({
-      mesh: walker,
-      curve: bridgeCurve,
-      t: w === 0 ? 0.2 : 0.8,
-      dir: w === 0 ? 1 : -1,
-      speed: 0.045 + (w * 0.012),
-      laneOffset: w === 0 ? 0.22 : -0.22,
-      phase: bIdx + w * 2.1
-    });
-  }
-
-  // 4. 橋上方空中資金流動光粒弧線
-  const airMid = mid.clone().add(new THREE.Vector3(0, 3.8, 0));
-  const airCurve = new THREE.QuadraticBezierCurve3(pStart, airMid, pEnd);
-  const airLine = new THREE.Line(
-    new THREE.BufferGeometry().setFromPoints(airCurve.getPoints(20)),
-    new THREE.LineBasicMaterial({ color: 0xd97706, transparent: true, opacity: 0.28 })
-  );
-  scene.add(airLine);
-
-  const pMesh = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
-  scene.add(pMesh);
-  flowParticles.push({ mesh: pMesh, curve: airCurve, progress: (bIdx * 0.17) % 1 });
-});
-
-// ==========================================
-// 4. 3D 氣象粒子系統（梅雨雨絲、強颱狂風暴雨）
-// ==========================================
-const RAIN_COUNT = 1800;
-const rainGeo = new THREE.BufferGeometry();
-const rainPos = new Float32Array(RAIN_COUNT * 3);
-for (let i = 0; i < RAIN_COUNT; i++) {
-  rainPos[i * 3] = (Math.random() - 0.5) * 160;
-  rainPos[i * 3 + 1] = Math.random() * 65;
-  rainPos[i * 3 + 2] = (Math.random() - 0.5) * 160;
-}
-rainGeo.setAttribute("position", new THREE.BufferAttribute(rainPos, 3));
-const rainMat = new THREE.PointsMaterial({
-  color: 0xe0f2fe,
-  size: 0.55,
-  transparent: true,
-  opacity: 0.78
-});
-const rainSystem = new THREE.Points(rainGeo, rainMat);
-rainSystem.visible = false;
-scene.add(rainSystem);
-
-// ==========================================
-// 5. 互動邏輯與 5 大災害/總經情境模擬
-// ==========================================
 let selectedCode = "2881";
 let curFilter = "ALL";
 let curShock = "normal";
+let sceneReady = false;
+let sceneAPI = null;
 
-function selectIsland(code, focusCam = false) {
-  const s = STOCKS.find(x => x.code === code);
-  if (!s) return;
-  selectedCode = code;
-
-  refreshAllAurasAndLabels();
-
-  document.getElementById("rCode").textContent = s.code;
-  document.getElementById("rName").textContent = s.name;
-  document.getElementById("rSec").textContent = `${s.sector} · ${s.market}`;
-  document.getElementById("rLandmark").textContent = `🏛️ ${s.landmark}`;
-  document.getElementById("rDesc").textContent = s.desc;
-  document.getElementById("rGoMainLink").href = `./index.html?stock=${s.code}`;
-  document.getElementById("rGoMainLink").textContent = `前往主站查看 ${s.code} ${s.name} 完整財報與 K 線 ➔`;
-
-  const pEl = document.getElementById("rPrice");
-  const cEl = document.getElementById("rChg");
-  if (s.price) {
-    const chg = s.change || 0;
-    const pct = s.changePct || 0;
-    const cls = chg > 0 ? "up" : (chg < 0 ? "down" : "");
-    pEl.textContent = s.price.toFixed(2);
-    pEl.className = `mono ${cls}`;
-    cEl.textContent = `${chg > 0 ? "▲ +" : (chg < 0 ? "▼ " : "— ")}${chg.toFixed(2)} (${chg > 0 ? "+" : ""}${pct.toFixed(2)}%)`;
-    cEl.className = `mono ${cls}`;
-  } else {
-    pEl.textContent = "--";
-    cEl.textContent = "等待即時報價";
-  }
-
-  document.getElementById("rYield").textContent = s.yield ? s.yield.toFixed(2) + "%" : "--";
-  document.getElementById("rPE").textContent = s.pe ? s.pe.toFixed(1) + "x" : "--";
-  document.getElementById("rPB").textContent = s.pb ? s.pb.toFixed(2) + "x" : "--";
-  document.getElementById("rEps").textContent = s.epsText || "--";
-  document.getElementById("rRev").textContent = s.revenue ? s.revenue.monthlyBillion + " 億" : "--";
-  document.getElementById("rYoy").textContent = s.revenue ? (s.revenue.yoyPct >= 0 ? "+" : "") + s.revenue.yoyPct + "%" : "--";
-
-  updateRightShockCard(s);
-  renderIslandList();
-
-  if (focusCam) {
-    controls.target.set(s.x, 1.5, s.z);
-    camera.position.set(s.x + 14, 20, s.z + 21);
-  }
-}
-
-function focusBridgeView() {
-  // 拉近視角至富邦金與國泰金之間的跨海石墩大橋，清楚觀看行人走動與橋墩六角節點
-  controls.autoRotate = false;
-  document.getElementById("btnAutoRotate").classList.remove("active");
-  controls.target.set(-35, 1.2, -31);
-  camera.position.set(-24, 9.5, -20);
-}
-
+// 先渲染左側與右側 UI，確保就算 3D 引擎還在載入也不會空白
 function setIslandFilter(sec) {
   curFilter = sec;
   document.querySelectorAll(".pill").forEach(p => p.classList.toggle("active", p.dataset.sec === sec));
@@ -902,8 +320,8 @@ function renderIslandList() {
   const kw = document.getElementById("islandSearch").value.trim().toLowerCase();
   const filtered = STOCKS.filter(s => (curFilter === "ALL" || s.sector === curFilter) && (s.code.includes(kw) || s.name.toLowerCase().includes(kw)));
   document.getElementById("islandList").innerHTML = filtered.map(s => {
-    const v = stockVisuals[s.code];
-    const dotCol = v.shockLevel < 0 ? "#b91c1c" : (v.shockLevel > 0 ? "#3f6212" : "#b45309");
+    const lvl = s._shockLevel || 0;
+    const dotCol = lvl < 0 ? "#b91c1c" : (lvl > 0 ? "#3f6212" : "#b45309");
     const pStr = s.price ? s.price.toFixed(2) : "--";
     const yStr = s.yield ? s.yield.toFixed(2) + "%" : "--";
     return `<div class="island-row ${s.code === selectedCode ? "selected" : ""}" onclick="selectIsland('${s.code}', true)">
@@ -921,9 +339,7 @@ function renderIslandList() {
 }
 
 function getShockImpact(s, mode) {
-  if (mode === "normal") {
-    return { level: 0, tag: "晴空基準", msg: "目前為晴空晨光基準，橋上行人正常通行，40 座金融城市島嶼穩健運作。" };
-  }
+  if (mode === "normal") return { level: 0, tag: "晴空基準", msg: "目前為晴空晨光基準，橋上行人正常通行，40 座金融城市島嶼穩健運作。" };
   if (mode === "rain") {
     if (["5864", "2855", "6026", "2885", "6005", "6015", "6016", "6020", "6021"].includes(s.code)) {
       return { level: -1, tag: "梅雨量縮 -", msg: "【成交量降溫 -】雨季市場觀望氣氛濃厚，日均成交量萎縮壓抑經紀手續費與自營操作空間。" };
@@ -982,27 +398,44 @@ function updateRightShockCard(s) {
   }
 }
 
-function refreshAllAurasAndLabels() {
-  STOCKS.forEach(s => {
-    const v = stockVisuals[s.code];
-    const isSel = s.code === selectedCode;
-    v.lbl.classList.toggle("active", isSel);
-    v.lbl.classList.toggle("shock-down", v.shockLevel < 0);
-    v.lbl.classList.toggle("shock-up", v.shockLevel > 0);
+function selectIsland(code, focusCam = false) {
+  const s = STOCKS.find(x => x.code === code);
+  if (!s) return;
+  selectedCode = code;
 
-    if (isSel) {
-      v.auraRing.visible = true;
-      v.auraRing.material.color.setHex(0xb45309);
-    } else if (v.shockLevel < 0) {
-      v.auraRing.visible = true;
-      v.auraRing.material.color.setHex(0xb91c1c);
-    } else if (v.shockLevel > 0) {
-      v.auraRing.visible = true;
-      v.auraRing.material.color.setHex(0x4d7c0f);
-    } else {
-      v.auraRing.visible = false;
-    }
-  });
+  document.getElementById("rCode").textContent = s.code;
+  document.getElementById("rName").textContent = s.name;
+  document.getElementById("rSec").textContent = `${s.sector} · ${s.market}`;
+  document.getElementById("rLandmark").textContent = `🏛️ ${s.landmark}`;
+  document.getElementById("rDesc").textContent = s.desc;
+  document.getElementById("rGoMainLink").href = `./index.html?stock=${s.code}`;
+  document.getElementById("rGoMainLink").textContent = `前往主站查看 ${s.code} ${s.name} 完整財報與 K 線 ➔`;
+
+  const pEl = document.getElementById("rPrice");
+  const cEl = document.getElementById("rChg");
+  if (s.price) {
+    const chg = s.change || 0;
+    const pct = s.changePct || 0;
+    const cls = chg > 0 ? "up" : (chg < 0 ? "down" : "");
+    pEl.textContent = s.price.toFixed(2);
+    pEl.className = `mono ${cls}`;
+    cEl.textContent = `${chg > 0 ? "▲ +" : (chg < 0 ? "▼ " : "— ")}${chg.toFixed(2)} (${chg > 0 ? "+" : ""}${pct.toFixed(2)}%)`;
+    cEl.className = `mono ${cls}`;
+  } else {
+    pEl.textContent = "--";
+    cEl.textContent = "等待即時報價";
+  }
+
+  document.getElementById("rYield").textContent = s.yield ? s.yield.toFixed(2) + "%" : "--";
+  document.getElementById("rPE").textContent = s.pe ? s.pe.toFixed(1) + "x" : "--";
+  document.getElementById("rPB").textContent = s.pb ? s.pb.toFixed(2) + "x" : "--";
+  document.getElementById("rEps").textContent = s.epsText || "--";
+  document.getElementById("rRev").textContent = s.revenue ? s.revenue.monthlyBillion + " 億" : "--";
+  document.getElementById("rYoy").textContent = s.revenue ? (s.revenue.yoyPct >= 0 ? "+" : "") + s.revenue.yoyPct + "%" : "--";
+
+  updateRightShockCard(s);
+  renderIslandList();
+  if (sceneAPI) sceneAPI.onSelect(s, focusCam);
 }
 
 function runShock(mode) {
@@ -1011,53 +444,8 @@ function runShock(mode) {
     document.getElementById("sim-" + m).classList.toggle("active", m === mode);
   });
 
-  // 天氣視覺與粒子控制
-  rainSystem.visible = (mode === "rain" || mode === "typhoon");
-  rainMat.size = mode === "typhoon" ? 0.72 : 0.48;
-
-  if (mode === "normal") {
-    scene.background.setHex(0xeae3d2);
-    scene.fog.color.setHex(0xeae3d2);
-    seaMat.color.setHex(0x93c5be);
-    sunLight.intensity = 1.05;
-  } else if (mode === "rain") {
-    scene.background.setHex(0xc8d3dc);
-    scene.fog.color.setHex(0xc8d3dc);
-    seaMat.color.setHex(0x76949f);
-    sunLight.intensity = 0.65;
-  } else if (mode === "typhoon") {
-    scene.background.setHex(0x94a3b8);
-    scene.fog.color.setHex(0x94a3b8);
-    seaMat.color.setHex(0x475569);
-    sunLight.intensity = 0.5;
-  } else if (mode === "quake") {
-    scene.background.setHex(0xe2d5c1);
-    scene.fog.color.setHex(0xe2d5c1);
-    seaMat.color.setHex(0x88a8a4);
-    sunLight.intensity = 0.9;
-  } else if (mode === "ratecut") {
-    scene.background.setHex(0xf3e5c8);
-    scene.fog.color.setHex(0xf3e5c8);
-    seaMat.color.setHex(0x9ec5be);
-    sunLight.intensity = 1.15;
-  }
-
   STOCKS.forEach(s => {
-    const v = stockVisuals[s.code];
-    const imp = getShockImpact(s, mode);
-    v.shockLevel = imp.level;
-    v.fountainMesh.visible = (mode === "ratecut" && imp.level > 0);
-
-    if (imp.level < 0) {
-      v.wallMat.color.setHex(0xb91c1c);
-      v.roofMat.color.setHex(0xf87171);
-    } else if (imp.level > 0) {
-      v.wallMat.color.setHex(0x3f6212);
-      v.roofMat.color.setHex(0xa3e635);
-    } else {
-      v.wallMat.color.setHex(v.origWall);
-      v.roofMat.color.setHex(v.origRoof);
-    }
+    s._shockLevel = getShockImpact(s, mode).level;
   });
 
   const logs = {
@@ -1069,40 +457,676 @@ function runShock(mode) {
   };
   document.getElementById("simLog").innerHTML = logs[mode];
 
-  refreshAllAurasAndLabels();
   renderIslandList();
   const curS = STOCKS.find(x => x.code === selectedCode);
   if (curS) updateRightShockCard(curS);
+  if (sceneAPI) sceneAPI.onShock(mode);
 }
 
 function toggleAutoRotate() {
-  controls.autoRotate = !controls.autoRotate;
-  document.getElementById("btnAutoRotate").classList.toggle("active", controls.autoRotate);
+  if (sceneAPI) sceneAPI.toggleRotate();
 }
-
+function focusBridgeView() {
+  if (sceneAPI) sceneAPI.focusBridge();
+}
 function resetCamera() {
-  controls.target.set(0, 0, 0);
-  camera.position.set(0, 56, 86);
+  if (sceneAPI) sceneAPI.resetCam();
 }
 
-// 點擊 3D 建築選取個股
-const raycaster = new THREE.Raycaster();
-const mouse = new THREE.Vector2();
-let downPos = { x: 0, y: 0 };
+// 動態依序載入 Three.js 與 OrbitControls（多重 CDN 備援，防止單一 CDN 被阻擋導致群島跑不出來）
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
 
-renderer.domElement.addEventListener("pointerdown", e => { downPos = { x: e.clientX, y: e.clientY }; });
-renderer.domElement.addEventListener("pointerup", e => {
-  if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 5) return;
-  mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-  mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-  raycaster.setFromCamera(mouse, camera);
-  const hits = raycaster.intersectObjects(clickableMeshes);
-  if (hits.length > 0 && hits[0].object.userData.stock) {
-    selectIsland(hits[0].object.userData.stock.code, false);
+async function bootThreeEngine() {
+  const threeCdns = [
+    "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
+    "https://unpkg.com/three@0.128.0/build/three.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+  ];
+  const orbitCdns = [
+    "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js",
+    "https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/examples/js/controls/OrbitControls.js"
+  ];
+
+  let loadedThree = false;
+  for (const url of threeCdns) {
+    try { await loadScript(url); if (window.THREE) { loadedThree = true; break; } } catch (e) {}
   }
-});
+  if (!loadedThree) {
+    document.getElementById("loadingMsg").innerHTML = "⚠️ 3D 引擎 CDN 連線受阻，請檢查網路連線或重新整理頁面。";
+    return;
+  }
 
-// 同步主站 market_data.json 與即時報價
+  for (const url of orbitCdns) {
+    try { await loadScript(url); if (THREE.OrbitControls) break; } catch (e) {}
+  }
+
+  init3DScene();
+  document.getElementById("loadingOverlay").style.display = "none";
+}
+
+function init3DScene() {
+  const SECTOR_PALETTE = {
+    "金控": { wall: 0xb45309, roof: 0xf59e0b, glass: 0x38bdf8, sub: 0xd6c7b2 },
+    "銀行": { wall: 0x3f6212, roof: 0x84cc16, glass: 0xbef264, sub: 0xcbd5c0 },
+    "保險": { wall: 0x9a3412, roof: 0xf97316, glass: 0xfed7aa, sub: 0xdccbc0 },
+    "證券期貨": { wall: 0x78552b, roof: 0xd97706, glass: 0xfde68a, sub: 0xd5cbb8 }
+  };
+
+  const clusters = {
+    "金控": { cx: -29, cz: -22, cols: 4, sx: 13.5, sz: 12.5 },
+    "銀行": { cx:  28, cz: -20, cols: 3, sx: 13.8, sz: 12.8 },
+    "保險": { cx:  27, cz:  20, cols: 3, sx: 13.8, sz: 12.8 },
+    "證券期貨": { cx: -29, cz: 21, cols: 4, sx: 13.5, sz: 12.5 }
+  };
+  const counters = { "金控": 0, "銀行": 0, "保險": 0, "證券期貨": 0 };
+
+  STOCKS.forEach((s, idx) => {
+    const c = clusters[s.sector];
+    const i = counters[s.sector]++;
+    const row = Math.floor(i / c.cols);
+    const col = i % c.cols;
+    const totalRows = Math.ceil(STOCKS.filter(x => x.sector === s.sector).length / c.cols);
+    s.x = c.cx + (col - (c.cols - 1) / 2) * c.sx + ((row % 2) * 2.2 - 1.1) + Math.sin(idx * 1.6) * 1.1;
+    s.z = c.cz + (row - (totalRows - 1) / 2) * c.sz + Math.cos(idx * 2.0) * 1.1;
+    s.seed = idx * 0.79;
+  });
+
+  const container = document.getElementById("canvas-container");
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xeae3d2);
+  scene.fog = new THREE.FogExp2(0xeae3d2, 0.0042);
+
+  const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 550);
+  camera.position.set(0, 56, 86);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  container.appendChild(renderer.domElement);
+
+  const controls = THREE.OrbitControls ? new THREE.OrbitControls(camera, renderer.domElement) : null;
+  if (controls) {
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI / 2.12;
+    controls.minDistance = 12;
+    controls.maxDistance = 165;
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.35;
+  }
+
+  const ambientLight = new THREE.AmbientLight(0xfffaf0, 0.85);
+  scene.add(ambientLight);
+
+  const sunLight = new THREE.DirectionalLight(0xfff2d6, 1.05);
+  sunLight.position.set(55, 85, 48);
+  sunLight.castShadow = true;
+  sunLight.shadow.mapSize.width = 2048;
+  sunLight.shadow.mapSize.height = 2048;
+  const sb = 80;
+  sunLight.shadow.camera.left = -sb;
+  sunLight.shadow.camera.right = sb;
+  sunLight.shadow.camera.top = sb;
+  sunLight.shadow.camera.bottom = -sb;
+  scene.add(sunLight);
+
+  scene.add(new THREE.HemisphereLight(0xfffbeb, 0xc7bba4, 0.5));
+
+  // 動態波光海面
+  const seaGeo = new THREE.PlaneGeometry(400, 400, 64, 64);
+  seaGeo.rotateX(-Math.PI / 2);
+  const seaBaseY = new Float32Array(seaGeo.attributes.position.count);
+  for (let i = 0; i < seaGeo.attributes.position.count; i++) seaBaseY[i] = seaGeo.attributes.position.getY(i);
+  const seaMat = new THREE.MeshStandardMaterial({ color: 0x93c5be, roughness: 0.32, metalness: 0.14, flatShading: true });
+  const seaMesh = new THREE.Mesh(seaGeo, seaMat);
+  seaMesh.position.y = -0.4;
+  seaMesh.receiveShadow = true;
+  scene.add(seaMesh);
+
+  // 中央個人特色地標：金融評議與風險燈塔
+  const centerHub = new THREE.Group();
+  const hubRock = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 6.8, 0.9, 8), new THREE.MeshStandardMaterial({ color: 0x8c7b65, roughness: 0.9, flatShading: true }));
+  hubRock.position.y = -0.15;
+  centerHub.add(hubRock);
+
+  const hubLawn = new THREE.Mesh(new THREE.CylinderGeometry(4.6, 5.2, 0.4, 8), new THREE.MeshStandardMaterial({ color: 0x8ea66b, roughness: 0.85 }));
+  hubLawn.position.y = 0.45;
+  centerHub.add(hubLawn);
+
+  const hubHexNode = new THREE.Mesh(new THREE.RingGeometry(4.9, 5.45, 6), new THREE.MeshBasicMaterial({ color: 0xd97706, side: THREE.DoubleSide }));
+  hubHexNode.rotation.x = -Math.PI / 2;
+  hubHexNode.position.y = 0.32;
+  centerHub.add(hubHexNode);
+
+  const lighthouseBase = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.65, 5.5, 10), new THREE.MeshStandardMaterial({ color: 0xfdfbf7, roughness: 0.4 }));
+  lighthouseBase.position.y = 3.3;
+  lighthouseBase.castShadow = true;
+  centerHub.add(lighthouseBase);
+
+  const lighthouseStripe = new THREE.Mesh(new THREE.CylinderGeometry(1.28, 1.45, 1.4, 10), new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.4 }));
+  lighthouseStripe.position.y = 3.3;
+  centerHub.add(lighthouseStripe);
+
+  const lighthouseDome = new THREE.Mesh(new THREE.ConeGeometry(1.25, 1.2, 10), new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: 0.35 }));
+  lighthouseDome.position.y = 6.6;
+  centerHub.add(lighthouseDome);
+
+  const beaconBeamGroup = new THREE.Group();
+  beaconBeamGroup.position.y = 5.8;
+  const beamGeo = new THREE.ConeGeometry(2.2, 16, 16, 1, true);
+  beamGeo.translate(0, -8, 0);
+  beamGeo.rotateX(Math.PI / 2);
+  const beamMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false });
+  const beam1 = new THREE.Mesh(beamGeo, beamMat);
+  const beam2 = new THREE.Mesh(beamGeo, beamMat);
+  beam2.rotation.y = Math.PI;
+  beaconBeamGroup.add(beam1, beam2);
+  centerHub.add(beaconBeamGroup);
+  scene.add(centerHub);
+
+  const labelsLayer = document.getElementById("labels-layer");
+  const hubLbl = document.createElement("div");
+  hubLbl.className = "label-3d";
+  hubLbl.style.background = "#78350f";
+  hubLbl.style.color = "#fef3c7";
+  hubLbl.textContent = "⚖️ 金融評議與風險燈塔";
+  labelsLayer.appendChild(hubLbl);
+
+  const clickableMeshes = [];
+  const stockVisuals = {};
+
+  function createCityTree(x, y, z, s = 1) {
+    const g = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1 * s, 0.16 * s, 0.5 * s, 5), new THREE.MeshStandardMaterial({ color: 0x78552b, roughness: 0.9 }));
+    trunk.position.y = 0.25 * s;
+    const leaves = new THREE.Mesh(new THREE.DodecahedronGeometry(0.48 * s, 0), new THREE.MeshStandardMaterial({ color: 0x5f7d40, roughness: 0.85, flatShading: true }));
+    leaves.position.y = 0.72 * s;
+    leaves.castShadow = true;
+    g.add(trunk, leaves);
+    g.position.set(x, y, z);
+    return g;
+  }
+
+  STOCKS.forEach(s => {
+    const pal = SECTOR_PALETTE[s.sector];
+    const group = new THREE.Group();
+    group.position.set(s.x, 0, s.z);
+
+    const rockMesh = new THREE.Mesh(new THREE.CylinderGeometry(4.1, 4.8, 0.65, 9), new THREE.MeshStandardMaterial({ color: 0x8f816c, roughness: 0.92, flatShading: true }));
+    rockMesh.position.y = -0.22;
+    rockMesh.rotation.y = s.seed;
+    rockMesh.userData = { stock: s };
+    group.add(rockMesh);
+    clickableMeshes.push(rockMesh);
+
+    const sandMesh = new THREE.Mesh(new THREE.CylinderGeometry(3.65, 4.15, 0.45, 9), new THREE.MeshStandardMaterial({ color: 0xe6d7b9, roughness: 0.88, flatShading: true }));
+    sandMesh.position.y = 0.15;
+    sandMesh.rotation.y = s.seed * 1.3;
+    sandMesh.castShadow = true;
+    sandMesh.userData = { stock: s };
+    group.add(sandMesh);
+    clickableMeshes.push(sandMesh);
+
+    const parkMesh = new THREE.Mesh(new THREE.CylinderGeometry(3.15, 3.55, 0.35, 8), new THREE.MeshStandardMaterial({ color: 0x96ad74, roughness: 0.85, flatShading: true }));
+    parkMesh.position.y = 0.45;
+    parkMesh.userData = { stock: s };
+    group.add(parkMesh);
+    clickableMeshes.push(parkMesh);
+
+    const hexNode = new THREE.Mesh(new THREE.RingGeometry(3.25, 3.5, 6), new THREE.MeshBasicMaterial({ color: pal.roof, side: THREE.DoubleSide, transparent: true, opacity: 0.65 }));
+    hexNode.rotation.x = -Math.PI / 2;
+    hexNode.position.y = 0.39;
+    group.add(hexNode);
+
+    const subMat = new THREE.MeshStandardMaterial({ color: pal.sub, roughness: 0.55 });
+    const sub1 = new THREE.Mesh(new THREE.BoxGeometry(1.15, s.height * 0.42, 1.15), subMat);
+    sub1.position.set(-1.75, 0.6 + (s.height * 0.42) / 2, -1.1);
+    sub1.castShadow = true;
+    group.add(sub1);
+
+    const sub2 = new THREE.Mesh(new THREE.BoxGeometry(1.0, s.height * 0.34, 1.25), subMat);
+    sub2.position.set(1.85, 0.6 + (s.height * 0.34) / 2, 1.25);
+    sub2.castShadow = true;
+    group.add(sub2);
+
+    group.add(createCityTree(-2.1, 0.6, 1.45, 0.9));
+    group.add(createCityTree(2.0, 0.6, -1.5, 0.85));
+
+    const wallMat = new THREE.MeshStandardMaterial({ color: pal.wall, roughness: 0.35, metalness: 0.22 });
+    const roofMat = new THREE.MeshStandardMaterial({ color: pal.roof, roughness: 0.28, metalness: 0.28 });
+    const glassMat = new THREE.MeshStandardMaterial({ color: pal.glass, roughness: 0.15, metalness: 0.45 });
+
+    if (s.sector === "金控") {
+      const h1 = s.height;
+      const t1 = new THREE.Mesh(new THREE.BoxGeometry(1.5, h1, 1.5), wallMat);
+      t1.position.set(-0.55, 0.6 + h1 / 2, -0.15);
+      t1.castShadow = true;
+      t1.userData = { stock: s };
+      group.add(t1);
+      clickableMeshes.push(t1);
+
+      const glassBelt = new THREE.Mesh(new THREE.BoxGeometry(1.56, h1 * 0.68, 1.56), glassMat);
+      glassBelt.position.set(-0.55, 0.6 + h1 * 0.52, -0.15);
+      group.add(glassBelt);
+
+      const h2 = s.height * 0.76;
+      const t2 = new THREE.Mesh(new THREE.BoxGeometry(1.25, h2, 1.25), roofMat);
+      t2.position.set(0.95, 0.6 + h2 / 2, 0.45);
+      t2.castShadow = true;
+      t2.userData = { stock: s };
+      group.add(t2);
+      clickableMeshes.push(t2);
+
+      const skyBridge = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.32, 0.55), glassMat);
+      skyBridge.position.set(0.2, 0.6 + h2 * 0.68, 0.15);
+      group.add(skyBridge);
+
+      const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.1, 1.2, 6), roofMat);
+      antenna.position.set(-0.55, 0.6 + h1 + 0.6, -0.15);
+      group.add(antenna);
+    } else if (s.sector === "銀行") {
+      const h = s.height;
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.7, h, 8), wallMat);
+      body.position.set(0, 0.6 + h / 2, 0);
+      body.castShadow = true;
+      body.userData = { stock: s };
+      group.add(body);
+      clickableMeshes.push(body);
+
+      const glassBand = new THREE.Mesh(new THREE.CylinderGeometry(1.52, 1.58, h * 0.55, 8), glassMat);
+      glassBand.position.set(0, 0.6 + h * 0.52, 0);
+      group.add(glassBand);
+
+      const dome = new THREE.Mesh(new THREE.SphereGeometry(1.3, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), roofMat);
+      dome.position.set(0, 0.6 + h, 0);
+      group.add(dome);
+    } else if (s.sector === "保險") {
+      const h = s.height;
+      const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.55, h, 8), wallMat);
+      tower.position.set(0, 0.6 + h / 2, 0);
+      tower.castShadow = true;
+      tower.userData = { stock: s };
+      group.add(tower);
+      clickableMeshes.push(tower);
+
+      const lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.85, 8), glassMat);
+      lantern.position.set(0, 0.6 + h + 0.4, 0);
+      group.add(lantern);
+
+      const cap = new THREE.Mesh(new THREE.ConeGeometry(1.1, 0.85, 8), roofMat);
+      cap.position.set(0, 0.6 + h + 1.2, 0);
+      group.add(cap);
+    } else {
+      const h = s.height;
+      const lower = new THREE.Mesh(new THREE.BoxGeometry(2.05, h * 0.58, 2.05), wallMat);
+      lower.position.set(0, 0.6 + (h * 0.58) / 2, 0);
+      lower.castShadow = true;
+      lower.userData = { stock: s };
+      group.add(lower);
+      clickableMeshes.push(lower);
+
+      const midGlass = new THREE.Mesh(new THREE.BoxGeometry(1.65, h * 0.25, 1.65), glassMat);
+      midGlass.position.set(0, 0.6 + h * 0.58 + (h * 0.25) / 2, 0);
+      group.add(midGlass);
+
+      const topBox = new THREE.Mesh(new THREE.BoxGeometry(1.25, h * 0.28, 1.25), roofMat);
+      topBox.position.set(0, 0.6 + h * 0.83 + (h * 0.28) / 2, 0);
+      topBox.castShadow = true;
+      topBox.userData = { stock: s };
+      group.add(topBox);
+      clickableMeshes.push(topBox);
+    }
+
+    const auraRing = new THREE.Mesh(new THREE.RingGeometry(4.45, 5.05, 24), new THREE.MeshBasicMaterial({ color: 0xb45309, side: THREE.DoubleSide, transparent: true, opacity: 0.9 }));
+    auraRing.rotation.x = -Math.PI / 2;
+    auraRing.position.y = -0.1;
+    auraRing.visible = false;
+    group.add(auraRing);
+
+    const fountainMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.4, 1.8, 9, 12, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false })
+    );
+    fountainMesh.position.y = 5.0;
+    fountainMesh.visible = false;
+    group.add(fountainMesh);
+
+    scene.add(group);
+
+    const lbl = document.createElement("div");
+    lbl.className = "label-3d";
+    lbl.textContent = `${s.code} ${s.name}`;
+    labelsLayer.appendChild(lbl);
+
+    stockVisuals[s.code] = {
+      group, wallMat, roofMat, auraRing, fountainMesh, lbl,
+      origWall: pal.wall, origRoof: pal.roof
+    };
+  });
+
+  // 跨海大橋、石墩、六角航道節點與橋上走動行人
+  const bridgePairs = [
+    ["2881", "2882"], ["2881", "2891"], ["2882", "2884"], ["2886", "2892"],
+    ["2886", "5880"], ["2886", "2880"], ["2885", "6023"], ["6005", "6024"],
+    ["2850", "2851"], ["2832", "2851"], ["2801", "2812"], ["5871", "2897"]
+  ];
+  const bridgeWalkers = [];
+  const flowParticles = [];
+  const pierMat = new THREE.MeshStandardMaterial({ color: 0x9c8c74, roughness: 0.85 });
+  const deckMat = new THREE.MeshStandardMaterial({ color: 0xd6c7b2, roughness: 0.7 });
+  const railMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.5 });
+
+  function createPedestrianMesh(shirtColor) {
+    const walker = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.42, 6), new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.6 }));
+    body.position.y = 0.38;
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 }));
+    head.position.y = 0.68;
+    const legGeo = new THREE.BoxGeometry(0.08, 0.22, 0.08);
+    const legMat = new THREE.MeshStandardMaterial({ color: 0x334155 });
+    const leftLeg = new THREE.Mesh(legGeo, legMat);
+    leftLeg.position.set(-0.06, 0.11, 0);
+    const rightLeg = new THREE.Mesh(legGeo, legMat);
+    rightLeg.position.set(0.06, 0.11, 0);
+    walker.add(body, head, leftLeg, rightLeg);
+    walker.userData = { leftLeg, rightLeg };
+    return walker;
+  }
+
+  bridgePairs.forEach(([c1, c2], bIdx) => {
+    const s1 = STOCKS.find(x => x.code === c1);
+    const s2 = STOCKS.find(x => x.code === c2);
+    if (!s1 || !s2) return;
+
+    const pStart = new THREE.Vector3(s1.x, 0.65, s1.z);
+    const pEnd = new THREE.Vector3(s2.x, 0.65, s2.z);
+    const dist = pStart.distanceTo(pEnd);
+    const mid = new THREE.Vector3().addVectors(pStart, pEnd).multiplyScalar(0.5);
+    mid.y = 1.65;
+    const bridgeCurve = new THREE.QuadraticBezierCurve3(pStart, mid, pEnd);
+
+    const segs = Math.max(10, Math.floor(dist * 1.4));
+    for (let i = 1; i < segs; i++) {
+      const t = i / segs;
+      const pt = bridgeCurve.getPoint(t);
+      const tangent = bridgeCurve.getTangent(t);
+      const angle = Math.atan2(tangent.x, tangent.z);
+
+      const plank = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.16, dist / segs + 0.12), deckMat);
+      plank.position.copy(pt);
+      plank.rotation.y = angle;
+      scene.add(plank);
+
+      if (i % 2 === 0) {
+        const sideVec = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize().multiplyScalar(0.48);
+        const postL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.35, 0.08), railMat);
+        postL.position.copy(pt).add(sideVec).add(new THREE.Vector3(0, 0.2, 0));
+        const postR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.35, 0.08), railMat);
+        postR.position.copy(pt).sub(sideVec).add(new THREE.Vector3(0, 0.2, 0));
+        scene.add(postL, postR);
+      }
+    }
+
+    [0.28, 0.5, 0.72].forEach(tPier => {
+      const pt = bridgeCurve.getPoint(tPier);
+      const pierH = pt.y + 0.5;
+      const pier = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.48, pierH, 6), pierMat);
+      pier.position.set(pt.x, pt.y - pierH / 2, pt.z);
+      scene.add(pier);
+
+      const hexWaterNode = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.78, 6), new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide }));
+      hexWaterNode.rotation.x = -Math.PI / 2;
+      hexWaterNode.position.set(pt.x, -0.22, pt.z);
+      scene.add(hexWaterNode);
+    });
+
+    const shirtColors = [0xb45309, 0x1d4ed8, 0x3f6212, 0x9a3412];
+    for (let w = 0; w < 2; w++) {
+      const walker = createPedestrianMesh(shirtColors[(bIdx + w) % shirtColors.length]);
+      scene.add(walker);
+      bridgeWalkers.push({
+        mesh: walker, curve: bridgeCurve,
+        t: w === 0 ? 0.2 : 0.8, dir: w === 0 ? 1 : -1,
+        speed: 0.045 + w * 0.012, laneOffset: w === 0 ? 0.22 : -0.22,
+        phase: bIdx + w * 2.1
+      });
+    }
+
+    const airCurve = new THREE.QuadraticBezierCurve3(pStart, mid.clone().add(new THREE.Vector3(0, 3.8, 0)), pEnd);
+    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(airCurve.getPoints(20)), new THREE.LineBasicMaterial({ color: 0xd97706, transparent: true, opacity: 0.28 })));
+    const pMesh = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+    scene.add(pMesh);
+    flowParticles.push({ mesh: pMesh, curve: airCurve, progress: (bIdx * 0.17) % 1 });
+  });
+
+  // 雨絲粒子系統
+  const RAIN_COUNT = 1800;
+  const rainGeo = new THREE.BufferGeometry();
+  const rainPos = new Float32Array(RAIN_COUNT * 3);
+  for (let i = 0; i < RAIN_COUNT; i++) {
+    rainPos[i * 3] = (Math.random() - 0.5) * 160;
+    rainPos[i * 3 + 1] = Math.random() * 65;
+    rainPos[i * 3 + 2] = (Math.random() - 0.5) * 160;
+  }
+  rainGeo.setAttribute("position", new THREE.BufferAttribute(rainPos, 3));
+  const rainMat = new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.55, transparent: true, opacity: 0.78 });
+  const rainSystem = new THREE.Points(rainGeo, rainMat);
+  rainSystem.visible = false;
+  scene.add(rainSystem);
+
+  function refreshVisuals() {
+    STOCKS.forEach(s => {
+      const v = stockVisuals[s.code];
+      const lvl = s._shockLevel || 0;
+      const isSel = s.code === selectedCode;
+      v.lbl.classList.toggle("active", isSel);
+      v.lbl.classList.toggle("shock-down", lvl < 0);
+      v.lbl.classList.toggle("shock-up", lvl > 0);
+      v.fountainMesh.visible = (curShock === "ratecut" && lvl > 0);
+
+      if (lvl < 0) {
+        v.wallMat.color.setHex(0xb91c1c);
+        v.roofMat.color.setHex(0xf87171);
+      } else if (lvl > 0) {
+        v.wallMat.color.setHex(0x3f6212);
+        v.roofMat.color.setHex(0xa3e635);
+      } else {
+        v.wallMat.color.setHex(v.origWall);
+        v.roofMat.color.setHex(v.origRoof);
+      }
+
+      if (isSel) {
+        v.auraRing.visible = true;
+        v.auraRing.material.color.setHex(0xb45309);
+      } else if (lvl < 0) {
+        v.auraRing.visible = true;
+        v.auraRing.material.color.setHex(0xb91c1c);
+      } else if (lvl > 0) {
+        v.auraRing.visible = true;
+        v.auraRing.material.color.setHex(0x4d7c0f);
+      } else {
+        v.auraRing.visible = false;
+      }
+    });
+  }
+
+  sceneAPI = {
+    onSelect(s, focusCam) {
+      refreshVisuals();
+      if (focusCam && controls) {
+        controls.target.set(s.x, 1.5, s.z);
+        camera.position.set(s.x + 14, 20, s.z + 21);
+      }
+    },
+    onShock(mode) {
+      rainSystem.visible = (mode === "rain" || mode === "typhoon");
+      rainMat.size = mode === "typhoon" ? 0.72 : 0.48;
+      if (mode === "normal") {
+        scene.background.setHex(0xeae3d2); scene.fog.color.setHex(0xeae3d2); seaMat.color.setHex(0x93c5be); sunLight.intensity = 1.05;
+      } else if (mode === "rain") {
+        scene.background.setHex(0xc8d3dc); scene.fog.color.setHex(0xc8d3dc); seaMat.color.setHex(0x76949f); sunLight.intensity = 0.65;
+      } else if (mode === "typhoon") {
+        scene.background.setHex(0x94a3b8); scene.fog.color.setHex(0x94a3b8); seaMat.color.setHex(0x475569); sunLight.intensity = 0.5;
+      } else if (mode === "quake") {
+        scene.background.setHex(0xe2d5c1); scene.fog.color.setHex(0xe2d5c1); seaMat.color.setHex(0x88a8a4); sunLight.intensity = 0.9;
+      } else if (mode === "ratecut") {
+        scene.background.setHex(0xf3e5c8); scene.fog.color.setHex(0xf3e5c8); seaMat.color.setHex(0x9ec5be); sunLight.intensity = 1.15;
+      }
+      refreshVisuals();
+    },
+    toggleRotate() {
+      if (!controls) return;
+      controls.autoRotate = !controls.autoRotate;
+      document.getElementById("btnAutoRotate").classList.toggle("active", controls.autoRotate);
+    },
+    focusBridge() {
+      if (!controls) return;
+      controls.autoRotate = false;
+      document.getElementById("btnAutoRotate").classList.remove("active");
+      controls.target.set(-35, 1.2, -31);
+      camera.position.set(-24, 9.5, -20);
+    },
+    resetCam() {
+      if (!controls) return;
+      controls.target.set(0, 0, 0);
+      camera.position.set(0, 56, 86);
+    }
+  };
+
+  refreshVisuals();
+
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+  let downPos = { x: 0, y: 0 };
+  renderer.domElement.addEventListener("pointerdown", e => { downPos = { x: e.clientX, y: e.clientY }; });
+  renderer.domElement.addEventListener("pointerup", e => {
+    if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 5) return;
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    raycaster.setFromCamera(mouse, camera);
+    const hits = raycaster.intersectObjects(clickableMeshes);
+    if (hits.length > 0 && hits[0].object.userData.stock) {
+      selectIsland(hits[0].object.userData.stock.code, false);
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  const tempVec = new THREE.Vector3();
+  function animate(time) {
+    requestAnimationFrame(animate);
+    const t = time * 0.001;
+    if (controls) controls.update();
+
+    const waveAmp = curShock === "typhoon" ? 0.42 : (curShock === "rain" ? 0.2 : 0.11);
+    const waveSpeed = curShock === "typhoon" ? 4.2 : 1.6;
+    const posAttr = seaGeo.attributes.position;
+    for (let i = 0; i < posAttr.count; i++) {
+      const px = posAttr.getX(i);
+      const pz = posAttr.getZ(i);
+      posAttr.setY(i, seaBaseY[i] + Math.sin(px * 0.08 + t * waveSpeed) * waveAmp + Math.cos(pz * 0.08 + t * waveSpeed * 0.8) * waveAmp);
+    }
+    posAttr.needsUpdate = true;
+
+    if (rainSystem.visible) {
+      const rArr = rainGeo.attributes.position.array;
+      const fallSpeed = curShock === "typhoon" ? 1.35 : 0.75;
+      const windDrift = curShock === "typhoon" ? 0.45 : 0.08;
+      for (let i = 0; i < RAIN_COUNT; i++) {
+        rArr[i * 3] += windDrift;
+        rArr[i * 3 + 1] -= fallSpeed;
+        if (rArr[i * 3 + 1] < 0) rArr[i * 3 + 1] = 65;
+        if (rArr[i * 3] > 80) rArr[i * 3] = -80;
+      }
+      rainGeo.attributes.position.needsUpdate = true;
+    }
+
+    beaconBeamGroup.rotation.y = t * (curShock === "typhoon" ? 2.4 : 0.8);
+
+    const walkMult = (curShock === "typhoon" || curShock === "quake") ? 2.4 : 1.0;
+    bridgeWalkers.forEach(w => {
+      w.t += w.dir * w.speed * 0.016 * walkMult;
+      if (w.t > 0.88) { w.t = 0.88; w.dir = -1; }
+      if (w.t < 0.12) { w.t = 0.12; w.dir = 1; }
+      const pt = w.curve.getPoint(w.t);
+      const tan = w.curve.getTangent(w.t);
+      const side = new THREE.Vector3(-tan.z, 0, tan.x).normalize().multiplyScalar(w.laneOffset);
+      w.mesh.position.copy(pt).add(side).add(new THREE.Vector3(0, 0.08, 0));
+      w.mesh.rotation.y = Math.atan2(tan.x * w.dir, tan.z * w.dir);
+      const swing = Math.sin(t * 10 * walkMult + w.phase) * 0.55;
+      w.mesh.userData.leftLeg.rotation.x = swing;
+      w.mesh.userData.rightLeg.rotation.x = -swing;
+    });
+
+    flowParticles.forEach(fp => {
+      fp.progress = (fp.progress + 0.0035) % 1;
+      fp.mesh.position.copy(fp.curve.getPoint(fp.progress));
+    });
+
+    STOCKS.forEach(s => {
+      const v = stockVisuals[s.code];
+      const lvl = s._shockLevel || 0;
+      if (curShock === "quake") {
+        v.group.position.x = s.x + Math.sin(t * 32 + s.seed) * 0.24;
+        v.group.position.z = s.z + Math.cos(t * 29 + s.seed) * 0.24;
+      } else if (curShock === "typhoon" && lvl < 0) {
+        v.group.position.x = s.x + Math.sin(t * 18 + s.seed) * 0.08;
+        v.group.position.z = s.z;
+      } else {
+        v.group.position.x = s.x;
+        v.group.position.z = s.z;
+      }
+
+      if (v.auraRing.visible) {
+        const sc = 1 + Math.sin(t * 4.5 + s.seed) * 0.05;
+        v.auraRing.scale.set(sc, sc, 1);
+      }
+      if (v.fountainMesh.visible) {
+        v.fountainMesh.rotation.y = t * 1.5;
+        v.fountainMesh.material.opacity = 0.2 + Math.sin(t * 3.5 + s.seed) * 0.1;
+      }
+
+      tempVec.set(s.x, s.height + 1.6, s.z);
+      tempVec.project(camera);
+      if (tempVec.z > 1) {
+        v.lbl.style.opacity = "0";
+      } else {
+        v.lbl.style.left = `${(tempVec.x * 0.5 + 0.5) * window.innerWidth}px`;
+        v.lbl.style.top = `${(-tempVec.y * 0.5 + 0.5) * window.innerHeight}px`;
+        v.lbl.style.opacity = "1";
+      }
+    });
+
+    tempVec.set(0, 7.6, 0);
+    tempVec.project(camera);
+    if (tempVec.z <= 1) {
+      hubLbl.style.left = `${(tempVec.x * 0.5 + 0.5) * window.innerWidth}px`;
+      hubLbl.style.top = `${(-tempVec.y * 0.5 + 0.5) * window.innerHeight}px`;
+      hubLbl.style.opacity = "1";
+    } else {
+      hubLbl.style.opacity = "0";
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate(0);
+}
+
 async function syncMarketData() {
   try {
     const res = await fetch("./data/market_data.json?t=" + Date.now());
@@ -1153,127 +1177,12 @@ async function syncMarketData() {
   selectIsland(selectedCode, false);
 }
 
-// 主動畫迴圈
-const tempVec = new THREE.Vector3();
-function animate(time) {
-  requestAnimationFrame(animate);
-  const t = time * 0.001;
-  controls.update();
-
-  // 1. 海面波浪動態（強颱巨災時波浪翻湧劇烈）
-  const waveAmp = curShock === "typhoon" ? 0.42 : (curShock === "rain" ? 0.2 : 0.11);
-  const waveSpeed = curShock === "typhoon" ? 4.2 : 1.6;
-  const posAttr = seaGeo.attributes.position;
-  for (let i = 0; i < posAttr.count; i++) {
-    const px = posAttr.getX(i);
-    const pz = posAttr.getZ(i);
-    const wy = seaBaseY[i] + Math.sin(px * 0.08 + t * waveSpeed) * waveAmp + Math.cos(pz * 0.08 + t * waveSpeed * 0.8) * waveAmp;
-    posAttr.setY(i, wy);
-  }
-  posAttr.needsUpdate = true;
-
-  // 2. 雨絲粒子動畫（梅雨與強颱模式）
-  if (rainSystem.visible) {
-    const rArr = rainGeo.attributes.position.array;
-    const fallSpeed = curShock === "typhoon" ? 1.35 : 0.75;
-    const windDrift = curShock === "typhoon" ? 0.45 : 0.08;
-    for (let i = 0; i < RAIN_COUNT; i++) {
-      rArr[i * 3] += windDrift;
-      rArr[i * 3 + 1] -= fallSpeed;
-      if (rArr[i * 3 + 1] < 0) rArr[i * 3 + 1] = 65;
-      if (rArr[i * 3] > 80) rArr[i * 3] = -80;
-    }
-    rainGeo.attributes.position.needsUpdate = true;
-  }
-
-  // 3. 中央金融評議燈塔探照燈旋轉
-  beaconBeamGroup.rotation.y = t * (curShock === "typhoon" ? 2.4 : 0.8);
-
-  // 4. 跨海大橋行人來回走動與雙腳擺動動畫（颱風或地震時行人加速避難）
-  const walkMult = (curShock === "typhoon" || curShock === "quake") ? 2.4 : 1.0;
-  bridgeWalkers.forEach(w => {
-    w.t += w.dir * w.speed * 0.016 * walkMult;
-    if (w.t > 0.88) { w.t = 0.88; w.dir = -1; }
-    if (w.t < 0.12) { w.t = 0.12; w.dir = 1; }
-
-    const pt = w.curve.getPoint(w.t);
-    const tan = w.curve.getTangent(w.t);
-    const side = new THREE.Vector3(-tan.z, 0, tan.x).normalize().multiplyScalar(w.laneOffset);
-    w.mesh.position.copy(pt).add(side).add(new THREE.Vector3(0, 0.08, 0));
-    w.mesh.rotation.y = Math.atan2(tan.x * w.dir, tan.z * w.dir);
-
-    // 雙腳走路擺動
-    const swing = Math.sin(t * 10 * walkMult + w.phase) * 0.55;
-    w.mesh.userData.leftLeg.rotation.x = swing;
-    w.mesh.userData.rightLeg.rotation.x = -swing;
-  });
-
-  // 5. 跨島資金流動光粒
-  flowParticles.forEach(fp => {
-    fp.progress = (fp.progress + 0.0035) % 1;
-    fp.mesh.position.copy(fp.curve.getPoint(fp.progress));
-  });
-
-  // 6. 強震地殼晃動特效與標籤投影
-  STOCKS.forEach(s => {
-    const v = stockVisuals[s.code];
-    if (curShock === "quake") {
-      v.group.position.x = s.x + Math.sin(t * 32 + s.seed) * 0.24;
-      v.group.position.z = s.z + Math.cos(t * 29 + s.seed) * 0.24;
-    } else if (curShock === "typhoon" && v.shockLevel < 0) {
-      v.group.position.x = s.x + Math.sin(t * 18 + s.seed) * 0.08;
-      v.group.position.z = s.z;
-    } else {
-      v.group.position.x = s.x;
-      v.group.position.z = s.z;
-    }
-
-    if (v.auraRing.visible) {
-      const sc = 1 + Math.sin(t * 4.5 + s.seed) * 0.05;
-      v.auraRing.scale.set(sc, sc, 1);
-    }
-    if (v.fountainMesh.visible) {
-      v.fountainMesh.rotation.y = t * 1.5;
-      v.fountainMesh.material.opacity = 0.2 + Math.sin(t * 3.5 + s.seed) * 0.1;
-    }
-
-    tempVec.set(s.x, s.height + 1.6, s.z);
-    tempVec.project(camera);
-    if (tempVec.z > 1) {
-      v.lbl.style.opacity = "0";
-    } else {
-      v.lbl.style.left = `${(tempVec.x * 0.5 + 0.5) * window.innerWidth}px`;
-      v.lbl.style.top = `${(-tempVec.y * 0.5 + 0.5) * window.innerHeight}px`;
-      v.lbl.style.opacity = "1";
-    }
-  });
-
-  // 中央評議燈塔標籤投影
-  tempVec.set(0, 7.6, 0);
-  tempVec.project(camera);
-  if (tempVec.z <= 1) {
-    hubLbl.style.left = `${(tempVec.x * 0.5 + 0.5) * window.innerWidth}px`;
-    hubLbl.style.top = `${(-tempVec.y * 0.5 + 0.5) * window.innerHeight}px`;
-    hubLbl.style.opacity = "1";
-  } else {
-    hubLbl.style.opacity = "0";
-  }
-
-  renderer.render(scene, camera);
-}
-
-window.addEventListener("resize", () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
-});
-
 const urlParamCode = (new URLSearchParams(window.location.search).get("stock") || "").trim();
 const startCode = STOCKS.some(x => x.code === urlParamCode) ? urlParamCode : "2881";
 
 selectIsland(startCode, false);
 syncMarketData();
-animate(0);
+bootThreeEngine();
 </script>
 </body>
 </html>
