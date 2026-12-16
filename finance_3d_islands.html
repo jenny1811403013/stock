@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D 金融生態群島 · 40 檔精緻地標與總經衝擊模擬器</title>
+  <title>3D 金融城市群島 · 40 檔精緻地標、跨海大橋與天然災害模擬器</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
   <style>
     :root {
-      --bg-ui: rgba(253, 250, 244, 0.92);
+      --bg-ui: rgba(253, 250, 244, 0.93);
       --bg-card: #f5efe4;
       --border: #d6c8b4;
       --text-1: #2c221a;
@@ -86,7 +86,7 @@
 
     /* 右側：選中島嶼詳細情報卡 */
     .right-panel {
-      position: fixed; top: 74px; right: 16px; width: 350px; max-height: calc(100vh - 172px);
+      position: fixed; top: 74px; right: 16px; width: 355px; max-height: calc(100vh - 172px);
       z-index: 10; background: var(--bg-ui); backdrop-filter: blur(12px);
       border: 1px solid var(--border); border-radius: 16px; padding: 15px;
       box-shadow: var(--shadow); overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
@@ -105,7 +105,7 @@
     }
     .go-main-btn:hover { background: #92400e; }
 
-    /* 底部：總經衝擊模擬器與生態播報 */
+    /* 底部：天然災害與總經氣候模擬器 */
     .bottom-bar {
       position: fixed; bottom: 14px; left: 16px; right: 16px; z-index: 10;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
@@ -119,7 +119,7 @@
     .log-box {
       pointer-events: auto; background: var(--bg-ui); backdrop-filter: blur(12px);
       border: 1px solid var(--border); border-radius: 14px; padding: 8px 14px;
-      font-size: 12px; color: var(--text-2); max-width: 530px; box-shadow: var(--shadow);
+      font-size: 12px; color: var(--text-2); max-width: 520px; box-shadow: var(--shadow);
     }
     .up { color: var(--up); } .down { color: var(--down); } .mono { font-family: monospace; }
 
@@ -128,7 +128,7 @@
       position: absolute; pointer-events: none; transform: translate(-50%, -100%);
       background: rgba(255, 253, 249, 0.92); border: 1px solid #cbbba4;
       color: #2c221a; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
-      white-space: nowrap; box-shadow: 0 3px 8px rgba(44,34,26,0.14); transition: transform 0.15s, background 0.2s;
+      white-space: nowrap; box-shadow: 0 3px 8px rgba(44,34,26,0.15); transition: transform 0.15s, background 0.2s;
     }
     .label-3d.active { background: #b45309; color: #fff; border-color: #78350f; font-size: 12px; z-index: 6; transform: translate(-50%, -115%) scale(1.06); }
     .label-3d.shock-down { background: #b91c1c; color: #fff; border-color: #7f1d1d; }
@@ -150,14 +150,14 @@
     <div class="hud-group">
       <a href="./index.html" class="btn btn-back">← 返回個股戰情儀表板</a>
       <div>
-        <div style="font-size:14.5px;font-weight:800;color:var(--text-1);">🏝️ 3D 金融生態群島（40 檔完整地標景觀版）</div>
-        <div style="font-size:11px;color:var(--text-3);">拖曳旋轉海灣 · 滾輪拉近欣賞島礁建築 · 點擊任意島嶼檢視體質與衝擊</div>
+        <div style="font-size:14.5px;font-weight:800;color:var(--text-1);">🏙️ 3D 金融城市群島（40 檔完整城市地標 × 跨海橋梁行人版）</div>
+        <div style="font-size:11px;color:var(--text-3);">滾輪拉近可看城市玻璃帷幕大樓、橋墩行人過橋、六角航道節點與中央評議燈塔</div>
       </div>
     </div>
 
     <div class="hud-group">
       <button id="btnAutoRotate" class="btn active" onclick="toggleAutoRotate()">🔄 環島巡航</button>
-      <button id="btnSunMode" class="btn" onclick="toggleLighting()">☀️ 晴空晨光（明亮）</button>
+      <button class="btn" onclick="focusBridgeView()">🌉 觀看跨海大橋行人</button>
       <button class="btn" onclick="resetCamera()">🎯 鳥瞰全景</button>
     </div>
   </div>
@@ -165,10 +165,10 @@
   <!-- 左側：40 檔金融島嶼導覽 -->
   <aside class="left-panel">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong style="font-size:13px;">全部 40 座金融生態島</strong>
-      <span id="syncStatus" style="font-size:11px;color:var(--down);font-weight:700;">● 晨光海灣模式</span>
+      <strong style="font-size:13px;">全部 40 座金融城市島</strong>
+      <span id="syncStatus" style="font-size:11px;color:var(--down);font-weight:700;">● 晴空晨光海灣</span>
     </div>
-    <input id="islandSearch" class="search-input" type="text" placeholder="搜尋代號或名稱（如 2881、新產）" oninput="renderIslandList()" />
+    <input id="islandSearch" class="search-input" type="text" placeholder="搜尋代號或名稱（如 2850、新產）" oninput="renderIslandList()" />
     <div class="filter-pills">
       <button class="pill active" data-sec="ALL" onclick="setIslandFilter('ALL')">全部(40)</button>
       <button class="pill" data-sec="金控" onclick="setIslandFilter('金控')">金控(13)</button>
@@ -189,7 +189,7 @@
         </div>
         <div style="margin-top:4px;display:flex;gap:6px;align-items:center;">
           <span id="rSec" class="sec-badge">金控 · TWSE</span>
-          <span id="rLandmark" style="font-size:11.5px;color:var(--accent);font-weight:700;">摩天雙塔總部</span>
+          <span id="rLandmark" style="font-size:11.5px;color:var(--accent);font-weight:700;">富邦摩天雙塔</span>
         </div>
       </div>
       <div style="text-align:right;">
@@ -208,13 +208,13 @@
     </div>
 
     <div class="info-box">
-      <strong style="color:var(--text-1);">🏛️ 島嶼地標與核心業務：</strong>
+      <strong style="color:var(--text-1);">🏛️ 城市建築群與核心業務：</strong>
       <div id="rDesc" style="margin-top:3px;">--</div>
     </div>
 
     <div class="info-box" id="rShockBox" style="background:var(--bg-card);">
-      <strong id="rShockTitle" style="color:var(--accent);">⚡ 總經壓力測試影響評估：</strong>
-      <div id="rShockText" style="margin-top:3px;">目前為常態基準情境，點擊下方壓力測試按鈕可觀察各金融島嶼的衝擊反應。</div>
+      <strong id="rShockTitle" style="color:var(--accent);">🌦️ 氣候與災害壓力測試評估：</strong>
+      <div id="rShockText" style="margin-top:3px;">目前為晴空晨光基準，點擊下方按鈕可體驗豪雨、強颱巨災、強震襲擊與降息暖陽特效。</div>
     </div>
 
     <a id="rGoMainLink" href="./index.html?stock=2881" class="go-main-btn">
@@ -222,118 +222,117 @@
     </a>
   </section>
 
-  <!-- 底部：總經衝擊模擬器 -->
+  <!-- 底部：天然災害與總經氣候模擬器 -->
   <div class="bottom-bar">
     <div class="sim-box">
-      <strong style="font-size:12.5px;color:var(--accent);">⚡ 情境壓力測試：</strong>
-      <button id="sim-normal" class="btn active" onclick="runShock('normal')">🌤️ 常態基準</button>
-      <button id="sim-cut" class="btn" onclick="runShock('cut')">📉 聯準會降息 2 碼</button>
-      <button id="sim-crash" class="btn" onclick="runShock('crash')">🌊 台股急跌 15%</button>
-      <button id="sim-twd" class="btn" onclick="runShock('twd')">💱 新台幣急升 5%</button>
-      <button id="sim-catastrophe" class="btn" onclick="runShock('catastrophe')">🌀 強颱巨災理賠</button>
+      <strong style="font-size:12.5px;color:var(--accent);">🌦️ 災害與總經情境：</strong>
+      <button id="sim-normal" class="btn active" onclick="runShock('normal')">☀️ 晴空晨光</button>
+      <button id="sim-rain" class="btn" onclick="runShock('rain')">🌧️ 梅雨豪雨（量縮）</button>
+      <button id="sim-typhoon" class="btn" onclick="runShock('typhoon')">🌀 強颱巨災理賠</button>
+      <button id="sim-quake" class="btn" onclick="runShock('quake')">🫨 強震地殼衝擊</button>
+      <button id="sim-ratecut" class="btn" onclick="runShock('ratecut')">🍂 降息暖陽（債市多頭）</button>
     </div>
 
     <div class="log-box" id="simLog">
-      <strong>📡 群島即時監測：</strong>已建立全部 40 座金融生態島礁與跨島資金航道（13 金控、9 銀行、6 保險、12 證券期貨租賃）。
+      <strong>📡 群島城市即時播報：</strong>已建構 40 座多層次城市島礁、12 座跨海石墩拱橋（含行人通勤）、發光六角航道與中央評議燈塔。
     </div>
   </div>
 
 <script>
 const WORKER_URL = "https://twse-realtime.jenny90100304.workers.dev";
 
-// 完整 40 檔台股金融機構資料
+// 完整 40 檔台股金融機構（與主站 100% 一致）
 const STOCKS = [
-  // 金控群島 (13檔) - 西北金控主島群
-  { code:"2881",name:"富邦金",sector:"金控",market:"TWSE",landmark:"富邦摩天雙塔",height:7.6,desc:"台灣壽險與金控獲利龍頭，壽險投資操盤與北富銀財管雙引擎驅動。" },
-  { code:"2882",name:"國泰金",sector:"金控",market:"TWSE",landmark:"國泰置地雙子塔",height:7.4,desc:"國內最大資產管理與壽險金控，國泰人壽搭配國泰世華消金優勢。" },
-  { code:"2891",name:"中信金",sector:"金控",market:"TWSE",landmark:"南港金融總部",height:6.8,desc:"民營銀行獲利王，信用卡與財富管理手續費強勁，兼具台灣人壽。" },
-  { code:"2886",name:"兆豐金",sector:"金控",market:"TWSE",landmark:"公股外匯雙塔",height:6.5,desc:"公股外匯與企金龍頭，美元放款與貿易融資市占領先，配息穩定。" },
-  { code:"2884",name:"玉山金",sector:"金控",market:"TWSE",landmark:"玉山財管雙峰",height:6.1,desc:"消金與財富管理標竿民營金控，信用卡與數位金融滲透率高。" },
-  { code:"2885",name:"元大金",sector:"金控",market:"TWSE",landmark:"ETF 資本雙塔",height:6.2,desc:"證券經紀與 ETF 發行絕對龍頭，受惠主被動 ETF 規模擴張。" },
-  { code:"2883",name:"凱基金",sector:"金控",market:"TWSE",landmark:"凱基多元樞紐",height:5.8,desc:"結合凱基人壽、凱基證券與凱基銀行多元獲利引擎。" },
-  { code:"2887",name:"台新新光金",sector:"金控",market:"TWSE",landmark:"雙子星整合塔",height:5.9,desc:"整合銀行消金財管、大型壽險資產與證券通路三大引擎。" },
-  { code:"2892",name:"第一金",sector:"金控",market:"TWSE",landmark:"一銀企金總部",height:5.7,desc:"公股大型金控，中小企業放款市占居冠，海外據點遍布歐美東協。" },
-  { code:"5880",name:"合庫金",sector:"金控",market:"TWSE",landmark:"全台分行總庫",height:5.6,desc:"全台實體分行據點最多（逾260家）之公股金控，存款基礎龐大。" },
-  { code:"2880",name:"華南金",sector:"金控",market:"TWSE",landmark:"華銀百年總行",height:5.5,desc:"公股金控代表，銀行獲利穩健，活存比結構穩固。" },
-  { code:"2890",name:"永豐金",sector:"金控",market:"TWSE",landmark:"綠能金融雙塔",height:5.4,desc:"銀行與證券雙引擎均衡發展，綠能融資市占領先。" },
-  { code:"2889",name:"國票金",sector:"金控",market:"TWSE",landmark:"貨幣票券中心",height:4.6,desc:"以國際票券為核心之利基型金控，專注票債券交易與短票保證。" },
+  // 金控群島 (13檔) - 西北金控都會群
+  { code:"2881",name:"富邦金",sector:"金控",market:"TWSE",landmark:"富邦摩天雙塔",height:8.2,desc:"台灣壽險與金控獲利龍頭，壽險投資操盤與北富銀財管雙引擎驅動。" },
+  { code:"2882",name:"國泰金",sector:"金控",market:"TWSE",landmark:"國泰置地雙子塔",height:8.0,desc:"國內最大資產管理與壽險金控，國泰人壽搭配國泰世華消金優勢。" },
+  { code:"2891",name:"中信金",sector:"金控",market:"TWSE",landmark:"南港金融園區",height:7.3,desc:"民營銀行獲利王，信用卡與財富管理手續費強勁，兼具台灣人壽。" },
+  { code:"2886",name:"兆豐金",sector:"金控",market:"TWSE",landmark:"公股外匯雙塔",height:7.0,desc:"公股外匯與企金龍頭，美元放款與貿易融資市占領先，配息穩定。" },
+  { code:"2884",name:"玉山金",sector:"金控",market:"TWSE",landmark:"玉山財管雙峰",height:6.6,desc:"消金與財富管理標竿民營金控，信用卡與數位金融滲透率高。" },
+  { code:"2885",name:"元大金",sector:"金控",market:"TWSE",landmark:"ETF 資本雙塔",height:6.7,desc:"證券經紀與 ETF 發行絕對龍頭，受惠主被動 ETF 規模擴張。" },
+  { code:"2883",name:"凱基金",sector:"金控",market:"TWSE",landmark:"凱基多元樞紐",height:6.3,desc:"結合凱基人壽、凱基證券與凱基銀行多元獲利引擎。" },
+  { code:"2887",name:"台新新光金",sector:"金控",market:"TWSE",landmark:"雙子星整合塔",height:6.4,desc:"整合銀行消金財管、大型壽險資產與證券通路三大引擎。" },
+  { code:"2892",name:"第一金",sector:"金控",market:"TWSE",landmark:"一銀企金總部",height:6.1,desc:"公股大型金控，中小企業放款市占居冠，海外據點遍布歐美東協。" },
+  { code:"5880",name:"合庫金",sector:"金控",market:"TWSE",landmark:"全台分行總庫",height:6.0,desc:"全台實體分行據點最多（逾260家）之公股金控，存款基礎龐大。" },
+  { code:"2880",name:"華南金",sector:"金控",market:"TWSE",landmark:"華銀百年總行",height:5.9,desc:"公股金控代表，銀行獲利穩健，活存比結構穩固。" },
+  { code:"2890",name:"永豐金",sector:"金控",market:"TWSE",landmark:"綠能金融雙塔",height:5.8,desc:"銀行與證券雙引擎均衡發展，綠能融資市占領先。" },
+  { code:"2889",name:"國票金",sector:"金控",market:"TWSE",landmark:"貨幣票券中心",height:5.0,desc:"以國際票券為核心之利基型金控，專注票債券交易與短票保證。" },
 
   // 銀行群島 (9檔) - 東北商業銀行島群
-  { code:"5876",name:"上海商銀",sector:"銀行",market:"TWSE",landmark:"兩岸三地金庫",height:5.6,desc:"兩岸三地布局完整之老牌民營銀行，外幣放款比重高。" },
-  { code:"2801",name:"彰銀",sector:"銀行",market:"TWSE",landmark:"百年公股圓頂行",height:5.2,desc:"百年公股商業銀行，存放款業務結構純粹，利差穩定。" },
-  { code:"2812",name:"台中銀",sector:"銀行",market:"TWSE",landmark:"中台灣企金堡",height:4.9,desc:"深耕大台中地區中小企業與自營商金融，放款利差穩健。" },
-  { code:"2834",name:"臺企銀",sector:"銀行",market:"TWSE",landmark:"中小企專業行",height:4.8,desc:"唯一公股中小企業專業銀行，政策性專案貸款比重高。" },
-  { code:"2838",name:"聯邦銀",sector:"銀行",market:"TWSE",landmark:"消金信用卡殿",height:4.6,desc:"消費金融與信用卡發卡活躍之民營商業銀行。" },
-  { code:"2845",name:"遠東銀",sector:"銀行",market:"TWSE",landmark:"遠東集團金庫",height:4.5,desc:"遠東集團旗下商業銀行，結合集團零售生態圈發展消金與聯貸。" },
-  { code:"2897",name:"王道銀行",sector:"銀行",market:"TWSE",landmark:"原生數位雲殿",height:4.4,desc:"台灣首家原生數位銀行，企金放款與華美銀轉投資貢獻核心獲利。" },
-  { code:"2836",name:"高雄銀",sector:"銀行",market:"TWSE",landmark:"南台灣港都行",height:4.2,desc:"高雄市政府為最大股東之區域商業銀行，深耕南台灣公共工程。" },
-  { code:"2849",name:"安泰銀",sector:"銀行",market:"TWSE",landmark:"企業聯貸中心",height:4.1,desc:"聚焦利基型企業聯貸、財務顧問與高資產財管之中型商銀。" },
+  { code:"5876",name:"上海商銀",sector:"銀行",market:"TWSE",landmark:"兩岸三地金庫",height:6.0,desc:"兩岸三地布局完整之老牌民營銀行，外幣放款比重高。" },
+  { code:"2801",name:"彰銀",sector:"銀行",market:"TWSE",landmark:"百年公股圓頂行",height:5.6,desc:"百年公股商業銀行，存放款業務結構純粹，利差穩定。" },
+  { code:"2812",name:"台中銀",sector:"銀行",market:"TWSE",landmark:"中台灣企金堡",height:5.3,desc:"深耕大台中地區中小企業與自營商金融，放款利差穩健。" },
+  { code:"2834",name:"臺企銀",sector:"銀行",market:"TWSE",landmark:"中小企專業行",height:5.2,desc:"唯一公股中小企業專業銀行，政策性專案貸款比重高。" },
+  { code:"2838",name:"聯邦銀",sector:"銀行",market:"TWSE",landmark:"消金信用卡殿",height:5.0,desc:"消費金融與信用卡發卡活躍之民營商業銀行。" },
+  { code:"2845",name:"遠東銀",sector:"銀行",market:"TWSE",landmark:"遠東集團金庫",height:4.9,desc:"遠東集團旗下商業銀行，結合集團零售生態圈發展消金與聯貸。" },
+  { code:"2897",name:"王道銀行",sector:"銀行",market:"TWSE",landmark:"原生數位雲殿",height:4.8,desc:"台灣首家原生數位銀行，企金放款與華美銀轉投資貢獻核心獲利。" },
+  { code:"2836",name:"高雄銀",sector:"銀行",market:"TWSE",landmark:"南台灣港都行",height:4.6,desc:"高雄市政府為最大股東之區域商業銀行，深耕南台灣公共工程。" },
+  { code:"2849",name:"安泰銀",sector:"銀行",market:"TWSE",landmark:"企業聯貸中心",height:4.5,desc:"聚焦利基型企業聯貸、財務顧問與高資產財管之中型商銀。" },
 
   // 保險群島 (6檔) - 東南產再保燈塔群
-  { code:"2850",name:"新產",sector:"保險",market:"TWSE",landmark:"新光產險燈塔",height:5.4,desc:"產險業獲利績優生，車險市占居前，核保綜合率長期領先同業。" },
-  { code:"2851",name:"中再保",sector:"保險",market:"TWSE",landmark:"亞太再保要塞",height:5.1,desc:"台灣唯一本土專業再保險公司，承接國內外產壽險分出業務。" },
-  { code:"2832",name:"台產",sector:"保險",market:"TWSE",landmark:"核保紀律燈塔",height:4.8,desc:"核保紀律嚴謹之老牌產險公司，商業火險與工程險專業度高。" },
-  { code:"2816",name:"旺旺保",sector:"保險",market:"TWSE",landmark:"旺旺產險總部",height:4.6,desc:"國內主要產物保險公司，車險與火險市占穩固。" },
-  { code:"2852",name:"第一保",sector:"保險",market:"TWSE",landmark:"老牌產險燈塔",height:4.5,desc:"老牌產物保險公司，財務結構穩健且流動資產充裕。" },
-  { code:"5878",name:"台名",sector:"保險",market:"TPEx",landmark:"保經通路燈塔",height:4.0,desc:"上櫃保險經紀人龍頭，輕資產營運模式，賺取首年與續期佣金。" },
+  { code:"2850",name:"新產",sector:"保險",market:"TWSE",landmark:"新光產險燈塔",height:5.8,desc:"產險業獲利績優生，車險市占居前，核保綜合率長期領先同業。" },
+  { code:"2851",name:"中再保",sector:"保險",market:"TWSE",landmark:"亞太再保要塞",height:5.5,desc:"台灣唯一本土專業再保險公司，承接國內外產壽險分出業務。" },
+  { code:"2832",name:"台產",sector:"保險",market:"TWSE",landmark:"核保紀律燈塔",height:5.2,desc:"核保紀律嚴謹之老牌產險公司，商業火險與工程險專業度高。" },
+  { code:"2816",name:"旺旺保",sector:"保險",market:"TWSE",landmark:"旺旺產險總部",height:5.0,desc:"國內主要產物保險公司，車險與火險市占穩固。" },
+  { code:"2852",name:"第一保",sector:"保險",market:"TWSE",landmark:"老牌產險燈塔",height:4.9,desc:"老牌產物保險公司，財務結構穩健且流動資產充裕。" },
+  { code:"5878",name:"台名",sector:"保險",market:"TPEx",landmark:"保經通路燈塔",height:4.4,desc:"上櫃保險經紀人龍頭，輕資產營運模式，賺取首年與續期佣金。" },
 
   // 證券期貨租賃群島 (12檔) - 西南資本交易島群
-  { code:"5871",name:"中租-KY",sector:"證券期貨",market:"TWSE",landmark:"東協租賃巨塔",height:6.6,desc:"台灣與東協中小企業融資租賃龍頭，橫跨台灣、中國大陸與東協。" },
-  { code:"6005",name:"群益證",sector:"證券期貨",market:"TWSE",landmark:"複委託交易塔",height:5.3,desc:"大型獨立綜合券商，經紀市占穩居前五大，複委託與財管均衡。" },
-  { code:"2855",name:"統一證",sector:"證券期貨",market:"TWSE",landmark:"自營操盤中心",height:5.1,desc:"獨立大型綜合券商，自營操盤績效彈性高，且為統一投信大股東。" },
-  { code:"6023",name:"元大期",sector:"證券期貨",market:"TPEx",landmark:"期貨夜盤龍頭",height:5.0,desc:"台灣期貨商絕對龍頭，受惠期貨夜盤交易量成長與保證金利息。" },
-  { code:"6024",name:"群益期",sector:"證券期貨",market:"TWSE",landmark:"海外期貨樞紐",height:4.8,desc:"國內前二大期貨商，海外期貨經紀市占高，槓桿交易業務成長。" },
-  { code:"2820",name:"華票",sector:"證券期貨",market:"TWSE",landmark:"短票資金池",height:4.7,desc:"台灣票券金融龍頭之一，核心為商業本票保證與票債券養券利差。" },
-  { code:"6016",name:"康和證",sector:"證券期貨",market:"TPEx",landmark:"權證造市中心",height:4.3,desc:"上櫃綜合證券商，積極發展權證造市、債券承銷與財富管理。" },
-  { code:"6026",name:"福邦證",sector:"證券期貨",market:"TPEx",landmark:"IPO 承銷創投",height:4.2,desc:"以 IPO/SPO 承銷、興櫃輔導與創投（VC）投資見長之上櫃券商。" },
-  { code:"6021",name:"美好證",sector:"證券期貨",market:"TPEx",landmark:"高資產家辦館",height:4.1,desc:"聚焦高資產客戶財富管理、海外債券與家族辦公室服務。" },
-  { code:"6015",name:"宏遠證",sector:"證券期貨",market:"TPEx",landmark:"綜合經紀券商",height:3.9,desc:"中小型上櫃綜合證券商，以傳統經紀業務與自營操作為主。" },
-  { code:"6020",name:"大展證",sector:"證券期貨",market:"TPEx",landmark:"精緻自營券商",height:3.8,desc:"專業中型上櫃券商，股本精簡，營運聚焦經紀與自有資金投資。" },
-  { code:"5864",name:"致和證",sector:"證券期貨",market:"TPEx",landmark:"南台灣自營塔",height:3.8,desc:"南部起家之上櫃綜合券商，自營投資部位佔淨值比重高。" }
+  { code:"5871",name:"中租-KY",sector:"證券期貨",market:"TWSE",landmark:"東協租賃巨塔",height:7.0,desc:"台灣與東協中小企業融資租賃龍頭，橫跨台灣、中國大陸與東協。" },
+  { code:"6005",name:"群益證",sector:"證券期貨",market:"TWSE",landmark:"複委託交易塔",height:5.7,desc:"大型獨立綜合券商，經紀市占穩居前五大，複委託與財管均衡。" },
+  { code:"2855",name:"統一證",sector:"證券期貨",market:"TWSE",landmark:"自營操盤中心",height:5.5,desc:"獨立大型綜合券商，自營操盤績效彈性高，且為統一投信大股東。" },
+  { code:"6023",name:"元大期",sector:"證券期貨",market:"TPEx",landmark:"期貨夜盤龍頭",height:5.4,desc:"台灣期貨商絕對龍頭，受惠期貨夜盤交易量成長與保證金利息。" },
+  { code:"6024",name:"群益期",sector:"證券期貨",market:"TWSE",landmark:"海外期貨樞紐",height:5.2,desc:"國內前二大期貨商，海外期貨經紀市占高，槓桿交易業務成長。" },
+  { code:"2820",name:"華票",sector:"證券期貨",market:"TWSE",landmark:"短票資金池",height:5.1,desc:"台灣票券金融龍頭之一，核心為商業本票保證與票債券養券利差。" },
+  { code:"6016",name:"康和證",sector:"證券期貨",market:"TPEx",landmark:"權證造市中心",height:4.7,desc:"上櫃綜合證券商，積極發展權證造市、債券承銷與財富管理。" },
+  { code:"6026",name:"福邦證",sector:"證券期貨",market:"TPEx",landmark:"IPO 承銷創投",height:4.6,desc:"以 IPO/SPO 承銷、興櫃輔導與創投（VC）投資見長之上櫃券商。" },
+  { code:"6021",name:"美好證",sector:"證券期貨",market:"TPEx",landmark:"高資產家辦館",height:4.5,desc:"聚焦高資產客戶財富管理、海外債券與家族辦公室服務。" },
+  { code:"6015",name:"宏遠證",sector:"證券期貨",market:"TPEx",landmark:"綜合經紀券商",height:4.3,desc:"中小型上櫃綜合證券商，以傳統經紀業務與自營操作為主。" },
+  { code:"6020",name:"大展證",sector:"證券期貨",market:"TPEx",landmark:"精緻自營券商",height:4.2,desc:"專業中型上櫃券商，股本精簡，營運聚焦經紀與自有資金投資。" },
+  { code:"5864",name:"致和證",sector:"證券期貨",market:"TPEx",landmark:"南台灣自營塔",height:4.2,desc:"南部起家之上櫃綜合券商，自營投資部位佔淨值比重高。" }
 ];
 
-// 明亮溫暖大地色系建築配色
+// 明亮溫暖大地城市建築配色
 const SECTOR_PALETTE = {
-  "金控": { wall: 0xb45309, roof: 0xf59e0b, trim: 0xfef3c7 },      // 暖金琥珀雙塔
-  "銀行": { wall: 0x3f6212, roof: 0x84cc16, trim: 0xecfccb },      // 橄欖翠綠圓頂行
-  "保險": { wall: 0x9a3412, roof: 0xf97316, trim: 0xffedd5 },      // 赤陶磚紅燈塔
-  "證券期貨": { wall: 0x78552b, roof: 0xd97706, trim: 0xfef3c7 }   // 胡桃焦糖交易塔
+  "金控": { wall: 0xb45309, roof: 0xf59e0b, glass: 0x38bdf8, sub: 0xd6c7b2 },      // 暖金琥珀＋天藍玻璃帷幕
+  "銀行": { wall: 0x3f6212, roof: 0x84cc16, glass: 0xbef264, sub: 0xcbd5c0 },      // 橄欖翠綠＋古典圓頂
+  "保險": { wall: 0x9a3412, roof: 0xf97316, glass: 0xfed7aa, sub: 0xdccbc0 },      // 赤陶磚紅＋燈塔光室
+  "證券期貨": { wall: 0x78552b, roof: 0xd97706, glass: 0xfde68a, sub: 0xd5cbb8 }   // 胡桃焦糖＋交易所玻璃
 };
 
-// 計算 40 座島嶼的自然群島有機座標（分四大生態群島，錯落有致不重疊）
-function computeOrganicArchipelago() {
+// 計算 40 座城市群島座標（兼顧有機錯落與橋梁跨距美感）
+function computeCityArchipelago() {
   const clusters = {
-    "金控": { cx: -27, cz: -20, cols: 4, sx: 12.8, sz: 11.8 },
-    "銀行": { cx:  26, cz: -19, cols: 3, sx: 13.0, sz: 12.0 },
-    "保險": { cx:  25, cz:  19, cols: 3, sx: 13.0, sz: 12.2 },
-    "證券期貨": { cx: -27, cz: 19, cols: 4, sx: 12.8, sz: 11.8 }
+    "金控": { cx: -29, cz: -22, cols: 4, sx: 13.5, sz: 12.5 },
+    "銀行": { cx:  28, cz: -20, cols: 3, sx: 13.8, sz: 12.8 },
+    "保險": { cx:  27, cz:  20, cols: 3, sx: 13.8, sz: 12.8 },
+    "證券期貨": { cx: -29, cz: 21, cols: 4, sx: 13.5, sz: 12.5 }
   };
   const counters = { "金控": 0, "銀行": 0, "保險": 0, "證券期貨": 0 };
 
-  STOCKS.forEach((s, globalIdx) => {
+  STOCKS.forEach((s, idx) => {
     const c = clusters[s.sector];
     const i = counters[s.sector]++;
     const row = Math.floor(i / c.cols);
     const col = i % c.cols;
     const totalRows = Math.ceil(STOCKS.filter(x => x.sector === s.sector).length / c.cols);
-    // 加入自然曲線偏移，營造真實群島海灣感
-    const jitterX = Math.sin(globalIdx * 1.7) * 1.4;
-    const jitterZ = Math.cos(globalIdx * 2.1) * 1.4;
-    s.x = c.cx + (col - (c.cols - 1) / 2) * c.sx + ((row % 2) * 2.6 - 1.3) + jitterX;
+    const jitterX = Math.sin(idx * 1.6) * 1.1;
+    const jitterZ = Math.cos(idx * 2.0) * 1.1;
+    s.x = c.cx + (col - (c.cols - 1) / 2) * c.sx + ((row % 2) * 2.2 - 1.1) + jitterX;
     s.z = c.cz + (row - (totalRows - 1) / 2) * c.sz + jitterZ;
-    s.seed = globalIdx * 0.73;
+    s.seed = idx * 0.79;
   });
 }
-computeOrganicArchipelago();
+computeCityArchipelago();
 
-// Three.js 場景初始化（晴空晨光大地海灣）
+// Three.js 場景初始化（明亮晴空晨光海灣）
 const container = document.getElementById("canvas-container");
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xeae3d2);
-scene.fog = new THREE.FogExp2(0xeae3d2, 0.0046);
+scene.fog = new THREE.FogExp2(0xeae3d2, 0.0042);
 
-const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 500);
-camera.position.set(0, 58, 84);
+const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 550);
+camera.position.set(0, 56, 86);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -346,287 +345,498 @@ const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.06;
 controls.maxPolarAngle = Math.PI / 2.12;
-controls.minDistance = 16;
-controls.maxDistance = 155;
+controls.minDistance = 12;
+controls.maxDistance = 165;
 controls.autoRotate = true;
-controls.autoRotateSpeed = 0.4;
+controls.autoRotateSpeed = 0.35;
 
-// 明亮暖陽光影系統
+// 光照系統（預設晴空晨光）
 const ambientLight = new THREE.AmbientLight(0xfffaf0, 0.85);
 scene.add(ambientLight);
 
-const sunLight = new THREE.DirectionalLight(0xfff2d6, 1.0);
-sunLight.position.set(50, 82, 45);
+const sunLight = new THREE.DirectionalLight(0xfff2d6, 1.05);
+sunLight.position.set(55, 85, 48);
 sunLight.castShadow = true;
 sunLight.shadow.mapSize.width = 2048;
 sunLight.shadow.mapSize.height = 2048;
 sunLight.shadow.camera.near = 10;
-sunLight.shadow.camera.far = 220;
-const shadowBound = 75;
-sunLight.shadow.camera.left = -shadowBound;
-sunLight.shadow.camera.right = shadowBound;
-sunLight.shadow.camera.top = shadowBound;
-sunLight.shadow.camera.bottom = -shadowBound;
+sunLight.shadow.camera.far = 230;
+const sb = 80;
+sunLight.shadow.camera.left = -sb;
+sunLight.shadow.camera.right = sb;
+sunLight.shadow.camera.top = sb;
+sunLight.shadow.camera.bottom = -sb;
 scene.add(sunLight);
 
-const hemiLight = new THREE.HemisphereLight(0xfffbeb, 0xc7bba4, 0.48);
+const hemiLight = new THREE.HemisphereLight(0xfffbeb, 0xc7bba4, 0.5);
 scene.add(hemiLight);
 
-// 動態波光海面（帶頂點波動與柔和青碧沙灣色）
-const seaGeo = new THREE.PlaneGeometry(380, 380, 64, 64);
+// 動態波光海面
+const seaGeo = new THREE.PlaneGeometry(400, 400, 72, 72);
 seaGeo.rotateX(-Math.PI / 2);
 const seaBaseY = new Float32Array(seaGeo.attributes.position.count);
 for (let i = 0; i < seaGeo.attributes.position.count; i++) {
   seaBaseY[i] = seaGeo.attributes.position.getY(i);
 }
 const seaMat = new THREE.MeshStandardMaterial({
-  color: 0x9ec5be, // 清透溫潤青碧海灣色，襯托暖沙金島礁
-  roughness: 0.35,
-  metalness: 0.12,
+  color: 0x93c5be,
+  roughness: 0.32,
+  metalness: 0.14,
   flatShading: true
 });
 const seaMesh = new THREE.Mesh(seaGeo, seaMat);
-seaMesh.position.y = -0.35;
+seaMesh.position.y = -0.4;
 seaMesh.receiveShadow = true;
 scene.add(seaMesh);
 
-// 中央六角航道樞紐羅盤（原本漂亮群島的核心視覺元素）
-const hubGroup = new THREE.Group();
-const hubHex1 = new THREE.Mesh(
-  new THREE.CylinderGeometry(5.5, 6.2, 0.5, 6),
-  new THREE.MeshStandardMaterial({ color: 0xe6dcc8, roughness: 0.8 })
+// 中央個人特色地標：「金融消費評議與產險理賠監理燈塔島 (FOI Research Hub)」
+const centerHub = new THREE.Group();
+const hubRock = new THREE.Mesh(
+  new THREE.CylinderGeometry(5.6, 6.8, 0.9, 8),
+  new THREE.MeshStandardMaterial({ color: 0x8c7b65, roughness: 0.9, flatShading: true })
 );
-hubHex1.position.y = -0.1;
-hubHex1.receiveShadow = true;
-hubGroup.add(hubHex1);
+hubRock.position.y = -0.15;
+hubRock.receiveShadow = true;
+centerHub.add(hubRock);
 
-const hubRing = new THREE.Mesh(
-  new THREE.RingGeometry(4.2, 4.9, 6),
-  new THREE.MeshBasicMaterial({ color: 0xb45309, side: THREE.DoubleSide })
+const hubLawn = new THREE.Mesh(
+  new THREE.CylinderGeometry(4.6, 5.2, 0.4, 8),
+  new THREE.MeshStandardMaterial({ color: 0x8ea66b, roughness: 0.85 })
 );
-hubRing.rotation.x = -Math.PI / 2;
-hubRing.position.y = 0.18;
-hubGroup.add(hubRing);
+hubLawn.position.y = 0.45;
+centerHub.add(hubLawn);
 
-const hubCrystal = new THREE.Mesh(
-  new THREE.OctahedronGeometry(1.3, 0),
-  new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.35, roughness: 0.2 })
+const hubHexNode = new THREE.Mesh(
+  new THREE.RingGeometry(4.9, 5.45, 6),
+  new THREE.MeshBasicMaterial({ color: 0xd97706, side: THREE.DoubleSide })
 );
-hubCrystal.position.y = 2.4;
-hubGroup.add(hubCrystal);
-scene.add(hubGroup);
+hubHexNode.rotation.x = -Math.PI / 2;
+hubHexNode.position.y = 0.32;
+centerHub.add(hubHexNode);
 
-// 建造 40 座多層次有機島礁、沙灘、植栽與客製地標建築
+// 中央燈塔建築（象徵金融消費評議中心監理視野）
+const lighthouseBase = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.1, 1.65, 5.5, 10),
+  new THREE.MeshStandardMaterial({ color: 0xfdfbf7, roughness: 0.4 })
+);
+lighthouseBase.position.y = 3.3;
+lighthouseBase.castShadow = true;
+centerHub.add(lighthouseBase);
+
+const lighthouseStripe = new THREE.Mesh(
+  new THREE.CylinderGeometry(1.28, 1.45, 1.4, 10),
+  new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.4 })
+);
+lighthouseStripe.position.y = 3.3;
+centerHub.add(lighthouseStripe);
+
+const lighthouseDome = new THREE.Mesh(
+  new THREE.ConeGeometry(1.25, 1.2, 10),
+  new THREE.MeshStandardMaterial({ color: 0x9a3412, roughness: 0.35 })
+);
+lighthouseDome.position.y = 6.6;
+centerHub.add(lighthouseDome);
+
+// 旋轉探照燈光束
+const beaconBeamGroup = new THREE.Group();
+beaconBeamGroup.position.y = 5.8;
+const beamGeo = new THREE.ConeGeometry(2.2, 16, 16, 1, true);
+beamGeo.translate(0, -8, 0);
+beamGeo.rotateX(Math.PI / 2);
+const beamMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.18, side: THREE.DoubleSide, depthWrite: false });
+const beamMesh1 = new THREE.Mesh(beamGeo, beamMat);
+const beamMesh2 = new THREE.Mesh(beamGeo, beamMat);
+beamMesh2.rotation.y = Math.PI;
+beaconBeamGroup.add(beamMesh1, beamMesh2);
+centerHub.add(beaconBeamGroup);
+scene.add(centerHub);
+
+const hubLbl = document.createElement("div");
+hubLbl.className = "label-3d";
+hubLbl.style.background = "#78350f";
+hubLbl.style.color = "#fef3c7";
+hubLbl.textContent = "⚖️ 金融評議與風險燈塔";
+labelsLayer.appendChild(hubLbl);
+
+// 建立多層次城市島嶼（岩石基座 + 沙灘 + 綠地 + 城市副樓群 + 玻璃帷幕主地標）
 const clickableMeshes = [];
 const stockVisuals = {};
-const labelsLayer = document.getElementById("labels-layer");
 
-function createTree(x, y, z, scale = 1) {
-  const tree = new THREE.Group();
+function createCityTree(x, y, z, s = 1) {
+  const g = new THREE.Group();
   const trunk = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.12 * scale, 0.18 * scale, 0.6 * scale, 5),
+    new THREE.CylinderGeometry(0.1 * s, 0.16 * s, 0.5 * s, 5),
     new THREE.MeshStandardMaterial({ color: 0x78552b, roughness: 0.9 })
   );
-  trunk.position.y = 0.3 * scale;
-  tree.add(trunk);
-
-  const crown = new THREE.Mesh(
-    new THREE.DodecahedronGeometry(0.55 * scale, 0),
-    new THREE.MeshStandardMaterial({ color: 0x658345, roughness: 0.85, flatShading: true })
+  trunk.position.y = 0.25 * s;
+  const leaves = new THREE.Mesh(
+    new THREE.DodecahedronGeometry(0.48 * s, 0),
+    new THREE.MeshStandardMaterial({ color: 0x5f7d40, roughness: 0.85, flatShading: true })
   );
-  crown.position.y = 0.85 * scale;
-  crown.castShadow = true;
-  tree.add(crown);
-
-  tree.position.set(x, y, z);
-  return tree;
+  leaves.position.y = 0.72 * s;
+  leaves.castShadow = true;
+  g.add(trunk, leaves);
+  g.position.set(x, y, z);
+  return g;
 }
 
 STOCKS.forEach(s => {
   const pal = SECTOR_PALETTE[s.sector];
-  const islandGroup = new THREE.Group();
-  islandGroup.position.set(s.x, 0, s.z);
+  const group = new THREE.Group();
+  group.position.set(s.x, 0, s.z);
 
-  // 1. 淺灘浪花環
-  const foamRing = new THREE.Mesh(
-    new THREE.RingGeometry(3.85, 4.35, 16),
-    new THREE.MeshBasicMaterial({ color: 0xf7f4eb, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
+  // 1. 海底礁岩基座層
+  const rockMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(4.1, 4.8, 0.65, 9),
+    new THREE.MeshStandardMaterial({ color: 0x8f816c, roughness: 0.92, flatShading: true })
   );
-  foamRing.rotation.x = -Math.PI / 2;
-  foamRing.position.y = -0.25;
-  islandGroup.add(foamRing);
+  rockMesh.position.y = -0.22;
+  rockMesh.rotation.y = s.seed;
+  rockMesh.receiveShadow = true;
+  rockMesh.userData = { stock: s };
+  group.add(rockMesh);
+  clickableMeshes.push(rockMesh);
 
-  // 2. 暖沙海灘層（低多邊形有機島礁）
-  const sandGeo = new THREE.CylinderGeometry(3.5, 4.1, 0.55, 9);
-  const sandMat = new THREE.MeshStandardMaterial({ color: 0xe6d7b9, roughness: 0.9, flatShading: true });
-  const sandMesh = new THREE.Mesh(sandGeo, sandMat);
-  sandMesh.position.y = -0.05;
-  sandMesh.rotation.y = s.seed;
+  // 2. 暖沙海灘層
+  const sandMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(3.65, 4.15, 0.45, 9),
+    new THREE.MeshStandardMaterial({ color: 0xe6d7b9, roughness: 0.88, flatShading: true })
+  );
+  sandMesh.position.y = 0.15;
+  sandMesh.rotation.y = s.seed * 1.3;
   sandMesh.receiveShadow = true;
   sandMesh.castShadow = true;
   sandMesh.userData = { stock: s };
-  islandGroup.add(sandMesh);
+  group.add(sandMesh);
   clickableMeshes.push(sandMesh);
 
-  // 3. 苔綠草地丘陵層
-  const turfGeo = new THREE.CylinderGeometry(2.85, 3.35, 0.45, 8);
-  const turfMat = new THREE.MeshStandardMaterial({ color: 0x9ab078, roughness: 0.85, flatShading: true });
-  const turfMesh = new THREE.Mesh(turfGeo, turfMat);
-  turfMesh.position.y = 0.35;
-  turfMesh.rotation.y = s.seed * 1.4;
-  turfMesh.receiveShadow = true;
-  turfMesh.userData = { stock: s };
-  islandGroup.add(turfMesh);
-  clickableMeshes.push(turfMesh);
+  // 3. 城市公園綠地層 + 發光六角節點邊框
+  const parkMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(3.15, 3.55, 0.35, 8),
+    new THREE.MeshStandardMaterial({ color: 0x96ad74, roughness: 0.85, flatShading: true })
+  );
+  parkMesh.position.y = 0.45;
+  parkMesh.receiveShadow = true;
+  parkMesh.userData = { stock: s };
+  group.add(parkMesh);
+  clickableMeshes.push(parkMesh);
 
-  // 4. 島嶼自然植栽小樹（每座島 2~3 棵錯落樹木）
-  islandGroup.add(createTree(-2.0, 0.55, 1.3, 0.95));
-  islandGroup.add(createTree(2.1, 0.55, -1.1, 0.8));
-  if (s.height > 5.5) islandGroup.add(createTree(-1.6, 0.55, -1.6, 1.05));
+  const hexNode = new THREE.Mesh(
+    new THREE.RingGeometry(3.25, 3.5, 6),
+    new THREE.MeshBasicMaterial({ color: pal.roof, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
+  );
+  hexNode.rotation.x = -Math.PI / 2;
+  hexNode.position.y = 0.39;
+  group.add(hexNode);
 
-  // 5. 客製化產業地標建築
-  const wallMat = new THREE.MeshStandardMaterial({ color: pal.wall, roughness: 0.38, metalness: 0.18 });
-  const roofMat = new THREE.MeshStandardMaterial({ color: pal.roof, roughness: 0.3, metalness: 0.25 });
-  const trimMat = new THREE.MeshStandardMaterial({ color: pal.trim, roughness: 0.4 });
+  // 4. 城市副樓群（營造金融特區天際線層次感）
+  const subMat = new THREE.MeshStandardMaterial({ color: pal.sub, roughness: 0.55 });
+  const sub1 = new THREE.Mesh(new THREE.BoxGeometry(1.15, s.height * 0.42, 1.15), subMat);
+  sub1.position.set(-1.75, 0.6 + (s.height * 0.42) / 2, -1.1);
+  sub1.castShadow = true;
+  group.add(sub1);
+
+  const sub2 = new THREE.Mesh(new THREE.BoxGeometry(1.0, s.height * 0.34, 1.25), subMat);
+  sub2.position.set(1.85, 0.6 + (s.height * 0.34) / 2, 1.25);
+  sub2.castShadow = true;
+  group.add(sub2);
+
+  // 城市行道樹
+  group.add(createCityTree(-2.1, 0.6, 1.45, 0.9));
+  group.add(createCityTree(2.0, 0.6, -1.5, 0.85));
+
+  // 5. 專屬客製主地標建築（含玻璃帷幕層與頂部結構）
+  const wallMat = new THREE.MeshStandardMaterial({ color: pal.wall, roughness: 0.35, metalness: 0.22 });
+  const roofMat = new THREE.MeshStandardMaterial({ color: pal.roof, roughness: 0.28, metalness: 0.28 });
+  const glassMat = new THREE.MeshStandardMaterial({ color: pal.glass, roughness: 0.15, metalness: 0.45 });
 
   if (s.sector === "金控") {
-    // 金控：摩天雙塔＋空中連廊
+    // 金控：玻璃帷幕摩天雙塔＋空中天橋＋塔頂天線
     const h1 = s.height;
-    const t1 = new THREE.Mesh(new THREE.BoxGeometry(1.45, h1, 1.45), wallMat);
-    t1.position.set(-0.65, 0.55 + h1 / 2, 0);
+    const t1 = new THREE.Mesh(new THREE.BoxGeometry(1.5, h1, 1.5), wallMat);
+    t1.position.set(-0.55, 0.6 + h1 / 2, -0.15);
     t1.castShadow = true;
     t1.userData = { stock: s };
-    islandGroup.add(t1);
+    group.add(t1);
     clickableMeshes.push(t1);
+
+    // 玻璃帷幕外框帶
+    const glassBelt = new THREE.Mesh(new THREE.BoxGeometry(1.56, h1 * 0.68, 1.56), glassMat);
+    glassBelt.position.set(-0.55, 0.6 + h1 * 0.52, -0.15);
+    group.add(glassBelt);
 
     const h2 = s.height * 0.76;
     const t2 = new THREE.Mesh(new THREE.BoxGeometry(1.25, h2, 1.25), roofMat);
-    t2.position.set(0.85, 0.55 + h2 / 2, 0.35);
+    t2.position.set(0.95, 0.6 + h2 / 2, 0.45);
     t2.castShadow = true;
     t2.userData = { stock: s };
-    islandGroup.add(t2);
+    group.add(t2);
     clickableMeshes.push(t2);
 
-    // 塔頂天線與空中連廊
-    const bridge = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.3, 0.5), trimMat);
-    bridge.position.set(0.1, 0.55 + h2 * 0.65, 0.15);
-    islandGroup.add(bridge);
+    const skyBridge = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.32, 0.55), glassMat);
+    skyBridge.position.set(0.2, 0.6 + h2 * 0.68, 0.15);
+    group.add(skyBridge);
 
-    const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.12, 1.1, 6), trimMat);
-    spire.position.set(-0.65, 0.55 + h1 + 0.55, 0);
-    islandGroup.add(spire);
+    const antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.1, 1.2, 6), roofMat);
+    antenna.position.set(-0.55, 0.6 + h1 + 0.6, -0.15);
+    group.add(antenna);
   } else if (s.sector === "銀行") {
-    // 銀行：古典八角柱金庫＋圓頂
+    // 銀行：古典八角柱金庫＋玻璃穹頂
     const h = s.height;
     const body = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.7, h, 8), wallMat);
-    body.position.set(0, 0.55 + h / 2, 0);
+    body.position.set(0, 0.6 + h / 2, 0);
     body.castShadow = true;
     body.userData = { stock: s };
-    islandGroup.add(body);
+    group.add(body);
     clickableMeshes.push(body);
 
-    const cornice = new THREE.Mesh(new THREE.CylinderGeometry(1.65, 1.65, 0.25, 8), trimMat);
-    cornice.position.set(0, 0.55 + h, 0);
-    islandGroup.add(cornice);
+    const glassBand = new THREE.Mesh(new THREE.CylinderGeometry(1.52, 1.58, h * 0.55, 8), glassMat);
+    glassBand.position.set(0, 0.6 + h * 0.52, 0);
+    group.add(glassBand);
 
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(1.25, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), roofMat);
-    dome.position.set(0, 0.55 + h + 0.1, 0);
-    islandGroup.add(dome);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(1.3, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), roofMat);
+    dome.position.set(0, 0.6 + h, 0);
+    group.add(dome);
   } else if (s.sector === "保險") {
-    // 保險：海灣守護燈塔＋發光燈室
+    // 保險：海灣守護燈塔＋發光玻璃燈室
     const h = s.height;
     const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.55, h, 8), wallMat);
-    tower.position.set(0, 0.55 + h / 2, 0);
+    tower.position.set(0, 0.6 + h / 2, 0);
     tower.castShadow = true;
     tower.userData = { stock: s };
-    islandGroup.add(tower);
+    group.add(tower);
     clickableMeshes.push(tower);
 
-    const lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.75, 8), trimMat);
-    lantern.position.set(0, 0.55 + h + 0.35, 0);
-    islandGroup.add(lantern);
+    const lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.85, 8), glassMat);
+    lantern.position.set(0, 0.6 + h + 0.4, 0);
+    group.add(lantern);
 
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(1.05, 0.8, 8), roofMat);
-    cap.position.set(0, 0.55 + h + 1.1, 0);
-    islandGroup.add(cap);
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(1.1, 0.85, 8), roofMat);
+    cap.position.set(0, 0.6 + h + 1.2, 0);
+    group.add(cap);
   } else {
-    // 證券期貨租賃：階梯成長交易塔
+    // 證券期貨租賃：階梯交易總部＋頂部交易所光環
     const h = s.height;
     const lower = new THREE.Mesh(new THREE.BoxGeometry(2.05, h * 0.58, 2.05), wallMat);
-    lower.position.set(0, 0.55 + (h * 0.58) / 2, 0);
+    lower.position.set(0, 0.6 + (h * 0.58) / 2, 0);
     lower.castShadow = true;
     lower.userData = { stock: s };
-    islandGroup.add(lower);
+    group.add(lower);
     clickableMeshes.push(lower);
 
-    const upper = new THREE.Mesh(new THREE.BoxGeometry(1.3, h * 0.48, 1.3), roofMat);
-    upper.position.set(0, 0.55 + h * 0.58 + (h * 0.48) / 2, 0);
-    upper.castShadow = true;
-    upper.userData = { stock: s };
-    islandGroup.add(upper);
-    clickableMeshes.push(upper);
+    const midGlass = new THREE.Mesh(new THREE.BoxGeometry(1.65, h * 0.25, 1.65), glassMat);
+    midGlass.position.set(0, 0.6 + h * 0.58 + (h * 0.25) / 2, 0);
+    group.add(midGlass);
+
+    const topBox = new THREE.Mesh(new THREE.BoxGeometry(1.25, h * 0.28, 1.25), roofMat);
+    topBox.position.set(0, 0.6 + h * 0.83 + (h * 0.28) / 2, 0);
+    topBox.castShadow = true;
+    topBox.userData = { stock: s };
+    group.add(topBox);
+    clickableMeshes.push(topBox);
   }
 
-  // 6. 情境狀態光環（平常隱藏；選中時亮琥珀環、衝擊受創亮紅環、受惠/抗跌亮綠環）
+  // 6. 選中與情境光環
   const auraRing = new THREE.Mesh(
-    new THREE.RingGeometry(4.2, 4.75, 24),
+    new THREE.RingGeometry(4.45, 5.05, 24),
     new THREE.MeshBasicMaterial({ color: 0xb45309, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
   );
   auraRing.rotation.x = -Math.PI / 2;
-  auraRing.position.y = -0.15;
+  auraRing.position.y = -0.1;
   auraRing.visible = false;
-  islandGroup.add(auraRing);
+  group.add(auraRing);
 
-  scene.add(islandGroup);
+  // 7. 降息暖陽情境專屬：金色資金噴泉光柱（預設隱藏）
+  const fountainGeo = new THREE.CylinderGeometry(0.4, 1.8, 9, 12, 1, true);
+  const fountainMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.28, side: THREE.DoubleSide, depthWrite: false });
+  const fountainMesh = new THREE.Mesh(fountainGeo, fountainMat);
+  fountainMesh.position.y = 5.0;
+  fountainMesh.visible = false;
+  group.add(fountainMesh);
 
-  // 7. 2D 浮動島嶼招牌
+  scene.add(group);
+
+  // 8. 2D 浮動島嶼招牌
   const lbl = document.createElement("div");
   lbl.className = "label-3d";
   lbl.textContent = `${s.code} ${s.name}`;
   labelsLayer.appendChild(lbl);
 
   stockVisuals[s.code] = {
-    islandGroup, wallMat, roofMat, auraRing, lbl,
+    group, wallMat, roofMat, auraRing, fountainMesh, lbl,
     origWall: pal.wall, origRoof: pal.roof, shockLevel: 0
   };
 });
 
-// 建立發光六角航道節點與動態流動光粒（還原原本漂亮群島的連線流動感）
-const routeCurves = [];
-const routeLinks = [
-  ["2881", "2882"], ["2881", "2891"], ["2882", "2884"], ["2886", "2892"], ["2886", "5880"],
-  ["2886", "2880"], ["2885", "6023"], ["6005", "6024"], ["2850", "2851"], ["2832", "2851"],
-  ["5871", "2897"], ["2890", "2855"], ["2883", "6016"], ["2887", "2838"]
+// ==========================================
+// 3. 跨海大橋、石砌橋墩、六角航道節點與橋上走動行人
+// ==========================================
+const bridgePairs = [
+  ["2881", "2882"], // 富邦金 ↔ 國泰金（壽險雙雄跨海大橋）
+  ["2881", "2891"], // 富邦金 ↔ 中信金
+  ["2882", "2884"], // 國泰金 ↔ 玉山金
+  ["2886", "2892"], // 兆豐金 ↔ 第一金（公股金融走廊）
+  ["2886", "5880"], // 兆豐金 ↔ 合庫金
+  ["2886", "2880"], // 兆豐金 ↔ 華南金
+  ["2885", "6023"], // 元大金 ↔ 元大期（母子證券期貨大橋）
+  ["6005", "6024"], // 群益證 ↔ 群益期（母子證券期貨大橋）
+  ["2850", "2851"], // 新產 ↔ 中再保（產險再保分保大橋）
+  ["2832", "2851"], // 台產 ↔ 中再保
+  ["2801", "2812"], // 彰銀 ↔ 台中銀
+  ["5871", "2897"]  // 中租-KY ↔ 王道銀行
 ];
-const flowParticles = [];
-const particleGeo = new THREE.SphereGeometry(0.28, 8, 8);
-const particleMat = new THREE.MeshBasicMaterial({ color: 0xd97706 });
 
-routeLinks.forEach(([c1, c2]) => {
+const bridgeWalkers = [];
+const flowParticles = [];
+const pierMat = new THREE.MeshStandardMaterial({ color: 0x9c8c74, roughness: 0.85 });
+const deckMat = new THREE.MeshStandardMaterial({ color: 0xd6c7b2, roughness: 0.7 });
+const railMat = new THREE.MeshStandardMaterial({ color: 0xb45309, roughness: 0.5 });
+
+function createPedestrianMesh(shirtColor) {
+  const walker = new THREE.Group();
+  // 身體
+  const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.14, 0.16, 0.42, 6),
+    new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.6 })
+  );
+  body.position.y = 0.38;
+  walker.add(body);
+  // 頭部
+  const head = new THREE.Mesh(
+    new THREE.SphereGeometry(0.12, 8, 8),
+    new THREE.MeshStandardMaterial({ color: 0xfde68a, roughness: 0.5 })
+  );
+  head.position.y = 0.68;
+  walker.add(head);
+  // 左右腳（動畫擺動用）
+  const legGeo = new THREE.BoxGeometry(0.08, 0.22, 0.08);
+  const legMat = new THREE.MeshStandardMaterial({ color: 0x334155 });
+  const leftLeg = new THREE.Mesh(legGeo, legMat);
+  leftLeg.position.set(-0.06, 0.11, 0);
+  const rightLeg = new THREE.Mesh(legGeo, legMat);
+  rightLeg.position.set(0.06, 0.11, 0);
+  walker.add(leftLeg, rightLeg);
+
+  walker.userData = { leftLeg, rightLeg };
+  return walker;
+}
+
+bridgePairs.forEach(([c1, c2], bIdx) => {
   const s1 = STOCKS.find(x => x.code === c1);
   const s2 = STOCKS.find(x => x.code === c2);
   if (!s1 || !s2) return;
-  const curve = new THREE.QuadraticBezierCurve3(
-    new THREE.Vector3(s1.x, 0.8, s1.z),
-    new THREE.Vector3((s1.x + s2.x) / 2, 5.5, (s1.z + s2.z) / 2),
-    new THREE.Vector3(s2.x, 0.8, s2.z)
-  );
-  routeCurves.push(curve);
-  const lineGeo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(24));
-  const lineMat = new THREE.LineBasicMaterial({ color: 0xb45309, transparent: true, opacity: 0.32 });
-  scene.add(new THREE.Line(lineGeo, lineMat));
 
-  // 每條航道放一顆流動資金光粒
-  const pMesh = new THREE.Mesh(particleGeo, particleMat);
+  const pStart = new THREE.Vector3(s1.x, 0.65, s1.z);
+  const pEnd = new THREE.Vector3(s2.x, 0.65, s2.z);
+  const dist = pStart.distanceTo(pEnd);
+  const mid = new THREE.Vector3().addVectors(pStart, pEnd).multiplyScalar(0.5);
+  mid.y = 1.65; // 拱橋中段微拱高度
+
+  const bridgeCurve = new THREE.QuadraticBezierCurve3(pStart, mid, pEnd);
+
+  // 1. 橋面分段鋪設與兩側金色欄杆
+  const segs = Math.max(10, Math.floor(dist * 1.4));
+  for (let i = 1; i < segs; i++) {
+    const t = i / segs;
+    const pt = bridgeCurve.getPoint(t);
+    const tangent = bridgeCurve.getTangent(t);
+    const angle = Math.atan2(tangent.x, tangent.z);
+
+    const plank = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.16, dist / segs + 0.12), deckMat);
+    plank.position.copy(pt);
+    plank.rotation.y = angle;
+    plank.receiveShadow = true;
+    plank.castShadow = true;
+    scene.add(plank);
+
+    // 兩側欄杆柱
+    if (i % 2 === 0) {
+      const sideVec = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize().multiplyScalar(0.48);
+      const postL = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.35, 0.08), railMat);
+      postL.position.copy(pt).add(sideVec).add(new THREE.Vector3(0, 0.2, 0));
+      const postR = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.35, 0.08), railMat);
+      postR.position.copy(pt).sub(sideVec).add(new THREE.Vector3(0, 0.2, 0));
+      scene.add(postL, postR);
+    }
+  }
+
+  // 2. 水中石砌橋墩（含發光六角航道節點底座）
+  [0.28, 0.5, 0.72].forEach(tPier => {
+    const pt = bridgeCurve.getPoint(tPier);
+    const pierH = pt.y + 0.5;
+    const pier = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.48, pierH, 6), pierMat);
+    pier.position.set(pt.x, pt.y - pierH / 2, pt.z);
+    pier.castShadow = true;
+    scene.add(pier);
+
+    // 橋墩水面六角航道發光節點
+    const hexWaterNode = new THREE.Mesh(
+      new THREE.RingGeometry(0.55, 0.78, 6),
+      new THREE.MeshBasicMaterial({ color: 0xf59e0b, side: THREE.DoubleSide })
+    );
+    hexWaterNode.rotation.x = -Math.PI / 2;
+    hexWaterNode.position.set(pt.x, -0.22, pt.z);
+    scene.add(hexWaterNode);
+  });
+
+  // 3. 在每座橋上放置 2 位來回走動的金融從業行人
+  const shirtColors = [0xb45309, 0x1d4ed8, 0x3f6212, 0x9a3412];
+  for (let w = 0; w < 2; w++) {
+    const walker = createPedestrianMesh(shirtColors[(bIdx + w) % shirtColors.length]);
+    scene.add(walker);
+    bridgeWalkers.push({
+      mesh: walker,
+      curve: bridgeCurve,
+      t: w === 0 ? 0.2 : 0.8,
+      dir: w === 0 ? 1 : -1,
+      speed: 0.045 + (w * 0.012),
+      laneOffset: w === 0 ? 0.22 : -0.22,
+      phase: bIdx + w * 2.1
+    });
+  }
+
+  // 4. 橋上方空中資金流動光粒弧線
+  const airMid = mid.clone().add(new THREE.Vector3(0, 3.8, 0));
+  const airCurve = new THREE.QuadraticBezierCurve3(pStart, airMid, pEnd);
+  const airLine = new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints(airCurve.getPoints(20)),
+    new THREE.LineBasicMaterial({ color: 0xd97706, transparent: true, opacity: 0.28 })
+  );
+  scene.add(airLine);
+
+  const pMesh = new THREE.Mesh(new THREE.SphereGeometry(0.24, 8, 8), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
   scene.add(pMesh);
-  flowParticles.push({ mesh: pMesh, curve, progress: Math.random() });
+  flowParticles.push({ mesh: pMesh, curve: airCurve, progress: (bIdx * 0.17) % 1 });
 });
 
-// 互動與情境壓力測試邏輯
+// ==========================================
+// 4. 3D 氣象粒子系統（梅雨雨絲、強颱狂風暴雨）
+// ==========================================
+const RAIN_COUNT = 1800;
+const rainGeo = new THREE.BufferGeometry();
+const rainPos = new Float32Array(RAIN_COUNT * 3);
+for (let i = 0; i < RAIN_COUNT; i++) {
+  rainPos[i * 3] = (Math.random() - 0.5) * 160;
+  rainPos[i * 3 + 1] = Math.random() * 65;
+  rainPos[i * 3 + 2] = (Math.random() - 0.5) * 160;
+}
+rainGeo.setAttribute("position", new THREE.BufferAttribute(rainPos, 3));
+const rainMat = new THREE.PointsMaterial({
+  color: 0xe0f2fe,
+  size: 0.55,
+  transparent: true,
+  opacity: 0.78
+});
+const rainSystem = new THREE.Points(rainGeo, rainMat);
+rainSystem.visible = false;
+scene.add(rainSystem);
+
+// ==========================================
+// 5. 互動邏輯與 5 大災害/總經情境模擬
+// ==========================================
 let selectedCode = "2881";
 let curFilter = "ALL";
 let curShock = "normal";
-let isMorningLight = true;
 
 function selectIsland(code, focusCam = false) {
   const s = STOCKS.find(x => x.code === code);
@@ -670,8 +880,16 @@ function selectIsland(code, focusCam = false) {
 
   if (focusCam) {
     controls.target.set(s.x, 1.5, s.z);
-    camera.position.set(s.x + 15, 22, s.z + 23);
+    camera.position.set(s.x + 14, 20, s.z + 21);
   }
+}
+
+function focusBridgeView() {
+  // 拉近視角至富邦金與國泰金之間的跨海石墩大橋，清楚觀看行人走動與橋墩六角節點
+  controls.autoRotate = false;
+  document.getElementById("btnAutoRotate").classList.remove("active");
+  controls.target.set(-35, 1.2, -31);
+  camera.position.set(-24, 9.5, -20);
 }
 
 function setIslandFilter(sec) {
@@ -702,65 +920,46 @@ function renderIslandList() {
   }).join("");
 }
 
-// 完整檢查並精準覆蓋 40 檔金融股的 4 大總經情境衝擊模型
 function getShockImpact(s, mode) {
   if (mode === "normal") {
-    return { level: 0, tag: "常態基準", msg: "目前為常態基準情境，所有 40 座金融島嶼維持正常營運節奏。" };
+    return { level: 0, tag: "晴空基準", msg: "目前為晴空晨光基準，橋上行人正常通行，40 座金融城市島嶼穩健運作。" };
   }
-
-  if (mode === "cut") {
-    // 情境一：聯準會降息 2 碼
-    if (["2881", "2882", "2883", "2887"].includes(s.code)) {
-      return { level: 1, tag: "受惠 +", msg: "【美債評價回升 +】美債殖利率下行帶動壽險債券部位未實現評價大幅回升，避險壓力減輕。" };
-    }
-    if (["2889", "2820"].includes(s.code)) {
-      return { level: 1, tag: "受惠 +", msg: "【養券利差擴大 +】短端附買回（RP）融資成本隨降息下滑，票債券養券利差顯著改善。" };
-    }
-    if (["6023", "6024"].includes(s.code)) {
-      return { level: -1, tag: "受創 -", msg: "【保證金利息縮水 -】美國降息直接減少龐大客戶保證金專戶利息收入（佔稅前獲利逾 30%）。" };
-    }
-    if (["2886", "5876", "2897", "2891"].includes(s.code)) {
-      return { level: -1, tag: "受創 -", msg: "【外幣利差收斂 -】美元放款與外幣 SWAP 淨利差（NIM）隨美台利差收斂而壓縮。" };
-    }
-    return { level: 0, tag: "中性", msg: "【影響溫和】以新台幣存放利差或國內保費／手續費為主，受美國降息直接衝擊有限。" };
-  }
-
-  if (mode === "crash") {
-    // 情境二：台股急跌 15%
+  if (mode === "rain") {
     if (["5864", "2855", "6026", "2885", "6005", "6015", "6016", "6020", "6021"].includes(s.code)) {
-      return { level: -1, tag: "重擊 --", msg: "【券商與自營重擊 --】台股日均量萎縮且自營／創投部位評價大幅減損，單季 EPS 波動劇烈。" };
+      return { level: -1, tag: "梅雨量縮 -", msg: "【成交量降溫 -】雨季市場觀望氣氛濃厚，日均成交量萎縮壓抑經紀手續費與自營操作空間。" };
     }
-    if (["2881", "2882", "2883", "2887"].includes(s.code)) {
-      return { level: -1, tag: "受創 -", msg: "【權益投資評價回檔 -】壽險龐大台股部位出現未實現評價減損，壓抑當期綜合損益與配息空間。" };
+    if (["2880", "2886", "2892", "5880", "2801", "2812"].includes(s.code)) {
+      return { level: 1, tag: "利差抗雨 +", msg: "【存放利差穩健 +】公股與商銀利息淨收益不受市場成交量降溫影響，展現防禦韌性。" };
     }
-    if (["2801", "2812", "2834", "2836", "2838", "2845", "2849", "2850", "2832", "2852"].includes(s.code)) {
-      return { level: 1, tag: "抗跌防禦 +", msg: "【高息防禦護城河 +】獲利來自穩定存放利差與車火險保費現金流，大盤重挫時具高股息避風港效應。" };
-    }
-    return { level: 0, tag: "中性", msg: "【穩健緩衝】銀行與多元引擎支撐基本面，受股市單一修正衝擊可控。" };
+    return { level: 0, tag: "中性", msg: "【營運平穩】梅雨季對核心業務影響輕微。" };
   }
-
-  if (mode === "twd") {
-    // 情境三：新台幣急升 5%
-    if (["2881", "2882", "2883", "2887", "2891"].includes(s.code)) {
-      return { level: -1, tag: "重擊 --", msg: "【海外美元資產匯損 --】龐大海外美元債券部位面臨匯兌評價損失與 NDF 避險成本飆升。" };
-    }
-    if (["5876", "2886", "2897", "5871"].includes(s.code)) {
-      return { level: -1, tag: "受創 -", msg: "【外幣與海外營收折算 -】海外子行及外幣資產換算新台幣淨值略受匯率折算壓抑。" };
-    }
-    return { level: 1, tag: "抗震 +", msg: "【本土內需抗震 +】營收逾 95% 集中台灣本土新台幣業務，幾乎不受新台幣急升匯損衝擊。" };
-  }
-
-  if (mode === "catastrophe") {
-    // 情境四：強颱巨災理賠
+  if (mode === "typhoon") {
     if (["2851", "2816", "2832", "2850", "2852"].includes(s.code)) {
-      return { level: -1, tag: "重擊 --", msg: "【產再保巨災理賠 --】商業火險、工程險與車險天災賠款率跳升，考驗再保自留額度與核保綜合率。" };
+      return { level: -1, tag: "巨災理賠警報 --", msg: "【強颱巨災理賠 --】商業火險、工程險與車險天災賠款率急升，考驗再保自留額度與核保綜合率。" };
     }
     if (["2881", "2882", "2886", "2880"].includes(s.code)) {
-      return { level: -1, tag: "輕微受創 -", msg: "【旗下產險理賠增加 -】旗下產險子公司面臨短期天災理賠上升，但金控母體銀行／壽險可緩衝。" };
+      return { level: -1, tag: "產險子公司承壓 -", msg: "【旗下產險理賠增加 -】旗下產險子公司啟動天災理賠，金控母體銀行與壽險提供資本緩衝。" };
     }
-    return { level: 0, tag: "無影響", msg: "【無產險承保曝險】無產物保險自留理賠業務，不受強颱巨災波及。" };
+    return { level: 0, tag: "無天災曝險", msg: "【無產險承保曝險】無產物保險自留理賠業務，不受強颱巨災直接衝擊。" };
   }
-
+  if (mode === "quake") {
+    if (["2851", "2832", "2816", "2850", "2852"].includes(s.code)) {
+      return { level: -1, tag: "地震再保測試 --", msg: "【商業地震險與再保測試 --】科學園區廠房與商業火險地震附加險啟動巨災準備金與再保攤回檢視。" };
+    }
+    if (["5880", "2892", "2880", "2836", "2812"].includes(s.code)) {
+      return { level: -1, tag: "不動產擔保品檢視 -", msg: "【房貸與土建融擔保品檢視 -】銀行檢視區域不動產擔保品受損與中小企業重建融資需求。" };
+    }
+    return { level: 0, tag: "系統韌性正常", msg: "【異地備援正常】核心交易與帳務系統維持正常運作。" };
+  }
+  if (mode === "ratecut") {
+    if (["2881", "2882", "2883", "2887", "2889", "2820"].includes(s.code)) {
+      return { level: 1, tag: "債市暖陽受惠 +", msg: "【美債評價回升＆養券利差擴大 +】降息循環帶動壽險海外債券評價回升，票券短端融資成本下滑。" };
+    }
+    if (["6023", "6024", "2886", "5876"].includes(s.code)) {
+      return { level: -1, tag: "外幣利差收斂 -", msg: "【保證金與美元利差縮水 -】美國降息直接壓縮期貨保證金專戶利息與美元放款淨利差。" };
+    }
+    return { level: 0, tag: "中性", msg: "【台幣業務為主】受聯準會降息直接衝擊有限。" };
+  }
   return { level: 0, tag: "中性", msg: "" };
 }
 
@@ -769,7 +968,7 @@ function updateRightShockCard(s) {
   const box = document.getElementById("rShockBox");
   const title = document.getElementById("rShockTitle");
   const txt = document.getElementById("rShockText");
-  title.textContent = `⚡ 情境評估：【${imp.tag}】`;
+  title.textContent = `🌦️ 情境評估：【${imp.tag}】`;
   txt.textContent = imp.msg;
   if (imp.level < 0) {
     box.style.borderColor = "#b91c1c";
@@ -808,40 +1007,51 @@ function refreshAllAurasAndLabels() {
 
 function runShock(mode) {
   curShock = mode;
-  ["normal", "cut", "crash", "twd", "catastrophe"].forEach(m => {
+  ["normal", "rain", "typhoon", "quake", "ratecut"].forEach(m => {
     document.getElementById("sim-" + m).classList.toggle("active", m === mode);
   });
 
-  // 依據不同情境切換海灣天氣氛圍與波浪強度，強化 3D 沉浸感
+  // 天氣視覺與粒子控制
+  rainSystem.visible = (mode === "rain" || mode === "typhoon");
+  rainMat.size = mode === "typhoon" ? 0.72 : 0.48;
+
   if (mode === "normal") {
     scene.background.setHex(0xeae3d2);
     scene.fog.color.setHex(0xeae3d2);
+    seaMat.color.setHex(0x93c5be);
+    sunLight.intensity = 1.05;
+  } else if (mode === "rain") {
+    scene.background.setHex(0xc8d3dc);
+    scene.fog.color.setHex(0xc8d3dc);
+    seaMat.color.setHex(0x76949f);
+    sunLight.intensity = 0.65;
+  } else if (mode === "typhoon") {
+    scene.background.setHex(0x94a3b8);
+    scene.fog.color.setHex(0x94a3b8);
+    seaMat.color.setHex(0x475569);
+    sunLight.intensity = 0.5;
+  } else if (mode === "quake") {
+    scene.background.setHex(0xe2d5c1);
+    scene.fog.color.setHex(0xe2d5c1);
+    seaMat.color.setHex(0x88a8a4);
+    sunLight.intensity = 0.9;
+  } else if (mode === "ratecut") {
+    scene.background.setHex(0xf3e5c8);
+    scene.fog.color.setHex(0xf3e5c8);
     seaMat.color.setHex(0x9ec5be);
-  } else if (mode === "catastrophe") {
-    scene.background.setHex(0xcbd5e1);
-    scene.fog.color.setHex(0xcbd5e1);
-    seaMat.color.setHex(0x64748b);
-  } else if (mode === "crash") {
-    scene.background.setHex(0xe7d8c9);
-    scene.fog.color.setHex(0xe7d8c9);
-    seaMat.color.setHex(0x8ba8a8);
-  } else {
-    scene.background.setHex(0xeae3d2);
-    scene.fog.color.setHex(0xeae3d2);
-    seaMat.color.setHex(0x9ec5be);
+    sunLight.intensity = 1.15;
   }
 
-  let downCount = 0, upCount = 0;
   STOCKS.forEach(s => {
     const v = stockVisuals[s.code];
     const imp = getShockImpact(s, mode);
     v.shockLevel = imp.level;
+    v.fountainMesh.visible = (mode === "ratecut" && imp.level > 0);
+
     if (imp.level < 0) {
-      downCount++;
       v.wallMat.color.setHex(0xb91c1c);
       v.roofMat.color.setHex(0xf87171);
     } else if (imp.level > 0) {
-      upCount++;
       v.wallMat.color.setHex(0x3f6212);
       v.roofMat.color.setHex(0xa3e635);
     } else {
@@ -851,11 +1061,11 @@ function runShock(mode) {
   });
 
   const logs = {
-    normal: "🌤️ <strong>常態基準模式：</strong>全部 40 座金融生態島恢復晴空晨光與原始大地色建築。",
-    cut: `📉 <strong>聯準會降息 2 碼：</strong><span class="down">${downCount} 座島嶼受惠轉綠</span>（壽險美債評價回升、票券養券利差擴大）；<span class="up">${upCount} 座島嶼利差受壓轉紅</span>（期貨保證金利息、外幣放款行）。`,
-    crash: `🌊 <strong>台股急跌 15%：</strong><span class="up">${upCount} 座島嶼亮紅燈</span>（券商自營／創投與壽險權益部位）；<span class="down">${downCount} 座純銀行與產險島轉綠</span>展現高息防禦力。`,
-    twd: `💱 <strong>新台幣急升 5%：</strong><span class="up">${upCount} 座海外資產型島嶼轉紅</span>（大型壽險金控匯損壓力）；<span class="down">${downCount} 座本土內需型島嶼轉綠</span>抗震。`,
-    catastrophe: `🌀 <strong>強颱巨災理賠：</strong>海灣風浪加劇！<span class="up">${upCount} 座產險、再保與含產險金控島轉紅</span>啟動天災理賠準備金壓力測試。`
+    normal: "☀️ <strong>晴空晨光基準：</strong>海灣風平浪靜，跨海石墩大橋行人悠閒通行，40 座金融城市島嶼正常營運。",
+    rain: "🌧️ <strong>梅雨豪雨（量縮測試）：</strong>天空降下斜織雨絲！純經紀與自營券商島嶼受成交量萎縮影響，公股銀行利差穩健。",
+    typhoon: "🌀 <strong>強颱巨災理賠：</strong>狂風暴雨＋海浪翻湧！產險與再保島嶼（2851/2816/2832/2850/2852）亮起巨災警報，橋上行人加速撤離。",
+    quake: "🫨 <strong>強震地殼衝擊：</strong>地殼產生水平震動波！測試產險商業地震險、再保攤回與公股銀行不動產擔保品韌性。",
+    ratecut: "🍂 <strong>降息暖陽（債市多頭）：</strong>金黃暖陽灑落，壽險雙雄與票券島嶼升起<strong>金色資金噴泉光柱</strong>，美債評價大幅回升！"
   };
   document.getElementById("simLog").innerHTML = logs[mode];
 
@@ -865,36 +1075,17 @@ function runShock(mode) {
   if (curS) updateRightShockCard(curS);
 }
 
-// 視角控制與明暗光影切換
 function toggleAutoRotate() {
   controls.autoRotate = !controls.autoRotate;
   document.getElementById("btnAutoRotate").classList.toggle("active", controls.autoRotate);
 }
 
-function toggleLighting() {
-  isMorningLight = !isMorningLight;
-  const btn = document.getElementById("btnSunMode");
-  if (isMorningLight) {
-    scene.background.setHex(0xeae3d2);
-    scene.fog.color.setHex(0xeae3d2);
-    ambientLight.intensity = 0.85;
-    sunLight.intensity = 1.0;
-    btn.textContent = "☀️ 晴空晨光（明亮）";
-  } else {
-    scene.background.setHex(0xd9ceb8);
-    scene.fog.color.setHex(0xd9ceb8);
-    ambientLight.intensity = 0.72;
-    sunLight.intensity = 0.78;
-    btn.textContent = "🌅 午後暖沙（柔和）";
-  }
-}
-
 function resetCamera() {
   controls.target.set(0, 0, 0);
-  camera.position.set(0, 58, 84);
+  camera.position.set(0, 56, 86);
 }
 
-// 點擊 3D 島嶼建築選取個股
+// 點擊 3D 建築選取個股
 const raycaster = new THREE.Raycaster();
 const mouse = new THREE.Vector2();
 let downPos = { x: 0, y: 0 };
@@ -962,16 +1153,16 @@ async function syncMarketData() {
   selectIsland(selectedCode, false);
 }
 
-// 主動畫迴圈（海浪波動、跨島流動光粒、中央水晶旋轉、受衝擊建築震動）
+// 主動畫迴圈
 const tempVec = new THREE.Vector3();
 function animate(time) {
   requestAnimationFrame(animate);
   const t = time * 0.001;
   controls.update();
 
-  // 1. 海面波浪動態（強颱情境時波浪加倍翻湧）
-  const waveAmp = curShock === "catastrophe" ? 0.35 : 0.12;
-  const waveSpeed = curShock === "catastrophe" ? 3.8 : 1.6;
+  // 1. 海面波浪動態（強颱巨災時波浪翻湧劇烈）
+  const waveAmp = curShock === "typhoon" ? 0.42 : (curShock === "rain" ? 0.2 : 0.11);
+  const waveSpeed = curShock === "typhoon" ? 4.2 : 1.6;
   const posAttr = seaGeo.attributes.position;
   for (let i = 0; i < posAttr.count; i++) {
     const px = posAttr.getX(i);
@@ -981,43 +1172,92 @@ function animate(time) {
   }
   posAttr.needsUpdate = true;
 
-  // 2. 中央樞紐水晶漂浮旋轉
-  hubCrystal.rotation.y = t * 1.1;
-  hubCrystal.position.y = 2.4 + Math.sin(t * 2.2) * 0.25;
+  // 2. 雨絲粒子動畫（梅雨與強颱模式）
+  if (rainSystem.visible) {
+    const rArr = rainGeo.attributes.position.array;
+    const fallSpeed = curShock === "typhoon" ? 1.35 : 0.75;
+    const windDrift = curShock === "typhoon" ? 0.45 : 0.08;
+    for (let i = 0; i < RAIN_COUNT; i++) {
+      rArr[i * 3] += windDrift;
+      rArr[i * 3 + 1] -= fallSpeed;
+      if (rArr[i * 3 + 1] < 0) rArr[i * 3 + 1] = 65;
+      if (rArr[i * 3] > 80) rArr[i * 3] = -80;
+    }
+    rainGeo.attributes.position.needsUpdate = true;
+  }
 
-  // 3. 跨島流動光粒更新
-  flowParticles.forEach(fp => {
-    fp.progress = (fp.progress + 0.0035) % 1;
-    const pt = fp.curve.getPoint(fp.progress);
-    fp.mesh.position.copy(pt);
+  // 3. 中央金融評議燈塔探照燈旋轉
+  beaconBeamGroup.rotation.y = t * (curShock === "typhoon" ? 2.4 : 0.8);
+
+  // 4. 跨海大橋行人來回走動與雙腳擺動動畫（颱風或地震時行人加速避難）
+  const walkMult = (curShock === "typhoon" || curShock === "quake") ? 2.4 : 1.0;
+  bridgeWalkers.forEach(w => {
+    w.t += w.dir * w.speed * 0.016 * walkMult;
+    if (w.t > 0.88) { w.t = 0.88; w.dir = -1; }
+    if (w.t < 0.12) { w.t = 0.12; w.dir = 1; }
+
+    const pt = w.curve.getPoint(w.t);
+    const tan = w.curve.getTangent(w.t);
+    const side = new THREE.Vector3(-tan.z, 0, tan.x).normalize().multiplyScalar(w.laneOffset);
+    w.mesh.position.copy(pt).add(side).add(new THREE.Vector3(0, 0.08, 0));
+    w.mesh.rotation.y = Math.atan2(tan.x * w.dir, tan.z * w.dir);
+
+    // 雙腳走路擺動
+    const swing = Math.sin(t * 10 * walkMult + w.phase) * 0.55;
+    w.mesh.userData.leftLeg.rotation.x = swing;
+    w.mesh.userData.rightLeg.rotation.x = -swing;
   });
 
-  // 4. 選中光環脈動與受創島嶼微幅警示震動
+  // 5. 跨島資金流動光粒
+  flowParticles.forEach(fp => {
+    fp.progress = (fp.progress + 0.0035) % 1;
+    fp.mesh.position.copy(fp.curve.getPoint(fp.progress));
+  });
+
+  // 6. 強震地殼晃動特效與標籤投影
   STOCKS.forEach(s => {
     const v = stockVisuals[s.code];
-    if (v.shockLevel < 0) {
-      v.islandGroup.position.x = s.x + Math.sin(t * 24 + s.seed) * 0.07;
+    if (curShock === "quake") {
+      v.group.position.x = s.x + Math.sin(t * 32 + s.seed) * 0.24;
+      v.group.position.z = s.z + Math.cos(t * 29 + s.seed) * 0.24;
+    } else if (curShock === "typhoon" && v.shockLevel < 0) {
+      v.group.position.x = s.x + Math.sin(t * 18 + s.seed) * 0.08;
+      v.group.position.z = s.z;
     } else {
-      v.islandGroup.position.x = s.x;
+      v.group.position.x = s.x;
+      v.group.position.z = s.z;
     }
+
     if (v.auraRing.visible) {
       const sc = 1 + Math.sin(t * 4.5 + s.seed) * 0.05;
       v.auraRing.scale.set(sc, sc, 1);
     }
+    if (v.fountainMesh.visible) {
+      v.fountainMesh.rotation.y = t * 1.5;
+      v.fountainMesh.material.opacity = 0.2 + Math.sin(t * 3.5 + s.seed) * 0.1;
+    }
 
-    // 投影更新 2D 浮動招牌位置
-    tempVec.set(s.x, s.height + 1.5, s.z);
+    tempVec.set(s.x, s.height + 1.6, s.z);
     tempVec.project(camera);
     if (tempVec.z > 1) {
       v.lbl.style.opacity = "0";
     } else {
-      const x = (tempVec.x * 0.5 + 0.5) * window.innerWidth;
-      const y = (-tempVec.y * 0.5 + 0.5) * window.innerHeight;
-      v.lbl.style.left = `${x}px`;
-      v.lbl.style.top = `${y}px`;
+      v.lbl.style.left = `${(tempVec.x * 0.5 + 0.5) * window.innerWidth}px`;
+      v.lbl.style.top = `${(-tempVec.y * 0.5 + 0.5) * window.innerHeight}px`;
       v.lbl.style.opacity = "1";
     }
   });
+
+  // 中央評議燈塔標籤投影
+  tempVec.set(0, 7.6, 0);
+  tempVec.project(camera);
+  if (tempVec.z <= 1) {
+    hubLbl.style.left = `${(tempVec.x * 0.5 + 0.5) * window.innerWidth}px`;
+    hubLbl.style.top = `${(-tempVec.y * 0.5 + 0.5) * window.innerHeight}px`;
+    hubLbl.style.opacity = "1";
+  } else {
+    hubLbl.style.opacity = "0";
+  }
 
   renderer.render(scene, camera);
 }
