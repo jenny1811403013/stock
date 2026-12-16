@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-09 00:03:03 CST",
-  "tradeDate": "2026-12-14",
+  "tradeDate": "2026-12-15",
   "totalCount": 40,
   "stocks": {
     "2801": {
@@ -10,18 +10,18 @@
       "open": 25.3,
       "high": 25.35,
       "low": 25.0,
-      "close": 24.8,
-      "change": -0.2,
-      "changePct": -0.8,
+      "close": 23.85,
+      "change": -0.95,
+      "changePct": -3.83,
       "volumeLots": 6420,
-      "dividendYield": 4.23,
-      "peRatio": 14.25,
-      "pbRatio": 1.29,
+      "dividendYield": 4.4,
+      "peRatio": 13.71,
+      "pbRatio": 1.24,
       "institutional": {
-        "foreign": -3736,
-        "trust": 1007,
-        "dealer": 236,
-        "total": -2493
+        "foreign": -5243,
+        "trust": -678,
+        "dealer": 164,
+        "total": -5757
       },
       "revenue": {
         "monthlyBillion": 39.54,
@@ -106,18 +106,18 @@
       "open": 15.75,
       "high": 15.95,
       "low": 15.65,
-      "close": 15.1,
-      "change": -0.2,
-      "changePct": -1.31,
+      "close": 14.75,
+      "change": -0.35,
+      "changePct": -2.32,
       "volumeLots": 4336,
-      "dividendYield": 7.02,
-      "peRatio": 10.2,
-      "pbRatio": 1.01,
+      "dividendYield": 7.19,
+      "peRatio": 9.97,
+      "pbRatio": 0.99,
       "institutional": {
-        "foreign": 1487,
-        "trust": 16,
-        "dealer": -9,
-        "total": 1494
+        "foreign": -626,
+        "trust": 0,
+        "dealer": -31,
+        "total": -657
       },
       "revenue": {
         "monthlyBillion": 11.93,
@@ -198,22 +198,22 @@
       "open": 36.75,
       "high": 37.65,
       "low": 36.75,
-      "close": 36.1,
-      "change": -0.85,
-      "changePct": -2.3,
+      "close": 35.2,
+      "change": -0.9,
+      "changePct": -2.49,
       "volumeLots": 128,
-      "dividendYield": 4.16,
-      "peRatio": 2.98,
-      "pbRatio": 0.8,
+      "dividendYield": 4.26,
+      "peRatio": 2.91,
+      "pbRatio": 0.78,
       "institutional": {
-        "foreign": -128,
+        "foreign": -65,
         "trust": 0,
-        "dealer": 26,
-        "total": -102
+        "dealer": 2,
+        "total": -63
       },
       "revenue": {
-        "monthlyBillion": 11.56,
-        "yoyPct": -10.95
+        "monthlyBillion": 10.85,
+        "yoyPct": -9.6
       },
       "annualEps": {
         "2022": -5.91,
@@ -276,18 +276,18 @@
       "open": 15.8,
       "high": 16.05,
       "low": 15.8,
-      "close": 15.5,
-      "change": -0.1,
-      "changePct": -0.64,
+      "close": 15.55,
+      "change": 0.05,
+      "changePct": 0.32,
       "volumeLots": 2404,
-      "dividendYield": 5.81,
-      "peRatio": 8.71,
+      "dividendYield": 5.79,
+      "peRatio": 8.74,
       "pbRatio": 0.77,
       "institutional": {
-        "foreign": -1177,
+        "foreign": -1226,
         "trust": 0,
-        "dealer": 124,
-        "total": -1053
+        "dealer": 7,
+        "total": -1219
       },
       "revenue": {
         "monthlyBillion": 2.01,
@@ -368,18 +368,18 @@
       "open": 50.4,
       "high": 51.2,
       "low": 50.4,
-      "close": 50.0,
-      "change": -0.5,
-      "changePct": -0.99,
+      "close": 49.3,
+      "change": -0.7,
+      "changePct": -1.4,
       "volumeLots": 67,
-      "dividendYield": 7.0,
-      "peRatio": 8.59,
-      "pbRatio": 1.01,
+      "dividendYield": 7.1,
+      "peRatio": 8.47,
+      "pbRatio": 1.0,
       "institutional": {
-        "foreign": -81,
+        "foreign": -68,
         "trust": 0,
-        "dealer": 19,
-        "total": -62
+        "dealer": 0,
+        "total": -68
       },
       "revenue": {
         "monthlyBillion": 9.07,
@@ -460,18 +460,18 @@
       "open": 16.2,
       "high": 16.3,
       "low": 16.1,
-      "close": 15.75,
-      "change": -0.1,
-      "changePct": -0.63,
+      "close": 15.45,
+      "change": -0.3,
+      "changePct": -1.9,
       "volumeLots": 9912,
-      "dividendYield": 6.35,
-      "peRatio": 11.75,
-      "pbRatio": 1.03,
+      "dividendYield": 6.47,
+      "peRatio": 11.53,
+      "pbRatio": 1.01,
       "institutional": {
-        "foreign": -3639,
-        "trust": 27,
-        "dealer": 95,
-        "total": -3517
+        "foreign": -644,
+        "trust": 0,
+        "dealer": 336,
+        "total": -308
       },
       "revenue": {
         "monthlyBillion": 29.45,
@@ -556,18 +556,18 @@
       "open": 11.45,
       "high": 11.45,
       "low": 11.35,
-      "close": 11.15,
-      "change": 0.0,
-      "changePct": 0.0,
+      "close": 11.05,
+      "change": -0.1,
+      "changePct": -0.9,
       "volumeLots": 334,
-      "dividendYield": 4.04,
-      "peRatio": 14.11,
-      "pbRatio": 0.75,
+      "dividendYield": 4.07,
+      "peRatio": 13.99,
+      "pbRatio": 0.74,
       "institutional": {
-        "foreign": -246,
+        "foreign": -443,
         "trust": 0,
-        "dealer": -3,
-        "total": -249
+        "dealer": 6,
+        "total": -437
       },
       "revenue": {
         "monthlyBillion": 3.78,
@@ -648,18 +648,18 @@
       "open": 18.5,
       "high": 18.7,
       "low": 18.45,
-      "close": 17.65,
-      "change": -0.15,
-      "changePct": -0.84,
+      "close": 17.4,
+      "change": -0.25,
+      "changePct": -1.42,
       "volumeLots": 702,
-      "dividendYield": 6.01,
-      "peRatio": 12.52,
-      "pbRatio": 0.96,
+      "dividendYield": 6.09,
+      "peRatio": 12.34,
+      "pbRatio": 0.95,
       "institutional": {
-        "foreign": -471,
+        "foreign": -289,
         "trust": 0,
-        "dealer": 102,
-        "total": -368
+        "dealer": 45,
+        "total": -244
       },
       "revenue": {
         "monthlyBillion": 15.37,
@@ -740,18 +740,18 @@
       "open": 12.0,
       "high": 12.0,
       "low": 11.9,
-      "close": 11.75,
-      "change": 0.0,
-      "changePct": 0.0,
+      "close": 11.55,
+      "change": -0.2,
+      "changePct": -1.7,
       "volumeLots": 5295,
-      "dividendYield": 5.36,
-      "peRatio": 11.63,
-      "pbRatio": 0.8,
+      "dividendYield": 5.45,
+      "peRatio": 11.44,
+      "pbRatio": 0.79,
       "institutional": {
-        "foreign": -1209,
-        "trust": 15,
-        "dealer": 79,
-        "total": -1115
+        "foreign": -4203,
+        "trust": 0,
+        "dealer": 47,
+        "total": -4155
       },
       "revenue": {
         "monthlyBillion": 10.03,
@@ -832,18 +832,18 @@
       "open": 16.85,
       "high": 17.3,
       "low": 16.5,
-      "close": 16.9,
-      "change": 0.1,
-      "changePct": 0.6,
+      "close": 16.95,
+      "change": 0.05,
+      "changePct": 0.3,
       "volumeLots": 497,
-      "dividendYield": 3.02,
-      "peRatio": 17.42,
+      "dividendYield": 3.01,
+      "peRatio": 17.47,
       "pbRatio": 0.92,
       "institutional": {
-        "foreign": -54,
+        "foreign": -99,
         "trust": 0,
-        "dealer": -14,
-        "total": -68
+        "dealer": -4,
+        "total": -103
       },
       "revenue": {
         "monthlyBillion": 4.84,
@@ -924,18 +924,18 @@
       "open": 149.5,
       "high": 151.0,
       "low": 149.0,
-      "close": 141.5,
-      "change": -2.5,
-      "changePct": -1.74,
+      "close": 138.0,
+      "change": -3.5,
+      "changePct": -2.47,
       "volumeLots": 237,
-      "dividendYield": 5.14,
-      "peRatio": 6.48,
-      "pbRatio": 1.79,
+      "dividendYield": 5.27,
+      "peRatio": 6.32,
+      "pbRatio": 1.75,
       "institutional": {
-        "foreign": -105,
-        "trust": 0,
-        "dealer": 17,
-        "total": -88
+        "foreign": 80,
+        "trust": -2,
+        "dealer": 2,
+        "total": 80
       },
       "revenue": {
         "monthlyBillion": 24.25,
@@ -1017,17 +1017,17 @@
       "high": 42.95,
       "low": 41.85,
       "close": 43.2,
-      "change": 0.3,
-      "changePct": 0.7,
+      "change": 0.0,
+      "changePct": 0.0,
       "volumeLots": 1556,
       "dividendYield": 5.09,
       "peRatio": 4.14,
       "pbRatio": 1.29,
       "institutional": {
-        "foreign": 201,
-        "trust": 0,
-        "dealer": 39,
-        "total": 240
+        "foreign": 57,
+        "trust": 1,
+        "dealer": 8,
+        "total": 66
       },
       "revenue": {
         "monthlyBillion": 11.7,
@@ -1105,18 +1105,18 @@
       "open": 27.45,
       "high": 27.85,
       "low": 27.45,
-      "close": 27.6,
-      "change": -0.1,
-      "changePct": -0.36,
+      "close": 27.3,
+      "change": -0.3,
+      "changePct": -1.09,
       "volumeLots": 78,
-      "dividendYield": 6.01,
-      "peRatio": 6.68,
-      "pbRatio": 0.85,
+      "dividendYield": 6.08,
+      "peRatio": 6.61,
+      "pbRatio": 0.84,
       "institutional": {
-        "foreign": -87,
+        "foreign": -61,
         "trust": 0,
-        "dealer": 35,
-        "total": -52
+        "dealer": 0,
+        "total": -61
       },
       "revenue": {
         "monthlyBillion": 7.56,
@@ -1197,18 +1197,18 @@
       "open": 48.5,
       "high": 48.65,
       "low": 47.6,
-      "close": 46.85,
-      "change": 0.25,
-      "changePct": 0.54,
+      "close": 47.35,
+      "change": 0.5,
+      "changePct": 1.07,
       "volumeLots": 1527,
-      "dividendYield": 4.5,
-      "peRatio": 4.96,
-      "pbRatio": 1.49,
+      "dividendYield": 4.46,
+      "peRatio": 5.01,
+      "pbRatio": 1.51,
       "institutional": {
-        "foreign": -859,
-        "trust": 724,
+        "foreign": 1155,
+        "trust": 536,
         "dealer": 0,
-        "total": -135
+        "total": 1691
       },
       "revenue": {
         "monthlyBillion": 10.16,
@@ -1289,18 +1289,18 @@
       "open": 41.15,
       "high": 42.3,
       "low": 40.35,
-      "close": 41.75,
-      "change": 1.2,
-      "changePct": 2.96,
+      "close": 40.35,
+      "change": -1.4,
+      "changePct": -3.35,
       "volumeLots": 15167,
-      "dividendYield": 3.47,
-      "peRatio": 17.84,
-      "pbRatio": 2.33,
+      "dividendYield": 3.59,
+      "peRatio": 17.24,
+      "pbRatio": 2.25,
       "institutional": {
-        "foreign": -1700,
-        "trust": 1197,
-        "dealer": 1823,
-        "total": 1320
+        "foreign": 779,
+        "trust": -3475,
+        "dealer": 3133,
+        "total": 438
       },
       "revenue": {
         "monthlyBillion": 60.93,
@@ -1385,18 +1385,18 @@
       "open": 127.0,
       "high": 127.0,
       "low": 124.5,
-      "close": 120.5,
-      "change": 2.0,
-      "changePct": 1.69,
+      "close": 117.5,
+      "change": -3.0,
+      "changePct": -2.49,
       "volumeLots": 17032,
-      "dividendYield": 3.53,
-      "peRatio": 11.95,
-      "pbRatio": 1.4,
+      "dividendYield": 3.62,
+      "peRatio": 11.66,
+      "pbRatio": 1.37,
       "institutional": {
-        "foreign": -4156,
-        "trust": 3365,
-        "dealer": 1147,
-        "total": 356
+        "foreign": -980,
+        "trust": -155,
+        "dealer": 1610,
+        "total": 475
       },
       "revenue": {
         "monthlyBillion": 123.51,
@@ -1481,22 +1481,22 @@
       "open": 94.5,
       "high": 96.0,
       "low": 92.9,
-      "close": 93.5,
-      "change": 0.4,
-      "changePct": 0.43,
+      "close": 90.6,
+      "change": -2.9,
+      "changePct": -3.1,
       "volumeLots": 14673,
-      "dividendYield": 3.74,
-      "peRatio": 10.97,
-      "pbRatio": 1.33,
+      "dividendYield": 3.86,
+      "peRatio": 10.63,
+      "pbRatio": 1.29,
       "institutional": {
-        "foreign": -2660,
-        "trust": 3129,
-        "dealer": 283,
-        "total": 752
+        "foreign": -5425,
+        "trust": 106,
+        "dealer": 1052,
+        "total": -4268
       },
       "revenue": {
-        "monthlyBillion": 229.3,
-        "yoyPct": -61.4
+        "monthlyBillion": 153.42,
+        "yoyPct": -73.85
       },
       "annualEps": {
         "2022": 2.58,
@@ -1577,18 +1577,18 @@
       "open": 29.05,
       "high": 29.55,
       "low": 28.55,
-      "close": 27.9,
-      "change": -0.3,
-      "changePct": -1.06,
+      "close": 26.95,
+      "change": -0.95,
+      "changePct": -3.41,
       "volumeLots": 23825,
-      "dividendYield": 3.58,
-      "peRatio": 10.37,
-      "pbRatio": 1.03,
+      "dividendYield": 3.71,
+      "peRatio": 10.02,
+      "pbRatio": 0.99,
       "institutional": {
-        "foreign": -5233,
-        "trust": 4525,
-        "dealer": 2402,
-        "total": 1694
+        "foreign": -13348,
+        "trust": 12046,
+        "dealer": 3767,
+        "total": 2465
       },
       "revenue": {
         "monthlyBillion": 54.45,
@@ -1666,18 +1666,18 @@
       "open": 38.2,
       "high": 38.85,
       "low": 38.0,
-      "close": 38.25,
-      "change": -0.85,
-      "changePct": -2.17,
+      "close": 37.6,
+      "change": -0.65,
+      "changePct": -1.7,
       "volumeLots": 19798,
-      "dividendYield": 3.66,
-      "peRatio": 16.63,
-      "pbRatio": 1.94,
+      "dividendYield": 3.72,
+      "peRatio": 16.35,
+      "pbRatio": 1.91,
       "institutional": {
-        "foreign": -10577,
-        "trust": 2653,
-        "dealer": 2129,
-        "total": -5794
+        "foreign": -5463,
+        "trust": 60,
+        "dealer": 2910,
+        "total": -2493
       },
       "revenue": {
         "monthlyBillion": 68.47,
@@ -1762,18 +1762,18 @@
       "open": 60.1,
       "high": 62.7,
       "low": 60.1,
-      "close": 58.0,
-      "change": -1.4,
-      "changePct": -2.36,
+      "close": 55.0,
+      "change": -3.0,
+      "changePct": -5.17,
       "volumeLots": 18906,
-      "dividendYield": 3.79,
-      "peRatio": 12.42,
-      "pbRatio": 1.97,
+      "dividendYield": 4.0,
+      "peRatio": 11.78,
+      "pbRatio": 1.87,
       "institutional": {
-        "foreign": -5076,
-        "trust": 944,
-        "dealer": 1674,
-        "total": -2458
+        "foreign": -1888,
+        "trust": -398,
+        "dealer": 1758,
+        "total": -529
       },
       "revenue": {
         "monthlyBillion": 128.8,
@@ -1858,18 +1858,18 @@
       "open": 46.65,
       "high": 46.65,
       "low": 45.35,
-      "close": 47.1,
-      "change": 0.35,
-      "changePct": 0.75,
+      "close": 47.0,
+      "change": -0.1,
+      "changePct": -0.21,
       "volumeLots": 23909,
       "dividendYield": 3.72,
-      "peRatio": 17.64,
+      "peRatio": 17.6,
       "pbRatio": 1.71,
       "institutional": {
-        "foreign": -5780,
-        "trust": 3154,
-        "dealer": 1669,
-        "total": -957
+        "foreign": -2065,
+        "trust": -1366,
+        "dealer": 3099,
+        "total": -333
       },
       "revenue": {
         "monthlyBillion": 49.57,
@@ -1954,22 +1954,22 @@
       "open": 31.95,
       "high": 32.35,
       "low": 31.3,
-      "close": 30.15,
-      "change": -0.7,
-      "changePct": -2.27,
+      "close": 29.25,
+      "change": -0.9,
+      "changePct": -2.99,
       "volumeLots": 31682,
-      "dividendYield": 3.65,
-      "peRatio": 10.15,
-      "pbRatio": 1.11,
+      "dividendYield": 3.76,
+      "peRatio": 9.85,
+      "pbRatio": 1.08,
       "institutional": {
-        "foreign": -35048,
-        "trust": 28738,
-        "dealer": 3213,
-        "total": -3097
+        "foreign": -21210,
+        "trust": 19929,
+        "dealer": 7443,
+        "total": 6162
       },
       "revenue": {
-        "monthlyBillion": 150.84,
-        "yoyPct": -56.12
+        "monthlyBillion": 105.45,
+        "yoyPct": -54.91
       },
       "annualEps": {
         "2022": 1.09,
@@ -2050,18 +2050,18 @@
       "open": 14.2,
       "high": 14.3,
       "low": 14.1,
-      "close": 13.7,
-      "change": -0.1,
-      "changePct": -0.72,
+      "close": 13.45,
+      "change": -0.25,
+      "changePct": -1.82,
       "volumeLots": 2594,
-      "dividendYield": 4.31,
-      "peRatio": 11.71,
-      "pbRatio": 1.08,
+      "dividendYield": 4.39,
+      "peRatio": 11.5,
+      "pbRatio": 1.06,
       "institutional": {
-        "foreign": -2234,
-        "trust": 11,
-        "dealer": 23,
-        "total": -2200
+        "foreign": -1897,
+        "trust": 0,
+        "dealer": 44,
+        "total": -1853
       },
       "revenue": {
         "monthlyBillion": 4.37,
@@ -2135,18 +2135,18 @@
       "open": 38.8,
       "high": 38.8,
       "low": 37.2,
-      "close": 36.8,
-      "change": 0.65,
-      "changePct": 1.8,
+      "close": 35.65,
+      "change": -1.15,
+      "changePct": -3.12,
       "volumeLots": 37810,
-      "dividendYield": 3.53,
-      "peRatio": 12.69,
-      "pbRatio": 1.94,
+      "dividendYield": 3.65,
+      "peRatio": 12.29,
+      "pbRatio": 1.88,
       "institutional": {
-        "foreign": -1070,
-        "trust": 6162,
-        "dealer": 1533,
-        "total": 6624
+        "foreign": -9213,
+        "trust": 5490,
+        "dealer": 2890,
+        "total": -833
       },
       "revenue": {
         "monthlyBillion": 57.99,
@@ -2231,18 +2231,18 @@
       "open": 61.3,
       "high": 62.0,
       "low": 60.8,
-      "close": 57.2,
-      "change": 0.2,
-      "changePct": 0.35,
+      "close": 55.3,
+      "change": -1.9,
+      "changePct": -3.32,
       "volumeLots": 38344,
-      "dividendYield": 4.37,
-      "peRatio": 13.88,
-      "pbRatio": 1.58,
+      "dividendYield": 4.52,
+      "peRatio": 13.42,
+      "pbRatio": 1.53,
       "institutional": {
-        "foreign": -6489,
-        "trust": 3514,
-        "dealer": 590,
-        "total": -2385
+        "foreign": 3893,
+        "trust": -13776,
+        "dealer": 4554,
+        "total": -5330
       },
       "revenue": {
         "monthlyBillion": 163.81,
@@ -2327,22 +2327,22 @@
       "open": 36.35,
       "high": 36.5,
       "low": 35.45,
-      "close": 35.5,
-      "change": -0.2,
-      "changePct": -0.56,
+      "close": 34.25,
+      "change": -1.25,
+      "changePct": -3.52,
       "volumeLots": 52890,
-      "dividendYield": 3.66,
-      "peRatio": 16.21,
-      "pbRatio": 1.65,
+      "dividendYield": 3.8,
+      "peRatio": 15.64,
+      "pbRatio": 1.59,
       "institutional": {
-        "foreign": -2133,
-        "trust": 1872,
-        "dealer": 949,
-        "total": 688
+        "foreign": -4218,
+        "trust": -638,
+        "dealer": 1336,
+        "total": -3519
       },
       "revenue": {
-        "monthlyBillion": 62.48,
-        "yoyPct": 0.39
+        "monthlyBillion": 56.0,
+        "yoyPct": -1.95
       },
       "annualEps": {
         "2022": 1.56,
@@ -2423,18 +2423,18 @@
       "open": 10.1,
       "high": 10.2,
       "low": 10.05,
-      "close": 9.85,
-      "change": -0.15,
-      "changePct": -1.5,
+      "close": 9.5,
+      "change": -0.35,
+      "changePct": -3.55,
       "volumeLots": 1524,
-      "dividendYield": 5.28,
-      "peRatio": 11.45,
-      "pbRatio": 0.67,
+      "dividendYield": 5.47,
+      "peRatio": 11.05,
+      "pbRatio": 0.65,
       "institutional": {
-        "foreign": -5080,
-        "trust": 6,
-        "dealer": 2,
-        "total": -5071
+        "foreign": -3881,
+        "trust": 0,
+        "dealer": 11,
+        "total": -3870
       },
       "revenue": {
         "monthlyBillion": 7.34,
@@ -2519,18 +2519,18 @@
       "open": 94.3,
       "high": 95.2,
       "low": 93.4,
-      "close": 93.6,
-      "change": 1.1,
-      "changePct": 1.19,
+      "close": 93.9,
+      "change": 0.3,
+      "changePct": 0.32,
       "volumeLots": 6763,
-      "dividendYield": 6.41,
-      "peRatio": 8.6,
-      "pbRatio": 0.92,
+      "dividendYield": 6.39,
+      "peRatio": 8.62,
+      "pbRatio": 0.93,
       "institutional": {
-        "foreign": 983,
-        "trust": -38,
-        "dealer": 0,
-        "total": 945
+        "foreign": -692,
+        "trust": 1254,
+        "dealer": 35,
+        "total": 596
       },
       "revenue": {
         "monthlyBillion": 84.69,
@@ -2615,18 +2615,18 @@
       "open": 51.4,
       "high": 51.4,
       "low": 50.3,
-      "close": 50.7,
-      "change": -0.3,
-      "changePct": -0.59,
+      "close": 49.1,
+      "change": -1.6,
+      "changePct": -3.16,
       "volumeLots": 3577,
-      "dividendYield": 3.55,
-      "peRatio": 14.08,
-      "pbRatio": 1.15,
+      "dividendYield": 3.67,
+      "peRatio": 13.64,
+      "pbRatio": 1.12,
       "institutional": {
-        "foreign": -1330,
-        "trust": 741,
-        "dealer": 680,
-        "total": 91
+        "foreign": -1357,
+        "trust": -58,
+        "dealer": 653,
+        "total": -762
       },
       "revenue": {
         "monthlyBillion": 42.35,
@@ -2711,22 +2711,22 @@
       "open": 26.45,
       "high": 26.45,
       "low": 25.95,
-      "close": 25.35,
-      "change": -0.1,
-      "changePct": -0.39,
+      "close": 24.9,
+      "change": -0.45,
+      "changePct": -1.78,
       "volumeLots": 8321,
-      "dividendYield": 4.14,
-      "peRatio": 16.46,
-      "pbRatio": 1.39,
+      "dividendYield": 4.22,
+      "peRatio": 16.17,
+      "pbRatio": 1.36,
       "institutional": {
-        "foreign": -2521,
-        "trust": 35,
-        "dealer": 961,
-        "total": -1525
+        "foreign": -3508,
+        "trust": -75,
+        "dealer": 811,
+        "total": -2772
       },
       "revenue": {
-        "monthlyBillion": 52.93,
-        "yoyPct": 1.09
+        "monthlyBillion": 48.66,
+        "yoyPct": -5.66
       },
       "annualEps": {
         "2022": 1.45,
@@ -2807,18 +2807,18 @@
       "open": 23.9,
       "high": 24.5,
       "low": 23.7,
-      "close": 23.0,
-      "change": -0.4,
-      "changePct": -1.71,
+      "close": 22.8,
+      "change": -0.2,
+      "changePct": -0.87,
       "volumeLots": 2102,
-      "dividendYield": 7.43,
-      "peRatio": 4.91,
-      "pbRatio": 1.03,
+      "dividendYield": 7.5,
+      "peRatio": 4.87,
+      "pbRatio": 1.02,
       "institutional": {
-        "foreign": 544,
-        "trust": 0,
+        "foreign": -252,
+        "trust": -1,
         "dealer": 0,
-        "total": 544
+        "total": -253
       },
       "revenue": {
         "monthlyBillion": 21.63,
@@ -2899,18 +2899,18 @@
       "open": 53.9,
       "high": 55.0,
       "low": 53.8,
-      "close": 56.2,
-      "change": -0.8,
-      "changePct": -1.4,
+      "close": 55.1,
+      "change": -1.1,
+      "changePct": -1.96,
       "volumeLots": 107,
-      "dividendYield": 6.17,
-      "peRatio": 7.84,
-      "pbRatio": 1.33,
+      "dividendYield": 6.3,
+      "peRatio": 7.68,
+      "pbRatio": 1.3,
       "institutional": {
-        "foreign": -56,
+        "foreign": -50,
         "trust": 0,
         "dealer": 0,
-        "total": -56
+        "total": -50
       },
       "revenue": {
         "monthlyBillion": 5.52,
@@ -3643,6 +3643,216 @@
   },
   "news": [
     {
+      "title": "中信金傳併安泰銀，雙方擬12月16日開臨時董事會 重訊為何提到320億元？",
+      "source": "證交所重訊",
+      "published": "2026/12/16 10:29",
+      "timestamp": 1797388177,
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9EeWI2QXZlb1VTYWNvUFl5Zzlfb2RJTnBPSy1nZnd5UEVUZHM1c0Z1dWZJdExPWlplRjVtN29ZbUZIdWlLYm9ubHZmMnB1OGFMdENmX1gzZFhMZGJIZWdCVTNENlVUaDZEWnhnRmN3?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        },
+        {
+          "code": "2849",
+          "name": "安泰銀"
+        }
+      ]
+    },
+    {
+      "title": "台股殺到3萬4…存金融股領息好了 國泰金、兆豐金、元大金、中信金…法人1理由「6選2」",
+      "source": "時報新聞",
+      "published": "2026/12/16 10:28",
+      "timestamp": 1797388131,
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9BVDBCcll4ZF81Zl9xOWJ3WmJ5Uk8yQlVaaktuMlFNZjY4YmV5Ym4zSnItUTBzNGhjTW5sWlJJbDROcWtTRWlwLVliUnRiRmQ0bWVmQ3pGc2RvajN3ZGJCRkNyc3VVWlVwMUE?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2882",
+          "name": "國泰金"
+        },
+        {
+          "code": "2885",
+          "name": "元大金"
+        },
+        {
+          "code": "2886",
+          "name": "兆豐金"
+        },
+        {
+          "code": "2891",
+          "name": "中信金"
+        }
+      ]
+    },
+    {
+      "title": "1表看》富邦金、國泰金同步遭降評！法人估明年獲利雙雙衰退 配息卻有望上看9.8元、7.2元",
+      "source": "時報新聞",
+      "published": "2026/12/16 10:11",
+      "timestamp": 1797387111,
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE94OEphR1l5UXJ3Sm5xWG1LSHJNcWpfcVh2ME0tZFdqWDNlQXlodlc2cklPSTVxajY4NjhUMUtha1JaNGEteTJpUzR6emkteDQyMnR6cG1HX2R6ZDRqcEZxMEh5c0lQcmZ6UWc?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        },
+        {
+          "code": "2882",
+          "name": "國泰金"
+        }
+      ]
+    },
+    {
+      "title": "《金融股》群益證啟動公平待客3年計畫 深化7大措施落實",
+      "source": "時報新聞",
+      "published": "2026/12/16 10:09",
+      "timestamp": 1797386966,
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBlWHBEYUczVmwwQTRZWmpyZmxQMnZmTElzLW9iZko0cmxrdFJXT3RmWi1ZTkJzVkNyckxBZ3AwcjBzYW52OTNaNmR6ak01MjBicE9RNTFvM1JnbUpIb1pkV3YzbUZwN2lmdjBGTHZn?oc=5",
+      "affectedStocks": [
+        {
+          "code": "6005",
+          "name": "群益證"
+        }
+      ]
+    },
+    {
+      "title": "台中銀行插旗馬來西亞新山 掌握柔新經濟發展契機 | 產業動態 | 商情",
+      "source": "經濟日報",
+      "published": "2026/12/16 10:01",
+      "timestamp": 1797386504,
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE03TmRBbXR5NzB5N0NYR1U3UmV1RkowNnRjdnl6VGwwQjRiOWFPZUFkTFk2Z2ZEdWlWUTg3YTRpYVJ2Mm40anRzVUtPUE9IOXJzYW5WYTM1cFpOZXM?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2812",
+          "name": "台中銀"
+        }
+      ]
+    },
+    {
+      "title": "第一銀行攜第一金人壽 推美金優利養老保險 | 財富管理 | 商情",
+      "source": "經濟日報",
+      "published": "2026/12/16 10:01",
+      "timestamp": 1797386480,
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNTByOFBsLUw0VV9OTHYwUHBBdXBhQktYTEJiWmwxcEVLNDFIWXNFcVRpRXhSN0FzMDJRS1A5UXJOMGhiZHQxQk4zR0RnamphSzY0R0RocVV4enhvZWM2Uzl2Ni1FWWdUMFVnY1AtS2xvS0VPZ0RfVkRBSlVTeTlrRQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2892",
+          "name": "第一金"
+        }
+      ]
+    },
+    {
+      "title": "【國票金控晨訊】台股靜待多方信心回穩",
+      "source": "Yahoo股市",
+      "published": "2026/12/16 09:46",
+      "timestamp": 1797385601,
+      "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPTndaM2RpbXBBdmZWZFVHcTlXTFRBVmUwMkRVU003UTdDa2FTUl9ENVI5QklqUTUwdWVzN19vdUtmWG5CTzhILW5DZEJMQ2lnMlhlZUw4MzlGQVRSUmFpTUR6Y0tqVUlHYUtHZTN3RzBydWk5dHdIbVY0YVpPY3k4TWdFV19lckNLTzNvT1NGblpJVzVZT0E3bTR5aHNHbmNHa2taaEE0b1lDckdrTFBfWTlTSE50RE5RSDhWeGJ3RGR5WnMxaUw1SnA3NGRNa2ZQN0gtNjBDbU5xd2dLR2RUbzJEU2pIcXZrdzZxd2JtRW45MC1NYnZ6QkE1UExCX1IwOWowVkFZVmlZMkkxdWFFQ0ZFNTFiRGJ1d1NCcw?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2889",
+          "name": "國票金"
+        }
+      ]
+    },
+    {
+      "title": "台股跌逾1200點！市值蒸發4兆元 相當於一家鴻海+中信金",
+      "source": "Yahoo股市",
+      "published": "2026/12/16 09:34",
+      "timestamp": 1797384899,
+      "link": "https://tw.stock.yahoo.com/news/%E5%8F%B0%E8%82%A1%E8%B7%8C%E9%80%BE1200%E9%BB%9E%EF%BC%81%E5%B8%82%E5%80%BC%E8%92%B8%E7%99%BC4%E5%85%86%E5%85%83-%E7%9B%B8%E7%95%B6%E6%96%BC%E4%B8%80%E5%AE%B6%E9%B4%BB%E6%B5%B7%E4%B8%AD%E4%BF%A1%E9%87%91-014716756.html",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        }
+      ]
+    },
+    {
+      "title": "《台北股市》11月金控營收放榜9家累計創新高、永豐金獲法人掃貨- 上市櫃",
+      "source": "時報新聞",
+      "published": "2026/12/16 08:56",
+      "timestamp": 1797382575,
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBmSTBiWXBvNWU5MmlJYklkRmt2dHM1Y25sc2RxM0VrUFZLRF9mbG9oSEU5clNLOFpQdUw3d0JGN2VXeDYzSllMb2MteUpIdUxjU1pUU0tRS3BBMkFFNG1PbkljVGx1MThzYnc?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
+      "title": "中信金傳併安泰銀 今擬同步召開臨時董事會拍板",
+      "source": "聚財網",
+      "published": "2026/12/16 08:32",
+      "timestamp": 1797381145,
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFBKVzJGR0hQRzhoYjUwVjdLX196dDZuY00zdXFjVm12bTVZM3FXY1ZyOEFpMWtkS3c3d1hEUGlReHk3YlljdzJISzdlVVo?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        },
+        {
+          "code": "2849",
+          "name": "安泰銀"
+        }
+      ]
+    },
+    {
+      "title": "《台北股市》13金控11月獲利中信金單月奪冠、富邦金累計稱霸- 上市櫃",
+      "source": "時報新聞",
+      "published": "2026/12/16 07:56",
+      "timestamp": 1797378997,
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1zbXdrQ3d6SHpHMmhtQXdBSUNMUE4tZlhuZGFCVmNOejJpQnN1eDJJZy1SZHRXcEZxWmtabExta2NfSDBUVHZ6R2xBcmh0S2RIdmd3SFVsSEFjc3I4NnVmNkNyOUVvdlBXM3c?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        },
+        {
+          "code": "2891",
+          "name": "中信金"
+        }
+      ]
+    },
+    {
+      "title": "〈台股盤前要聞〉富邦金11月所得稅費用高獲利僅2.2億元、國泰台大估明年GDP成長5.1%",
+      "source": "鉅亨網",
+      "published": "2026/12/16 05:09",
+      "timestamp": 1797368950,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1JWG41RTJ2eHVHbmVqVzZEbWE5SE1kRGlhLXAzZFdoWTZXdE9xeXl3NjZrU3l6bnNYZnJVOTI2UF9fVkl2Uy1pcURqRmpwaEE?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "永光法說會／營運重返成長軌道 先進封裝光阻新產線明年第1季出貨",
+      "source": "經濟日報",
+      "published": "2026/12/16 04:14",
+      "timestamp": 1797365650,
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBscXlLNmJkU0pUWW85MTJNdnVpRzNNYkZVTGxaa0M3SDRUdjlrSmZfVXY5WHVHOVRiOHVQVVhOaU14OXlXNmpFRGppdVRURXVjS1prRXFmMndFbXVCY2pENjJORzJncUpiUnQ0aU9mSk1tV1k4M2hkSURfSC3SAV9BVV95cUxPNTU5WVI0TW9vMEk5cl8tanRpSERjTS1vaEFmRjJQdUFkZUo0OXIybnZxQzZKZVlhV242V3puYjlQTmtiSUVNNDROUjZoZ3NieHBMZWR5QjZoLWFpWXFtUQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2850",
+          "name": "新產"
+        }
+      ]
+    },
+    {
+      "title": "群益證啟動3年推動路徑 七大計劃落實公平待客",
+      "source": "Yahoo股市",
+      "published": "2026/12/16 02:47",
+      "timestamp": 1797360420,
+      "link": "https://news.google.com/rss/articles/CBMixgJBVV95cUxOWmxmWERXT1ZmbVVXODJFLVpmRjE1M0JPQlZ4ZmJtNmxyN2VLdXlZYzFwTkEtZW5naW9wTmtRVEh2SFBoZ0ExTDBhVkRwQUVOSGNKNFdaeUhlYTlDVTR6WXpENTRpSXgyTWs4RGtxUTdfRW1peHQ5ZkRRaGxtd2xzR2cweFdwbVdSeWJ2a1pXZU45VEo4RWpiOHhJRU9hNXh5MEptbEY2N3BxLXkwbDQ5N2Jqb2JETFh2c0VyYkZQNXBKTHhzRXVRbXNYaVRCM241LVZWOGk2Yl81cWpZUWtSMThLQV84VWNBU0wtaVJEaGVUZWhCcVBZa2RXVE5STTBUcU5pQXR4V3l3bnoyRkNSVlpRcFY4X3UxdU5yNTdzS1FtU2lEcldxS2RQekFtQnQza0UwRXZnUS1oNDIzc0N4cjlNWnlVdw?oc=5",
+      "affectedStocks": [
+        {
+          "code": "6005",
+          "name": "群益證"
+        }
+      ]
+    },
+    {
       "title": "台新新光金按讚服務楷模",
       "source": "經濟日報",
       "published": "2026/12/16 01:12",
@@ -3713,6 +3923,84 @@
       "published": "2026/12/15 18:50",
       "timestamp": 1797331816,
       "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1XQ1ZVcThQQ1FRSlNFUjc3SmpENFBoMnVwTDkyVU9GMzQ4N21RbkJ4Q1RkRTRnLWk5SWhwRjk0bmhhN0tVSmtHeERpSXNkNmk4aEtYUWZjNVc2N1I3OHlRbFRoenVZR0hpeXc?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "【公告】富邦金控代子公司富邦科技保代公告董事長選任情形",
+      "source": "Yahoo股市",
+      "published": "2026/12/15 18:27",
+      "timestamp": 1797330423,
+      "link": "https://news.google.com/rss/articles/CBMiiANBVV95cUxNX0w1YTA3Z2pWQWQyMEZTZmxhR3Jacnl5ejMxMGwtbGpKSkMyel81ckpoT211eVZzdnN5UFZTSUVPMVVYX3luR3NlblhGejVlaDNsN0VWNE1JRUVhVERCbDBtM3duUzF5SlUyb1BGdlprNGRyLXdMV1dEdFVvYXdFdlpNdkU4eTFVMmFkSy04UThBZFJpNWZ3ZzlQQVlIX3JVQ3BMT3FOLWJoQzBMNXlaWXRIVXIyZVpMVG5lMUE2eW05QzFCZUNuRW5HblAzUGRrOVBlMmFybUNpeEZQS2pYZVF5ak5LdWEySTdBQ01nWldERkhFbDJ5MUpVc3c3VmdEQnRnMlBpb3RfWEpmOTB1S0llejdlUXVURTZqSVpWWEhTV19RS1lDbkdzVHVfc09LNHlKUkF4U3ZvYmd5Q1NYbVlXb3lPRm5POTNJc0FkRUp6SHBLNDd5enJFSGZPNTktOVU0UHQ5REE4Y3luMFMxMHlYT3lzMllRdnMxMGxrak1vVDZ4Zno4cg?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "【公告】富邦金控代子公司富邦產險公告董事會通過與清華大學教育基金會簽署捐贈協議",
+      "source": "Yahoo股市",
+      "published": "2026/12/15 18:27",
+      "timestamp": 1797330421,
+      "link": "https://news.google.com/rss/articles/CBMimARBVV95cUxNOWJ5NUtmQW55VjBIMFZMbVFmQmNZT1ZsVDR1eHZpeG5NNWx6V2swSElWN3pOWE0zZVJvU05xb2FSZnpjLXRLdW9ZUGEzRnRyNGhYNk5JcUxBTXJaTDRpWTNmdUJQQlZMWmJENWZFb2tSN3huSVlHYXg0Z2tOcFNMNkh2NWQ1V3Y3UE9leXdNVS1QbUpyM2pNOS1Tc1dZVjFjVHFRNzd5VXk0Z1A4elBKMVNfVW94bnFlZ3I0UHo0ZndMbXdCdnNGT20yOEFjOUFwSmQ1RzYza1dyZFZ6VGF5VnRuS2VocXJ3MkFudzFLdHZ2YkNCOXB4dklCVW44NUxPWWRUN09YOENadmFPcmRhQ3NDZkptMVphSlFwenhRM1hjbkk4Nl9MZ092aEFWOXd5UDZCeHVtb3dOa1pwTTdoT1A4Z0ZHbmp2ZnNIUndqcDZjZDI2YWx0bnJ3ZndOR0NMdS1YMVBBVDVyU1g2cFZpNG1hY3doSm5GVFhTcTdQZmVDbWozWmd0bFJUREl6RTVBMzgtMzNfbWpyUFpWVXZCT1dfVjVGME5LMnhDX3VlcG5fZTlENERBeEs1dHdBbmZ2d3lwMWZ2dmlPMTVlaWQyOWl3ajNPQW05clZiMGhHZ1M4MWRGUGptQ1pHbGtKWU0wQTFxZzJTelMyamdDamI3V1d6czdielpGbEl6VHRaVTBrUVpqNWFxNg?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "【公告】富邦金控代富邦能源公告參與義和能源股份有限公司現金增資",
+      "source": "Yahoo股市",
+      "published": "2026/12/15 18:25",
+      "timestamp": 1797330328,
+      "link": "https://news.google.com/rss/articles/CBMiuANBVV95cUxOSThHSy1DZktnckFLeVhxMmtNdnJJVVoza3hNdWh6UFp3TnU5dDR1LTVrUWY4LUltMHR3N2VCT0VEbURTeG5leERHOWw2YUJEWHQyRXFHeE41TzdTVFhuVWc5em11T1JrSTE2ZElYWTUyZXQyTVotSFZMOEtoTkxkeEw3QkxpMzg4ZDBMVFJYanUyVnpyRzJ5Nmg4VE5ycXZtTHdBX2pudjd1X3p6eWZ3VDJmVmRCOTBOTFFNTk1KUDJyX2JhWWl1akNtcGdSeEdXeldYSFF4Q29ST3FtdU9DX2pocXBFeEluWGNfa1NGcTJ2aV9hUERWX05UYWFiLUdnNzkxTEpjNkEwQjl4YzJxdnlobmItcFVFTlZ4N3pQRnlWYmVLX3NvdVRMSHFRNTU5QnhmekM4MWJEUGFZYkFKd0JNNGlHajcwSHBKV0ZtSU9OMGxkNXNWX0Q2QTEycUxzU1otYXJBUDcxVmdfcUlxYkZwV1BNdWN1R0JybXBVdnczcGZ5dk56bTVycGxRZVA4NmoxX3gzZE9MRFF5NV9pMkpzLUlTUEZuNmdQSzJsT3hEc2xycFBtbQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "【公告】永豐金控代子公司永豐商業銀行公告聯合授信資產之轉讓",
+      "source": "Yahoo股市",
+      "published": "2026/12/15 18:25",
+      "timestamp": 1797330325,
+      "link": "https://news.google.com/rss/articles/CBMioANBVV95cUxPTGRKaDI2dW1aakNOeVBqMzd1UHBmckxMcmpBNXJ3TkJZbEIzUHotWWEzMmVlREd1d1prbjZ6VzFUS19DU1plUHM0cGNpRnJmQmEwUDhVMnRCZzdHck52TGs5RWVYXzhxN1hDOUtreGdwMVc1MnJKYTU0VjJudlZiNkpGZmVKLWlXRFRBUDNnR3NUblotb09CaU1KRHotZU1Cc2VpRGQzdjEwVVJDZ1VUZTFRZmozZjQ5dk9ZYnFXTlF2N2VnZ2tJY3pJYTJ5cE5sRWpGZk9zZm5sX0tQOWJ1QzVRSFRHb0FLSE9vWlVZRThSaEpJc0E3SlFzXzlsNDE2Tzh4UGtvVWF2aW9wZG1LaVB0SG8zSWN4cGI5MDJDMjA0WjJfRV9xdjZNeG1Fb24ySmQ1SHU0RGt4NWRhU2FhN2dENjFrRy16SXdmd3liQk4yT1VRQms3QUN6SC1rbU5BVXNDTi1JcUJiTHB2RlVXNm02U2RCUjBSajVjTWZBZWdfSFNGYjhzQWJySEVrQlp0aTRWY1VyS042WVlFY3lUTQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
+      "title": "【公告】國泰金代子公司國泰世華商業銀行公告授信資產之轉讓",
+      "source": "Yahoo股市",
+      "published": "2026/12/15 18:21",
+      "timestamp": 1797330105,
+      "link": "https://news.google.com/rss/articles/CBMilANBVV95cUxQX2RKWTZjd3BTWEwtdnF5bmd5NUQ3U2pKdHpzSVJYbDhzMm54SEJjTjJWUVRjV0pQQldPdkpSTVkzUUlKMW01dFVQRG4zS1FyQjlHNjdULXl3NUtPbVdkeTdBcFMzVVAwLUkxaGY3YWJ2RmxuR0pIeDRDUTZWWV8ydEw1bVVoZlU5VHBOQkloVzFkV09LNG1WVkl3dWctWnNYZUt4MEZNVDZrcUwzSVpOY2RicW9reUF5QTNpMHRhZloyZjlpSnpVSlhGdzd1a3MxYkkwc0xCcGpGTllhYkdXcHVPZnJvdXhqYnVvUmF0MjVyVXRrenRlMWRna1djMjZpNTluUXJxcWtwUlhXUlV1Zm4zV2Y4b3BmLXcyRFg4c0lnQ0lXalpGWnBSakpGOVVGc01yZHVRWi1VbmFsazZINkYwUktXOGM0YjhOQWtlR0xPYkNWNVBqQlI2dFdJYXJtd1JQdFNldThBajVETUFVNmFTX1dJd0VTVWNBV3p3LU13U2ZNTEthMFgybjdwWGpua0QtNQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2882",
+          "name": "國泰金"
+        }
+      ]
+    },
+    {
+      "title": "富邦金11月僅賺2.2億元　前11月EPS達8.76元仍居金控之冠",
+      "source": "經濟日報",
+      "published": "2026/12/15 18:18",
+      "timestamp": 1797329904,
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE16Mkl3eTdzRDN2U2Zyc3hKRzNFRFY5ekJLTWJFTmM1SzJLQk9pMm0wZ0plUWFtOHIxZ0Zyb1I1TkpQMkM3eDd6cWVQVVEwZ0V6bV9DRVU2WTMwd9IBX0FVX3lxTE9VQzhmTnRZcVJtOFp4X1paOWgtcy04SnZ0MXVOdUdyU3NKemxxa3hiaXRxT3dHMHJLSDFwdGZhN2RMMXN0US1IZ1dIbUUzS0pXWWJqVEpEeS1iMkVZcTB3?oc=5",
       "affectedStocks": [
         {
           "code": "2881",
@@ -3851,6 +4139,19 @@
       ]
     },
     {
+      "title": "台產11月營收8.81億元年減0.33% 1—11月達98.71億元",
+      "source": "鉅亨網",
+      "published": "2026/12/15 17:26",
+      "timestamp": 1797326817,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9TQjJjODEyQ19NTUNaOG5Oc1J6Z1JGUlBhR0hyRjIwMkRvcHRhQUx5NGw5U203X2NjQWVOdUx1NlMwWUVMaWxBZTI2MmRkTjQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2832",
+          "name": "台產"
+        }
+      ]
+    },
+    {
       "title": "《金融股》富邦金1-11月每股稅後盈餘8.76元",
       "source": "時報新聞",
       "published": "2026/12/15 17:13",
@@ -3916,6 +4217,19 @@
       ]
     },
     {
+      "title": "11家金控獲利揭曉！前十一月賺5,271億元、年增29% 國泰金 EPS 暫居冠",
+      "source": "經濟日報",
+      "published": "2026/12/15 17:00",
+      "timestamp": 1797325200,
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE4xV21RVHpOUlFva3ptZE9wbTBXemtWbWxuYnR1cXoxa245a2ZjVXdHRE1Gd2dFTWVMaWRGN2E5cU5jR2pYUVNHcl9fY1loYlRHMnFVUFY5VnhyZ9IBX0FVX3lxTE5YTl9fNXdyaDVOaDlmNXJQb25hQTZ4NTRQdDh2T0ktd2dzMFZqSmRpa1dNWkk4MjNKR3EwOUQtUVp2b0plM0xzc3Yxd2JQRWpWVGRmbUk4bTBiRE5aZUh3?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2882",
+          "name": "國泰金"
+        }
+      ]
+    },
+    {
       "title": "富邦金 富邦金控代子公司富邦產險公告董事會通過與清華大學教育基金會簽署捐贈協議",
       "source": "Yahoo股市",
       "published": "2026/12/15 16:49",
@@ -3947,6 +4261,19 @@
       "published": "2026/12/15 16:44",
       "timestamp": 1797324270,
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kRkdXSXNrQmNQWjJVel9UMVU2dFh3SjFUcFhhR1hyY2V2UWowY040RW13b2ZmTllERlAweDlFX1dQbjIyOEQwcThQWUNYazQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "富邦金:富邦金控代子公司富邦科技保代公告董事長選任情形",
+      "source": "鉅亨網",
+      "published": "2026/12/15 16:43",
+      "timestamp": 1797324197,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBlNXFrZ3l1aExrYjFORlEwSzl0UUhqeVo5LVl5R1Q4RHhDYWphVDc4WmYyNEZ3ZFVMdkd2QUM0Ry1kY3o5Z1RXNzlkNzVtNzA?oc=5",
       "affectedStocks": [
         {
           "code": "2881",
@@ -4349,19 +4676,6 @@
       ]
     },
     {
-      "title": "11家金控獲利揭曉！前十一月賺5,271億元、年增29% 國泰金 EPS 暫居冠",
-      "source": "經濟日報",
-      "published": "2026/12/14 19:51",
-      "timestamp": 1797249076,
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5YTl9fNXdyaDVOaDlmNXJQb25hQTZ4NTRQdDh2T0ktd2dzMFZqSmRpa1dNWkk4MjNKR3EwOUQtUVp2b0plM0xzc3Yxd2JQRWpWVGRmbUk4bTBiRE5aZUh30gFfQVVfeXFMTlhOX181d3JoNU5oOWY1clBvbmFBNng1NFB0OHZPSS13Z3MwVmpKZGlrV01aSTgyM0pHcTA5RC1RWnZvSmUzTHNzdjF3YlBFalZUZGZtSThtMGJETlplSHc?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2882",
-          "name": "國泰金"
-        }
-      ]
-    },
-    {
       "title": "【公告】富邦金控代子公司台北富邦商業銀行股份有限公司公告授信資產之債權處分",
       "source": "Yahoo股市",
       "published": "2026/12/14 19:26",
@@ -4584,7 +4898,7 @@
     },
     {
       "title": "元大金:元大金控代子公司元大證券公告向元鼎投資股份有限公司原取得使用權資產租賃範圍調整及更正租賃期間",
-      "source": "鉅亨網",
+      "source": "證交所重訊",
       "published": "2026/12/14 17:39",
       "timestamp": 1797241196,
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE11MWVkdUs0Skxielp6NzFGTklHZUlOR0Y3S0hlTzhXQzd6NFltYkVMSVIyUTJoSjVBU05KeldxeW11Tk9adnVCc09QOFgycjQ?oc=5",
@@ -4713,6 +5027,19 @@
       ]
     },
     {
+      "title": "個股：日成-KY(4807)12/15受邀統一證券參加舉辦法人說明會",
+      "source": "富聯網",
+      "published": "2026/12/14 16:02",
+      "timestamp": 1797235320,
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOYmo4S1B4Q1ZZS0dGbnVJZmFFZVA5bXhRTmgwejJLemlZWkItSzlhellfRHh1cEdqaVhWUDlfRU1Dc0c5VjNhaHh1VG9kVE1fbXA4MDc3QXg4Mm9iRDRudlhnNjRKb1JBak8td0FBVXE0MXZyR2VHY2ZQZ2R0N3hadXA3a0JXaEoz?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2855",
+          "name": "統一證"
+        }
+      ]
+    },
+    {
       "title": "華南金控「一球圓一夢」20年有成秉持初心續助基層棒球扎根捐贈新北4校球具、20隊開訓| 財富管理| 商情",
       "source": "經濟日報",
       "published": "2026/12/14 16:01",
@@ -4731,6 +5058,19 @@
       "published": "2026/12/14 16:00",
       "timestamp": 1797235200,
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1QREsxSWZLaGtPOE5hV2pDTDBBVk1xLWRCdFM5SnJoWDE2WDVXNVp3Ui1fOV9QSmJXTm52YnVOZFZackROTzNxTjRPbTloMk5jZFNLdzNQYlhrdw?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "13金控前11月大賺6,907億 富邦金前11月 EPS 8.76元居冠",
+      "source": "經濟日報",
+      "published": "2026/12/14 16:00",
+      "timestamp": 1797235200,
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA2SExZTm5MMEstQzJlb29MelRmQmlDeW9rd2VaU0RYT2NnWnk2cE9GM181ZFUya3RCb0N4VWdjR2NVTlFQN05FZ1NLaExjYnBvSlZuS2ZnV1VXcG1tTjBLMnNpMjlPdThRbDFTcHVlejdqZ1I5MDVoS9IBX0FVX3lxTFBHWXJvRkt4YlMzMF9adkZEODJ5VzNSbHNQMm5KTXRkZzBpLVdzNi1wLS1mNmpmUFNxMGNGYXRhMExuN1c4QjUwcGYyTmhTZG93QkdsLXI0SFRxbmlsQUVN?oc=5",
       "affectedStocks": [
         {
           "code": "2881",
@@ -5841,7 +6181,7 @@
     },
     {
       "title": "元大金:元大金控代子公司元大銀行公告受金管會核處罰鍰新臺幣400萬元",
-      "source": "鉅亨網",
+      "source": "證交所重訊",
       "published": "2026/12/10 21:44",
       "timestamp": 1796910278,
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1Xd1J2aFI1VURON0p6V2JHY2FtTzNWeVdobUFrbElOWVN2SlJvWDl3NzNwSmFTWFllWnFZMVVtRTVCNmVmSzB1TXBSemJjVVk?oc=5",
@@ -6079,7 +6419,7 @@
     },
     {
       "title": "中信金:代子公司中國信託商業銀行股份有限公司公告受金管會裁罰案",
-      "source": "鉅亨網",
+      "source": "證交所重訊",
       "published": "2026/12/10 20:33",
       "timestamp": 1796906039,
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9MOHR2S2J5QWZsYjhCSHZsM2xrS0Z1Rm0xenlWY2UtMWRUakdIWlhDYmVFRDFXZmJiX2RCTE83aV8wZUZ1X1g3X0syZjNhZFE?oc=5",
@@ -8761,6 +9101,19 @@
       ]
     },
     {
+      "title": "【12:28 即時新聞】華票(2820)盤中持平，法人說明會後獲利成長受關注",
+      "source": "CMoney投資網誌",
+      "published": "2026/12/07 16:00",
+      "timestamp": 1796630400,
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVm9Xd0VvQXc4VTJ0YklCOEFBSWVKVWJmRkExQ2RUZExUM3ZGSk5JYmRScHRvX0pPcm5qWHpFekszRjVLWnNydm4xbHBaSXd4anpmWkJJT0JRanBRRDhyd2hObTNMemRLNXVSdGpDRUxmY0d1Q24tWE43MGV0SjMzNFlWbWYycC1jNFRGa0F3?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2820",
+          "name": "華票"
+        }
+      ]
+    },
+    {
       "title": "5871 中租-KY - 不要說我唬爛你自己看鐵蛋吹中租中租年年股價是不是越來越... - 股市爆料同學會",
       "source": "CMoney",
       "published": "2026-12-07 15:52",
@@ -8913,19 +9266,6 @@
         {
           "code": "6005",
           "name": "群益證"
-        }
-      ]
-    },
-    {
-      "title": "【12:28 即時新聞】華票(2820)盤中持平，法人說明會後獲利成長受關注",
-      "source": "CMoney投資網誌",
-      "published": "2026/12/07 12:30",
-      "timestamp": 1796617823,
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVm9Xd0VvQXc4VTJ0YklCOEFBSWVKVWJmRkExQ2RUZExUM3ZGSk5JYmRScHRvX0pPcm5qWHpFekszRjVLWnNydm4xbHBaSXd4anpmWkJJT0JRanBRRDhyd2hObTNMemRLNXVSdGpDRUxmY0d1Q24tWE43MGV0SjMzNFlWbWYycC1jNFRGa0F3?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2820",
-          "name": "華票"
         }
       ]
     },
@@ -9335,8 +9675,8 @@
     {
       "title": "台灣人壽投保系統遭未授權查詢 中信金假日急發重訊滅火",
       "source": "證交所重訊",
-      "published": "2026/12/06 16:25",
-      "timestamp": 1796545500,
+      "published": "2026/12/06 16:00",
+      "timestamp": 1796544000,
       "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9QWGhqZlFJRU5WaTZuUVQ3V2o4RDk1Wi1WQ2lqalBVR1JVSDN6WGtRUG41eC1CSmZkdnZpOEYxUmhFUXJXWjF5RXJ5LVVXeW1heHRmSUhsWHpPNVZCYm9kNENkUFZYVTh3a2VtYTFHUGhJR05SRGkwRG1B?oc=5",
       "affectedStocks": [
         {
@@ -11822,19 +12162,6 @@
       ]
     },
     {
-      "title": "玉山金 玉山金控代子公司玉山銀行(中國)有限公司公告獨立董事逝世",
-      "source": "證交所重訊",
-      "published": "2026/11/29 12:27",
-      "timestamp": 1795926425,
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBySHFKUnJjN3NQOFlYOWRHbzdOZXZrSFRPcmc2T0pYek9RSldkOXpma2RfS1FMWV9OaWxSY1ptY0VrdjBoa19tamgxSFF1Q1QwLWRQQ081RjA?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2884",
-          "name": "玉山金"
-        }
-      ]
-    },
-    {
       "title": "台股、美股、ETF 一起震盪？群益證提醒年底資產健檢三重點",
       "source": "經濟日報",
       "published": "2026/11/29 09:33",
@@ -11857,6 +12184,19 @@
         {
           "code": "2890",
           "name": "永豐金"
+        }
+      ]
+    },
+    {
+      "title": "玉山金 玉山金控代子公司玉山銀行(中國)有限公司公告獨立董事逝世",
+      "source": "證交所重訊",
+      "published": "2026/11/28 16:00",
+      "timestamp": 1795852800,
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBySHFKUnJjN3NQOFlYOWRHbzdOZXZrSFRPcmc2T0pYek9RSldkOXpma2RfS1FMWV9OaWxSY1ptY0VrdjBoa19tamgxSFF1Q1QwLWRQQ081RjA?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2884",
+          "name": "玉山金"
         }
       ]
     },
@@ -11913,6 +12253,19 @@
       "published": "2026/11/28 16:00",
       "timestamp": 1795852800,
       "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBiSzJqcG0xeENjbnRJZzlhczY2NTlvRlNqMk5PY3A2OVh1RTZQRG9zNEpzOE8wdjdTb0M4TW5RaEFEWmpKbXZfeHA0U3RlR0F1eFBLS0lKZ0c4Z9IBX0FVX3lxTFBFZ3BjZzM3WWUtQmJOenRxUGtnQXVPSVVidVdZeC1YUm1tVVNlcHlqSXNIczFKX0dvQW1ZdFZ5VVVNeG5rUnRpQWtuX2JQbG84OFduVWxINjhfTThDckVR?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2887",
+          "name": "台新新光金"
+        }
+      ]
+    },
+    {
+      "title": "台新新光金前三季賺642億！EPS 2.47元、年增92.6％ 三大引擎全開",
+      "source": "FTNN新聞網",
+      "published": "2026/11/28 16:00",
+      "timestamp": 1795852800,
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1vMUxoLUNRcTJLeWRZRXlUOXlOeXVRNl9ma1lSY1RYZkh1NDhJY21yNzVlNm1CN0xBR1J4UWdubnNad0g4LW0xdTJCTQ?oc=5",
       "affectedStocks": [
         {
           "code": "2887",
@@ -12583,6 +12936,19 @@
       ]
     },
     {
+      "title": "第一保法說會／第3季ROE衝14.75％ 全年EPS突破4元穩了",
+      "source": "UDN",
+      "published": "2026/11/26 16:00",
+      "timestamp": 1795680000,
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5KQnpVbGpSMU42a0tiWTF1RjQ2T053SjRndG9jVWQyazVIV21XZ0k0Mlc5SFhuSzFWZkt0MGU3dUNJM3k0eEZUc0hYcTB5UlQ10gFWQVVfeXFMT2k2NHZzU1FYWS1KZWt2LXJqQ1dpaUg5aEFvTFJoLTdicXNGdXplMFdNQVVKWjdkekM1cko3NDhhbXNDbUoxSnJrWGlGVWFvT0VNN0FSRHc?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2852",
+          "name": "第一保"
+        }
+      ]
+    },
+    {
       "title": "華南金股利可望優於去年總經理蕭玉美曝2027三大成長動能- 金融",
       "source": "工商時報",
       "published": "2026-11-26 15:53",
@@ -12822,8 +13188,8 @@
     {
       "title": "華票今年獲利有望創高；冀掌握市場波動操作機會- 新聞",
       "source": "MoneyDJ",
-      "published": "2026/11/24 17:00",
-      "timestamp": 1795510800,
+      "published": "2026/11/24 16:00",
+      "timestamp": 1795507200,
       "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPd2dGSEc2NFNINnNQRU1FYXBKaTVFZmVQd1JnWmo3VWFsd3dUQkg0WTM4MVJZd3lEbDZWOGNXZkdiNDRoZkVKYkVwU2NQZFNrVGpqSHgzbFVLWjBRTDJjSDRzVWpVNmhHMDAxZDU5OUxDYThPSlBzUGVZVExHY0NSdkl6UHY5SmdqekZhTGs1d3gtQQ?oc=5",
       "affectedStocks": [
         {
@@ -13685,6 +14051,19 @@
       ]
     },
     {
+      "title": "富邦金:富邦金控代子公司富邦投信公告取得「富邦一號不動產投資信託基金」使用權資產",
+      "source": "證交所重訊",
+      "published": "2026/11/17 16:00",
+      "timestamp": 1794902400,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE85eXZQdlFUWmRSUDU2eTdSQlVsX2lBR0pwSC1mWkcxNjRTX2VEdWVGc1BzRWwxYnE0Sl9YWXAxelNId1FFblZsc0lIejlmRzQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2881",
+          "name": "富邦金"
+        }
+      ]
+    },
+    {
       "title": "《金融股》第一金證券推零股智慧單 助小資族精準投資",
       "source": "富聯網",
       "published": "2026-11-16 16:00",
@@ -14516,6 +14895,19 @@
       ]
     },
     {
+      "title": "群益證推「股息再投入」搶攻存股族痛點",
+      "source": "UDN",
+      "published": "2026/11/04 16:00",
+      "timestamp": 1793779200,
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5iS0c5MWpQeWxYM0pWeFlyX3RNejNDX0Yxcm1lM3IwV0hrRW9fOGNnZmNFLXZrUVhCVWRLOFpVaDhtd3FWYlpnbS1UM1djYm510gFWQVVfeXFMUEFZOEZ0cC1lTkQwMlRlUUFFdi1XeER6VHV3bmpZRzl4NVR6MGgteXZUWGNELWNTbmNRdldpSGNfU0cyRGlyS2hmOE1JLXJxQlc2ZTNuSkE?oc=5",
+      "affectedStocks": [
+        {
+          "code": "6005",
+          "name": "群益證"
+        }
+      ]
+    },
+    {
       "title": "【13:24 即時新聞】元大期(6023)盤中小跌，籌碼集中度與法人動向受關注",
       "source": "CMoney投資網誌",
       "published": "2026/11/03 16:00",
@@ -14733,6 +15125,23 @@
         {
           "code": "6005",
           "name": "群益證"
+        }
+      ]
+    },
+    {
+      "title": "合庫金:本公司代子公司合作金庫證券投資信託股份有限公司公告董事會決議與第一金投信、兆豐投信、華南永昌投信辦理合併相關事宜。",
+      "source": "證交所重訊",
+      "published": "2026/10/22 15:00",
+      "timestamp": 1792652400,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE83TkFBWTk0TFlUQnRPNzVnQmp6c1dTV05mQl9nOGcyM2dpMzVmVmo1bXdoUmYyS2Q3N0wwUmhSTEpXcl9HaC1zNzcyMkhqZFk?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2892",
+          "name": "第一金"
+        },
+        {
+          "code": "5880",
+          "name": "合庫金"
         }
       ]
     },
