@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>3D 金融生態群島 · 高擬真自然島礁、現代建築與災害模擬器</title>
+  <title>3D 金融生態群島 · 高擬真自然島礁、業務關聯橋與災害模擬器</title>
   <style>
     :root {
       --bg-ui: rgba(252, 250, 245, 0.92);
@@ -125,7 +125,7 @@
     .log-box {
       pointer-events: auto; background: var(--bg-ui); backdrop-filter: blur(14px);
       border: 1px solid var(--border); border-radius: 14px; padding: 8px 14px;
-      font-size: 12px; color: var(--text-2); max-width: 520px; box-shadow: var(--shadow);
+      font-size: 12px; color: var(--text-2); max-width: 540px; box-shadow: var(--shadow);
     }
     .up { color: var(--up); } .down { color: var(--down); } .mono { font-family: monospace; }
 
@@ -149,7 +149,7 @@
 <body>
   <div id="loadingOverlay">
     <div class="spinner"></div>
-    <div id="loadingMsg">正在雕刻自然海岸線、玻璃帷幕建築與跨海大橋...</div>
+    <div id="loadingMsg">正在雕刻自然海岸線、玻璃帷幕建築與金融業務關聯橋...</div>
   </div>
 
   <div id="canvas-container"></div>
@@ -159,14 +159,14 @@
     <div class="hud-group">
       <a href="./index.html" class="btn btn-back">← 返回個股戰情儀表板</a>
       <div>
-        <div style="font-size:14.5px;font-weight:800;color:var(--text-1);">🏝️ 3D 金融自然群島（高擬真海岸島礁 × 現代建築 × 橋梁行人版）</div>
-        <div style="font-size:11px;color:var(--text-3);">滾輪拉近可細看玻璃帷幕大樓、海岸礁岩沙灘、過橋西裝行人與海灣渡輪</div>
+        <div style="font-size:14.5px;font-weight:800;color:var(--text-1);">🏝️ 3D 金融自然群島（高擬真海岸島礁 × 業務關聯橋 × 災害模擬器）</div>
+        <div style="font-size:11px;color:var(--text-3);">點擊「金融業務關聯橋」可依序巡禮壽險、公股聯貸、期貨母子與產險再保四大業務走廊</div>
       </div>
     </div>
 
     <div class="hud-group">
       <button id="btnAutoRotate" class="btn active" onclick="toggleAutoRotate()">🔄 環島巡航</button>
-      <button class="btn" onclick="focusBridgeView()">🌉 觀看大橋行人與渡輪</button>
+      <button id="btnBridgeTour" class="btn" onclick="cycleBridgeView()">🌉 金融業務關聯橋 (1/4)</button>
       <button class="btn" onclick="resetCamera()">🎯 鳥瞰全景</button>
     </div>
   </div>
@@ -221,7 +221,7 @@
 
     <div class="info-box" id="rShockBox" style="background:var(--bg-card);">
       <strong id="rShockTitle" style="color:var(--accent);">🌦️ 氣候與災害壓力測試評估：</strong>
-      <div id="rShockText" style="margin-top:3px;">目前為晴空自然基準，點擊下方按鈕可體驗梅雨豪雨、強颱巨災、強震襲擊與降息金陽特效。</div>
+      <div id="rShockText" style="margin-top:3px;">目前為晴空自然基準，點擊下方按鈕可體驗烏雲梅雨、強颱巨災、強震襲擊與降息金陽特效。</div>
     </div>
 
     <a id="rGoMainLink" href="./index.html?stock=2881" class="go-main-btn">
@@ -233,14 +233,14 @@
     <div class="sim-box">
       <strong style="font-size:12.5px;color:var(--accent);">🌦️ 災害與總經情境：</strong>
       <button id="sim-normal" class="btn active" onclick="runShock('normal')">☀️ 晴空自然</button>
-      <button id="sim-rain" class="btn" onclick="runShock('rain')">🌧️ 梅雨豪雨（量縮）</button>
+      <button id="sim-rain" class="btn" onclick="runShock('rain')">🌧️ 烏雲梅雨（量縮）</button>
       <button id="sim-typhoon" class="btn" onclick="runShock('typhoon')">🌀 強颱巨災理賠</button>
       <button id="sim-quake" class="btn" onclick="runShock('quake')">🫨 強震地殼衝擊</button>
       <button id="sim-ratecut" class="btn" onclick="runShock('ratecut')">🌤️ 降息金陽（債市多頭）</button>
     </div>
 
     <div class="log-box" id="simLog">
-      <strong>📡 群島自然生態播報：</strong>已雕刻 40 座有機起伏自然海島、玻璃帷幕建築群、跨海石墩橋梁（含關節西裝行人）與海灣渡輪。
+      <strong>📡 群島即時播報：</strong>已建立 40 座自然海岸島礁與 12 座金融業務關聯橋（點選右上「金融業務關聯橋」可逐一檢視業務連結）。
     </div>
   </div>
 
@@ -293,9 +293,34 @@ const STOCKS = [
   { code:"5864",name:"致和證",sector:"證券期貨",market:"TPEx",landmark:"南台灣自營塔",height:4.3,desc:"南部起家之上櫃綜合券商，自營投資部位佔淨值比重高。" }
 ];
 
+// 四大金融業務關聯橋導覽清單
+const FEATURED_BRIDGES = [
+  {
+    pair: ["2881", "2882"],
+    title: "① 壽險雙雄投資走廊（2881 富邦金 ↔ 2882 國泰金）",
+    desc: "國內資產規模最大的兩大壽險金控，在海外債券配置、台幣匯率避險與高資產財富管理業務上高度連動。"
+  },
+  {
+    pair: ["2886", "2892"],
+    title: "② 公股聯貸防禦走廊（2886 兆豐金 ↔ 2892 第一金）",
+    desc: "泛公股金融核心代表，共同承作大型企業聯貸、美元外匯貿易融資與政策性專案放款，具高股息防禦特性。"
+  },
+  {
+    pair: ["2885", "6023"],
+    title: "③ 證券期貨母子通道（2885 元大金 ↔ 6023 元大期）",
+    desc: "金控母公司與旗下期貨龍頭的直接股權與業務導流關係，現貨經紀、ETF 造市與期貨夜盤避險緊密協作。"
+  },
+  {
+    pair: ["2850", "2851"],
+    title: "④ 產險巨災再保分保橋（2850 新產 ↔ 2851 中再保）",
+    desc: "直接體現產險風險移轉機制：產險公司承保商業火險、工程險後，透過再保合約將超額巨災風險分出給中再保。"
+  }
+];
+
 let selectedCode = "2881";
 let curFilter = "ALL";
 let curShock = "normal";
+let bridgeTourIdx = 0;
 let sceneAPI = null;
 
 function setIslandFilter(sec) {
@@ -327,19 +352,19 @@ function renderIslandList() {
 }
 
 function getShockImpact(s, mode) {
-  if (mode === "normal") return { level: 0, tag: "晴空自然基準", msg: "目前為晴空自然海灣基準，跨海大橋行人正常通行，40 座自然島礁營運穩健。" };
+  if (mode === "normal") return { level: 0, tag: "晴空自然基準", msg: "目前為晴空自然海灣基準，跨海業務關聯橋通行順暢，40 座自然島礁營運穩健。" };
   if (mode === "rain") {
     if (["5864", "2855", "6026", "2885", "6005", "6015", "6016", "6020", "6021"].includes(s.code)) {
-      return { level: -1, tag: "梅雨量縮 -", msg: "【成交量降溫 -】雨季市場觀望氣氛濃厚，日均成交量萎縮壓抑經紀手續費與自營操作空間。" };
+      return { level: -1, tag: "烏雲梅雨量縮 -", msg: "【成交量降溫 -】厚重梅雨雲層籠罩、市場觀望氣氛濃厚，日均成交量萎縮壓抑經紀手續費與自營空間。" };
     }
     if (["2880", "2886", "2892", "5880", "2801", "2812"].includes(s.code)) {
-      return { level: 1, tag: "利差抗雨 +", msg: "【存放利差穩健 +】公股與商銀利息淨收益不受市場成交量降溫影響，展現防禦韌性。" };
+      return { level: 1, tag: "利差抗雨 +", msg: "【存放利差穩健 +】公股與商銀利息淨收益不受成交量降溫影響，展現防禦韌性。" };
     }
     return { level: 0, tag: "中性", msg: "【營運平穩】梅雨季對核心業務影響輕微。" };
   }
   if (mode === "typhoon") {
     if (["2851", "2816", "2832", "2850", "2852"].includes(s.code)) {
-      return { level: -1, tag: "巨災理賠警報 --", msg: "【強颱巨災理賠 --】商業火險、工程險與車險天災賠款率急升，考驗再保自留額度與核保綜合率。" };
+      return { level: -1, tag: "巨災理賠警報 --", msg: "【強颱巨災理賠 --】低壓暴風雲壓境，商業火險、工程險與車險天災賠款率急升，考驗再保自留額度。" };
     }
     if (["2881", "2882", "2886", "2880"].includes(s.code)) {
       return { level: -1, tag: "產險子公司承壓 -", msg: "【旗下產險理賠增加 -】旗下產險子公司啟動天災理賠，金控母體銀行與壽險提供資本緩衝。" };
@@ -437,11 +462,11 @@ function runShock(mode) {
   });
 
   const logs = {
-    normal: "☀️ <strong>晴空自然基準：</strong>清澈碧綠海灣波光粼粼，跨海石橋上商務行人悠閒通行，海鷗盤旋於 40 座自然海島上空。",
-    rain: "🌧️ <strong>梅雨豪雨（量縮測試）：</strong>天空轉為細雨灰藍！純經紀與自營券商島嶼受成交量萎縮影響，公股銀行利差穩健。",
-    typhoon: "🌀 <strong>強颱巨災理賠：</strong>烏雲壓境、巨浪拍岸！產險與再保島嶼（2851/2816/2832/2850/2852）亮起警示光環，橋上行人快步避難。",
+    normal: "☀️ <strong>晴空自然基準：</strong>積雨雲散去、陽光灑落清澈海灣，跨海金融業務關聯橋通行順暢。",
+    rain: "🌧️ <strong>烏雲梅雨（量縮測試）：</strong>厚重灰黑積雨雲集結、斜織細雨落下！純經紀與自營券商島嶼受成交量萎縮影響，公股銀行利差穩健。",
+    typhoon: "🌀 <strong>強颱巨災理賠：</strong>深黑低壓暴風雲與閃電交加、巨浪拍岸！產險與再保島嶼（2851/2816/2832/2850/2852）亮起巨災警報。",
     quake: "🫨 <strong>強震地殼衝擊：</strong>海島地殼產生真實水平震動波！測試產險商業地震險、再保攤回與公股銀行不動產擔保品韌性。",
-    ratecut: "🌤️ <strong>降息金陽（債市多頭）：</strong>金色陽光灑滿海灣，壽險雙雄與票券島嶼升起<strong>金色資金光柱</strong>，美債評價大幅回升！"
+    ratecut: "🌤️ <strong>降息金陽（債市多頭）：</strong>雲層散開露出金色陽光，壽險雙雄與票券島嶼升起<strong>金色資金光柱</strong>，美債評價大幅回升！"
   };
   document.getElementById("simLog").innerHTML = logs[mode];
 
@@ -452,7 +477,18 @@ function runShock(mode) {
 }
 
 function toggleAutoRotate() { if (sceneAPI) sceneAPI.toggleRotate(); }
-function focusBridgeView() { if (sceneAPI) sceneAPI.focusBridge(); }
+
+function cycleBridgeView() {
+  const b = FEATURED_BRIDGES[bridgeTourIdx];
+  bridgeTourIdx = (bridgeTourIdx + 1) % FEATURED_BRIDGES.length;
+  const nextNum = bridgeTourIdx + 1;
+  document.getElementById("btnBridgeTour").textContent = `🌉 金融業務關聯橋 (${nextNum}/4)`;
+
+  selectIsland(b.pair[0], false);
+  document.getElementById("simLog").innerHTML = `<strong>🌉 ${b.title}：</strong>${b.desc}`;
+  if (sceneAPI) sceneAPI.focusBridgePair(b.pair[0], b.pair[1]);
+}
+
 function resetCamera() { if (sceneAPI) sceneAPI.resetCam(); }
 
 function loadScript(src) {
@@ -494,7 +530,6 @@ async function bootThreeEngine() {
 }
 
 function init3DScene() {
-  // 程式化高精細建築玻璃帷幕貼圖生成器（讓每棟大樓都有真實窗格、樓層線與反光質感）
   function createFacadeTexture(baseHex, glassHex, accentHex, cols = 6, rows = 14) {
     const canvas = document.createElement("canvas");
     canvas.width = 256;
@@ -533,22 +568,20 @@ function init3DScene() {
     return tex;
   }
 
-  // 自然真實建築質感貼圖
-  const facadeFin = createFacadeTexture("#e2e8f0", "#0284c7", "#38bdf8", 5, 16);   // 現代天藍玻璃帷幕＋白鋁板
-  const facadeBank = createFacadeTexture("#ede6d6", "#1e3a5f", "#64748b", 4, 12);  // 米白花崗岩＋深藍玻璃
-  const facadeIns = createFacadeTexture("#f5ebe0", "#b45309", "#f59e0b", 4, 10);   // 暖沙石材＋琥珀窗格
-  const facadeSec = createFacadeTexture("#cbd5e1", "#0f766e", "#2dd4bf", 5, 12);   // 銀灰鋼構＋碧綠玻璃
+  const facadeFin = createFacadeTexture("#e2e8f0", "#0284c7", "#38bdf8", 5, 16);
+  const facadeBank = createFacadeTexture("#ede6d6", "#1e3a5f", "#64748b", 4, 12);
+  const facadeIns = createFacadeTexture("#f5ebe0", "#b45309", "#f59e0b", 4, 10);
+  const facadeSec = createFacadeTexture("#cbd5e1", "#0f766e", "#2dd4bf", 5, 12);
 
-  // 有機自然島礁地形生成器（高低起伏山坡＋沙灘＋海岸礁岩，徹底告別陽春圓柱）
   function createOrganicIslandGeometry(radius, seed) {
     const geo = new THREE.CylinderGeometry(radius * 0.72, radius * 1.18, 1.35, 36, 6);
     const pos = geo.attributes.position;
     const colors = new Float32Array(pos.count * 3);
 
-    const cDeepRock = new THREE.Color(0x57534e); // 海岸玄武礁岩灰褐
-    const cSand     = new THREE.Color(0xead9b7); // 自然細白暖沙灘
-    const cGrass1   = new THREE.Color(0x5f8549); // 沿海翠綠草坡
-    const cGrass2   = new THREE.Color(0x3f6212); // 內陸濃郁林地綠
+    const cDeepRock = new THREE.Color(0x57534e);
+    const cSand     = new THREE.Color(0xead9b7);
+    const cGrass1   = new THREE.Color(0x5f8549);
+    const cGrass2   = new THREE.Color(0x3f6212);
 
     for (let i = 0; i < pos.count; i++) {
       let x = pos.getX(i);
@@ -558,7 +591,6 @@ function init3DScene() {
       const angle = Math.atan2(z, x);
       const dist = Math.hypot(x, z);
 
-      // 多頻率有機海岸線擾動
       const shoreNoise =
         Math.sin(angle * 3 + seed) * 0.55 +
         Math.cos(angle * 5 - seed * 1.3) * 0.35 +
@@ -570,7 +602,6 @@ function init3DScene() {
         z *= scale;
       }
 
-      // 頂面自然丘陵起伏
       if (y > 0.3) {
         const hill = Math.sin(x * 0.7 + seed) * 0.14 + Math.cos(z * 0.7 - seed) * 0.14;
         y += hill + Math.max(0, (1 - dist / (radius * 0.85)) * 0.25);
@@ -578,7 +609,6 @@ function init3DScene() {
 
       pos.setXYZ(i, x, y, z);
 
-      // 依高度與半徑繪製自然漸層地貌色（礁岩 → 沙灘 → 草坡 → 森林）
       const col = new THREE.Color();
       if (y < -0.15) {
         col.copy(cDeepRock);
@@ -600,7 +630,6 @@ function init3DScene() {
     return geo;
   }
 
-  // 自然擬真樹木（多球層次樹冠＋樹幹）
   function createNaturalTree(x, y, z, scale = 1) {
     const tree = new THREE.Group();
     const trunk = new THREE.Mesh(
@@ -628,7 +657,6 @@ function init3DScene() {
     return tree;
   }
 
-  // 海岸自然礁岩群
   function createCoastalRocks(group, radius, seed) {
     const rockMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.92, flatShading: true });
     for (let i = 0; i < 6; i++) {
@@ -691,7 +719,6 @@ function init3DScene() {
     controls.autoRotateSpeed = 0.32;
   }
 
-  // 自然天光＋太陽光影系統
   const ambientLight = new THREE.AmbientLight(0xf8fafc, 0.72);
   scene.add(ambientLight);
 
@@ -710,7 +737,7 @@ function init3DScene() {
 
   scene.add(new THREE.HemisphereLight(0xe0f2fe, 0x78716c, 0.55));
 
-  // 高擬真自然海面（帶近岸淺灘清澈水色＋波光粼粼質感）
+  // 高擬真自然海面
   const seaGeo = new THREE.PlaneGeometry(450, 450, 88, 88);
   seaGeo.rotateX(-Math.PI / 2);
   const seaBaseY = new Float32Array(seaGeo.attributes.position.count);
@@ -739,7 +766,6 @@ function init3DScene() {
   centerHub.add(createNaturalTree(-2.8, 0.75, 1.8, 1.1));
   centerHub.add(createNaturalTree(2.9, 0.75, -1.6, 1.0));
 
-  // 精緻石造燈塔建築
   const lhPlinth = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.2, 0.7, 16), new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.6 }));
   lhPlinth.position.y = 0.95;
   centerHub.add(lhPlinth);
@@ -793,7 +819,6 @@ function init3DScene() {
     const group = new THREE.Group();
     group.position.set(s.x, 0, s.z);
 
-    // 1. 有機起伏自然島礁（草坡＋沙灘＋礁岩）
     const islandMesh = new THREE.Mesh(
       createOrganicIslandGeometry(4.35, s.seed),
       new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88 })
@@ -806,7 +831,6 @@ function init3DScene() {
 
     createCoastalRocks(group, 4.15, s.seed);
 
-    // 2. 沿岸淺灘浪花環
     const shoreFoam = new THREE.Mesh(
       new THREE.RingGeometry(4.3, 4.75, 28),
       new THREE.MeshBasicMaterial({ color: 0xf0fdfa, side: THREE.DoubleSide, transparent: true, opacity: 0.45 })
@@ -815,16 +839,13 @@ function init3DScene() {
     shoreFoam.position.y = -0.32;
     group.add(shoreFoam);
 
-    // 3. 自然喬木群（錯落分布）
     group.add(createNaturalTree(-2.25, 0.68, 1.35, 1.0));
     group.add(createNaturalTree(2.15, 0.68, -1.45, 0.92));
     group.add(createNaturalTree(-1.85, 0.68, -1.65, 0.78));
 
-    // 4. 細緻現代建築群（含大廳基座、立面窗格貼圖、退縮屋頂與設備層）
     const plinthMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.55 });
     const trimMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.5 });
 
-    // 周邊現代商辦副樓
     const subMat = new THREE.MeshStandardMaterial({ map: facadeSec, roughness: 0.25, metalness: 0.3 });
     const sub1 = new THREE.Mesh(new THREE.BoxGeometry(1.15, s.height * 0.36, 1.15), subMat);
     sub1.position.set(-1.65, 0.68 + (s.height * 0.36) / 2, 0.25);
@@ -838,12 +859,10 @@ function init3DScene() {
       mainMat2 = new THREE.MeshStandardMaterial({ map: facadeFin, roughness: 0.22, metalness: 0.32 });
 
       const h1 = s.height;
-      // 大廳石材基座
       const lobby = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.75, 1.75), plinthMat);
       lobby.position.set(-0.45, 0.68 + 0.375, -0.2);
       group.add(lobby);
 
-      // 主摩天塔
       const t1 = new THREE.Mesh(new THREE.BoxGeometry(1.5, h1, 1.5), mainMat1);
       t1.position.set(-0.45, 0.68 + h1 / 2, -0.2);
       t1.castShadow = true;
@@ -851,7 +870,6 @@ function init3DScene() {
       group.add(t1);
       clickableMeshes.push(t1);
 
-      // 屋頂機械層與雙天線
       const crown1 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.45, 1.1), trimMat);
       crown1.position.set(-0.45, 0.68 + h1 + 0.22, -0.2);
       group.add(crown1);
@@ -860,7 +878,6 @@ function init3DScene() {
       spire.position.set(-0.45, 0.68 + h1 + 1.05, -0.2);
       group.add(spire);
 
-      // 副摩天塔
       const h2 = s.height * 0.74;
       const t2 = new THREE.Mesh(new THREE.BoxGeometry(1.25, h2, 1.25), mainMat2);
       t2.position.set(1.05, 0.68 + h2 / 2, 0.45);
@@ -869,7 +886,6 @@ function init3DScene() {
       group.add(t2);
       clickableMeshes.push(t2);
 
-      // 玻璃空中連廊
       const bridge = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.34, 0.55), new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.15, metalness: 0.6 }));
       bridge.position.set(0.3, 0.68 + h2 * 0.65, 0.12);
       group.add(bridge);
@@ -878,7 +894,6 @@ function init3DScene() {
       mainMat2 = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.35, metalness: 0.45 });
 
       const h = s.height;
-      // 古典基座與門廊立柱
       const base = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.9, 0.85, 16), plinthMat);
       base.position.set(0, 0.68 + 0.425, 0);
       group.add(base);
@@ -939,13 +954,11 @@ function init3DScene() {
       group.add(setback);
       clickableMeshes.push(setback);
 
-      // 屋頂停機坪標誌
       const helipad = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 16), trimMat);
       helipad.position.set(0, 0.68 + h * 1.02 + 0.03, 0);
       group.add(helipad);
     }
 
-    // 5. 情境光環與降息光柱
     const auraRing = new THREE.Mesh(new THREE.RingGeometry(4.65, 5.2, 32), new THREE.MeshBasicMaterial({ color: 0x0f766e, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }));
     auraRing.rotation.x = -Math.PI / 2;
     auraRing.position.y = -0.22;
@@ -973,7 +986,7 @@ function init3DScene() {
   });
 
   // ==========================================
-  // 跨海石墩拱橋＋擬真比例關節西裝行人＋海灣渡輪
+  // 金融業務關聯橋＋擬真比例關節西裝行人＋海灣渡輪
   // ==========================================
   const bridgePairs = [
     ["2881", "2882"], ["2881", "2891"], ["2882", "2884"], ["2886", "2892"],
@@ -985,11 +998,9 @@ function init3DScene() {
   const roadMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.8 });
   const curbMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.6 });
 
-  // 擬真人體比例行人模型（含西裝上衣、西裝褲、頭部髮型、擺動雙臂、邁步雙腿與公事包）
   function createRealisticPedestrian(suitColor, hasBriefcase = true) {
     const person = new THREE.Group();
 
-    // 雙腿關節組
     const legGeo = new THREE.CylinderGeometry(0.045, 0.038, 0.32, 8);
     legGeo.translate(0, -0.16, 0);
     const pantsMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
@@ -1002,7 +1013,6 @@ function init3DScene() {
     rightLegPivot.position.set(0.065, 0.32, 0);
     rightLegPivot.add(new THREE.Mesh(legGeo, pantsMat));
 
-    // 軀幹（西裝外套＋白襯衫領口）
     const torso = new THREE.Mesh(
       new THREE.CylinderGeometry(0.11, 0.095, 0.34, 10),
       new THREE.MeshStandardMaterial({ color: suitColor, roughness: 0.65 })
@@ -1017,7 +1027,6 @@ function init3DScene() {
     );
     shirt.position.set(0, 0.58, 0.02);
 
-    // 雙臂關節組
     const armGeo = new THREE.CylinderGeometry(0.035, 0.03, 0.28, 8);
     armGeo.translate(0, -0.14, 0);
     const suitMat = new THREE.MeshStandardMaterial({ color: suitColor, roughness: 0.65 });
@@ -1039,7 +1048,6 @@ function init3DScene() {
       rightArmPivot.add(bag);
     }
 
-    // 頭部與頭髮
     const head = new THREE.Mesh(
       new THREE.SphereGeometry(0.085, 12, 12),
       new THREE.MeshStandardMaterial({ color: 0xfcd5b5, roughness: 0.55 })
@@ -1077,7 +1085,6 @@ function init3DScene() {
       const tangent = bridgeCurve.getTangent(t);
       const angle = Math.atan2(tangent.x, tangent.z);
 
-      // 柏油橋面＋兩側白色人行道緣石
       const deck = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.16, dist / segs + 0.14), roadMat);
       deck.position.copy(pt);
       deck.rotation.y = angle;
@@ -1096,7 +1103,6 @@ function init3DScene() {
       scene.add(curbL, curbR);
     }
 
-    // 混凝土橋墩基座
     [0.26, 0.5, 0.74].forEach(tPier => {
       const pt = bridgeCurve.getPoint(tPier);
       const pierH = pt.y + 0.55;
@@ -1106,7 +1112,6 @@ function init3DScene() {
       scene.add(pier);
     });
 
-    // 橋上商務行人（來回走動）
     const suitColors = [0x1e3a8a, 0x334155, 0x0f766e, 0x475569];
     for (let w = 0; w < 2; w++) {
       const person = createRealisticPedestrian(suitColors[(bIdx + w) % suitColors.length], w === 0);
@@ -1120,7 +1125,7 @@ function init3DScene() {
     }
   });
 
-  // 海灣自然生態點綴：巡航渡輪與盤旋海鷗
+  // 海灣渡輪與海鷗
   const boats = [];
   function createFerryBoat(colorHull) {
     const boat = new THREE.Group();
@@ -1143,7 +1148,6 @@ function init3DScene() {
     boats.push({ mesh: b, ...cfg, angle: idx * Math.PI });
   });
 
-  // 盤旋海鷗群
   const seagulls = [];
   const gullMat = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide });
   for (let i = 0; i < 14; i++) {
@@ -1167,20 +1171,88 @@ function init3DScene() {
     });
   }
 
-  // 雨絲粒子系統
-  const RAIN_COUNT = 2200;
-  const rainGeo = new THREE.BufferGeometry();
-  const rainPos = new Float32Array(RAIN_COUNT * 3);
-  for (let i = 0; i < RAIN_COUNT; i++) {
-    rainPos[i * 3] = (Math.random() - 0.5) * 170;
-    rainPos[i * 3 + 1] = Math.random() * 65;
-    rainPos[i * 3 + 2] = (Math.random() - 0.5) * 170;
+  // ==========================================
+  // 真實 3D 體積感烏雲群（梅雨烏雲 & 強颱暴風雲）
+  // ==========================================
+  const cloudGroup = new THREE.Group();
+  cloudGroup.visible = false;
+  scene.add(cloudGroup);
+
+  const clouds = [];
+  const cloudMat = new THREE.MeshStandardMaterial({
+    color: 0x475569,
+    roughness: 0.95,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.88,
+    flatShading: true
+  });
+
+  for (let c = 0; c < 22; c++) {
+    const singleCloud = new THREE.Group();
+    const puffCount = 5 + (c % 4);
+    for (let p = 0; p < puffCount; p++) {
+      const r = 3.2 + Math.random() * 2.8;
+      const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 1), cloudMat);
+      puff.scale.set(1.4, 0.55, 1.25);
+      puff.position.set((p - puffCount / 2) * 2.8, (Math.random() - 0.5) * 1.1, (Math.random() - 0.5) * 2.5);
+      singleCloud.add(puff);
+    }
+    const cx = (Math.random() - 0.5) * 125;
+    const cy = 22 + Math.random() * 7;
+    const cz = (Math.random() - 0.5) * 115;
+    singleCloud.position.set(cx, cy, cz);
+    cloudGroup.add(singleCloud);
+    clouds.push({ mesh: singleCloud, speed: 0.6 + Math.random() * 0.8 });
   }
-  rainGeo.setAttribute("position", new THREE.BufferAttribute(rainPos, 3));
-  const rainMat = new THREE.PointsMaterial({ color: 0xe0f2fe, size: 0.5, transparent: true, opacity: 0.78 });
-  const rainSystem = new THREE.Points(rainGeo, rainMat);
-  rainSystem.visible = false;
-  scene.add(rainSystem);
+
+  // ==========================================
+  // 真實細長斜織雨絲（LineSegments 取代雪花圓點）+ 海面雨滴漣漪
+  // ==========================================
+  const RAIN_STREAKS = 2600;
+  const rainLineGeo = new THREE.BufferGeometry();
+  const rainPositions = new Float32Array(RAIN_STREAKS * 2 * 3);
+  const rainVelocities = new Float32Array(RAIN_STREAKS);
+
+  for (let i = 0; i < RAIN_STREAKS; i++) {
+    const x = (Math.random() - 0.5) * 165;
+    const y = Math.random() * 55;
+    const z = (Math.random() - 0.5) * 165;
+    rainVelocities[i] = 0.85 + Math.random() * 0.5;
+
+    // 頂點 1（雨絲上端）與頂點 2（雨絲下端，形成細長雨線）
+    rainPositions[i * 6]     = x;
+    rainPositions[i * 6 + 1] = y;
+    rainPositions[i * 6 + 2] = z;
+
+    rainPositions[i * 6 + 3] = x + 0.25;
+    rainPositions[i * 6 + 4] = y - 1.65;
+    rainPositions[i * 6 + 5] = z + 0.08;
+  }
+  rainLineGeo.setAttribute("position", new THREE.BufferAttribute(rainPositions, 3));
+  const rainLineMat = new THREE.LineBasicMaterial({
+    color: 0xcbd5e1,
+    transparent: true,
+    opacity: 0.45
+  });
+  const rainLines = new THREE.LineSegments(rainLineGeo, rainLineMat);
+  rainLines.visible = false;
+  scene.add(rainLines);
+
+  // 海面雨滴漣漪圈（增加下雨擬真度）
+  const splashGroup = new THREE.Group();
+  splashGroup.visible = false;
+  scene.add(splashGroup);
+  const splashes = [];
+  const splashGeo = new THREE.RingGeometry(0.15, 0.24, 16);
+  splashGeo.rotateX(-Math.PI / 2);
+  for (let i = 0; i < 55; i++) {
+    const m = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.5, side: THREE.DoubleSide });
+    const ring = new THREE.Mesh(splashGeo, m);
+    ring.position.set((Math.random() - 0.5) * 110, -0.26, (Math.random() - 0.5) * 110);
+    splashGroup.add(ring);
+    splashes.push({ mesh: ring, mat: m, life: Math.random() });
+  }
 
   function refreshVisuals() {
     STOCKS.forEach(s => {
@@ -1192,7 +1264,6 @@ function init3DScene() {
       v.lbl.classList.toggle("shock-up", lvl > 0);
       v.fountainMesh.visible = (curShock === "ratecut" && lvl > 0);
 
-      // 保持建築貼圖質感，僅在災害受創/受惠時疊加柔和色調與地面光環
       const tint = lvl < 0 ? 0xfca5a5 : (lvl > 0 ? 0xbbf7d0 : 0xffffff);
       v.mainMat1.color.setHex(tint);
       v.mainMat2.color.setHex(tint);
@@ -1221,18 +1292,42 @@ function init3DScene() {
       }
     },
     onShock(mode) {
-      rainSystem.visible = (mode === "rain" || mode === "typhoon");
-      rainMat.size = mode === "typhoon" ? 0.72 : 0.45;
+      const isWet = (mode === "rain" || mode === "typhoon");
+      rainLines.visible = isWet;
+      splashGroup.visible = isWet;
+      cloudGroup.visible = isWet;
+
       if (mode === "normal") {
-        scene.background.setHex(0xdbeafe); scene.fog.color.setHex(0xdbeafe); seaMat.color.setHex(0x2b8a9e); sunLight.intensity = 1.15;
+        scene.background.setHex(0xdbeafe);
+        scene.fog.color.setHex(0xdbeafe);
+        seaMat.color.setHex(0x2b8a9e);
+        sunLight.intensity = 1.15;
       } else if (mode === "rain") {
-        scene.background.setHex(0x94a3b8); scene.fog.color.setHex(0x94a3b8); seaMat.color.setHex(0x335c67); sunLight.intensity = 0.65;
+        scene.background.setHex(0x7c8b99);
+        scene.fog.color.setHex(0x7c8b99);
+        seaMat.color.setHex(0x2c4c5b);
+        cloudMat.color.setHex(0x475569);
+        rainLineMat.color.setHex(0xdbeafe);
+        rainLineMat.opacity = 0.42;
+        sunLight.intensity = 0.52;
       } else if (mode === "typhoon") {
-        scene.background.setHex(0x64748b); scene.fog.color.setHex(0x64748b); seaMat.color.setHex(0x1e3a5f); sunLight.intensity = 0.48;
+        scene.background.setHex(0x475569);
+        scene.fog.color.setHex(0x475569);
+        seaMat.color.setHex(0x1e293b);
+        cloudMat.color.setHex(0x1e293b);
+        rainLineMat.color.setHex(0xe2e8f0);
+        rainLineMat.opacity = 0.62;
+        sunLight.intensity = 0.38;
       } else if (mode === "quake") {
-        scene.background.setHex(0xe2e8f0); scene.fog.color.setHex(0xe2e8f0); seaMat.color.setHex(0x2b8a9e); sunLight.intensity = 0.95;
+        scene.background.setHex(0xe2e8f0);
+        scene.fog.color.setHex(0xe2e8f0);
+        seaMat.color.setHex(0x2b8a9e);
+        sunLight.intensity = 0.95;
       } else if (mode === "ratecut") {
-        scene.background.setHex(0xfef3c7); scene.fog.color.setHex(0xfef3c7); seaMat.color.setHex(0x0d9488); sunLight.intensity = 1.25;
+        scene.background.setHex(0xfef3c7);
+        scene.fog.color.setHex(0xfef3c7);
+        seaMat.color.setHex(0x0d9488);
+        sunLight.intensity = 1.25;
       }
       refreshVisuals();
     },
@@ -1241,12 +1336,17 @@ function init3DScene() {
       controls.autoRotate = !controls.autoRotate;
       document.getElementById("btnAutoRotate").classList.toggle("active", controls.autoRotate);
     },
-    focusBridge() {
+    focusBridgePair(c1, c2) {
       if (!controls) return;
+      const s1 = STOCKS.find(x => x.code === c1);
+      const s2 = STOCKS.find(x => x.code === c2);
+      if (!s1 || !s2) return;
       controls.autoRotate = false;
       document.getElementById("btnAutoRotate").classList.remove("active");
-      controls.target.set(-36, 1.2, -32);
-      camera.position.set(-26, 7.5, -22);
+      const mx = (s1.x + s2.x) * 0.5;
+      const mz = (s1.z + s2.z) * 0.5;
+      controls.target.set(mx, 1.3, mz);
+      camera.position.set(mx + 10.5, 8.2, mz + 11.5);
     },
     resetCam() {
       if (!controls) return;
@@ -1284,7 +1384,6 @@ function init3DScene() {
     const t = time * 0.001;
     if (controls) controls.update();
 
-    // 自然海浪起伏
     const waveAmp = curShock === "typhoon" ? 0.38 : (curShock === "rain" ? 0.18 : 0.09);
     const waveSpeed = curShock === "typhoon" ? 4.0 : 1.5;
     const posAttr = seaGeo.attributes.position;
@@ -1295,23 +1394,61 @@ function init3DScene() {
     }
     posAttr.needsUpdate = true;
 
-    // 雨絲飄落
-    if (rainSystem.visible) {
-      const rArr = rainGeo.attributes.position.array;
-      const fallSpeed = curShock === "typhoon" ? 1.4 : 0.78;
-      const windDrift = curShock === "typhoon" ? 0.48 : 0.06;
-      for (let i = 0; i < RAIN_COUNT; i++) {
-        rArr[i * 3] += windDrift;
-        rArr[i * 3 + 1] -= fallSpeed;
-        if (rArr[i * 3 + 1] < 0) rArr[i * 3 + 1] = 65;
-        if (rArr[i * 3] > 85) rArr[i * 3] = -85;
+    // 烏雲飄移與強颱偶發閃電
+    if (cloudGroup.visible) {
+      const cSpeedMult = curShock === "typhoon" ? 2.6 : 0.8;
+      clouds.forEach(c => {
+        c.mesh.position.x += c.speed * 0.03 * cSpeedMult;
+        if (c.mesh.position.x > 75) c.mesh.position.x = -75;
+      });
+      if (curShock === "typhoon") {
+        sunLight.intensity = (Math.sin(t * 19) > 0.96) ? 2.4 : 0.38;
       }
-      rainGeo.attributes.position.needsUpdate = true;
+    }
+
+    // 細長斜織雨絲高速落下＋海面雨滴漣漪
+    if (rainLines.visible) {
+      const arr = rainLineGeo.attributes.position.array;
+      const isTyphoon = (curShock === "typhoon");
+      const vy = isTyphoon ? 2.2 : 1.45;
+      const vx = isTyphoon ? 0.85 : 0.24;
+      const streakLenY = isTyphoon ? 2.3 : 1.55;
+      const streakLenX = isTyphoon ? 0.88 : 0.26;
+
+      for (let i = 0; i < RAIN_STREAKS; i++) {
+        const sp = rainVelocities[i];
+        let x1 = arr[i * 6] + vx * sp;
+        let y1 = arr[i * 6 + 1] - vy * sp;
+        let z1 = arr[i * 6 + 2];
+
+        if (y1 < 0) {
+          y1 = 48 + Math.random() * 12;
+          x1 = (Math.random() - 0.5) * 165;
+        }
+        arr[i * 6]     = x1;
+        arr[i * 6 + 1] = y1;
+        arr[i * 6 + 2] = z1;
+
+        arr[i * 6 + 3] = x1 + streakLenX;
+        arr[i * 6 + 4] = y1 - streakLenY;
+        arr[i * 6 + 5] = z1 + 0.08;
+      }
+      rainLineGeo.attributes.position.needsUpdate = true;
+
+      splashes.forEach(sp => {
+        sp.life += 0.035;
+        if (sp.life > 1) {
+          sp.life = 0;
+          sp.mesh.position.set((Math.random() - 0.5) * 110, -0.26, (Math.random() - 0.5) * 110);
+        }
+        const sc = 0.4 + sp.life * 2.4;
+        sp.mesh.scale.set(sc, sc, 1);
+        sp.mat.opacity = (1 - sp.life) * 0.55;
+      });
     }
 
     beaconBeamGroup.rotation.y = t * (curShock === "typhoon" ? 2.4 : 0.75);
 
-    // 擬真西裝行人自然擺臂與跨步走動
     const walkMult = (curShock === "typhoon" || curShock === "quake") ? 2.3 : 1.0;
     bridgeWalkers.forEach(w => {
       w.t += w.dir * w.speed * 0.016 * walkMult;
@@ -1331,7 +1468,6 @@ function init3DScene() {
       w.mesh.userData.rightArmPivot.rotation.x = swing * 0.65;
     });
 
-    // 海灣渡輪航行
     boats.forEach(b => {
       b.angle += b.speed * 0.016;
       const nx = b.cx + Math.cos(b.angle) * b.rx;
@@ -1342,7 +1478,6 @@ function init3DScene() {
       b.mesh.rotation.y = Math.atan2(tx, tz);
     });
 
-    // 海鷗展翅盤旋
     seagulls.forEach(g => {
       g.angle += g.speed * 0.016;
       g.mesh.position.set(g.cx + Math.cos(g.angle) * g.r, g.y + Math.sin(t * 2 + g.angle) * 0.4, g.cz + Math.sin(g.angle) * g.r);
