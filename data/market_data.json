@@ -2991,9 +2991,9 @@
       "open": 20.4,
       "high": 21.15,
       "low": 20.25,
-      "close": 19.05,
-      "change": 0.75,
-      "changePct": 4.1,
+      "close": 20.0,
+      "change": 0.95,
+      "changePct": 4.99,
       "volumeLots": 1907,
       "institutional": {
         "foreign": 0,
@@ -3074,9 +3074,9 @@
       "open": 31.55,
       "high": 31.8,
       "low": 31.55,
-      "close": 31.45,
-      "change": -0.45,
-      "changePct": -1.41,
+      "close": 31.7,
+      "change": 0.25,
+      "changePct": 0.79,
       "volumeLots": 3,
       "institutional": {
         "foreign": 0,
@@ -3161,9 +3161,9 @@
       "open": 13.3,
       "high": 13.65,
       "low": 13.15,
-      "close": 13.25,
-      "change": 0.35,
-      "changePct": 2.71,
+      "close": 13.7,
+      "change": 0.45,
+      "changePct": 3.4,
       "volumeLots": 654,
       "institutional": {
         "foreign": 0,
@@ -3237,9 +3237,9 @@
       "open": 15.6,
       "high": 16.05,
       "low": 15.35,
-      "close": 14.55,
-      "change": 0.35,
-      "changePct": 2.46,
+      "close": 15.15,
+      "change": 0.6,
+      "changePct": 4.12,
       "volumeLots": 2456,
       "institutional": {
         "foreign": 0,
@@ -3318,8 +3318,8 @@
       "high": 18.8,
       "low": 18.3,
       "close": 18.5,
-      "change": 0.05,
-      "changePct": 0.27,
+      "change": 0.0,
+      "changePct": 0.0,
       "volumeLots": 13,
       "institutional": {
         "foreign": 0,
@@ -3393,9 +3393,9 @@
       "open": 41.0,
       "high": 41.5,
       "low": 40.05,
-      "close": 39.2,
-      "change": -0.25,
-      "changePct": -0.63,
+      "close": 38.95,
+      "change": 0.0,
+      "changePct": 0.0,
       "volumeLots": 23,
       "institutional": {
         "foreign": 0,
@@ -3469,9 +3469,9 @@
       "open": 81.9,
       "high": 82.5,
       "low": 81.3,
-      "close": 83.3,
-      "change": -0.1,
-      "changePct": -0.12,
+      "close": 83.9,
+      "change": 0.6,
+      "changePct": 0.72,
       "volumeLots": 106,
       "institutional": {
         "foreign": 0,
@@ -3560,9 +3560,9 @@
       "open": 13.95,
       "high": 14.3,
       "low": 13.85,
-      "close": 13.55,
-      "change": 0.05,
-      "changePct": 0.37,
+      "close": 13.8,
+      "change": 0.25,
+      "changePct": 1.85,
       "volumeLots": 400,
       "institutional": {
         "foreign": 0,
@@ -3648,6 +3648,23 @@
       "published": "2026/12/17 21:58",
       "timestamp": 1797515914,
       "link": "https://tw.stock.yahoo.com/news/%E4%B8%AD%E4%BF%A1%E9%87%91%E4%BD%B5%E5%AE%89%E6%B3%B0%E9%8A%80-%E9%87%91%E7%AE%A1%E6%9C%83-%E5%93%A1%E5%B7%A5%E8%82%A1%E6%9D%B1%E6%AC%8A%E7%9B%8A%E7%9A%86%E6%9C%83%E7%B6%9C%E5%90%88%E8%80%83%E9%87%8F-135834973.html",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        },
+        {
+          "code": "2849",
+          "name": "安泰銀"
+        }
+      ]
+    },
+    {
+      "title": "中信金併安泰銀 金管會：員工股東權益皆會綜合考量",
+      "source": "Yahoo股市",
+      "published": "2026/12/17 21:58",
+      "timestamp": 1797515914,
+      "link": "https://news.google.com/rss/articles/CBMi5gJBVV95cUxPa3Zfb29mS0pfd2FiZ0RXM3RqSWhKOHpULXhuTXRjaUNQZ2w2VHM2NEVJOFJDdTZWeFppaFJvbnJubmY4OWF5bzNnamMwZ25mZmMyRjREcHRsOVpHcUJxaVlocm5jd3RyZGNVUnFwLS1IbFpndEE2RndQSktxTVVtTFNKOExsS2lrdU9jZURhSGZOU2ZaYmx4V2NBRFVnSGRONldoUVE3eGJYRVNqaGdWMUM2N21NUHZsZGtCcGNIYnZXMWtIRU8wQ1I4bmNPOEpFNUt5OG5QSjRfWGdUMHdYTEE1TTlXWFhKeVJzUHNNNWZhN0trdl9pbGVqSktIQm1BUHRYUkRhWjZXcjlJbXhaMTBoa3ZiTC15RVpqUWhzeVVZRmotbEdyaHE5Rm5vbUo1Q3VMeHdyRUVEZGF6LXpJSHVNY2FaMlVTVDhiNkFOWThyajJiQm95UWNRNzZiZ3I5R3VyQmN3?oc=5",
       "affectedStocks": [
         {
           "code": "2891",
@@ -4001,6 +4018,19 @@
       ]
     },
     {
+      "title": "中信金:代中國信託商業銀行日本子行The Tokyo Star Bank, Limited公告MZU TMK Corporate Bond投資案",
+      "source": "鉅亨網",
+      "published": "2026/12/17 16:56",
+      "timestamp": 1797497764,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBGQXo3NTJmVmJ6RGx3YXdFSWxyT19TNUpoelI0aDZGYktGT2w0TXRjN0lzVUI4RFhudl94QmdleTFLWjFNeVdxOS1rVllZc1E?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        }
+      ]
+    },
+    {
       "title": "《台北股市》三大法人17日賣超前十大金融股占半數中信金砍近4萬張- 上市櫃",
       "source": "時報新聞",
       "published": "2026/12/17 16:34",
@@ -4062,6 +4092,19 @@
         {
           "code": "2855",
           "name": "統一證"
+        }
+      ]
+    },
+    {
+      "title": "漢達:本公司受邀參加第一金證券舉辦之實體暨線上法人說明會",
+      "source": "鉅亨網",
+      "published": "2026/12/17 15:42",
+      "timestamp": 1797493375,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBwbTlmaWtiOEFwQXBrX3dMaTdRU0U1NWVZcnpYYnNQVzdOdFJqaXVSaFVKaFp0TWpETU1HQllQRkl2LW4wbTdNV05Wd0d5c1E?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2892",
+          "name": "第一金"
         }
       ]
     },
@@ -4212,6 +4255,23 @@
       ]
     },
     {
+      "title": "中信金310億元現金娶安泰銀！15.84元太貴？今年股息縮水？富邦、凱基、統一...大咖法人1次評：2原因有賣壓- 上市櫃",
+      "source": "時報新聞",
+      "published": "2026/12/17 10:56",
+      "timestamp": 1797476185,
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9vZVJpQTVtamExdHJWdzVUZlFzd0JYNmt2UGlPemR2RERGRGVOWmZTdjk1TU9zV016YjZneTI2VGJRaHl4bUlkOElZcU5VNVktNkZfZU85MzFXYXdiS2xZN2VqLUlZdjAtc0E?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        },
+        {
+          "code": "2849",
+          "name": "安泰銀"
+        }
+      ]
+    },
+    {
       "title": "310億併購案市場反應兩樣情！安泰銀亮燈漲停 中信金逆勢重挫4%、爆量6.7萬張",
       "source": "FTNN新聞網",
       "published": "2026/12/17 10:20",
@@ -4353,6 +4413,23 @@
       "published": "2026/12/16 23:47",
       "timestamp": 1797436050,
       "link": "https://tw.stock.yahoo.com/news/%E4%B8%AD%E4%BF%A1%E9%87%91310%E5%84%84%E4%BD%B5%E5%AE%89%E6%B3%B0%E9%8A%80-%E4%BC%B0%E6%98%8E%E5%B9%B46%E6%9C%88%E4%BA%A4%E5%89%B2-%E7%B8%BD%E8%B3%87%E7%94%A2%E9%80%BE8-1%E5%85%86-154730919.html",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        },
+        {
+          "code": "2849",
+          "name": "安泰銀"
+        }
+      ]
+    },
+    {
+      "title": "〈中信金併安泰銀〉高麗雪：明年股利不受併購影響 Q3現增股東不參與今年分配",
+      "source": "鉅亨網",
+      "published": "2026/12/16 23:39",
+      "timestamp": 1797435568,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9jSEVrMW9HeW5QOWZkYWQ4M09oaURENDA5bnFYMnFJM0FZSElOeDlhNkFFT0dfTGJZNV93R1dLVE1tcVZ6Wng0cW9tNG1UX28?oc=5",
       "affectedStocks": [
         {
           "code": "2891",
@@ -5344,6 +5421,19 @@
       ]
     },
     {
+      "title": "台新新光金:本公司代子公司新光銀行公告擬處分授信資產",
+      "source": "鉅亨網",
+      "published": "2026/12/16 17:24",
+      "timestamp": 1797413050,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBIdVZWVFhNenBMTWRpTFgzNGhpaUFBUVBaRHlrVU9MemhCdFJCVzBNakNRWWtNUEhhNFZaTXV5TzFHeDBGeE40c1hnakR0NFk?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2887",
+          "name": "台新新光金"
+        }
+      ]
+    },
+    {
       "title": "興富發12/17參加統一證舉辦之法說會",
       "source": "Yahoo股市",
       "published": "2026/12/16 17:13",
@@ -5431,6 +5521,19 @@
         {
           "code": "2881",
           "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "聯邦銀:代子公司聯邦網通科技股份有限公司公告向勇軒股份有限公司取得不動產使用權資產",
+      "source": "證交所重訊",
+      "published": "2026/12/16 16:19",
+      "timestamp": 1797409191,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLeWdLT01BUjR3ZDNKUzd5SUNPMUU0U1ljNzViNjNuZ2drQUpCZXBCQ01xUWxoN1h6Nmt6WTRmVE96akpka0VWV1NjcHJucHc?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2838",
+          "name": "聯邦銀"
         }
       ]
     },
@@ -5535,6 +5638,23 @@
         {
           "code": "2855",
           "name": "統一證"
+        }
+      ]
+    },
+    {
+      "title": "中信金併購安泰銀 三方股東支持是最大關鍵",
+      "source": "經濟日報",
+      "published": "2026/12/16 13:00",
+      "timestamp": 1797397200,
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE93c0lOQmFIYmtleGNSc1dLWng5Mmp5RE9aZXd3X05veGVqUHJibHdFZDhBdUFSVTA2WDlteGh1VnNhSU43OWcwMEt1LTk1YTRmNUhNRlRvTGhKd9IBX0FVX3lxTFBuNEg0S2dyNmNBcmMtSlFCSzA4N0k4eDRxT25EeGNpNWdVWnRUYXUzUnlPNzJ4bGxNSkkxUmNFWUJoYm1GbWwydUtGejdmNUpMek9ZTXdVYnJiQWdFZ0tr?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        },
+        {
+          "code": "2849",
+          "name": "安泰銀"
         }
       ]
     },
@@ -6940,8 +7060,8 @@
       "title": "上海商銀:代子公司上海商業銀行有限公司公告其取得使用權資產",
       "source": "證交所重訊",
       "published": "2026/12/14 18:12",
-      "timestamp": 1797243173,
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLTnNoWEptWHhNRHBMcGo3d3MweWNGLXl0elZtaW9NT2FHY0ZlOGdUU18wZTgtYnVlTnlyUnBSSTBrMHowS2dfQ25obWw4REk?oc=5",
+      "timestamp": 1797243146,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE92LVhEalh0cENqX00zNDZoc1lMUmY4bmRXMWF5dGJaV3VxMU45UjhpUUh3QzNSNXJKVkNRSTBCSUNRWHF5Y2tHMk94ZHFWZnM?oc=5",
       "affectedStocks": [
         {
           "code": "5876",
@@ -7119,6 +7239,19 @@
       ]
     },
     {
+      "title": "《金融股》布局2027全球市場 群益期貨新春不打烊開跑！",
+      "source": "時報新聞",
+      "published": "2026/12/14 16:22",
+      "timestamp": 1797236567,
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBSV3h3VHE5YnhBdTc1STFUNGtlOHNzNFRlT0RQa0E4M3JtZ2lTUEFKbjlvMnJhZWE5SFFyOGZ4NEZMNHlPRHdfdS1JM3RfZlBZREN5UVdnZERIdUVHZlY4MzJJY3NtQmxrcHc?oc=5",
+      "affectedStocks": [
+        {
+          "code": "6024",
+          "name": "群益期"
+        }
+      ]
+    },
+    {
       "title": "日成-KY 12/15參加統一證舉辦之線上法說會",
       "source": "Yahoo股市",
       "published": "2026/12/14 16:17",
@@ -7219,19 +7352,6 @@
         {
           "code": "2855",
           "name": "統一證"
-        }
-      ]
-    },
-    {
-      "title": "《金融股》布局2027全球市場 群益期貨新春不打烊開跑！",
-      "source": "時報新聞",
-      "published": "2026/12/14 15:10",
-      "timestamp": 1797232205,
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBoVllwaXE5ejNFeHNnWlhhWHdvZkdTclZ2THJKZ05VRU1uMjVUX1VEa1I0UllCS2E2Q0ZFU05oNWxrSkFFSzUxNW1TVjNSbEtwNThvV3hYNl9oQlRVOWRYTjBOcVhuZXJyVnpLVEhB?oc=5",
-      "affectedStocks": [
-        {
-          "code": "6024",
-          "name": "群益期"
         }
       ]
     },
@@ -8868,10 +8988,10 @@
     },
     {
       "title": "營收速報 - 群益證(6005)11月營收21.63億元年增率高達34.42％",
-      "source": "TradingView",
+      "source": "鉅亨網",
       "published": "2026/12/10 17:54",
       "timestamp": 1796896458,
-      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5KalBrYk9wWmMwSW80T0sxWl9WVnpQZV96NGY5OGowUWJVcWtlTFZXcDlsWE91cy1rRkk0MWRpY1dULWdZM3EtcElzRDdXZTdoQ0RKdDJ4SDBKS3MzaERieGlBVzFSZw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBVdTRKR1piQ3gwaE9KbGR3R01pZjZKallNTTdnN1FjNXhJTC1ZdDQ5eTRYb3hYUDlDSVBNWF9wSko3UHJ5UWlTNy1LY01PTVE?oc=5",
       "affectedStocks": [
         {
           "code": "6005",
@@ -8902,6 +9022,23 @@
         {
           "code": "2880",
           "name": "華南金"
+        }
+      ]
+    },
+    {
+      "title": "金融併購案再添一樁？ 中信金安泰銀：不予評論",
+      "source": "證交所重訊",
+      "published": "2026/12/10 17:00",
+      "timestamp": 1796893200,
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9QazQ1SGFjbTE4SlN4M040QzYzUEFwR2ZCU1BTNjBVRXpBTGFlazhYQ2tPLUJLVDNDdUM4REN2UDFnN3lLcFMxUw?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        },
+        {
+          "code": "2849",
+          "name": "安泰銀"
         }
       ]
     },
@@ -10558,6 +10695,19 @@
       ]
     },
     {
+      "title": "盈餘：群益期(6024)自結1-11月稅後淨利18億9847萬元，EPS 7.13元",
+      "source": "富聯網",
+      "published": "2026/12/08 16:00",
+      "timestamp": 1796716800,
+      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNUTB2a3BhZmFvRFc4QWotWDNhVkI5aThCaWRRU21UTE9mZVhVdjBIZ3NvRk5icnNhekVkMmg5eWJPSFJWb1dLRWNzbC1VV1BPVzBUMGtTblJIY2wzRWtvWlk1OEpPRTRkcF9pVG1QNE54Z0JNd2VjbHcwSGduZ1RYZXpxeXR6T1Rn?oc=5",
+      "affectedStocks": [
+        {
+          "code": "6024",
+          "name": "群益期"
+        }
+      ]
+    },
+    {
       "title": "2887 台新新光金- 最差的時刻終將過去~~而金融股卻必須買在最差的時刻!! - 股市爆料同學會",
       "source": "CMoney",
       "published": "2026/12/08 15:57",
@@ -11860,7 +12010,7 @@
       "source": "證交所重訊",
       "published": "2026/12/06 16:00",
       "timestamp": 1796544000,
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFA2N3FfS2J4VUhubXp5NGZrakl1QU55eGRpNFlkejdtcnFHbng0U3lkcWFya0IzWTlRZEFuazgycWltcGpMRUdRa05HNA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMirwNBVV95cUxOazVYYk9OVUYwSDVsTGNienhfN2pnZkx3cG9tZ2RSUWtHbl9QQVU1b0VWMlJodlc3SHVicUZkazhweUJjMXZ6S1pTTXptMnpfTV8yLTNMM01ZdUdPZVZLWGxyblBrakYweEY4T0ZUSEFjMnRlU1BBbFowSDlkaVVHUU9yVm41aFU3UGMtMHhtUl9nMFd5NlhDdEZzRU1xbnFicHJ3LUlrLUNVSHQzTVJPYklvdHE3SUhSa2pDTWJQeFBlSFB0VnNueW9MM2xacXdqcEdUbktnX1hRRnNkLVJDcGhsWkx0c3Z0SFFaenNpSC1KSHVzTlhjVUF5S0ZsVlZneE1iWTIzSFB6THZYWlA1cHl6dUtMN0kyNkNaSmw1dXQ4cHYwMWFjUmp3Sm1DV181eGY2a2VteHFiRkliNk15MUJENGdpYlo3ZGlVcGEzMVlQb2p2cEVMdjhPRFBiWkVKWHFweWZ3d2VNY2ljTERMMFU1ME9Vb3ZUNU1LS0tmRHdPWEVkQ0RsZDhtOVBLMmw3eGl0Y0VYQzZZdlVrME1GU1JyYUhvdEhMZFhma1VZaw?oc=5",
       "affectedStocks": [
         {
           "code": "2891",
@@ -11874,19 +12024,6 @@
       "published": "2026/12/06 16:00",
       "timestamp": 1796544000,
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5PU2U5eC1PSkdINmgwUDFPeFBzY3ZDaWVyMWVMVk9OX0VRZGtieVRSV0ZiN0wtQ3V0MnE2bksxSmFwSFpJWWRZb0YwYXAwWm8?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2891",
-          "name": "中信金"
-        }
-      ]
-    },
-    {
-      "title": "中信金突發重訊！台灣人壽爆資安漏洞 投保系統遭未授權查詢",
-      "source": "證交所重訊",
-      "published": "2026/12/06 16:00",
-      "timestamp": 1796544000,
-      "link": "https://news.google.com/rss/articles/CBMijgNBVV95cUxOYzZ0YnpFbnlndFVfTDV3Q2JWWFh3MTRJT2VQcHh6WkgwX3hjOURPYlRCYjV5VHFEc0VJeDFvaGRVX0tqQWZWRDJ1ZXBTTWtwcnlPS3c0QWlEZVBPSHlBcnZ1eWh0UGhzckRBMjA4WW9BVFAzNGIxdFRBLXM4SnFTaEdQaldaSWVBZDFwV0ZHNUxtdHNGbDE2VFR0SUZWMmxvN2Z3RHlkZF9EMzBLNnNzSW95WHZEZVNTMWZtUDEyTmRxdnlMNk9OZUZSeDlTMlNmRkJKdDBER1FzYW9KV1paLWhtLVpFdWNoeTdESjkyUUlIVzZueTZLMHJEWkRJUVJkNS1DVXpxaVd3XzRkTjNza1dDX212OXN4SVZkVENEbmp4N1JRV0RteEpCeGo5X2xXUWh6N01RUnk4Smtpc3ZvOWpHRTMyTWhnY1ZqM0NSSkZ5Ym5ZS01vV0Q1VkY2ZE1ZZ1BtVkZrZHJyRFRJTzdBcE1hUHpHUjh6S19GSXBONEZIUy1aMGN4eHNWQ0RGZw?oc=5",
       "affectedStocks": [
         {
           "code": "2891",
@@ -12060,6 +12197,19 @@
         {
           "code": "2881",
           "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "中信金突發重訊！台灣人壽爆資安漏洞 投保系統遭未授權查詢",
+      "source": "證交所重訊",
+      "published": "2026/12/05 16:00",
+      "timestamp": 1796457600,
+      "link": "https://news.google.com/rss/articles/CBMijgNBVV95cUxOYzZ0YnpFbnlndFVfTDV3Q2JWWFh3MTRJT2VQcHh6WkgwX3hjOURPYlRCYjV5VHFEc0VJeDFvaGRVX0tqQWZWRDJ1ZXBTTWtwcnlPS3c0QWlEZVBPSHlBcnZ1eWh0UGhzckRBMjA4WW9BVFAzNGIxdFRBLXM4SnFTaEdQaldaSWVBZDFwV0ZHNUxtdHNGbDE2VFR0SUZWMmxvN2Z3RHlkZF9EMzBLNnNzSW95WHZEZVNTMWZtUDEyTmRxdnlMNk9OZUZSeDlTMlNmRkJKdDBER1FzYW9KV1paLWhtLVpFdWNoeTdESjkyUUlIVzZueTZLMHJEWkRJUVJkNS1DVXpxaVd3XzRkTjNza1dDX212OXN4SVZkVENEbmp4N1JRV0RteEpCeGo5X2xXUWh6N01RUnk4Smtpc3ZvOWpHRTMyTWhnY1ZqM0NSSkZ5Ym5ZS01vV0Q1VkY2ZE1ZZ1BtVkZrZHJyRFRJTzdBcE1hUHpHUjh6S19GSXBONEZIUy1aMGN4eHNWQ0RGZw?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
         }
       ]
     },
@@ -13943,23 +14093,10 @@
       ]
     },
     {
-      "title": "王道銀行「WE Win創業女王」出爐 各獲100萬元股權注資金",
-      "source": "中央社",
-      "published": "2026/12/02 15:58",
-      "timestamp": 1796198336,
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zR2ttRzN3R2hnLTBXdU1taGlaaUFXSUtxWWk1RENveUU2dkM0UHZnSjFieEdvSktzZWVSOHBjN2tXRDMtNlVJRGtqSnJoN1c1OFloUWhtdTdPdw?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2897",
-          "name": "王道銀行"
-        }
-      ]
-    },
-    {
       "title": "元大金:元大金控代子公司元大證券公告取得元大期貨股份有限公司115年度第四次有擔保次順位普通公司債",
-      "source": "鉅亨網",
-      "published": "2026/12/02 15:22",
-      "timestamp": 1796196155,
+      "source": "櫃買重訊",
+      "published": "2026/12/02 16:00",
+      "timestamp": 1796198400,
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1oMW5FYmFRaGxpQW5UZ2NVUXByRVdDUmhVRVEtNjhDOFd1UFctUEcxWk1PbjlaYjExVVJUYlQxOHNQdm4yU0RIZUhCejAxZzA?oc=5",
       "affectedStocks": [
         {
@@ -13969,6 +14106,19 @@
         {
           "code": "6023",
           "name": "元大期"
+        }
+      ]
+    },
+    {
+      "title": "王道銀行「WE Win創業女王」出爐 各獲100萬元股權注資金",
+      "source": "中央社",
+      "published": "2026/12/02 15:58",
+      "timestamp": 1796198336,
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8zR2ttRzN3R2hnLTBXdU1taGlaaUFXSUtxWWk1RENveUU2dkM0UHZnSjFieEdvSktzZWVSOHBjN2tXRDMtNlVJRGtqSnJoN1c1OFloUWhtdTdPdw?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2897",
+          "name": "王道銀行"
         }
       ]
     },
