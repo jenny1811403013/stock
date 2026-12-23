@@ -2991,9 +2991,9 @@
       "open": 20.4,
       "high": 21.15,
       "low": 20.25,
-      "close": 20.5,
-      "change": 0.65,
-      "changePct": 3.27,
+      "close": 19.45,
+      "change": -0.6,
+      "changePct": -2.99,
       "volumeLots": 1907,
       "institutional": {
         "foreign": 0,
@@ -3074,9 +3074,9 @@
       "open": 31.55,
       "high": 31.8,
       "low": 31.55,
-      "close": 31.7,
-      "change": 0.55,
-      "changePct": 1.77,
+      "close": 30.85,
+      "change": -0.45,
+      "changePct": -1.44,
       "volumeLots": 3,
       "institutional": {
         "foreign": 0,
@@ -3161,9 +3161,9 @@
       "open": 13.3,
       "high": 13.65,
       "low": 13.15,
-      "close": 13.9,
-      "change": 0.25,
-      "changePct": 1.83,
+      "close": 13.5,
+      "change": -0.3,
+      "changePct": -2.17,
       "volumeLots": 654,
       "institutional": {
         "foreign": 0,
@@ -3237,9 +3237,9 @@
       "open": 15.6,
       "high": 16.05,
       "low": 15.35,
-      "close": 15.55,
-      "change": 0.4,
-      "changePct": 2.64,
+      "close": 14.9,
+      "change": -0.45,
+      "changePct": -2.93,
       "volumeLots": 2456,
       "institutional": {
         "foreign": 0,
@@ -3317,9 +3317,9 @@
       "open": 18.3,
       "high": 18.8,
       "low": 18.3,
-      "close": 18.8,
-      "change": 0.3,
-      "changePct": 1.62,
+      "close": 18.5,
+      "change": -0.25,
+      "changePct": -1.33,
       "volumeLots": 13,
       "institutional": {
         "foreign": 0,
@@ -3393,9 +3393,9 @@
       "open": 41.0,
       "high": 41.5,
       "low": 40.05,
-      "close": 39.2,
-      "change": 1.05,
-      "changePct": 2.75,
+      "close": 38.2,
+      "change": -1.1,
+      "changePct": -2.8,
       "volumeLots": 23,
       "institutional": {
         "foreign": 0,
@@ -3469,9 +3469,9 @@
       "open": 81.9,
       "high": 82.5,
       "low": 81.3,
-      "close": 84.6,
-      "change": 0.4,
-      "changePct": 0.48,
+      "close": 84.4,
+      "change": -0.1,
+      "changePct": -0.12,
       "volumeLots": 106,
       "institutional": {
         "foreign": 0,
@@ -3560,9 +3560,9 @@
       "open": 13.95,
       "high": 14.3,
       "low": 13.85,
-      "close": 14.05,
-      "change": 0.15,
-      "changePct": 1.08,
+      "close": 13.85,
+      "change": -0.2,
+      "changePct": -1.42,
       "volumeLots": 400,
       "institutional": {
         "foreign": 0,
@@ -3643,6 +3643,19 @@
   },
   "news": [
     {
+      "title": "國泰金奪聯徵中心四大獎",
+      "source": "經濟日報",
+      "published": "2026/12/24 01:39",
+      "timestamp": 1798047564,
+      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZ080VWRPemMxUXB1VERWc2lMdWN0WjQ2NW9HYjRZYTlkUjRiUkI3MHBmWUtrLXBTWmRqUG04NG1VaGtEcklldGIzVFlqUmpJTVZoWXpOMG9qeTA5TU1xeDc2U2F1Mml2UjcyTXdwOFpncDBUX1pzWlQzS05ENC1nMtIBX0FVX3lxTE91OTNoUmloQWxzWUlfdFN1ZXZ2MFVOanpHRC0tSUZWYW56T2pMd0l6MGxMLUY2aXMyZXFxZXBMZmpyMjZNMWxnU2RSWUpRZEFnOUtDNXR2LWFCMnIzVUxV?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2882",
+          "name": "國泰金"
+        }
+      ]
+    },
+    {
       "title": "元創精密12/24參加宏遠證舉辦之線上法說會",
       "source": "Yahoo股市",
       "published": "2026/12/23 18:27",
@@ -3682,6 +3695,19 @@
       ]
     },
     {
+      "title": "凱基金:代子公司凱基證券公告取得凱基金融控股股份有限公司116年度第1次無擔保普通公司債",
+      "source": "證交所重訊",
+      "published": "2026/12/23 18:09",
+      "timestamp": 1798020591,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFByVlBMTS1JQmVaOFFRYkRUNzgtTkVEamR3X0s3d3JHOHpVU3V5ZjBEZ3F5b2s3Z1Bnd0VPOWRXOTh1SjVrdW1DVTBaeVc3VEE?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2883",
+          "name": "凱基金"
+        }
+      ]
+    },
+    {
       "title": "淳安12/24參加福邦證舉辦之法說會",
       "source": "Yahoo股市",
       "published": "2026/12/23 17:10",
@@ -3717,6 +3743,19 @@
         {
           "code": "2887",
           "name": "台新新光金"
+        }
+      ]
+    },
+    {
+      "title": "元大金元大金控代子公司元大證券(韓國)補充公告轉投資設立百分之百持股之韓國資產管理子公司事(補充115年07月30日之公告)",
+      "source": "Yahoo股市",
+      "published": "2026/12/23 16:19",
+      "timestamp": 1798013940,
+      "link": "https://news.google.com/rss/articles/CBMizgVBVV95cUxQWXdlenBBZ1RMV2dRamFTN1JiWnNfY1BBWlBrTGtzOTFDc3pjeldEaHBZdHBMWVNiQlI3ZHRrVGtZb3BfTlQ2VnBoNUVGM3I1Qm5aYkl4eEhIbkhhVjdtWEJ5d1AwM3EzVHc1Mk5PdW5XZlhBMmVUZ2RrUm9CWTRmRTV1MHNiT2J4UVdDdnBhZVBxbWw0d3V2dU52V3pkQm5sQXVYV2o2MDRTRmFyTmlVckRjUDRoRWN1TUFnb3hmcWpwNkpZSXAxcFJXM2hPQ2Q4a2tUUHhfNExDV1ozNUQ5MmM2eS0wYjVkVjh3MWxmaDFCaWVlcHJ6VDZwUzgycDIxOE80ektsTGdWZ3A2ZkhWcnF3eXQ5WHQxN25Mb1ZuN2FhUHF4dUc5LW1QOHhsdlVPb3RpSGFia3h6Z1RCdy16MWZCS3h0cHdSekVoY1FqeXV5RmZpTFFCRi1jTERfMW9aOVpYNWhQQ0V0ZHk5WGptdzlieFBZYTVTV0ZhOC1acC14UkNDajBRejZ5b19MQWVrdHF3UGdlNll0a2JHMGMwaWNXT0NUdlV4TXRhRFNZQmJ4S1Z1eHNuY3liV2hOdUV4bXY5WGNLU1FEVU5PSWpkMGVka0l0X1g3Qjg0V3UyQ3FENHl4MlpVam1qUjRRcUVIczFvS3RhMVIzZGZUMmtScXZNclZIS2JfUFUtNmI4SW5ZTWJwbndkQk1WcERHTzVuSFVpQzNmejZTVENvaHQ4TmZzTlpHbUVISG45SHFhYVUzak9PTmFUbGFJd21DZWdKUlVnaHg4SlJ5cnBTekt5dEdnWEZlLWY1UGZFc3ZpLVNSbWJmRmxpclJ1ZFJHYWJlbXo5b2g3eDZ1VDF6OTlFV2FIUXpRdXVOdWoxUGpObnVnZXpwQlJ2dllRZDByRmY4bHo5ZGdDaEt0dlVPY1hFMENydl9JWDZkYnkxNkRR?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2885",
+          "name": "元大金"
         }
       ]
     },
@@ -4448,6 +4487,19 @@
       ]
     },
     {
+      "title": "投信大賣3金控逾37萬張、外資買超34萬張 華南金逆勢漲近2%",
+      "source": "經濟日報",
+      "published": "2026/12/22 16:00",
+      "timestamp": 1797926400,
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA3blIyVVMydHotSk5QcGxxTHM0M3lOYzZfU2ozTXlNTjN4VU1LQjRwanZwRmpEOE1LVHJ4Rk56QUFKeVRnajhUN0NVWHRPLURYYXI1NnoteXJ3d9IBX0FVX3lxTE5US3YwZGhSQW02TlhteFo0QVpHaTZpN2NfZ3Q4ZTE4ZXlzU2VOQnR6NGxEV2RUTXRJR1FrMnFfVUs1WTc4MjdpR1lzaWJpVUpzdmxXaXJKdUVON0Y5NktV?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2880",
+          "name": "華南金"
+        }
+      ]
+    },
+    {
       "title": "永豐金控子公司京城銀行與企業工會簽署團體協約",
       "source": "經濟日報",
       "published": "2026/12/22 15:28",
@@ -4548,6 +4600,19 @@
         {
           "code": "2849",
           "name": "安泰銀"
+        }
+      ]
+    },
+    {
+      "title": "6024 群益期- 升息循環受惠股- 股市爆料同學會",
+      "source": "CMoney",
+      "published": "2026/12/22 09:29",
+      "timestamp": 1797902940,
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9Qa2JmWWF3bXIxNkllWEJPcHdIVnhWdm1wUU1tRkNRRWVEbkVoTWo4amMxeGZtRndfVjNVOURnQ0dQOHo2WlYyVmhFUVdRai1Od245aUIzQnk?oc=5",
+      "affectedStocks": [
+        {
+          "code": "6024",
+          "name": "群益期"
         }
       ]
     },
@@ -7762,7 +7827,7 @@
       "source": "證交所重訊",
       "published": "2026/12/17 09:57",
       "timestamp": 1797472673,
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1KeDhkbDdwdFNYVzFUcnloeEN1enc4LXA5cEdkdHd4RXlxckFEUEV0dk0yNG1mSDk5bEJkSjBxWENfMVJSVkFLRFlkTEVSeUU?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9UU2dPSXBGUmlrUWZhaFJYY0V1ejVDbmR0UjVhdnpoOEgxbUpjaFVqTURwQ3hrbFpVWFNZMUR1RVFIa3lRSDNJcUVqRlRTbVFiX3c?oc=5",
       "affectedStocks": [
         {
           "code": "2891",
@@ -10089,6 +10154,32 @@
       ]
     },
     {
+      "title": "刑事局與統一證券協力防詐簽署反詐合作意向書| 社會",
+      "source": "中央社",
+      "published": "2026/12/15 16:00",
+      "timestamp": 1797321600,
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5Dai1TY0RuQm9rdUVYTVI5VVJrcmpJR1I4aW1oWjFVTXo2S0wtR25LQ0xZalhJY3VwLVJlTDE0U0hEOW9heVNQUEYzZk1MWjJxaG10SHlWeDZaNUJib3Rv?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2855",
+          "name": "統一證"
+        }
+      ]
+    },
+    {
+      "title": "國泰金:代子公司國泰世華商業銀行公告授信資產之轉讓",
+      "source": "證交所重訊",
+      "published": "2026/12/15 16:00",
+      "timestamp": 1797321600,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1DcXFqWnh5ZERGb1l1b05yTmphNVBsYzhQcVQtaGxpOV9yNjVmY090V0VFb2Y5cG5jek93dWJwQ2RwTkExQkVabkxBVHVBMk0?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2882",
+          "name": "國泰金"
+        }
+      ]
+    },
+    {
       "title": "國泰金估央行12月升息半碼，2027年台灣經濟成長率維持約5.1%",
       "source": "證交所重訊",
       "published": "2026/12/15 15:54",
@@ -10124,19 +10215,6 @@
         {
           "code": "6026",
           "name": "福邦證"
-        }
-      ]
-    },
-    {
-      "title": "刑事局與統一證券協力防詐簽署反詐合作意向書| 社會",
-      "source": "中央社",
-      "published": "2026/12/15 15:04",
-      "timestamp": 1797318240,
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5Dai1TY0RuQm9rdUVYTVI5VVJrcmpJR1I4aW1oWjFVTXo2S0wtR25LQ0xZalhJY3VwLVJlTDE0U0hEOW9heVNQUEYzZk1MWjJxaG10SHlWeDZaNUJib3Rv?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2855",
-          "name": "統一證"
         }
       ]
     },
@@ -12689,6 +12767,23 @@
       ]
     },
     {
+      "title": "金融併購案再添一樁？中信金安泰銀：不予評論",
+      "source": "證交所重訊",
+      "published": "2026/12/10 16:00",
+      "timestamp": 1796889600,
+      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1HUnhFSjRRMUtuQWpPTFNfZUJjMTlOTzJpZmRnZFN4blpoS0ZleGN1SXh5bGpFdEY0cmlIaFRIZHhWaWZwUU91d29QVG1TRkQ1?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        },
+        {
+          "code": "2849",
+          "name": "安泰銀"
+        }
+      ]
+    },
+    {
       "title": "獨》中信金擬砸逾300億元娶安泰銀16日臨董會後宣布喜事- 上市櫃",
       "source": "時報新聞",
       "published": "2026/12/10 15:59",
@@ -12728,23 +12823,6 @@
         {
           "code": "2884",
           "name": "玉山金"
-        }
-      ]
-    },
-    {
-      "title": "金融併購案再添一樁？中信金安泰銀：不予評論",
-      "source": "證交所重訊",
-      "published": "2026/12/10 14:01",
-      "timestamp": 1796882503,
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1HUnhFSjRRMUtuQWpPTFNfZUJjMTlOTzJpZmRnZFN4blpoS0ZleGN1SXh5bGpFdEY0cmlIaFRIZHhWaWZwUU91d29QVG1TRkQ1?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2891",
-          "name": "中信金"
-        },
-        {
-          "code": "2849",
-          "name": "安泰銀"
         }
       ]
     },
@@ -17597,19 +17675,6 @@
       ]
     },
     {
-      "title": "國泰金:代子公司國泰世華商業銀行公告授信資產之轉讓",
-      "source": "證交所重訊",
-      "published": "2026/12/02 16:00",
-      "timestamp": 1796198400,
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE83c0FSVjl4RW5tSUVBVmh0LUFodHdTQ2VJQWgtckxvcXo2eWdYQnZLX3duU1BXM09RckxnOXdTc3N2cW1Lc2t3aFg5ZUlUc3c?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2882",
-          "name": "國泰金"
-        }
-      ]
-    },
-    {
       "title": "富邦金:富邦金控代子公司台北富邦商業銀行股份有限公司公告授信資產之債權處分",
       "source": "證交所重訊",
       "published": "2026/12/02 16:00",
@@ -19625,6 +19690,19 @@
       ]
     },
     {
+      "title": "【中華票券金融FY2026 Q3 法說會】華票前三季EPS 1.49元年增42% 超車去年全年債券未實現損失6.74億成隱憂",
+      "source": "BigGo 財經",
+      "published": "2026/11/24 16:00",
+      "timestamp": 1795507200,
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE4xQ0RBUUtlWU83ak9pR2x1RXBxMGVaZU5jbWpBaTFyNndETXlpcWYzczVwSTZKekUzVk5ObjhYRm1IYXFvQ1NibHdJTTgxXzcweHc2bjB1Z2g2NHRkeE1FUDN6bUxsQQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2820",
+          "name": "華票"
+        }
+      ]
+    },
+    {
       "title": "凱基金 代子公司凱基證券公告取得凱基商業銀行股份有限公司一一五年度第一期無到期日非累積次順位金融債券",
       "source": "證交所重訊",
       "published": "2026/11/23 17:41",
@@ -20067,19 +20145,6 @@
       ]
     },
     {
-      "title": "【12:31 即時新聞】華票(2820)盤中持平，高殖利率金融股吸睛",
-      "source": "CMoney投資網誌",
-      "published": "2026/11/19 16:00",
-      "timestamp": 1795075200,
-      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObzFtZU5QSzFBU3l0OS10MzN3aWJDVmxkZUJwcFdsZm44UW5OS3ppOVNGN0RhR2I1VG9SMWZ3UXpKRjlKTjBzYnBvNEVCbXMzekZ4WHdsdG5wUExUNnNoZkl5THQ3RkU5QmZMY0gzamJBUkUyNXB2MVBfdVdXazJjTWxNcm5VOHlvQjFOdWd3?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2820",
-          "name": "華票"
-        }
-      ]
-    },
-    {
       "title": "【11:11 即時新聞】中租-KY(5871)平盤整理，MSCI成分股調整成盤中焦點",
       "source": "CMoney投資網誌",
       "published": "2026/11/19 16:00",
@@ -20115,6 +20180,19 @@
         {
           "code": "6005",
           "name": "群益證"
+        }
+      ]
+    },
+    {
+      "title": "【12:31 即時新聞】華票(2820)盤中持平，高殖利率金融股吸睛",
+      "source": "CMoney投資網誌",
+      "published": "2026/11/18 16:00",
+      "timestamp": 1794988800,
+      "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObzFtZU5QSzFBU3l0OS10MzN3aWJDVmxkZUJwcFdsZm44UW5OS3ppOVNGN0RhR2I1VG9SMWZ3UXpKRjlKTjBzYnBvNEVCbXMzekZ4WHdsdG5wUExUNnNoZkl5THQ3RkU5QmZMY0gzamJBUkUyNXB2MVBfdVdXazJjTWxNcm5VOHlvQjFOdWd3?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2820",
+          "name": "華票"
         }
       ]
     },
