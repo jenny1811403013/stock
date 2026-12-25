@@ -3868,7 +3868,7 @@
       "source": "經濟日報",
       "published": "2026/12/24 18:32",
       "timestamp": 1798108342,
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE81SlJzdWxEQ3hYcjdaWkVwc3g2aEtyNW9hQzFtSkhPTWswWnp1YmwtanFqdlY4QTd6NF8ySVEybUxWNzRlMFVGcFo1UVhEUmxaMXJJVm5yNWlLTHcyWkNz0gFfQVVfeXFMTzVKUnN1bERDeFhyN1paRXBzeDZoS3I1b2FDMW1KSE9NazBaenVibC1qcWp2VjhBN3o0XzJJUTJtTFY3NGUwVUZwWjVRWERSbFoxcklWbnI1aUtMdzJaQ3M?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBWVDQxTUViaU9rT1oxM1ljX001VldWYkwydDZFdnc4dGRjSkZXUGZKZGhBMjI3cS1DSDBSeHFNbk4yenRkV2pDVTFTNWI5aU1nMlIzVGNqcTdOd9IBX0FVX3lxTE81SlJzdWxEQ3hYcjdaWkVwc3g2aEtyNW9hQzFtSkhPTWswWnp1YmwtanFqdlY4QTd6NF8ySVEybUxWNzRlMFVGcFo1UVhEUmxaMXJJVm5yNWlLTHcyWkNz?oc=5",
       "affectedStocks": [
         {
           "code": "2881",
@@ -4172,6 +4172,19 @@
         {
           "code": "2881",
           "name": "富邦金"
+        }
+      ]
+    },
+    {
+      "title": "兆豐金:代本公司之子公司兆豐國際商業銀行公告從屬公司兆豐管理顧問(股)公司向關係人取得使用權資產",
+      "source": "鉅亨網",
+      "published": "2026/12/24 17:28",
+      "timestamp": 1798104503,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5fOHlzZWpTTmhhNGtpaW02blpQS2NUOUNhcTVWOEx3VjF2dFNuVndZY0J6R1RPUTBqelUyODQ0dGduOEUyRWRtWmxEUkhWWFE?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2886",
+          "name": "兆豐金"
         }
       ]
     },
@@ -4527,6 +4540,19 @@
       ]
     },
     {
+      "title": "【公告】進能服受邀參加統一證券舉辦線上法人說明會",
+      "source": "Yahoo股市",
+      "published": "2026/12/24 16:16",
+      "timestamp": 1798100188,
+      "link": "https://news.google.com/rss/articles/CBMi2gJBVV95cUxOM2d3d2lWSnVYUVp2Q2xmSFZhNDUteG9iM3BlMEJrcWNzb3JRTEJySVgxWE5jNmhmYVVkZWpoT2xwNXlLdnBPWGZfaFg0Q2hzdkVOODI1VlJxa2tUcWItNEZJYldTd1B5VXlpWnNWZ0ROWVVpNzk2YS1udFZfTG0ydkZmb2NfUERFbGFhRjdZWDVXZlJkcTJ3eWRvcnljMjlhTTdOWVVDT1RKcFpHeUxxNElFcjR4NmdoT2JKSl9YMnhFYmFUcVQ4UEV4dkZ6UFppaEstdVpZa3ppbV8xcklKUXd3Q2FpN2dVLWRXTHpmdjF4b3BMalhBcUZPNzFqeFVMV1NmZWM0Wl9WdlBRSVBLUjFpWEJ0bWxXcnZpMnJXX0lyemV2SlFXb2tpX2xzd3FYRXV0d0V2MzIycXlyQm92TGxCaTZZcjEzemdrRkNEQ0VBd3dKUWREZEpB?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2855",
+          "name": "統一證"
+        }
+      ]
+    },
+    {
       "title": "鴻華先進-創12/29參加福邦證舉辦之法說會",
       "source": "Yahoo股市",
       "published": "2026/12/24 16:14",
@@ -4696,6 +4722,19 @@
         {
           "code": "2849",
           "name": "安泰銀"
+        }
+      ]
+    },
+    {
+      "title": "新光人壽超業盛會表揚千位頂尖業務台新新光金董座吳東亮親出席- 其他",
+      "source": "時報新聞",
+      "published": "2026/12/23 18:27",
+      "timestamp": 1798021655,
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB0alI4NkVsVVBiYUFFWlpwaHJsTjliSFZiYm9XV3B4LTNyZUtocHlGZnlkSjBMSElnbkRvTUNyWDFOZlV5b2lsTjFPcThzdXFUY0hQMEZHTXFqN0RfQURVREw3VTAzanFhckE?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2887",
+          "name": "台新新光金"
         }
       ]
     },
@@ -9688,23 +9727,6 @@
       ]
     },
     {
-      "title": "中信金併購安泰銀今拍板？ 晚間7時30分召開重訊記者會說明| 財經焦點",
-      "source": "證交所重訊",
-      "published": "2026/12/16 19:03",
-      "timestamp": 1797419009,
-      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8xRmlkNXdsNnZqT3FKREhHVnd4QTRDTENPRXVPSXdqTlc2MWJUQVd0QnpDd1lWdElWNVgzeGhTZjBkWElXM3J6T3hjd3FBdF9vbVRQSy0wUlgzODBI?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2891",
-          "name": "中信金"
-        },
-        {
-          "code": "2849",
-          "name": "安泰銀"
-        }
-      ]
-    },
-    {
       "title": "中信金要併安泰銀了？2公司晚間7點半說明 | NOWNEWS今日新聞",
       "source": "證交所重訊",
       "published": "2026/12/16 18:56",
@@ -10028,6 +10050,23 @@
         {
           "code": "2880",
           "name": "華南金"
+        }
+      ]
+    },
+    {
+      "title": "中信金併購安泰銀今拍板？ 晚間7時30分召開重訊記者會說明| 財經焦點",
+      "source": "證交所重訊",
+      "published": "2026/12/16 16:00",
+      "timestamp": 1797408000,
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8xRmlkNXdsNnZqT3FKREhHVnd4QTRDTENPRXVPSXdqTlc2MWJUQVd0QnpDd1lWdElWNVgzeGhTZjBkWElXM3J6T3hjd3FBdF9vbVRQSy0wUlgzODBI?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        },
+        {
+          "code": "2849",
+          "name": "安泰銀"
         }
       ]
     },
@@ -15874,6 +15913,19 @@
       ]
     },
     {
+      "title": "金融股也扛不住跌勢！外資減碼「這7檔」8.5萬張 連斬永豐金12次提款133億元",
+      "source": "FTNN新聞網",
+      "published": "2026/12/07 20:30",
+      "timestamp": 1796646600,
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5vaWJYZGZoVFoxYjNTNUVmTzNFYmk4d3FwejZscmExSE5sUkFJNUZpaXdHLUlpMWRDNmRPcmVodGMxdHV4YkwzN3M5TQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
       "title": "國票金、彰銀拚4兆元新金控！公股睽違20年再掀整併潮，會不會虛胖？",
       "source": "天下雜誌",
       "published": "2026-12-07 19:27",
@@ -16156,19 +16208,6 @@
       "published": "2026/12/07 16:01",
       "timestamp": 1796630483,
       "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBSR1huYmgyX2VOTURKS3NaVTkxdjdadHYwbmxUU09UZ1JPbk9ubEhuYUozb183R2h5Y1o4UmFnMGFOVGZOdVdBNTAxdEEwa00?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2890",
-          "name": "永豐金"
-        }
-      ]
-    },
-    {
-      "title": "金融股也扛不住跌勢！外資減碼「這7檔」8.5萬張 連斬永豐金12次提款133億元",
-      "source": "FTNN新聞網",
-      "published": "2026/12/07 16:00",
-      "timestamp": 1796630400,
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5vaWJYZGZoVFoxYjNTNUVmTzNFYmk4d3FwejZscmExSE5sUkFJNUZpaXdHLUlpMWRDNmRPcmVodGMxdHV4YkwzN3M5TQ?oc=5",
       "affectedStocks": [
         {
           "code": "2890",
@@ -16974,6 +17013,19 @@
       ]
     },
     {
+      "title": "跌破百元照樣挺！國泰金EPS預估下修至8.55元仍獲外資167億力挺奪買超王「這檔」明年股利有望超越2.5元成焦點",
+      "source": "FTNN新聞網",
+      "published": "2026/12/05 21:30",
+      "timestamp": 1796477400,
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9TVEkydVdyclZmTDlVU3ZWME4zMDdCVEFpSUpVbHBUTXhpNkdwV09ieWJCM2tTUzhxbmFiTWRSR3phVE5EWU5DcUVZMA?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2882",
+          "name": "國泰金"
+        }
+      ]
+    },
+    {
       "title": "富邦金控80名志工花蓮種下400株原生樹 從山林到海洋守護台灣生物多樣性",
       "source": "Yahoo新聞",
       "published": "2026-12-05 20:21",
@@ -16996,19 +17048,6 @@
         {
           "code": "2881",
           "name": "富邦金"
-        }
-      ]
-    },
-    {
-      "title": "跌破百元照樣挺！國泰金EPS預估下修至8.55元仍獲外資167億力挺奪買超王「這檔」明年股利有望超越2.5元成焦點",
-      "source": "FTNN新聞網",
-      "published": "2026/12/05 16:00",
-      "timestamp": 1796457600,
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9TVEkydVdyclZmTDlVU3ZWME4zMDdCVEFpSUpVbHBUTXhpNkdwV09ieWJCM2tTUzhxbmFiTWRSR3phVE5EWU5DcUVZMA?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2882",
-          "name": "國泰金"
         }
       ]
     },
@@ -18331,10 +18370,10 @@
     },
     {
       "title": "【即時新聞】統一證發布2027台股展望，預估指數上看54000點！",
-      "source": "CMoney",
+      "source": "CMoney投資網誌",
       "published": "2026/12/03 16:00",
       "timestamp": 1796284800,
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE12elZfWktzU3NJVjFIU1VwYWkydU5CVHdudEZmU0o4RVdwa1dPOU5aQnlkczc2OWVVWGRhVHJsVFd1OGpQcFdEcG0wR2xvaC0zemROSWM4LUpmQXJ2OXZKYjY4UkFsdzg?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPY2x6NXJUaERhTHVLZkc4S2FDaVlqYnlBcV8ybWJ6LWRFenBKNHNJSm9PS1BTWmtYWmZPQXJic0R6aVlmd3BiYW0yVE5YN3U2eE1LaVlPMEdTY1RtQy1CamltUWEybHh5QXNEclN2U3NEM0VoZHJ5VFk1SHFaRzZoejRSLTlIT09DSUVoUXFRVW4?oc=5",
       "affectedStocks": [
         {
           "code": "2855",
@@ -18357,7 +18396,7 @@
     },
     {
       "title": "統一證看2027年台股上看54000點 全年走勢先蹲後跳",
-      "source": "udn",
+      "source": "UDN",
       "published": "2026/12/03 16:00",
       "timestamp": 1796284800,
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5oVkhkZXhoTWhQbWJWSUcxbDJ0TlhXcmR4dmhxaWh5VzBTelRfMHV6dWVnS3J0RGRVakhvM0dEbVBEYkxRR3dqalZrbXFwMDQ20gFWQVVfeXFMTk1Ca3RST2Z6a2VycVBySnFGOTZ4U25Ba0dNc1NyOG1vXzJxTGRwRWE2QnZmeF9OUmpHMnlFaElyelNINV9pZmk3eWRrVzhtX1VyNkV5dFE?oc=5",
@@ -20042,19 +20081,6 @@
       ]
     },
     {
-      "title": "第一保續拓三通路業務布局；明年簽單保費拚93億元",
-      "source": "台視全球資訊網",
-      "published": "2026/11/27 16:00",
-      "timestamp": 1795766400,
-      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQ2I0bDRWRmR2bkVNakZLRmtjOWFfYUFEOHoydWF2Z2dKNjJYWlY5UDNGLW1vdV9GTmFrY09ZeWNrWUJ2N25lWk9WaGRMUXFPdk5BX1hSWjZUYzdxQUNTbGlZQ1kwTENHSHZGX3VWN3pxN2NtZ0lScjdVYXpDMW5NclJoWTFOMGFfNW05Z201ZVZmQQ?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2852",
-          "name": "第一保"
-        }
-      ]
-    },
-    {
       "title": "華南金股利有望創23年新高 股價卻跌逾4%！三大隱憂浮現",
       "source": "經濟日報",
       "published": "2026/11/27 11:00",
@@ -20064,6 +20090,19 @@
         {
           "code": "2880",
           "name": "華南金"
+        }
+      ]
+    },
+    {
+      "title": "第一保續拓三通路業務布局；明年簽單保費拚93億元",
+      "source": "台視全球資訊網",
+      "published": "2026/11/27 10:35",
+      "timestamp": 1795746908,
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPQ2I0bDRWRmR2bkVNakZLRmtjOWFfYUFEOHoydWF2Z2dKNjJYWlY5UDNGLW1vdV9GTmFrY09ZeWNrWUJ2N25lWk9WaGRMUXFPdk5BX1hSWjZUYzdxQUNTbGlZQ1kwTENHSHZGX3VWN3pxN2NtZ0lScjdVYXpDMW5NclJoWTFOMGFfNW05Z201ZVZmQQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2852",
+          "name": "第一保"
         }
       ]
     },
@@ -21377,8 +21416,8 @@
     {
       "title": "【11:11 即時新聞】中租-KY(5871)平盤整理，MSCI成分股調整成盤中焦點",
       "source": "CMoney投資網誌",
-      "published": "2026/11/18 16:00",
-      "timestamp": 1794988800,
+      "published": "2026/11/19 16:00",
+      "timestamp": 1795075200,
       "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNQlhYOHhfZnJjeW9wMzBUT2RVbHd6d0xDX0Rkcm5uYXEzU19CRWVrOVZwM18tNWQ0ZFBjeTBmWG55LU03dlNlSzlzMGxCRFBUWE5VQ1hSczdDTk5jYnpXU3NQSHhpVUh2YzdGYlVqMDJyam9lOVZRUHNOR0V1ejBrODRJLXlDbEJQSXhobEFn?oc=5",
       "affectedStocks": [
         {
@@ -22298,8 +22337,8 @@
     {
       "title": "【即時新聞】今日群益證前十月狂賺105億創新高，股價與財報表現成焦點！",
       "source": "CMoney投資網誌",
-      "published": "2026/11/09 16:00",
-      "timestamp": 1794211200,
+      "published": "2026/11/10 16:00",
+      "timestamp": 1794297600,
       "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOLUhQRk1jMmJHYnlLUWZpVHBsbEZsY3RxRFJqdXg2Wk56c3JVUGxxdVJiRnhfNTd2X0JjSmFzZnJFRWw2ZzBKRDIzZTdnbVNHMUFVY1MxYW5ZaHFUZW5fUl8yQVZBOVZUbGFtWHlVeXdpdlFpdEJFT195bmc5SmxBY3BVcGI2YXNuUUJONDVNWVA?oc=5",
       "affectedStocks": [
         {
