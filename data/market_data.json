@@ -2992,8 +2992,8 @@
       "high": 21.15,
       "low": 20.25,
       "close": 19.4,
-      "change": 0.5,
-      "changePct": 2.65,
+      "change": 0.0,
+      "changePct": 0.0,
       "volumeLots": 1907,
       "institutional": {
         "foreign": 0,
@@ -3074,9 +3074,9 @@
       "open": 31.55,
       "high": 31.8,
       "low": 31.55,
-      "close": 30.45,
-      "change": -0.1,
-      "changePct": -0.33,
+      "close": 30.3,
+      "change": -0.15,
+      "changePct": -0.49,
       "volumeLots": 3,
       "institutional": {
         "foreign": 0,
@@ -3135,8 +3135,8 @@
         }
       },
       "volume": 4,
-      "peRatio": 11.8,
-      "pbRatio": 1.45,
+      "peRatio": 11.74,
+      "pbRatio": 1.44,
       "revenue": {
         "monthlyBillion": 0.56,
         "yoyPct": -18.4
@@ -3161,9 +3161,9 @@
       "open": 13.3,
       "high": 13.65,
       "low": 13.15,
-      "close": 13.45,
-      "change": 0.2,
-      "changePct": 1.51,
+      "close": 13.4,
+      "change": -0.05,
+      "changePct": -0.37,
       "volumeLots": 654,
       "institutional": {
         "foreign": 0,
@@ -3210,7 +3210,7 @@
         }
       },
       "volume": 657,
-      "peRatio": 2.94,
+      "peRatio": 2.93,
       "pbRatio": 0.76,
       "latestEps": {
         "year": 2026,
@@ -3237,9 +3237,9 @@
       "open": 15.6,
       "high": 16.05,
       "low": 15.35,
-      "close": 14.7,
-      "change": 0.2,
-      "changePct": 1.38,
+      "close": 14.8,
+      "change": 0.1,
+      "changePct": 0.68,
       "volumeLots": 2456,
       "institutional": {
         "foreign": 0,
@@ -3286,7 +3286,7 @@
         }
       },
       "volume": 2473,
-      "peRatio": 2.41,
+      "peRatio": 2.42,
       "pbRatio": 0.75,
       "latestEps": {
         "year": 2026,
@@ -3393,9 +3393,9 @@
       "open": 41.0,
       "high": 41.5,
       "low": 40.05,
-      "close": 40.25,
-      "change": 1.45,
-      "changePct": 3.74,
+      "close": 39.3,
+      "change": -0.95,
+      "changePct": -2.36,
       "volumeLots": 23,
       "institutional": {
         "foreign": 0,
@@ -3442,8 +3442,8 @@
         }
       },
       "volume": 24,
-      "peRatio": 4.44,
-      "pbRatio": 0.97,
+      "peRatio": 4.34,
+      "pbRatio": 0.95,
       "latestEps": {
         "year": 2026,
         "quarter": 3,
@@ -3469,9 +3469,9 @@
       "open": 81.9,
       "high": 82.5,
       "low": 81.3,
-      "close": 84.0,
-      "change": -0.2,
-      "changePct": -0.24,
+      "close": 84.3,
+      "change": 0.3,
+      "changePct": 0.36,
       "volumeLots": 106,
       "institutional": {
         "foreign": 0,
@@ -3525,7 +3525,7 @@
         }
       },
       "volume": 113,
-      "peRatio": 11.51,
+      "peRatio": 11.55,
       "pbRatio": 1.38,
       "latestEps": {
         "year": 2026,
@@ -3560,9 +3560,9 @@
       "open": 13.95,
       "high": 14.3,
       "low": 13.85,
-      "close": 13.8,
-      "change": 0.05,
-      "changePct": 0.36,
+      "close": 13.75,
+      "change": -0.05,
+      "changePct": -0.36,
       "volumeLots": 400,
       "institutional": {
         "foreign": 0,
@@ -3616,7 +3616,7 @@
         }
       },
       "volume": 402,
-      "peRatio": 3.48,
+      "peRatio": 3.46,
       "pbRatio": 0.77,
       "latestEps": {
         "year": 2026,
@@ -3644,14 +3644,40 @@
   "news": [
     {
       "title": "4檔金控連2天遭法人狠砍7.7萬張！中信金握310億併購題材仍淪賣超王 聯電、緯創也挨刀",
-      "source": "FTNN新聞網",
+      "source": "Yahoo股市",
       "published": "2026/12/30 21:40",
       "timestamp": 1798638000,
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5YV2F0R1lCOFRMYkR3VEJhTDI5MGdLQ2dtTHRwSDFqbHFvMXV1c2J0MFRGTWk5MDlub2F3cV84cGVwTWxmMGoxMVFxaw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi9gNBVV95cUxPSnBQVzU0d2J1azBuc3RfUWdqMGJtQ1VIVXVvYm5CajdPTm9MOXBCNXJrSS1kaWd4NEpyWDVlMmktbXllcjhxMjZueTAxS3J4NVlXdXhyVmp4bUc3Zi1tRUFQOW9neFhwQW5PT2xnT1huWGl1MGh4QTZTV3o3bHRzaXRrMi02ZVpXV0tFYWlWeHIzUXlrSC0tbTB5RGpXeVFjTzlodFp0MTZiejlKNjJLakhfN3pveU9PTUpzX25IVW5SNktTYkNueDg3OHpLZnQ1ZmZ6NE53RFA4V0FmSkREQXlyUnY0ZjkxMWV0NnhMSF9KYTl6Yl9IR2JybExMdU5DN0F3Ql9sZUZYMjg0SkJWc3dhS1FiRE1qdXlWRGdxNFRybVhaeDMzMU85RkdWLVI0bncyZFNRUEpYQ1JwcDFaM3lQOUNxVDBqT2hfa29IOUp1aDRIcVZPTXZOR2hQN3YxVzhpbENCUjNwcEk3cXZmUVoyYzU1NXg1d3FCZHVlZl82dy02RWVHWVZfRG5QN0lxUS10cndkU1VQVG1UTVc0UGszaC05cWV2YmdMRzNFUFNUbzhfaEhZSk9ocEdSVWlzdHhlQ1kyempHYnhicC1MRHN0QnU5TkhYRmJvZG9INkpOX3FlTk1paWFnV1dOeGZmdEdlVWZ3?oc=5",
       "affectedStocks": [
         {
           "code": "2891",
           "name": "中信金"
+        }
+      ]
+    },
+    {
+      "title": "光耀12/31參加福邦證舉辦之線上法說會",
+      "source": "Yahoo股市",
+      "published": "2026/12/30 19:24",
+      "timestamp": 1798629840,
+      "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOSWpNRTJnRzdOc0FuckVxbGR4Y3h0dWlveFd0TnlZRklYZVlWdm1yaXBzckpyT3MxZ2xjWVljZlUwMHRPYlg5blFIOGNDSWZJM1FXSFdOWV9vOUx6d2tUM1NnNGpnTGJyUlZreUdWYlMtRlRQd3RvTHVHTTdiUkJ5UlhTaFlKY0xsWmtDR2o3Q2lwQ0Rka0dKaDlJS1ducE1HOHFDQTZON2RtdU5ZazBQWnBTOWVVeUpmdVFCYTREYU1oVThkTExZaG5KU2t3THNnTHFOWWZyR2EwN1R3TGJiUEJtSEdqaTAwZnFCUWJ5QlZrR2NMMm9ma3BEWjlxZHNLN2QzUmhRa05aRXBQbzVmSXlEalZsZw?oc=5",
+      "affectedStocks": [
+        {
+          "code": "6026",
+          "name": "福邦證"
+        }
+      ]
+    },
+    {
+      "title": "兆豐金:代本公司之子公司兆豐證券公告董事會決議投資益創四創業投資股份有限公司",
+      "source": "證交所重訊",
+      "published": "2026/12/30 18:24",
+      "timestamp": 1798626246,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB6eE5ia0xmYUxMNW9MeXFxWWtyQ1BEcy0tYzdZZ2VIbW9pVnYzZ0JRODlpQnlrMGdmOVNBdjR1VWFFbHFvV1dzRmFfMlpfT0U?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2886",
+          "name": "兆豐金"
         }
       ]
     },
@@ -3682,6 +3708,45 @@
       ]
     },
     {
+      "title": "中信金:代子公司台灣人壽保險股份有限公司公告董事會通過代理發言人異動案",
+      "source": "證交所重訊",
+      "published": "2026/12/30 17:57",
+      "timestamp": 1798624677,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE45YzRMLVI4ZW81eVpGSDJIdmoyV3ozUkdUQ1RRUVM4amxhMmxIVC1CWHVRcm4wOHpIV1FxRmZROWhMMEZ4S2lmQnBCQmFtakk?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        }
+      ]
+    },
+    {
+      "title": "中信金:代子公司台灣人壽公告董事會決議發行累積次順位公司債。",
+      "source": "證交所重訊",
+      "published": "2026/12/30 17:57",
+      "timestamp": 1798624661,
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5OLThQSFNzOVpIOTBwY1ROMTNNOEdibEhuVXR0LTZwMXZpQ1hyU2loaEloeWVSWElEZ0N2cmhKazl1eHA5aHFnRklYOUk1ajA?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2891",
+          "name": "中信金"
+        }
+      ]
+    },
+    {
+      "title": "【公告】元大金控公告元大金經第十屆第二十四次董事會決議通過申請發行無擔保普通公司債",
+      "source": "Yahoo股市",
+      "published": "2026/12/30 17:26",
+      "timestamp": 1798622778,
+      "link": "https://news.google.com/rss/articles/CBMisARBVV95cUxQQWZkeHlSMnkzaVpmNFJQX2NYaS13YTV3UFEtRUpwR1RDVG50U0pIdWhZZEg1NUd0RXdkTGN6UGczamFoNGs5ME1wTVc2d3lGM3hPbTFKY1UtNnQ5cVVCd3ZkbXhnejdUY29lZDJHZWllalQ3M25jcVFWRC1VcGtFYWQzZTNTMlYwSmRQOHdOQnhhbnc1anB5eE5QcTJ1OXpGRTZCc3ZSeC1fN2NrRmpETVNzNFdLeDZRc3Qyc1FpTUZYVFROWHR6R0RwSk0yQ0N4ZzYwNEM1NldCS1JBVU9IdWxBbkVuTU0tSkdqR3Z3VXY1WnRfOXVwWmpnbU11bVFIV1RMN0wzME9SbUllRFNlZjQ3TDJVOU5Qc2J0VW9vZzk3TUpUbmNVVGxWT0NKQXBLYkhXODlhU2tMd0ZENjlyTzRuajR1dGJLN3ZwSzVjSnRmRXdWVF9Kc2xaMDVfNW9oc3RobG1nQnBzY2JOVjlVaDRhU0hRZ2VzMFZDamZoQjNGY1lMazF4TTNUZGRHd0ZnZVJTVUs1amtDcHdMVFpHVGxyRVo3c0hBZDg5Q0g2enh4UV9Jdy1IUlNfQVpnYy1ZRlVPMUdMN0dVb1plZFVZRlRjWmdhMDNmbXBSWEs3VlI4Z2xmNXJWTDMyUGt0WnFBQlhaa19Ic2VKTUduQktjMkRENUZpUmRSQ3BtQVk0MS1hNUFFcDJzTUpXNDYyNExPU2Vqd1p0ZFJOOUVlRnc0TA?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2885",
+          "name": "元大金"
+        }
+      ]
+    },
+    {
       "title": "《金融股》臺企銀關懷偏鄉長輩 銀髮樂齡學堂達30家",
       "source": "時報新聞",
       "published": "2026/12/30 17:20",
@@ -3691,6 +3756,19 @@
         {
           "code": "2834",
           "name": "臺企銀"
+        }
+      ]
+    },
+    {
+      "title": "元大金 元大金控公告本公司經第十屆第二十四次董事會決議通過申請發行無擔保普通公司債",
+      "source": "Yahoo股市",
+      "published": "2026/12/30 17:09",
+      "timestamp": 1798621740,
+      "link": "https://news.google.com/rss/articles/CBMivARBVV95cUxOR2ZPLVhNQzgxUUhEekJ6UFFtbjRzUXlaSlZOV0I5My1jSVBjbHF2Nk1YUUE4dC04a3ZFQ0JkcjdycXhzLXE2aHhPcEJJT2FoRmM2OWtYdzJrb0YzQTJSd3c2ekdRTmsxUHZvUXNwVTl6LThvR01hMEw1S1F4RmJ1ckU0SWhFeEdUQmVQLURPdURhNWRJM01aNVRZQXJQQnJ1eDNEN0FSNlZEWXl2NFFCRUh3WWktd3ViRk9QaW9GN2U1YU9ld3BXQ3gwUFppampiUGxGb1otX05lY2NaNVZkVHUtZzRZTGVDaWJjaUozSUNwZWhxQVUtNFROSEIwUl9KSldEOFk1eld0bkROX2Eyb0dHNFNwbWpDOEpULWl3em1KVDhuYUxSUDVMRG9uVjNZZm1URXVSSG1LY0ZXNEo4WDJ3Um5Va2dTN3F4ekJ1RDBwTG9leDJxZWJFOVNqNUtYbnl4UEE4cFYyQU9WUEtZTktxdU9nZnhkeVNkQXhzcWZON1UxbWVKQkZWR2ZyeU1XR3U2a0h6MTlGWEI5RnZ0YWZRQ2wtbXNyUlp5X056VTAzNHZZaWJuWjlFMHlXQmtPMWZfZDJMb3IyVVpmalc2dGN1aFE1Y0tNQ3VoMC1yWDZubXdMOFY2djhiVXB0TGxrcEc2aFVtY09zWEgzbl9kWXpOZVNmaXFQNmhmQ3lNTlJuemN2cDN2aGJReFA5TWdGYnJ5eElOazlic21kMzFOMG9KM0lvdXVFUDFQTg?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2885",
+          "name": "元大金"
         }
       ]
     },
@@ -3747,6 +3825,32 @@
       ]
     },
     {
+      "title": "永豐金 永豐金控公告本公司受邀參加Goldman Sachs Asia Financials Corporate Day",
+      "source": "Yahoo股市",
+      "published": "2026/12/30 15:45",
+      "timestamp": 1798616733,
+      "link": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxQQndWSXhheDU0cGZjVHpuOGFwNE1KUTBDUG5sQkozQ1dCNjBIRzhGVVloeUxWUVZaTVZBX0JVTE9KWFppWWpoQlR5ZFcwc2pOTWl5QXp3MFp2NGhwUzFmS3U1cUwwZ0NLX053VTlqOHgxNnFmeEUxSDZyQ1BQSVprSXdUQ0lqaXFGdEpuSXExV0pCVnF4dnNnMEo4NFMtS3BIV0JrdEYyaTBNR0pCX0EtZ3ZkZ0UzTFlwYmIwVFBNTWdJdklwaDdzQzA3QVpnMjFlZUVaODkyRUVmS04zeW5VUElSb1RYOWd2aFNrOGNNdm9MUHFtM08tV0RUcTlsdmtSUGFFbGdFaHJua2hNN3hNaEZBUnZSQmhaRF9oNjE2UkVNRTUzUmdVVWlsakFXeWZ4aFd0M1lHeGtabkt1MnZhaGRHOA?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
+      "title": "【公告】永豐金控公告永豐金受邀參加Goldman Sachs Asia Financials Corporate Day",
+      "source": "Yahoo股市",
+      "published": "2026/12/30 15:03",
+      "timestamp": 1798614213,
+      "link": "https://news.google.com/rss/articles/CBMitwJBVV95cUxNLUVLNWlQQmxyV24wbWNhRlF4UGxJbXpWNHE1WXpqX3ZmZTExVzRkVFpzRXpDMXBlbmxVZXhYczFRaHIxT0tkRzRHQ2J3eVZmSkI5QWxWWlZuNGplTlM2Tk1nd0hJR1UtaWNhTVZNTGcyanViM3FpcWVpbVdqd3p3LWdva2gyTVFlYm5ZejRIbjdHUlRpUFFHMzRtMXZPVkFROXBvUnpxVTBsbnBtNVcxQlBuVWQtbHR6TGNuVTN3Nmo1eUFFclRqTlIxU3M5RXRiZ3FGbGpPZ01KQW5WVUZCYVBUSV9BSjFyR3lFZ3ZlQU5Hc2FBTkFvV0RJcUw1UmJieEtCV2FZelBuMVF3dlNhdHRzdkJJQzBHTWg4NXBFUkg3MU9TT09ZN2J2WXFoUVJXRG8wS1VBMA?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
       "title": "今日漲停股｜網通資安、機器人與生醫逆勢領漲，瑞祺電通、中再保、台林領軍亮燈1228｜豐雲學堂2026 年 12 月",
       "source": "永豐金證券",
       "published": "2026/12/30 14:53",
@@ -3756,6 +3860,19 @@
         {
           "code": "2851",
           "name": "中再保"
+        }
+      ]
+    },
+    {
+      "title": "永豐金 永豐金控代子公司永豐證券投資顧問股份有限公司公告會計主管異動",
+      "source": "Yahoo股市",
+      "published": "2026/12/30 14:29",
+      "timestamp": 1798612140,
+      "link": "https://news.google.com/rss/articles/CBMi6ANBVV95cUxNeGxDTzJhZUc4Z3NTYmhBcl90SEdfMXVBamFHamRkbENmYXJkVy00QlU5RzBrb2s4RG9FczhTS2hycWo3aDNzQmpwTTJ2X2hLcGVIZ0g1ekhNRXlQcWJyekIzeUVPTTA3aWt5dldfNE8wY0JzRER4SE9Hb2JjMEVWRnNEZ0VjTks2Nko5a0JZTkpxYmNBWlZtUHpvT0NOTngwS3JkTXFBZ0RVdkZhNEo2MXgyX0puYUQwNndidVdIMWhZT3lyelB1ajVmTGRfb2tIVmQ3bGpwVEw2ZElDZW13dUJFX0JUM2xSdHMzaGtsckcxMHNzeDZkSVBsYVVPYXVlMHNWcTl3VVRXZzlHSXIyN3NmcHFoSjdSZWZNaFJfN2lWNWxRMDVLMnMyRGFyWjh2MkJJMU5zZmR3dXYyU2xJY0hWNEMyeGJNWmRjV0cweXRDWlRkU3V3ZkxOX2l4UklCVGxzRzBzT0dfS082UVVxaHBRN1Q0N05sOXl1VWZJd1EyZTlPTUtOd2V1VmVHcE1NMTBqdVI2M3VYTHM1a0V3UU5ZNXJxVHEzTmp1TXIzSDhCUE50WlZvSlJrS2E3YjJGVFVLcXFGNnB2U21wWHBPc3p1VlQ4ck43NEVVU2VpYUJUVjVXWnFiRw?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
         }
       ]
     },
@@ -3786,6 +3903,19 @@
       ]
     },
     {
+      "title": "高雄銀行專員偷抽屜25萬現金還偽造傳票 背信罪起訴",
+      "source": "Yahoo股市",
+      "published": "2026/12/30 14:04",
+      "timestamp": 1798610654,
+      "link": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxOd2ltYlZCX094WUpsa3BkMVp5Sll2SC1QV0JMcVdtc0VmS1RzV0dEZzFTVGRTMFBUQVkwYkFvSEJTU0NUWHpDcWREdVFYRjVvQ0QyRFR0a1Jzenk3QXExRnNXMkwyR0ZqOTlvZzRMSTE1VnJGd01JLXU4N3hPc3dxWVF0ZVJyYWp4c3FZTXhaVmxaT2RJajZvdHlqN3NBN2FvbnZ5TWVzdGtPa0otX1pOUGRsS3l0RHdRVkZUNVBfTm1zS2VVMnU3TldiTWZ2U2lheW1jWUZWUlNSV056QWhzWnRfYllaUEdDbnFnZW9sVENWLUtIeWNEbUZtRUs0aEliT0R2ZGt6bUs1UHpKTlItUWlQTjF4N2JudlAtRklrMlowcDI4ZlR2R0VWcmptZDJIOW95anpQM2dWX1ZnOVFCcUhudU9pY055dlFpbFVPX2ZadHB0T0tEaUNWNXYtNTA0T3drTGVlWQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2836",
+          "name": "高雄銀"
+        }
+      ]
+    },
+    {
       "title": "《金融股》凱基金取消7.2億股現增案股價持穩- 上市櫃",
       "source": "時報新聞",
       "published": "2026/12/30 11:46",
@@ -3799,6 +3929,23 @@
       ]
     },
     {
+      "title": "金控併購銀行看好誰？達人曝永豐金、中信金如意算盤不同：一個買現在一個買未來",
+      "source": "Yahoo股市",
+      "published": "2026/12/30 11:45",
+      "timestamp": 1798602338,
+      "link": "https://news.google.com/rss/articles/CBMi4ANBVV95cUxQTm9zLVg4N0Yxc1VGZ3VuQW5IZk5RUXFsNld6NHFSbmxPZ0hGZnVCSzZSVFdoaTZSWFM0M3hJajFNRlF5VFJrMVhOV1I2MXJNNTByMXJmakxxTHFIRTZkMDhrWXg2UVpMX2NjNjhDZFRjSWJubHJOcUd5STRSZDhDaWphdjVBZFdWdmVoNThReE40RTI2RFo2QjZGdWstbXgtNFVrZHY4Q193VkF3RXZRbWJEMTFCVnhuQ3oyblpsRFAwVmhJdjV3QlROb0diMXBuSHhSc1NPQWxIZmZYWlF2TW45NXNfZkFNQVVTMWJCM1NIdFRXSjFXWUJQanN2SEdjUzJ1SUJuWEktZnZHVVpaX3czcXY1OWJTeFdiVHczN0V5a3ZSS2NDekdjcF9Lb0JGbjZXR1VJUDVRMW5OdkZYbkI4V0hib09uTnRjTElOUHRNVk5xMjBOQzRmbG00aFVTMnpyNXRuMUV5cWh2M002N2R2NnNYWl8xamtOQVlPbDR6Q0xfTUZlbG0xWVlFMFJTcWVrUVVfaU9tekpLYUZiNU1qUW4zWlpzS0xlbmd4TTc5NlNCTGpxNDRGZzBQQzB5NzludW1SdXJvblVLTUZsUngyQWNadTByNHRfZkJ4enU?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        },
+        {
+          "code": "2891",
+          "name": "中信金"
+        }
+      ]
+    },
+    {
       "title": "《金融股》凱基金取消7.2億股現增案 股價持穩",
       "source": "時報新聞",
       "published": "2026/12/30 11:39",
@@ -3808,23 +3955,6 @@
         {
           "code": "2883",
           "name": "凱基金"
-        }
-      ]
-    },
-    {
-      "title": "金控併購銀行看好誰？達人曝永豐金、中信金如意算盤不同：一個買現在一個買未來",
-      "source": "FTNN新聞網",
-      "published": "2026/12/30 11:35",
-      "timestamp": 1798601700,
-      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE02N280Sy1ZTzBzMmo1YmlmcEkxdTdqMTFWRmFmRUhlWXFvVFNQTkJZalRCU1ozMkpPZVowTUU3RW1CdF9JSDdPVFJ3bw?oc=5",
-      "affectedStocks": [
-        {
-          "code": "2890",
-          "name": "永豐金"
-        },
-        {
-          "code": "2891",
-          "name": "中信金"
         }
       ]
     },
@@ -3868,6 +3998,19 @@
       ]
     },
     {
+      "title": "【國票金控晨訊】台股有望沿5日線向上爬升",
+      "source": "Yahoo股市",
+      "published": "2026/12/30 08:55",
+      "timestamp": 1798592107,
+      "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPcUlYNzEwckp6WGdUM0JsdUVJVk9vLXZEMTNpTHZZM3VKQ3JpNWloNGs0UTk2MVJyMlBrMzZRRlNaY1UwTHkxeVVhRFlURUR4RWRWSXEtd1pMU3RGNVdFV3l3eFdvcHhkVktFTEVFbU1idXk0eG13bGstS3NZSVBDTUtVb0ZBUWFIN0ZwejVtVm9xNHJyTG5leXZ6M3RvazZocmZOaVB6eHpfbkt6T19iRmc5TWNVUC05bjk0cUROS1ZZTkpXVkdFNVpYSGxJVzhoNDF4VnczTlRBV3ZsSkpUcnVrdk5JX1FOaGY4X0U1T2JRSUFZcjlleWJna2FRbzVxS1NVbXVTRTh4bHBWZU52bllTMDFuVzR0QVlnZDVfbUxtMTl0Y1RmY2FB?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2889",
+          "name": "國票金"
+        }
+      ]
+    },
+    {
       "title": "玉山金上演「加薪不升官」！法人估明年大賺近448億、股息有望逐年增加上修目標價卻不喊買- 上市櫃",
       "source": "時報新聞",
       "published": "2026/12/30 06:31",
@@ -3877,6 +4020,19 @@
         {
           "code": "2884",
           "name": "玉山金"
+        }
+      ]
+    },
+    {
+      "title": "鈺邦12/30參加福邦證舉辦之法說會",
+      "source": "Yahoo股市",
+      "published": "2026/12/30 05:41",
+      "timestamp": 1798580460,
+      "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNNGVZTzdFN1Y3YnpkZi1iYTNTaEVuSXM0Ti1BMHJidEhzd0w4eVdqV2N5a1Raa0ZSeFNOMEh3c1RaSm5YbHdpNDJULXFvX1lzNDhLM21peGM4cGdYQi1tU3F6eXZwc2FERUdEVENEWWhXLTFnQjVMNHZrUmZXZnRBTXJMUTdxSTZyZ05XRFpLWHJwa1BXUEh2YU9Ua0R2cjNfVFNPazYySzZEXy0wUUw0TlVhTEhlNWFEbkVHcjhWZzREV3FfdHd0RnU2V2hodVZEdi02M3FqeGNUbXhTTFZJZ2tBRWExWmRndjN2MFhzWmpndFlxdnlUN0xqU2o4QQ?oc=5",
+      "affectedStocks": [
+        {
+          "code": "6026",
+          "name": "福邦證"
         }
       ]
     },
@@ -4067,7 +4223,7 @@
       "source": "經濟日報",
       "published": "2026/12/29 18:28",
       "timestamp": 1798540113,
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5ySURaWDZhUjB4WjhfRG5FMnBVQmlDVHpYSlBWY0xUTGVrOXRDR09KU3hhYUZuV1U5UmVkUjdFa1NFLWdsOFM5bUhiWDhfcWVLX0syT2tXcEk4ckUzNkRF0gFfQVVfeXFMTnJJRFpYNmFSMHhaOF9EbkUycFVCaUNUelhKUFZjTFRMZWs5dENHT0pTeGFhRm5XVTlSZWRSN0VrU0UtZ2w4UzltSGJYOF9xZUtfSzJPa1dwSThyRTM2REU?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE91eV96TG9sRTRjNjUzR2VYWG50Z21GR2dOcndtVm80cFJINHEyTFZSWUxFbnh4LTNTQ1BvbXB6RUxmdHFEU2NnQzh5NWRGWlEta1dTY3NIM0RfZ9IBX0FVX3lxTE5ySURaWDZhUjB4WjhfRG5FMnBVQmlDVHpYSlBWY0xUTGVrOXRDR09KU3hhYUZuV1U5UmVkUjdFa1NFLWdsOFM5bUhiWDhfcWVLX0syT2tXcEk4ckUzNkRF?oc=5",
       "affectedStocks": [
         {
           "code": "2882",
@@ -4297,6 +4453,19 @@
       "published": "2026/12/29 15:16",
       "timestamp": 1798528612,
       "link": "https://news.google.com/rss/articles/CBMixwNBVV95cUxPYS16Nmhya1I0d0JRM1gyeUJSV0x3YWJmbjJuUVM2VlV1bER4bW1fYTBDUUhGM2ZJZi1hTnpNckQzTmF1dGNJb3JnMDNlYTNaejU2SjY1ZGpobldnSDI3MVlkWEVYZGpMZXFUWnpQTVB4Mm5ocjNjYmdYUnA1aFprM25QMUR0cFd0NS02YTFSU1VBWVpzRHRzWkNnVlNuZDA0ZEdIZ3VEV1RTMTJxeFNLM0hjQTNhczVjZnJhZzZmYWRmakxfNXozM3lLQk40VW9mTWFfb2IzWEwtdFFrdnJnTk5MS3ZfcE9FQzNEV2JTdVlGLTB1UndRd1M1TlViSGdWUnhFNGRNRldSZVFheVhrX0R2aUF5N1czM2dvaGN0OElWRUdmZUZaVEdma3RhMUEyZFZTN3VTTHRVV2FiTV9jN0pvVVItNTNTUUpTRTkzaS00dWxTWVRabndCWUNpczNNdlBvVDVGREtxc1pqejFNTzlOeGpHTUl3MW9vQk9rbGZZUkZKV0hPUnVUX1U4aTVWTC1keWNkM3dybjZHRUp1S3RpamhrZTJDN2hMU0VSSUQtYXd0T2o2MXB3bFc3Ylc5RGVvM21uMA?oc=5",
+      "affectedStocks": [
+        {
+          "code": "2890",
+          "name": "永豐金"
+        }
+      ]
+    },
+    {
+      "title": "百一12/30參加永豐金證舉辦之線上法說會",
+      "source": "Yahoo股市",
+      "published": "2026/12/29 14:53",
+      "timestamp": 1798527180,
+      "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQelpXVFoyRUdtMFQ4cnVncGYtQ3Z4UUtZcFc2Q19ORmp5UEpVRW1pNnhVN3U5c3FFNkt0dDdFMGlVemlXazcyQW5LVDIxejdPZmxIWWhZRVdSN1Jsb01jSVcxazRyTWxlcUxYWnRXX1FRcEVWUkVpczdkWWZHSWFzSWdBMXlkaUMzMzNub0xReXYxbDdXQ0JwT2FvWk13Nm5DME9xbFZ4dm9sZG5JcXVPb0NFX2dfQ1JPTWp4WW5XOTZFeTh6Ui1wZUkwWll1WnhXNGVndmpCdUtUek5DZUo5NFRLS0VmOEw2X1JSbnR4U0xUNTZEb3h3dHhJekRLWDBIRFlnZi1qV0ZOVEpDS1lCV1dXdXB0U2M?oc=5",
       "affectedStocks": [
         {
           "code": "2890",
@@ -12939,7 +13108,7 @@
     },
     {
       "title": "群益證啟動三年推動路徑 七大計劃落實公平待客",
-      "source": "UDN",
+      "source": "udn",
       "published": "2026/12/15 16:00",
       "timestamp": 1797321600,
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9ZalJhNmRRZmxoNmZnMnFnZzVyVDJCVjM0ckhmTVRwWUpyaUtPN3hsMnBxSlZNSHlkV2ZMeDQtTGs5eVFyQnY4OWVMQkhxRnlh0gFWQVVfeXFMUHJXSjZtSjRIaTBDZFk0OUQyN2lMb0lDY3E3QjQwQzM4Y2hSN1FVUWIxTFhCOHdtU0tkZWhyMmpRR3l1Q2dxbkttNUtuY3MtNjZrQlVsZVE?oc=5",
@@ -23893,7 +24062,7 @@
       "source": "鉅亨網",
       "published": "2026/11/12 16:00",
       "timestamp": 1794470400,
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE54b19MQ21Kb29OY2xhNUZnR1VhQVZYa2ZLeFFVeVlHei1rbVBJMldiQ3NRSGUzX0Q1U1hobi14MmFwTkZHdC01RFZFVUxpaDQ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9iSkxTcHNTbUFqbEJvdnJFM19ZQjZoNUswemVoQzlXdmNXOE9VT2R6NTRUVnVnUjE1SUc0RXU4RzNhOW9NRDFMRVE5cw?oc=5",
       "affectedStocks": [
         {
           "code": "2855",
